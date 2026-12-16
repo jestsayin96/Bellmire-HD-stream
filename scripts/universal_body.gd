@@ -160,16 +160,23 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         return null
     var d: Dictionary = HEROES[cls]
     var keep: Array = d.get("keep", [])
-    var hair: Array = []
-    if d.has("hair"):
-        hair = (HAIR_F if female else HAIR_M)[int(d["hair"]) % (HAIR_F if female else HAIR_M).size()].duplicate()
-    elif not d.has("helm") and not d.has("hat") and not keep.has("Hood"):
-        hair = (HAIR_F if female else HAIR_M)[absi(seed_i) % (HAIR_F if female else HAIR_M).size()].duplicate()
+    # hair even under a helm or hood: a bought hat takes the headgear off (dress)
+    var cuts: Array = HAIR_F if female else HAIR_M
+    var hair: Array = cuts[(int(d["hair"]) if d.has("hair") else absi(seed_i)) % cuts.size()].duplicate()
     if d.get("beard", false) and not female and not hair.has("Hair_Beard"):
         hair.append("Hair_Beard")
     var tint: Color = Color(0.80, 0.80, 0.78) if d.get("white", false) else HAIR_TINTS[(absi(seed_i) / 3) % HAIR_TINTS.size()]
-    var body := build(sex + "_Ranger", hair, true, 1, tint, Color.WHITE, keep)
+    var body := build(sex + "_Ranger", hair, true, 1, tint, Color.WHITE, ["Pauldron", "Hood"])
     var sk := _first(body, "Skeleton3D") as Skeleton3D
+    for mi: MeshInstance3D in _meshes(body):
+        var mn := String(mi.name)
+        if mn.contains("Hair") and not mn.contains("Beard"):
+            mi.set_meta("part", "hair")
+            mi.visible = d.has("hair") or not (d.has("helm") or d.has("hat") or keep.has("Hood"))
+        elif mn.contains("Hood"):
+            mi.visible = keep.has("Hood")
+        elif mn.contains("Pauldron"):
+            mi.visible = keep.has("Pauldron")
     var metal := steel()
     if d.has("metal"):
         metal.albedo_color = d["metal"]
@@ -199,17 +206,163 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
             mat = _paint(d["hat"])
         elif FULL.has(piece) and d.get("plate", false) and not (d.get("skip", []) as Array).has(piece):
             mat = metal
-        if mat == null:
-            continue
         _move(mi, sk)
+        mi.set_meta("part", piece)
+        mi.visible = mat != null
+        if mat == null:
+            mat = metal if FULL.has(piece) else _paint(cloth)
         for s in mi.mesh.get_surface_count():
             mi.set_surface_override_material(s, mat)
     part.free()
+    body.set_meta("female", female)
     if d.has("helm"):
         wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
     body.set_meta("universal", true)
     body.set_meta("class", cls)
+    for mi: MeshInstance3D in _meshes(body):
+        var mats: Array = []
+        for s in mi.mesh.get_surface_count():
+            mats.append(mi.get_surface_override_material(s))
+        mi.set_meta("base_mats", mats)
+        mi.set_meta("base_vis", mi.visible)
     return body
+
+## ---- what a hero has bought. Gear's cosmetics are laid out on KayKit's bones, in KayKit's sizes.
+## A "frame" is a stand-in for one of those bones: on the matching realistic bone, upright like the
+## chibi one, and shrunk to these proportions, so every hat, cloak, ring and boot builds unchanged.
+const FRAMES := {"chest": ["spine_03", Vector3(0.45, 0.90, 0.36)], "head": ["Head", Vector3(0.22, 0.22, 0.22)],
+        "hand.l": ["hand_l", Vector3(0.5, 0.5, 0.5)], "hand.r": ["hand_r", Vector3(0.5, 0.5, 0.5)],
+        "foot.l": ["foot_l", Vector3(0.45, 0.45, 0.45)], "foot.r": ["foot_r", Vector3(0.45, 0.45, 0.45)]}
+
+static func framed(sk: Skeleton3D, bone: String) -> bool:
+    return sk.find_bone(bone) < 0 and FRAMES.has(bone) and sk.find_bone("spine_03") >= 0
+
+static func frame(sk: Skeleton3D, bone: String) -> Node3D:
+    var i := sk.find_bone(String(FRAMES[bone][0]))
+    var rest := sk.get_bone_global_rest(i)
+    var basis := Basis.IDENTITY
+    if bone.begins_with("hand."):
+        # KayKit's hand: +Y from the wrist to the knuckles, +Z the back of the hand
+        var side := bone.trim_prefix("hand.")
+        var along := (sk.get_bone_global_rest(sk.find_bone("middle_01_" + side)).origin - rest.origin).normalized()
+        var out := Vector3(signf(rest.origin.x), 0.4, 0.0)
+        var back := (out - along * out.dot(along)).normalized()
+        basis = Basis(along.cross(back), along, back)
+    var n := Node3D.new()
+    n.name = "frame"
+    n.transform = rest.affine_inverse() * Transform3D(basis * Basis.from_scale(FRAMES[bone][1]), rest.origin)
+    return n
+
+## dress the body for this hero's save: armour tier, a bought cloak, a dye, a hat. Starts from the
+## calling's own look every time, so taking something off undoes it.
+static func dress(body: Node3D, h: Dictionary) -> void:
+    if not body.has_meta("class"):
+        return
+    var sk := _first(body, "Skeleton3D") as Skeleton3D
+    var d: Dictionary = HEROES.get(String(body.get_meta("class")), {})
+    var parts := {}
+    var meshes := _meshes(body)
+    for mi: MeshInstance3D in meshes:
+        if not mi.has_meta("base_mats"):
+            continue
+        var mats: Array = mi.get_meta("base_mats")
+        for s in mats.size():
+            mi.set_surface_override_material(s, mats[s])
+        mi.visible = bool(mi.get_meta("base_vis"))
+        if mi.has_meta("part"):
+            parts[String(mi.get_meta("part"))] = mi
+    var old := sk.get_node_or_null("eq_helm")
+    if old and old.has_meta("tier"):
+        old.free()
+    var cos: Dictionary = h.get("cos", {})
+    var acc: Dictionary = h.get("acc", {})
+    var headwear: bool = d.has("helm") or d.has("hat") or (d.get("keep", []) as Array).has("Hood")
+    # ---- armour tier
+    var tier := int(h.get("armour", 0))
+    var piece := Gear.armour_id(h)
+    var look: Dictionary = Gear.ARMOUR_LOOK[clampi(tier, 0, Gear.ARMOUR_LOOK.size() - 1)]
+    if piece != "" and tier > 0:
+        look = Gear.armour_piece_look(piece, tier)
+    if not look.is_empty():
+        var m := StandardMaterial3D.new()
+        # darker than the chibi's: on a shaped breastplate a pale copper read as a bare chest
+        m.albedo_color = (look["col"] as Color).darkened(0.30)
+        m.metallic = float(look["metal"])
+        m.roughness = 0.4 if float(look["metal"]) > 0.0 else 0.85
+        m.cull_mode = BaseMaterial3D.CULL_DISABLED
+        if look.has("glow"):
+            m.emission_enabled = true
+            m.emission = look["glow"]
+            m.emission_energy_multiplier = float(look.get("e", 0.15)) * 0.5
+        var robe := bool(look.get("robe", false))
+        for mi: MeshInstance3D in meshes:
+            var mn := String(mi.name)
+            var wear := (mn.contains("Boots") and bool(look.get("boots", false))) \
+                    or (mn.contains("Pauldron") and bool(look.get("pauldrons", false))) \
+                    or ((mn.contains("Bracer") or mn.to_lower().contains("kneepads")) and not robe and tier >= 2)
+            if wear:
+                _cover(mi, m)
+        if robe:
+            if parts.has("Robe"):
+                _cover(parts["Robe"], m)
+        else:
+            var plates: Array = ["Breast"]
+            if tier >= 2 or bool(d.get("plate", false)):
+                plates.append("Fauld")
+            if bool(d.get("plate", false)):
+                plates.append_array(["Cuisse", "Greave", "Rerebrace"])
+            for p: String in plates:
+                if parts.has(p) and not (d.get("skip", []) as Array).has(p):
+                    _cover(parts[p], m)
+        if bool(look.get("helm", false)) and not headwear:
+            wear_on_head(body, HELM, 1.0, Vector3(0, -0.07, 0.005))
+            var hm := sk.get_node_or_null("eq_helm")
+            if hm:
+                hm.set_meta("tier", true)
+                for mi: MeshInstance3D in hm.find_children("*", "MeshInstance3D", true, false):
+                    mi.material_override = m
+                if parts.is_empty() == false:
+                    for mi: MeshInstance3D in meshes:
+                        if String(mi.get_meta("part", "")) == "hair":
+                            mi.visible = false
+    # ---- cloak and dye: the cape is the cloth everyone can see
+    var cloth := Color(0, 0, 0, 0)
+    if acc.has("cloak") and not Gear.acc_ctx(String(acc["cloak"])).is_empty():
+        cloth = Gear.acc_ctx(String(acc["cloak"]))["cloth"]
+    var dye := Color(0, 0, 0, 0)
+    if cos.has("dye"):
+        dye = Color.html(String((Roster.items().get("dyes", {}) as Dictionary).get(String(cos["dye"]), "ffffff")))
+        cloth = dye
+    if cloth.a > 0.0 and parts.has("Cape"):
+        _cover(parts["Cape"], _paint(cloth))
+    if dye.a > 0.0:
+        for mi: MeshInstance3D in meshes:
+            var mn := String(mi.name)
+            var p := String(mi.get_meta("part", ""))
+            if p == "Robe" or p == "Hat" or p == "Mantle":
+                _cover(mi, _paint(dye), mi.visible)
+            elif mi.visible and (FULL.has(p) or mn.contains("Ranger")) and not mn.contains("Boots"):
+                for s in mi.mesh.get_surface_count():
+                    var src := mi.get_active_material(s) as BaseMaterial3D
+                    if src:
+                        var dm := src.duplicate() as BaseMaterial3D
+                        dm.albedo_color = dye.lerp(src.albedo_color, 0.25)
+                        mi.set_surface_override_material(s, dm)
+    # ---- a bought hat goes on a bare head: the calling's own headgear comes off
+    var helm := sk.get_node_or_null("eq_helm") as Node3D
+    if helm:
+        helm.visible = not cos.has("hat")
+    if cos.has("hat"):
+        for mi: MeshInstance3D in meshes:
+            if String(mi.name).contains("Hood") or String(mi.get_meta("part", "")) == "Hat":
+                mi.visible = false
+            elif String(mi.get_meta("part", "")) == "hair":
+                mi.visible = true
+
+static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
+    mi.visible = show
+    for s in mi.mesh.get_surface_count():
+        mi.set_surface_override_material(s, mat)
 
 ## a rigid CC0 piece on the head bone, placed in the body's own upright space
 static func wear_on_head(body: Node3D, path: String, scale: float, offset: Vector3) -> void:

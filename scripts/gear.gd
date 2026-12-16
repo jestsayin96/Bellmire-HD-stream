@@ -554,15 +554,21 @@ static func _chest_plate(sk: Skeleton3D, tier: int) -> bool:
     return true
 
 static func _piece(sk: Skeleton3D, bone: String, slot: String, m: Material) -> MeshInstance3D:
-    if sk.find_bone(bone) < 0:
+    var framed := UniversalBody.framed(sk, bone)
+    if sk.find_bone(bone) < 0 and not framed:
         return null
     var att := BoneAttachment3D.new()
     att.name = slot
-    att.bone_name = bone
+    att.bone_name = String(UniversalBody.FRAMES[bone][0]) if framed else bone
     sk.add_child(att)
     var mi := MeshInstance3D.new()
     mi.material_override = m
-    att.add_child(mi)
+    if framed:
+        var f := UniversalBody.frame(sk, bone)
+        att.add_child(f)
+        f.add_child(mi)
+    else:
+        att.add_child(mi)
     return mi
 
 static func _has_headwear(model_root: Node) -> bool:
@@ -625,8 +631,14 @@ const ROLE_CAPE := {
 ## beard, an orc's tusks, the scar's shard on a scarkin brow.
 static func species_look(model_root: Node, species: String) -> void:
     var sp: Dictionary = Roster.SPECIES.get(species, {})
+    var real := model_root != null and model_root.has_meta("universal")
     if model_root is Node3D:
-        (model_root as Node3D).scale = sp.get("scale", Vector3.ONE)
+        if real:
+            if not model_root.has_meta("base_scale"):
+                model_root.set_meta("base_scale", (model_root as Node3D).scale)
+            (model_root as Node3D).scale = (model_root.get_meta("base_scale") as Vector3) * (sp.get("scale", Vector3.ONE) as Vector3)
+        else:
+            (model_root as Node3D).scale = sp.get("scale", Vector3.ONE)
     var skin: Color = sp.get("skin", Color(1, 1, 1))
     var st: Array = [model_root]
     while not st.is_empty():
@@ -651,12 +663,10 @@ static func species_look(model_root: Node, species: String) -> void:
     if old:
         old.free()
     var parts: Array = sp.get("parts", [])
-    if parts.is_empty() or sk.find_bone("head") < 0:
+    if parts.is_empty() or (sk.find_bone("head") < 0 and not UniversalBody.framed(sk, "head")):
         return
-    var att := BoneAttachment3D.new()
-    att.name = "eq_species"
-    att.bone_name = "head"
-    sk.add_child(att)
+    var holder := _piece(sk, "head", "eq_species", null)
+    var att: Node3D = holder
     var flesh := StandardMaterial3D.new()
     flesh.albedo_color = Color(0.93, 0.74, 0.62) * skin
     for p in parts:
@@ -714,6 +724,8 @@ static func species_look(model_root: Node, species: String) -> void:
 
 ## L4: a calling's own cloak colour
 static func _cape_tint(model_root: Node, col: Color) -> void:
+    if model_root.has_meta("universal"):
+        return              # UniversalBody.dress colours its own cape, hat and cloth
     var ms := _cape_meshes(model_root)
     # the hat or hood too, so a calling reads from the front
     var st: Array = [model_root]
@@ -769,9 +781,13 @@ const RANK_COLOURS := [Color(0, 0, 0, 0), Color(0.55, 0.40, 0.25), Color(0.62, 0
     Color(0.35, 0.60, 0.85), Color(0.85, 0.85, 0.90), Color(0.95, 0.75, 0.25), Color(0.70, 0.40, 1.0)]
 
 static func rank_trim(model_root: Node, rank: int) -> void:
-    if model_root != null and model_root.has_meta("universal"):
-        _dressing = {}      # the chibi armour, cloak and sash meshes are fitted to KayKit bones
-        return
+    if model_root != null and model_root.has_meta("universal") and not _dressing.is_empty():
+        # the realistic body wears its armour, cloak and dye on its own meshes; the small things
+        # (hat, banner, ring, gloves, boots, title, pet) are built as for the chibi, on stand-in bones
+        UniversalBody.dress(model_root as Node3D, _dressing)
+        species_look(model_root, Roster.species_of(_dressing))
+        dress_cosmetics(model_root, _dressing)
+        _dressing = {}
     # L3: a hero being dressed (stashed by Roster.offhand_bone) gets their armour on
     if not _dressing.is_empty():
         dress_armour(model_root, int(_dressing.get("armour", 0)), armour_id(_dressing))
@@ -787,11 +803,9 @@ static func rank_trim(model_root: Node, rank: int) -> void:
     var old := sk.get_node_or_null("eq_rank")
     if old:
         old.free()
-    var att := BoneAttachment3D.new()
-    att.name = "eq_rank"
-    att.bone_name = "chest"
-    sk.add_child(att)
-    var sash := MeshInstance3D.new()
+    var sash := _piece(sk, "chest", "eq_rank", null)
+    if sash == null:
+        return
     var bm := BoxMesh.new()
     bm.size = Vector3(0.08, 0.50, 0.025)     # was 0.95 tall: it rose through the chin (torso tops out at ~1.30, chin ~1.22)
     sash.mesh = bm
@@ -805,7 +819,6 @@ static func rank_trim(model_root: Node, rank: int) -> void:
     sash.material_override = m
     sash.rotation.z = deg_to_rad(38.0)
     sash.position = Vector3(0, -0.04, 0.39)   # closer to the chest so it reads as worn, not floating
-    att.add_child(sash)
 
 ## ---- L13: what a hero wears beyond their kit (data/items.json). Accessories
 ## show small (a ring at the left wrist, an amulet on the chest, gloves, boots,
@@ -916,7 +929,9 @@ static func dress_cosmetics(model_root: Node, h: Dictionary) -> void:
             "miller_cap", "ford_circlet", "guard_helm", "plumed_helm",
         ]
         var _skip := false
-        if _is_caster_hat and not _is_caster_class:
+        if model_root.has_meta("universal"):
+            pass          # every hat sold shows: the fall-through shapes below are named ones
+        elif _is_caster_hat and not _is_caster_class:
             _skip = true
         elif not _is_known_shape and _hc in ["duelist", "rogue", "ranger", "monk", "bard"]:
             # Light-armour classes never fall through to the plain-cone default.
@@ -1004,7 +1019,19 @@ static func _hat(model_root: Node, sk: Skeleton3D, key: String) -> void:
     if hat == null:
         return
     var crown := CylinderMesh.new()
-    match key:
+    var shape := key
+    if model_root.has_meta("universal") and not HAT_SHAPES.has(key):
+        for k: String in HAT_BY_WORD:
+            if key.contains(k):
+                shape = HAT_BY_WORD[k]
+                break
+    if shape == "mask":
+        var mm := BoxMesh.new()
+        mm.size = Vector3(0.72, 0.34, 0.06)
+        hat.mesh = mm
+        hat.position = Vector3(0, 0.46, 0.55)
+        return
+    match shape:
         "wide_hat":
             crown.top_radius = 0.42
             crown.bottom_radius = 0.48
@@ -1107,7 +1134,7 @@ static func _hat(model_root: Node, sk: Skeleton3D, key: String) -> void:
             nasal.material_override = _mat_c(col.darkened(0.2), 0.8)
             nasal.position = Vector3(0, -0.22, 0.49)
             hat.add_child(nasal)
-            if key == "plumed_helm":
+            if shape == "plumed_helm":
                 var plume := MeshInstance3D.new()
                 var qm := PrismMesh.new()
                 qm.size = Vector3(0.14, 0.62, 0.42)
@@ -1125,6 +1152,14 @@ static func _hat(model_root: Node, sk: Skeleton3D, key: String) -> void:
             crown.height = 0.30
             hat.position = Vector3(0, 0.90, 0)
     hat.mesh = crown
+
+## the realistic heads: a hat with no case of its own takes the shape its name says
+const HAT_SHAPES := ["wide_hat", "straw_hat", "feather_cap", "crown_of_ash", "guild_hood", "mire_hood",
+    "bell_coif", "watch_helm", "miller_cap", "ford_circlet", "guard_helm", "plumed_helm"]
+const HAT_BY_WORD := {"plume": "plumed_helm", "helm": "guard_helm", "hood": "guild_hood", "cowl": "guild_hood",
+    "veil": "guild_hood", "coif": "bell_coif", "circlet": "ford_circlet", "coronet": "crown_of_ash",
+    "crown": "crown_of_ash", "garland": "crown_of_ash", "mask": "mask", "visor": "mask", "straw": "straw_hat",
+    "wide": "wide_hat", "hat": "wide_hat", "felt": "wide_hat", "cap": "miller_cap", "wrap": "bell_coif"}
 
 static func _brim(hat: MeshInstance3D, r: float, col: Color) -> void:
     var b := MeshInstance3D.new()
@@ -1708,8 +1743,9 @@ static func _build_cloak(root: MeshInstance3D, c: Dictionary) -> void:
             _part(root, _cyl(0.40, 0.56, 0.18, 14), cm, Vector3(0, 0.12, -0.02))
         2:      # a long sweep: a second fold over the cape, down to the heels
             _part(root, _box(0.84, 1.10, 0.05), cm, Vector3(0, -0.30, -0.54), Vector3(-0.04, 0, 0))
-        3:      # a fur collar round the neck
-            _part(root, _tor(0.30, 0.46), dm, Vector3(0, 0.22, -0.03), Vector3.ZERO, Vector3(1.0, 1.4, 1.0))
+        3:      # a fur collar round the neck (slimmer on the realistic bodies, where it read as a swim ring)
+            var slim := Vector3(0.78, 0.7, 0.78) if root.get_parent().name == "frame" else Vector3(1.0, 1.4, 1.0)
+            _part(root, _tor(0.30, 0.46), dm, Vector3(0, 0.22, -0.03), Vector3.ZERO, slim)
         _:      # tattered: rags hanging below the cape's hem
             for k in range(4):
                 _part(root, _box(0.16, 0.30 + 0.08 * (k % 2), 0.035), dm, Vector3(-0.30 + 0.20 * k, -0.78, -0.49), Vector3(0.0, 0, 0.08 * (k - 1.5)))

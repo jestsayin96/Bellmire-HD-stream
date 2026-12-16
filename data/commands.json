@@ -642,7 +642,13 @@
     "_why": "L69: a viewer who does not know the commands still gets an answer. A line with NO leading ! is flattened to words and matched against these phrases; the first topic in `order` that matches answers. A topic with `reply` is a shared answer and is said to the channel at most once every `gap_s` seconds, so twelve people asking the same thing in a burst get one answer instead of twelve. A topic with `cmd` runs that command for the asker instead - their own sheet differs per viewer, so those are never held back. A pattern with + wants every one of those words present; any other pattern is the phrase itself, matched on a word boundary. A new answer is an edit here, not in code.",
     "gap_s": 45.0,
     "max_len": 140,
-    "order": ["whatexchange", "whatwyrms", "whatdragonattack", 
+    "order": [
+      "whatexchange",
+      "whatdragonattack",
+      "whatchronicle",
+      "howjoinparty",
+      "whatwyrms",
+      "whatrank",
       "whoharbinger",
       "whereinn",
       "whatcells",
@@ -667,6 +673,48 @@
       "wherewalls",
       "wh_signin",
       "wh_guildchat",
+      "tab_dropbag",
+      "tab_satchel",
+      "tab_viewershop",
+      "tab_shops",
+      "tab_shadowextras",
+      "tab_shadow",
+      "tab_roll",
+      "tab_goldsinks",
+      "tab_starter",
+      "tab_reputation",
+      "tab_specialize",
+      "tab_morality",
+      "tab_prestige",
+      "tab_deeds",
+      "tab_daily",
+      "tab_train",
+      "tab_bank",
+      "tab_room",
+      "tab_bounty",
+      "tab_errand",
+      "tab_scout",
+      "tab_craft",
+      "tab_retreat",
+      "tab_rally",
+      "tab_fallen",
+      "tab_bands",
+      "tab_bestiary",
+      "tab_ency",
+      "tab_lore",
+      "tab_guild",
+      "tab_season",
+      "tab_events",
+      "tab_notices",
+      "tab_chronicle",
+      "tab_boards",
+      "tab_map",
+      "tab_dice",
+      "tab_fishing",
+      "tab_state",
+      "tab_watch",
+      "tab_heroes",
+      "tab_commands",
       "wh_fallen",
       "wh_chronicle",
       "wh_map",
@@ -750,7 +798,6 @@
       "whatmp",
       "howlevel",
       "howforge",
-      "whatrank",
       "whatrenown",
       "whattreasury",
       "whatfestivals",
@@ -824,8 +871,52 @@
       "help_general"
     ],
     "topics": {
-      "whatexchange": {"reply": "The Exchange is the Factor's stall on the square. Leave crafted gear, wearables, materials or goods there at your price; buyers get them at once and your share goes to your bank (the market keeps a tenth). Hub > Town > Viewer Shops, or !exchange in chat.", "phrases": ["what+is+the+exchange", "what+is+exchange", "where+is+the+exchange", "how+do+i+trade", "how+do+i+sell+gear", "can+i+sell+crafted+gear", "who+is+the+factor", "what+is+the+factor"]},
-      "whatwyrms": {"reply": "Whelps (ember, frost, bog, ash) prowl the dungeon from floor 10. The great wyrms hold boss floors and may be a rally beast: Gravewyrm, Mourncoil, Emberdrake, Bog Wyrm, Ashwing and Stormwyrm, each with its own breath.", "phrases": ["what+dragons+are+there", "are+there+dragons", "what+is+a+whelp", "what+are+the+wyrms", "where+are+the+dragons", "what+is+the+emberdrake", "what+is+the+stormwyrm"]},
+      "whatchronicle": {"reply": "The Chronicle is the town's diary: delves, falls, hunts, catches, raids, festivals, shop and Exchange deals and town growth. Hub > Live > Chronicle.", "phrases": ["what+is+the+chronicle", "what+chronicle", "whats+the+chronicle", "chronicle+show", "chronicle+shows", "chronicle+for", "chronicle+mean", "what+is+that+text+box", "what+is+the+box", "what+are+those+messages"]},
+      "howjoinparty": {"reply": "A party is called a band. Type !muster to join the next one at the dungeon mouth, then !delve. On the hub: My Hero > My Room, More block, group Party.", "phrases": ["join+party", "join+a+party", "join+band", "join+a+band", "join+the+party", "party+up", "team+up", "group+up", "how+delve+together", "play+together", "can+i+join+your+party"]},
+      "tab_dropbag": {"reply": "Bags: open the hub, click My Hero on the top row, then Bags. What fallen heroes left behind.", "phrases": ["where+dropped+bag", "find+dropped+bag", "wheres+dropped+bag", "how+open+dropped+bag", "dropped+bag+tab", "where+dropped+bags", "find+dropped+bags", "wheres+dropped+bags", "how+open+dropped+bags", "dropped+bags+tab", "where+lost+bag", "find+lost+bag", "wheres+lost+bag", "how+open+lost+bag", "lost+bag+tab", "where+lost+bags", "find+lost+bags", "wheres+lost+bags", "how+open+lost+bags", "lost+bags+tab", "where+bags", "find+bags", "wheres+bags", "how+open+bags", "bags+tab"]},
+      "tab_satchel": {"reply": "Satchel: open the hub, click My Hero on the top row, then Satchel. What you carry and what the counter pays.", "phrases": ["where+satchel", "find+satchel", "wheres+satchel", "how+open+satchel", "satchel+tab", "where+inventory", "find+inventory", "wheres+inventory", "how+open+inventory", "inventory+tab", "where+my+bag", "find+my+bag", "wheres+my+bag", "how+open+my+bag", "my+bag+tab", "where+my+items", "find+my+items", "wheres+my+items", "how+open+my+items", "my+items+tab", "where+backpack", "find+backpack", "wheres+backpack", "how+open+backpack", "backpack+tab", "where+my+stuff", "find+my+stuff", "wheres+my+stuff", "how+open+my+stuff", "my+stuff+tab"]},
+      "tab_viewershop": {"reply": "Viewer Shops: open the hub, click Town on the top row, then Viewer Shops. Stalls run by viewers, and the Exchange.", "phrases": ["where+viewer+shops", "find+viewer+shops", "wheres+viewer+shops", "how+open+viewer+shops", "viewer+shops+tab", "where+viewer+shop", "find+viewer+shop", "wheres+viewer+shop", "how+open+viewer+shop", "viewer+shop+tab", "where+stalls", "find+stalls", "wheres+stalls", "how+open+stalls", "stalls+tab", "where+viewershop", "find+viewershop", "wheres+viewershop", "how+open+viewershop", "viewershop+tab"]},
+      "tab_shops": {"reply": "Shops: open the hub, click Town on the top row, then Shops. What each counter sells; press Order.", "phrases": ["where+shops", "find+shops", "wheres+shops", "how+open+shops", "shops+tab", "where+shop", "find+shop", "wheres+shop", "how+open+shop", "shop+tab", "where+store", "find+store", "wheres+store", "how+open+store", "store+tab"]},
+      "tab_shadowextras": {"reply": "Hall Business: open the hub, click Guild on the top row, then Hall Business. Duels, light fingers and paid work.", "phrases": ["where+hall+business", "find+hall+business", "wheres+hall+business", "how+open+hall+business", "hall+business+tab", "where+duels", "find+duels", "wheres+duels", "how+open+duels", "duels+tab", "where+duel", "find+duel", "wheres+duel", "how+open+duel", "duel+tab", "where+pickpocket", "find+pickpocket", "wheres+pickpocket", "how+open+pickpocket", "pickpocket+tab"]},
+      "tab_shadow": {"reply": "Shadow: open the hub, click Guild on the top row, then Shadow. The Shadow Hall and its dark work.", "phrases": ["where+shadow", "find+shadow", "wheres+shadow", "how+open+shadow", "shadow+tab", "where+dark+guild", "find+dark+guild", "wheres+dark+guild", "how+open+dark+guild", "dark+guild+tab", "where+shadow+hall", "find+shadow+hall", "wheres+shadow+hall", "how+open+shadow+hall", "shadow+hall+tab", "where+shadow+guild", "find+shadow+guild", "wheres+shadow+guild", "how+open+shadow+guild", "shadow+guild+tab"]},
+      "tab_roll": {"reply": "Guild Roll: open the hub, click Guild on the top row, then Guild Roll. Who stands highest.", "phrases": ["where+guild+roll", "find+guild+roll", "wheres+guild+roll", "how+open+guild+roll", "guild+roll+tab", "where+roll", "find+roll", "wheres+roll", "how+open+roll", "roll+tab"]},
+      "tab_goldsinks": {"reply": "Gold Sinks: open the hub, click My Hero on the top row, then Gold Sinks. Where your gold has gone.", "phrases": ["where+gold+sinks", "find+gold+sinks", "wheres+gold+sinks", "how+open+gold+sinks", "gold+sinks+tab", "where+gold+sink", "find+gold+sink", "wheres+gold+sink", "how+open+gold+sink", "gold+sink+tab", "where+gold+goes", "find+gold+goes", "wheres+gold+goes", "how+open+gold+goes", "gold+goes+tab"]},
+      "tab_starter": {"reply": "Starter Kit: open the hub, click My Hero on the top row, then Starter Kit. What every new hero is given.", "phrases": ["where+starter", "find+starter", "wheres+starter", "how+open+starter", "starter+tab", "where+starter+kit", "find+starter+kit", "wheres+starter+kit", "how+open+starter+kit", "starter+kit+tab", "where+starting+gear", "find+starting+gear", "wheres+starting+gear", "how+open+starting+gear", "starting+gear+tab"]},
+      "tab_reputation": {"reply": "Standing: open the hub, click My Hero on the top row, then Standing. How the townsfolk regard you.", "phrases": ["where+standing", "find+standing", "wheres+standing", "how+open+standing", "standing+tab", "where+reputation", "find+reputation", "wheres+reputation", "how+open+reputation", "reputation+tab", "where+rep", "find+rep", "wheres+rep", "how+open+rep", "rep+tab"]},
+      "tab_specialize": {"reply": "Paths: open the hub, click My Hero on the top row, then Paths. Class paths to specialise in.", "phrases": ["where+paths", "find+paths", "wheres+paths", "how+open+paths", "paths+tab", "where+path", "find+path", "wheres+path", "how+open+path", "path+tab", "where+specialize", "find+specialize", "wheres+specialize", "how+open+specialize", "specialize+tab", "where+specialise", "find+specialise", "wheres+specialise", "how+open+specialise", "specialise+tab", "where+specialization", "find+specialization", "wheres+specialization", "how+open+specialization", "specialization+tab"]},
+      "tab_morality": {"reply": "Name: open the hub, click My Hero on the top row, then Name. What Bellmire thinks of you, good or shady.", "phrases": ["where+morality", "find+morality", "wheres+morality", "how+open+morality", "morality+tab", "where+name+tab", "find+name+tab", "wheres+name+tab", "how+open+name+tab", "name+tab+tab", "where+the+name+tab", "find+the+name+tab", "wheres+the+name+tab", "how+open+the+name+tab", "the+name+tab+tab", "find name", "where do i find name"]},
+      "tab_prestige": {"reply": "Prestige: open the hub, click My Hero on the top row, then Prestige. Start again with a mark, from level 10.", "phrases": ["where+prestige", "find+prestige", "wheres+prestige", "how+open+prestige", "prestige+tab"]},
+      "tab_deeds": {"reply": "Deeds: open the hub, click My Hero on the top row, then Deeds. Your achievements and titles.", "phrases": ["where+deeds", "find+deeds", "wheres+deeds", "how+open+deeds", "deeds+tab", "where+achievements", "find+achievements", "wheres+achievements", "how+open+achievements", "achievements+tab", "where+titles", "find+titles", "wheres+titles", "how+open+titles", "titles+tab"]},
+      "tab_daily": {"reply": "Daily: open the hub, click My Hero on the top row, then Daily. The once-a-day roll for gold.", "phrases": ["where+daily", "find+daily", "wheres+daily", "how+open+daily", "daily+tab", "where+daily+reward", "find+daily+reward", "wheres+daily+reward", "how+open+daily+reward", "daily+reward+tab", "where+check+in", "find+check+in", "wheres+check+in", "how+open+check+in", "check+in+tab"]},
+      "tab_train": {"reply": "Training: open the hub, click My Hero on the top row, then Training. Lessons in the practice yard.", "phrases": ["where+training", "find+training", "wheres+training", "how+open+training", "training+tab", "where+train", "find+train", "wheres+train", "how+open+train", "train+tab", "where+training+yard", "find+training+yard", "wheres+training+yard", "how+open+training+yard", "training+yard+tab"]},
+      "tab_bank": {"reply": "Bank: open the hub, click My Hero on the top row, then Bank. Keep gold safe from a fall.", "phrases": ["where+bank", "find+bank", "wheres+bank", "how+open+bank", "bank+tab", "where+deposit", "find+deposit", "wheres+deposit", "how+open+deposit", "deposit+tab"]},
+      "tab_room": {"reply": "My Room: open the hub, click My Hero on the top row, then My Room. Wear and dye gear, check your purse, rent a room.", "phrases": ["where+my+room", "find+my+room", "wheres+my+room", "how+open+my+room", "my+room+tab", "where+room", "find+room", "wheres+room", "how+open+room", "room+tab", "where+wardrobe", "find+wardrobe", "wheres+wardrobe", "how+open+wardrobe", "wardrobe+tab"]},
+      "tab_bounty": {"reply": "Bounties: open the hub, click Work on the top row, then Bounties. A price on a beast's head.", "phrases": ["where+bounty", "find+bounty", "wheres+bounty", "how+open+bounty", "bounty+tab", "where+bounties", "find+bounties", "wheres+bounties", "how+open+bounties", "bounties+tab", "where+bounty+board", "find+bounty+board", "wheres+bounty+board", "how+open+bounty+board", "bounty+board+tab"]},
+      "tab_errand": {"reply": "Jobs: open the hub, click Work on the top row, then Jobs. Small jobs for coin, no fighting.", "phrases": ["where+jobs", "find+jobs", "wheres+jobs", "how+open+jobs", "jobs+tab", "where+job", "find+job", "wheres+job", "how+open+job", "job+tab", "where+errands", "find+errands", "wheres+errands", "how+open+errands", "errands+tab", "where+errand", "find+errand", "wheres+errand", "how+open+errand", "errand+tab"]},
+      "tab_scout": {"reply": "Scout: open the hub, click Work on the top row, then Scout. Send word out about an area.", "phrases": ["where+scout", "find+scout", "wheres+scout", "how+open+scout", "scout+tab", "where+scouting", "find+scouting", "wheres+scouting", "how+open+scouting", "scouting+tab"]},
+      "tab_craft": {"reply": "Smithy: open the hub, click Work on the top row, then Smithy. Crafting recipes and the forge.", "phrases": ["where+smithy", "find+smithy", "wheres+smithy", "how+open+smithy", "smithy+tab", "where+crafting", "find+crafting", "wheres+crafting", "how+open+crafting", "crafting+tab", "where+craft", "find+craft", "wheres+craft", "how+open+craft", "craft+tab", "where+recipes", "find+recipes", "wheres+recipes", "how+open+recipes", "recipes+tab", "where+forge", "find+forge", "wheres+forge", "how+open+forge", "forge+tab"]},
+      "tab_retreat": {"reply": "Retreat: open the hub, click Delve on the top row, then Retreat. Call your hero home from the dungeon.", "phrases": ["where+retreat", "find+retreat", "wheres+retreat", "how+open+retreat", "retreat+tab"]},
+      "tab_rally": {"reply": "Rally: open the hub, click Delve on the top row, then Rally. Join the fight when a great beast comes.", "phrases": ["where+rally", "find+rally", "wheres+rally", "how+open+rally", "rally+tab", "where+boss+fight", "find+boss+fight", "wheres+boss+fight", "how+open+boss+fight", "boss+fight+tab"]},
+      "tab_fallen": {"reply": "The Fallen: open the hub, click Delve on the top row, then The Fallen. Heroes lost in the dungeon.", "phrases": ["where+fallen", "find+fallen", "wheres+fallen", "how+open+fallen", "fallen+tab", "where+dead+heroes", "find+dead+heroes", "wheres+dead+heroes", "how+open+dead+heroes", "dead+heroes+tab", "where+graveyard", "find+graveyard", "wheres+graveyard", "how+open+graveyard", "graveyard+tab", "where+memorial", "find+memorial", "wheres+memorial", "how+open+memorial", "memorial+tab", "who+died", "who+has+died", "see+who+died"]},
+      "tab_bands": {"reply": "Bands: open the hub, click Delve on the top row, then Bands. The parties down in the dungeon now.", "phrases": ["where+bands", "find+bands", "wheres+bands", "how+open+bands", "bands+tab", "where+band", "find+band", "wheres+band", "how+open+band", "band+tab", "where+parties", "find+parties", "wheres+parties", "how+open+parties", "parties+tab"]},
+      "tab_bestiary": {"reply": "Bestiary: open the hub, click World on the top row, then Bestiary. The creatures below.", "phrases": ["where+bestiary", "find+bestiary", "wheres+bestiary", "how+open+bestiary", "bestiary+tab", "where+monsters", "find+monsters", "wheres+monsters", "how+open+monsters", "monsters+tab", "where+monster+list", "find+monster+list", "wheres+monster+list", "how+open+monster+list", "monster+list+tab", "where+creatures", "find+creatures", "wheres+creatures", "how+open+creatures", "creatures+tab"]},
+      "tab_ency": {"reply": "Encyclopedia: open the hub, click World on the top row, then Encyclopedia. Items: what can be found and made.", "phrases": ["where+encyclopedia", "find+encyclopedia", "wheres+encyclopedia", "how+open+encyclopedia", "encyclopedia+tab", "where+ledger", "find+ledger", "wheres+ledger", "how+open+ledger", "ledger+tab", "where+item+list", "find+item+list", "wheres+item+list", "how+open+item+list", "item+list+tab", "where+items+list", "find+items+list", "wheres+items+list", "how+open+items+list", "items+list+tab", "where+wiki", "find+wiki", "wheres+wiki", "how+open+wiki", "wiki+tab"]},
+      "tab_lore": {"reply": "Lore: open the hub, click World on the top row, then Lore. The town's own stories.", "phrases": ["where+lore", "find+lore", "wheres+lore", "how+open+lore", "lore+tab", "where+story", "find+story", "wheres+story", "how+open+story", "story+tab", "where+stories", "find+stories", "wheres+stories", "how+open+stories", "stories+tab"]},
+      "tab_guild": {"reply": "Guilds: open the hub, click Guild on the top row, then Guilds. Join or found a viewer guild.", "phrases": ["where+guilds", "find+guilds", "wheres+guilds", "how+open+guilds", "guilds+tab", "where+guild", "find+guild", "wheres+guild", "how+open+guild", "guild+tab"]},
+      "tab_season": {"reply": "Season: open the hub, click Live on the top row, then Season. This season's standings.", "phrases": ["where+season", "find+season", "wheres+season", "how+open+season", "season+tab", "where+season+standings", "find+season+standings", "wheres+season+standings", "how+open+season+standings", "season+standings+tab"]},
+      "tab_events": {"reply": "Events: open the hub, click Live on the top row, then Events. What is on now and coming.", "phrases": ["where+events", "find+events", "wheres+events", "how+open+events", "events+tab", "where+event", "find+event", "wheres+event", "how+open+event", "event+tab"]},
+      "tab_notices": {"reply": "Notices: open the hub, click Live on the top row, then Notices. Your messages from the town.", "phrases": ["where+notices", "find+notices", "wheres+notices", "how+open+notices", "notices+tab", "where+notice", "find+notice", "wheres+notice", "how+open+notice", "notice+tab", "where+messages", "find+messages", "wheres+messages", "how+open+messages", "messages+tab"]},
+      "tab_chronicle": {"reply": "Chronicle: open the hub, click Live on the top row, then Chronicle. The town's running diary.", "phrases": ["where+chronicle", "find+chronicle", "wheres+chronicle", "how+open+chronicle", "chronicle+tab", "where+feed", "find+feed", "wheres+feed", "how+open+feed", "feed+tab", "where+log", "find+log", "wheres+log", "how+open+log", "log+tab"]},
+      "tab_boards": {"reply": "Boards: open the hub, click Live on the top row, then Boards. The leaderboards.", "phrases": ["where+boards", "find+boards", "wheres+boards", "how+open+boards", "boards+tab", "where+leaderboard", "find+leaderboard", "wheres+leaderboard", "how+open+leaderboard", "leaderboard+tab", "where+leaderboards", "find+leaderboards", "wheres+leaderboards", "how+open+leaderboards", "leaderboards+tab", "where+top+heroes", "find+top+heroes", "wheres+top+heroes", "how+open+top+heroes", "top+heroes+tab", "on+the+leaderboard", "get+leaderboard", "how+leaderboard", "check+leaderboard"]},
+      "tab_map": {"reply": "Map: open the hub, click Live on the top row, then Map. The town and the valley.", "phrases": ["where+map", "find+map", "wheres+map", "how+open+map", "map+tab", "where+world+map", "find+world+map", "wheres+world+map", "how+open+world+map", "world+map+tab", "is+there+a+map"]},
+      "tab_dice": {"reply": "The die: open the hub, click Town on the top row, then The die. The dice table: stake gold and throw.", "phrases": ["where+dice", "find+dice", "wheres+dice", "how+open+dice", "dice+tab", "where+die", "find+die", "wheres+die", "how+open+die", "die+tab", "where+dice+table", "find+dice+table", "wheres+dice+table", "how+open+dice+table", "dice+table+tab"]},
+      "tab_fishing": {"reply": "The Ford: open the hub, click Town on the top row, then The Ford. The fishing page.", "phrases": ["where+ford", "find+ford", "wheres+ford", "how+open+ford", "ford+tab", "where+fishing", "find+fishing", "wheres+fishing", "how+open+fishing", "fishing+tab"]},
+      "tab_state": {"reply": "Town: open the hub, click Town on the top row, then Town. The town's level, buildings and districts.", "phrases": ["where+town+tab", "find+town+tab", "wheres+town+tab", "how+open+town+tab", "town+tab+tab", "where+town+overview", "find+town+overview", "wheres+town+overview", "how+open+town+overview", "town+overview+tab", "where+town+page", "find+town+page", "wheres+town+page", "how+open+town+page", "town+page+tab", "where do i find town", "where is the town tab", "town level page"]},
+      "tab_watch": {"reply": "Live: open the hub, click Live on the top row, then Live. The live stage, what is happening right now.", "phrases": ["where+live+tab", "find+live+tab", "wheres+live+tab", "how+open+live+tab", "live+tab+tab", "where+live+page", "find+live+page", "wheres+live+page", "how+open+live+page", "live+page+tab", "where+watch+page", "find+watch+page", "wheres+watch+page", "how+open+watch+page", "watch+page+tab", "where do i find live", "where can i watch"]},
+      "tab_heroes": {"reply": "Heroes: open the hub, click My Hero on the top row, then Heroes. Every hero; pick yours for the full sheet. Sign in top right. In chat, !hero.", "phrases": ["where+heroes", "find+heroes", "wheres+heroes", "how+open+heroes", "heroes+tab", "where+hero", "find+hero", "wheres+hero", "how+open+hero", "hero+tab", "where+my+character", "find+my+character", "wheres+my+character", "how+open+my+character", "my+character+tab", "where+my+guy", "find+my+guy", "wheres+my+guy", "how+open+my+guy", "my+guy+tab", "where+my+knight", "find+my+knight", "wheres+my+knight", "how+open+my+knight", "my+knight+tab", "where+my+stats", "find+my+stats", "wheres+my+stats", "how+open+my+stats", "my+stats+tab", "where+my+sheet", "find+my+sheet", "wheres+my+sheet", "how+open+my+sheet", "my+sheet+tab", "see my hero", "check my hero"]},
+      "tab_commands": {"reply": "Commands: open the hub and click Commands on the top row. Every chat command.", "phrases": ["where+commands", "find+commands", "wheres+commands", "how+open+commands", "commands+tab", "where+command+list", "find+command+list", "wheres+command+list", "how+open+command+list", "command+list+tab", "where+command", "find+command", "wheres+command", "how+open+command", "command+tab"]},
+      "whatexchange": {"reply": "The Exchange is the Factor's stall on the square. Leave crafted gear, wearables, materials or goods there at your price; buyers get them at once and your share goes to your bank (the market keeps a tenth). Hub > Town > Viewer Shops, or !exchange in chat.", "phrases": ["what+is+the+exchange", "what+is+exchange", "where+is+the+exchange", "how+do+i+trade", "how+do+i+sell+gear", "can+i+sell+crafted+gear", "who+is+the+factor", "what+is+the+factor", "what+exchange", "whats+the+exchange", "exchange+thing", "what+is+the+blue+stall", "how+does+exchange", "use+the+exchange"]},
+      "whatwyrms": {"reply": "Whelps (ember, frost, bog, ash) prowl the dungeon from floor 10. The great wyrms hold boss floors and may be a rally beast: Gravewyrm, Mourncoil, Emberdrake, Bog Wyrm, Ashwing and Stormwyrm, each with its own breath.", "phrases": ["what+dragons+are+there", "are+there+dragons", "what+is+a+whelp", "what+are+the+wyrms", "where+are+the+dragons", "what+is+the+emberdrake", "what+is+the+stormwyrm", "what+dragons", "what+is+the+dragon", "whats+the+dragon", "what+dragon", "about+dragons", "what+are+dragons", "what+are+the+dragons", "is+that+a+dragon", "whats+dragon", "what+is+that+dragon", "what+big+dragon"]},
       "whatdragonattack": {"reply": "Now and then a great wyrm lands on the square. Heroes above ground and the watch fight it on their own; delvers stay below. Nobody can die of it, and all who strike share a purse if it falls. Hub > Live > Events shows it.", "phrases": ["what+is+the+dragon+attack", "a+dragon+is+attacking", "what+happens+in+a+dragon+attack", "do+i+need+to+fight+the+dragon"]},
       "missed": {
         "cmd": "catchup",
@@ -922,20 +1013,7 @@
           "how+upgrade"
         ]
       },
-      "gold": {
-        "reply": "Two ways: !delve and bring something back, or !fish at the docks. The counter pays two fifths of shop cost for anything you own and are not wearing. On the hub: My Hero > Satchel.",
-        "phrases": [
-          "how do i get gold",
-          "how+get+gold",
-          "how+make+gold",
-          "how+get+money",
-          "how+make+money",
-          "how+earn",
-          "need gold",
-          "how+do+i+get+rich",
-          "how+earn+gold"
-        ]
-      },
+      "gold": {"reply": "Two ways: !delve and bring something back, or !fish at the docks. The counter pays two fifths of shop cost for anything you own and are not wearing. On the hub: My Hero > Satchel.", "phrases": ["how do i get gold", "how+get+gold", "how+make+gold", "how+get+money", "how+make+money", "how+earn", "need gold", "how+do+i+get+rich", "how+earn+gold", "get+gold", "more+gold", "how+gold", "make+money", "making+money", "farm+gold", "im+broke", "earn+gold", "ways+gold"]},
       "bits": {
         "reply": "Cheering lights a pane on your hero for the channel to watch - the bigger the cheer, the longer it holds. Subs and point redeems get their own pane.",
         "phrases": [
@@ -1047,17 +1125,7 @@
           "what+band"
         ]
       },
-      "standing": {
-        "reply": "Standing is your place on the guild roll, earned by gold, kills and surviving. On the hub: Guild > Guild Roll for the roll, My Hero > Standing for yours. !guild shows the ranks.",
-        "phrases": [
-          "what is standing",
-          "what does standing do",
-          "how do i rank up",
-          "how+rank",
-          "how+standing",
-          "what+standing"
-        ]
-      },
+      "standing": {"reply": "Your guild title climbs with your deepest floor, kills and level. Hub > Guild > Guild Roll shows the roll; My Hero > Standing is how townsfolk see you. !rank shows your climb.", "phrases": ["what is standing", "what does standing do", "how do i rank up", "how+rank", "how+standing", "what+standing"]},
       "permadeath": {
         "reply": "Death is not the end of a hero. They wake in town, keep their gear and their level, and the fall goes on their record. What they were carrying stays on the floor until someone fetches it.",
         "phrases": [
@@ -1299,15 +1367,7 @@
           "how+smithy+works"
         ]
       },
-      "whatrank": {
-        "reply": "Rank is how far up the guild roll a hero stands - F up to S. Earned by gold, kills and surviving the scar. !rank shows the climb; !guild the whole roll.",
-        "phrases": [
-          "what+is+rank",
-          "what+is+ranked",
-          "how+ranks+work",
-          "rank+bellmire"
-        ]
-      },
+      "whatrank": {"reply": "There are two ranks. The letter, F to S, comes from how deep you go solo, kills, elites and lords beaten, and your gear. The guild title, Unproven to Grandmaster, comes from floors, kills and level and buys forge discounts. Hub > Guild > Guild Roll.", "phrases": ["what+is+rank", "what+is+ranked", "how+ranks+work", "rank+bellmire", "how+do+ranks+work", "how+ranks", "ranks+work", "what+rank", "how+rank+up", "how+do+i+rank", "rank+up", "what+are+ranks"]},
       "whatrenown": {
         "reply": "Renown is Bellmire's own reputation - built by heroes winning and losing. Higher renown brings better caravans, more work, bigger quests.",
         "phrases": [
@@ -2346,22 +2406,7 @@
           "where+do+traders+go"
         ]
       },
-      "whatdrops": {
-        "reply": "Current values, which may change: each living hero gets 3 + floor gold and 6 + 2 x floor XP for every kill, in full. Clearing a floor pays 5 x floor XP. A chest pays 9 x floor gold plus 4 to 18, and 1.6 times that on a natural 20. The floor hoard is 11 x floor gold for the seeker. Example, floor 10: 13 gold and 26 XP per kill, 50 XP for the clear, 90 gold per chest. XP to the next level is 172 at level 1, 700 at level 5, 1900 at level 10 and 3700 at level 15. The full table is on hub > World > Encyclopedia.",
-        "phrases": [
-          "how+much+gold+per+floor",
-          "how+much+xp+per+floor",
-          "how+much+gold+does+a+kill+give",
-          "how+much+xp+does+a+kill+give",
-          "gold+per+kill",
-          "xp+per+kill",
-          "what+do+floors+pay",
-          "what+drops",
-          "how+much+do+chests+pay",
-          "what+does+a+chest+give",
-          "how+much+xp+to+level"
-        ]
-      },
+      "whatdrops": {"reply": "Per kill, each living hero gets 3 + floor gold and 6 + 2 x floor XP. Clearing a floor pays 5 x floor XP, a chest 9 x floor gold plus 4 to 18, and the hoard 11 x floor gold. Values may change. Full table: Hub > World > Encyclopedia.", "phrases": ["how+much+gold+per+floor", "how+much+xp+per+floor", "how+much+gold+does+a+kill+give", "how+much+xp+does+a+kill+give", "gold+per+kill", "xp+per+kill", "what+do+floors+pay", "what+drops", "how+much+do+chests+pay", "what+does+a+chest+give", "how+much+xp+to+level"]},
       "whatwolves": {
         "reply": "Wolf packs, dire wolves and bears prowl the woods, bog boars and bog brutes live in the Mire, and shadow hounds haunt the Old Footing ruin. They hunt heroes and pay a little gold and xp when beaten. Deer, stags and foxes are shy.",
         "phrases": [

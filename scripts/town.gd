@@ -4387,24 +4387,28 @@ func _spawn_raw(dir_path: String, nm: String, pos: Vector3, yaw: float, sc: floa
     return n
 
 func _build_range(wood: Material) -> void:
-    var ge := _gate(1.0)
-    var f := Vector3(1, 0, 0)                        # shooting toward open country
-    var side := Vector3(0, 0, 1)
-    var origin := ge + Vector3(14.0, 0, 24.0)        # south of the east road, clear of the mine track
-    var line := origin
+    # Mr E 15 Dec: the range stood outside the east gate and blocked the road to Eastwood, and only mills, farms and the
+    # Shadow village belong outside the walls. The free ground inside is a narrow strip against the west wall (found from
+    # the live layout dump: 14 x 34 m clear of houses and roads), so the lane runs NORTH-SOUTH there, 22 m long.
+    var f := Vector3(0, 0, -1)                       # shooting north along the strip
+    var side := Vector3(1, 0, 0)
+    var line := Vector3(-157.0, 0, -43.0)
+    var rail_alongx := absf(f.z) > 0.5
+    var yaw_d := atan2(f.x, f.z) - PI * 0.5          # 0 when the lane runs +X (the old layout)
     # shooting line: a rail, a rack and a bench
-    _box(Vector3(0.12, 0.9, 12.0), Vector3(line.x, height_at(line.x, line.z) + 0.45, line.z), wood)
-    _yard("WeaponStand", line, side, f, -7.0, -1.5, -PI * 0.5)
-    _yard("Bench", line, side, f, 7.0, -1.5, PI * 0.5)
+    _box(Vector3(12.0, 0.9, 0.12) if rail_alongx else Vector3(0.12, 0.9, 12.0), Vector3(line.x, height_at(line.x, line.z) + 0.45, line.z), wood)
+    _yard("WeaponStand", line, side, f, -7.0, -1.5, -PI * 0.5 + yaw_d)
+    _yard("Bench", line, side, f, 7.0, -1.5, PI * 0.5 + yaw_d)
     var straw := StandardMaterial3D.new()
     straw.albedo_color = Color(0.82, 0.68, 0.38)
     var ring_cols := [Color(0.9, 0.9, 0.85), Color(0.75, 0.12, 0.10), Color(0.95, 0.80, 0.20)]
     for i in range(4):
-        var tp := line + f * 26.0 + side * (-4.5 + float(i) * 3.0)
+        var tp := line + f * 22.0 + side * (-4.5 + float(i) * 3.0)
         var g := height_at(tp.x, tp.z)
         # A-frame legs
         for sgn in [-1.0, 1.0]:
-            _box(Vector3(0.12, 1.8, 0.12), Vector3(tp.x + 0.35, g + 0.9, tp.z + 0.45 * float(sgn)), wood)
+            var lp := tp - f * 0.35 + side * 0.45 * float(sgn)
+            _box(Vector3(0.12, 1.8, 0.12), Vector3(lp.x, g + 0.9, lp.z), wood)
         var butt := MeshInstance3D.new()
         var bm := CylinderMesh.new()
         bm.top_radius = 0.75
@@ -4412,7 +4416,10 @@ func _build_range(wood: Material) -> void:
         bm.height = 0.35
         butt.mesh = bm
         butt.material_override = straw
-        butt.rotation.z = PI * 0.5
+        if rail_alongx:
+            butt.rotation.x = PI * 0.5
+        else:
+            butt.rotation.z = PI * 0.5
         butt.position = Vector3(tp.x, g + 1.3, tp.z)
         add_child(butt)
         for r in range(3):
@@ -4425,15 +4432,19 @@ func _build_range(wood: Material) -> void:
             var mat := StandardMaterial3D.new()
             mat.albedo_color = ring_cols[r]
             ring.material_override = mat
-            ring.rotation.z = PI * 0.5
-            ring.position = Vector3(tp.x - 0.18 - float(r) * 0.005, g + 1.3, tp.z)
+            var rp := tp - f * (0.18 + float(r) * 0.005)
+            if rail_alongx:
+                ring.rotation.x = PI * 0.5
+            else:
+                ring.rotation.z = PI * 0.5
+            ring.position = Vector3(rp.x, g + 1.3, rp.z)
             add_child(ring)
     # a low fence round the lane (SV-175 MultiMesh: 18 instances -> 1 draw call)
     var _rng_fence_mesh := _mesh_of(MKPROPS + "Prop_WoodenFence_Single.gltf")
     if _rng_fence_mesh:
         var _rng_fx: Array[Transform3D] = []
-        var _rng_b := Basis.IDENTITY     # the panel is 2.06 m along local X and the lane runs along X: lay it ALONG the lane (it was turned across it, a scatter of loose fences)
-        for k in range(14):
+        var _rng_b := Basis(Vector3.UP, PI * 0.5) if rail_alongx else Basis.IDENTITY     # the panel is 2.06 m along local X and the lane runs along X: lay it ALONG the lane (it was turned across it, a scatter of loose fences)
+        for k in range(11):
             for sgn in [-1.0, 1.0]:
                 var fp := line + f * (2.0 + float(k) * 2.06) + side * (7.5 * float(sgn))
                 _rng_fx.append(Transform3D(_rng_b, Vector3(fp.x, height_at(fp.x, fp.z), fp.z)))
@@ -4446,7 +4457,7 @@ func _build_range(wood: Material) -> void:
         var _rng_mmi := MultiMeshInstance3D.new()
         _rng_mmi.multimesh = _rng_mm
         add_child(_rng_mmi)
-    _objs.append([line + f * 14.0, 16.0])
+    _objs.append([line + f * 11.0, 14.0])
     _site("range", line - f * 2.0, line - f * 0.5)
 
 ## ---------------------------------------------------------------- A2 streets
@@ -4948,7 +4959,29 @@ func _in_field(p: Vector3, pad: float) -> bool:
             return true
     return false
 
+## Mr E 15 Dec: farms stood in the forests, on the roads and beside the bandit camps. Fields are laid out before
+## the valley (its forests, camps and roads), so the valley's plan is written down here and the fields keep clear of it.
+## [centre x, centre z, radius]: the four woods, the camps, and the corridors of the valley roads and hamlets.
+const FOREST_ZONES := [[-258.0, 45.0, 62.0, 330], [-175.0, -205.0, 62.0, 300], [268.0, 0.0, 52.0, 220], [140.0, 245.0, 55.0, 190]]
+const CAMP_SPOTS := [[-270.0, -150.0], [-150.0, -250.0], [262.0, -120.0], [262.0, 200.0]]
+const ROAD_KEEPOUT := [[0.0, 170.0, 24.0], [0.0, 200.0, 24.0], [0.0, 230.0, 24.0], [-78.0, 200.0, 48.0], [212.0, 70.0, 48.0],
+    [28.0, 242.0, 42.0], [-88.0, -178.0, 38.0], [-60.0, 120.0, 30.0], [88.0, 196.0, 40.0], [88.0, -158.0, 34.0]]
+
+func _valley_keepout(q: Vector3) -> bool:
+    for z in FOREST_ZONES:
+        if Vector2(q.x - float(z[0]), q.z - float(z[1])).length() < float(z[2]) + 24.0:
+            return true
+    for c in CAMP_SPOTS:
+        if Vector2(q.x - float(c[0]), q.z - float(c[1])).length() < 80.0:
+            return true
+    for r in ROAD_KEEPOUT:
+        if Vector2(q.x - float(r[0]), q.z - float(r[1])).length() < float(r[2]):
+            return true
+    return false
+
 func _field_ok(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float) -> bool:
+    if _valley_keepout(c):
+        return false
     var lo := 1e9
     var hi := -1e9
     for i in range(-2, 3):

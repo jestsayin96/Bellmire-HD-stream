@@ -1098,25 +1098,25 @@ func _frontier() -> void:
     _ore()
     # v3 (Mr E 15 Dec: "a much larger forest", "bandit camps are way too close"): four big woods and the camps a
     # hundred metres and more beyond the walls, at the edge of the flat floor.
-    _grove(Vector3(-250.0, 0, 55.0), 52.0, 260)
-    _grove(Vector3(-170.0, 0, -185.0), 46.0, 190)
-    _grove(Vector3(262.0, 0, 15.0), 34.0, 130)
-    _grove(Vector3(150.0, 0, 235.0), 40.0, 120)
-    var wc := _find(Vector3(-250.0, 0, 55.0), 7.0)
+    # Mr E 15 Dec: forests much bigger and much farther from the town. The woods are the zones the fields already keep
+    # clear of (town.FOREST_ZONES); no tree stands within 45 m of the wall, nor close to a farm, hamlet or camp.
+    var zs: Array = town.FOREST_ZONES
+    for zi in range(zs.size()):
+        _grove(Vector3(float(zs[zi][0]), 0, float(zs[zi][1])), float(zs[zi][2]), int(zs[zi][3]))
+    var wc := _find(Vector3(float(zs[0][0]), 0, float(zs[0][1])), 7.0)
     sites["the Greenwood"] = {"pos": wc, "door": wc + Vector3(6.0, 0, -4.0), "kind": "grove"}
-    var nw := _find(Vector3(-170.0, 0, -185.0), 7.0)
+    var nw := _find(Vector3(float(zs[1][0]), 0, float(zs[1][1])), 7.0)
     sites["the Northwood"] = {"pos": nw, "door": nw + Vector3(6.0, 0, -4.0), "kind": "grove"}
-    var ew := _find(Vector3(262.0, 0, 15.0), 7.0)
+    var ew := _find(Vector3(float(zs[2][0]), 0, float(zs[2][1])), 7.0)
     sites["the Eastwood"] = {"pos": ew, "door": ew + Vector3(6.0, 0, -4.0), "kind": "grove"}
-    biomes["greenwood"] = [wc, 52.0]
-    biomes["northwood"] = [nw, 46.0]
-    biomes["eastwood"] = [ew, 34.0]
-    biomes["southwood"] = [Vector3(150.0, 0, 235.0), 40.0]
+    biomes["greenwood"] = [wc, float(zs[0][2])]
+    biomes["northwood"] = [nw, float(zs[1][2])]
+    biomes["eastwood"] = [ew, float(zs[2][2])]
+    biomes["southwood"] = [Vector3(float(zs[3][0]), 0, float(zs[3][1])), float(zs[3][2])]
     _swamp(Vector3(-235.0, 0, 205.0), 46.0)
-    _bandit_camp(Vector3(-278.0, 0, -75.0), "Bandit camp 1")
-    _bandit_camp(Vector3(-205.0, 0, -205.0), "Bandit camp 2")
-    _bandit_camp(Vector3(246.0, 0, -150.0), "Bandit camp 3")
-    _bandit_camp(Vector3(240.0, 0, 175.0), "Bandit camp 4")
+    var cs: Array = town.CAMP_SPOTS
+    for ci in range(cs.size()):
+        _bandit_camp(Vector3(float(cs[ci][0]), 0, float(cs[ci][1])), "Bandit camp %d" % (ci + 1))
 
 func _tint(n: Node, m: Material) -> void:
     if n is MeshInstance3D:
@@ -1177,6 +1177,24 @@ func _ore() -> void:
     sites["the Ore Rocks"] = {"pos": mp, "door": mp + Vector3(0, 0, 8.0), "kind": "ore"}
     print("ORE nodes ", n)
 
+## a tree may stand here: on the valley floor, 45 m clear of the wall, away from farms, hamlets and the road corridors
+func _tree_ok(tp: Vector3) -> bool:
+    if absf(tp.x) > edge - 3.0 or absf(tp.z) > edge - 3.0:
+        return false
+    if absf(tp.x) < 178.0 + 45.0 and absf(tp.z) < 100.0 + 45.0:
+        return false
+    for f in town.farms:
+        var fv: Vector3 = f
+        if Vector2(fv.x - tp.x, fv.z - tp.z).length() < 34.0:
+            return false
+    for k in sites:
+        var sv: Dictionary = sites[k]
+        if String(sv.get("kind", "")) == "steading":
+            var pv: Vector3 = sv["pos"]
+            if Vector2(pv.x - tp.x, pv.z - tp.z).length() < 30.0:
+                return false
+    return true
+
 func _grove(c0: Vector3, rad: float, count: int) -> void:
     var c := _find(c0, 8.0)
     groves.append(c)
@@ -1188,6 +1206,8 @@ func _grove(c0: Vector3, rad: float, count: int) -> void:
         var r := sqrt(_rng.randf()) * rad
         var tp := c + Vector3(cos(a), 0, sin(a)) * r
         if not bool(town.is_clear(tp, 1.5)) or bool(town._in_field(tp, 2.0)):
+            continue
+        if not _tree_ok(tp):
             continue
         var pine := _rng.randf() < 0.55
         var nm: String = ("Pine_%d" % (1 + _rng.randi() % 5)) if pine else ("CommonTree_%d" % (1 + _rng.randi() % 5))

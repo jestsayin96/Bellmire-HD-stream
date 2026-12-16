@@ -4371,7 +4371,7 @@ func _build_gaol() -> void:
         _box(sz, Vector3(ps.x, g + H * 0.5, ps.z), st)
         _solid_rects.append([Vector2(ps.x, ps.z), Vector2(1, 0), Vector2(0, 1), Vector2(sz.x * 0.5 + 0.1, sz.z * 0.5 + 0.1)])
     _box(Vector3(0.5, 0.8, 2.0), Vector3(cx - 4.25, g + H - 0.4, cz), st)            # lintel over the door
-    _box(Vector3(10.0, 0.4, 9.0), Vector3(cx, g + H + 0.2, cz), st)                  # flat roof
+    _box(Vector3(5.0, 0.4, 9.0), Vector3(cx - 2.5, g + H + 0.2, cz), st)            # roof over the guard room only
     var iron := StandardMaterial3D.new()
     iron.albedo_color = Color(0.16, 0.16, 0.18)
     iron.metallic = 0.7
@@ -4403,6 +4403,18 @@ func _build_gaol() -> void:
             bar2.material_override = iron
             bar2.position = Vector3(cx + 0.6, g + H * 0.5, zc + (float(k) - 1.0) * 0.45)
             root.add_child(bar2)
+    # audit: a solid roof hid whoever was locked up; the cells are barred overhead instead
+    for k in range(13):
+        var bar3 := MeshInstance3D.new()
+        var cm3 := CylinderMesh.new()
+        cm3.top_radius = 0.05
+        cm3.bottom_radius = 0.05
+        cm3.height = 4.5
+        bar3.mesh = cm3
+        bar3.material_override = iron
+        bar3.position = Vector3(cx + 2.25, g + H + 0.05, cz - 3.6 + float(k) * 0.6)
+        bar3.rotation.z = PI * 0.5
+        root.add_child(bar3)
     gaol_cells = [Vector3(cx + 2.6, g, cz - 2.6), Vector3(cx + 2.6, g, cz), Vector3(cx + 2.6, g, cz + 2.6)]
     gaol_door = Vector3(cx - 5.4, g, cz)
     _signpost(Vector3(cx - 6.5, g, cz + 2.4), Vector3(-1, 0, 0), "GAOL", iron, Color(0.9, 0.85, 0.7))

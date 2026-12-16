@@ -133,6 +133,8 @@ var _e3po_lore: Dictionary = {}
 var _e3po_last := {}
 var _e3po_state := "post"          # "post" | "withdrawn"
 var _e3po_heal_t := 0.0
+var _e3po_medics: Array = []      # the two who carry him off
+var _e3po_carry_t := 0.0
 var _e3po_amb_t := 6.0
 var _e3po_intro_t := 3.0
 var _e3po_raid_was := false
@@ -458,6 +460,8 @@ func _process(delta: float) -> void:
     var eco = town.get("economy") if town else null
     if eco == null:
         return
+    if _e3po_state == "carried":
+        _e3po_carry(delta)
     _tick -= delta
     if _tick > 0.0:
         return
@@ -472,7 +476,7 @@ func _process(delta: float) -> void:
         if not is_instance_valid(c["who"]):
             continue
         var who: Townsfolk = c["who"]
-        if who == _e3po and (_e3po_state == "withdrawn" or _e3po_state == "down"):
+        if who == _e3po and _e3po_state != "post":
             continue   # the E3PO controller holds him in the barracks while he mends
         if c.has("kit_due"):
             _kit(c)
@@ -701,6 +705,7 @@ func _e3po_felled(killer := "") -> void:
     _e3po.shout_lines = []
     Rig.play(_e3po._anim, "Death_A")
     var meds := 0
+    _e3po_medics = []
     for p in town.get("people"):
         if meds >= 2:
             break
@@ -712,9 +717,73 @@ func _e3po_felled(killer := "") -> void:
             hm._stop_i = 0
             hm._route = []
             hm._wait = 0.0
+            _e3po_medics.append(hm)
+            meds += 1
+    # a second bearer off the watch when only one healer is out of doors
+    for p in town.get("people"):
+        if meds >= 2:
+            break
+        if is_instance_valid(p) and p is Townsfolk and p != _e3po and not (p is HeroBody) and String((p as Townsfolk).role) == "guard" \
+                and not (p as Townsfolk).inside and (p as Townsfolk).visible and not (p as Townsfolk).has_meta("scar_guard") \
+                and String((p as Townsfolk).gear_role) != "lookout" and (p as Townsfolk).global_position.distance_to(_e3po.global_position) < 80.0:
+            var gm: Townsfolk = p
+            gm.stay = false
+            gm.stops = [[_ground(_e3po.global_position + Vector3(1.1 + float(meds), 0, 0.8)), Vector3.ZERO, 12.0]]
+            gm._stop_i = 0
+            gm._route = []
+            gm._wait = 0.0
+            _e3po_medics.append(gm)
             meds += 1
     if feed != null:
         (feed as Array).append("%s medics run to the fallen Commander." % ("Two" if meds >= 2 else "The"))
+
+## audit (brief A6): the medics pick him up and carry him to a cell to mend, rather than him walking there himself
+func _e3po_start_carry() -> void:
+    var cells: Variant = town.get("gaol_cells")
+    var to: Vector3 = (cells as Array)[2] if cells is Array and (cells as Array).size() > 2 else _garrison_door()[0]
+    var door: Variant = town.get("gaol_door")
+    var at: Vector3 = door if door is Vector3 and door != Vector3.ZERO else to
+    _e3po_state = "carried"
+    _e3po_carry_t = 0.0
+    _e3po.process_mode = Node.PROCESS_MODE_DISABLED          # limp: his own walking and idling stop
+    var i := 0
+    for m: Townsfolk in _e3po_medics:
+        m.speed = maxf(m.speed, 9.0)
+        m.stay = false
+        m.stops = [[_ground(at + Vector3(0, 0, -0.7 + 1.4 * float(i))), Vector3.ZERO, 3.0]]
+        m._stop_i = 0
+        m._route = []
+        m._wait = 0.0
+        i += 1
+    var feed = town.get("feed")
+    if feed != null:
+        (feed as Array).append("The medics lift the Commander and carry him to the guard cells.")
+
+func _e3po_carry(delta: float) -> void:
+    _e3po_carry_t += delta
+    _e3po_medics = _e3po_medics.filter(func(m): return is_instance_valid(m))
+    var door: Variant = town.get("gaol_door")
+    var arrived := _e3po_medics.is_empty() or _e3po_carry_t > 150.0
+    if not arrived:
+        var mid := Vector3.ZERO
+        for m: Townsfolk in _e3po_medics:
+            mid += m.global_position
+        mid /= float(_e3po_medics.size())
+        if _e3po_medics.size() == 1:
+            mid += Vector3(0.0, 0.0, 0.7)
+        _e3po.global_position = _e3po.global_position.lerp(mid + Vector3(0, 0.75, 0), minf(delta * 6.0, 1.0))
+        arrived = _e3po_carry_t > 4.0 and door is Vector3 and Vector2(mid.x - door.x, mid.z - door.z).length() < 2.6
+    if arrived:
+        var cells: Variant = town.get("gaol_cells")
+        if cells is Array and (cells as Array).size() > 2:
+            _e3po.global_position = (cells as Array)[2]
+        _e3po_state = "withdrawn"
+        _e3po_heal_t = 900.0
+        _e3po.stay = true
+        _e3po.stops = []
+        var feed = town.get("feed")
+        if feed != null:
+            (feed as Array).append("E3PO is laid in a cell to mend. The door is left open.")
 
 func _e3po_withdraw(secs := -1.0) -> void:
     if not is_instance_valid(_e3po):
@@ -735,6 +804,9 @@ func _e3po_return() -> void:
     _e3po_state = "post"
     if not is_instance_valid(_e3po):
         return
+    if _e3po.process_mode == Node.PROCESS_MODE_DISABLED:
+        _e3po.process_mode = Node.PROCESS_MODE_INHERIT
+        Rig.play(_e3po._anim, "Idle")
     _e3po_say("return")
     if not _e3po_c.is_empty():
         _e3po_c["slot"] = -1       # _process re-applies his current post/watch slot
@@ -751,8 +823,7 @@ func _e3po_tick(delta: float, eco, raids, raid_on: bool, h: float) -> void:
     if _e3po_state == "down":
         _e3po_heal_t -= delta
         if _e3po_heal_t <= 0.0:
-            Rig.play(_e3po._anim, "Idle")
-            _e3po_withdraw(900.0)     # the medics carry him to the barracks to mend
+            _e3po_start_carry()
     elif _e3po_state == "withdrawn":
         _e3po_heal_t -= delta
         if _e3po_heal_t <= 0.0:

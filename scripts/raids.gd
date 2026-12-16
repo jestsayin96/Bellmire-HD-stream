@@ -809,10 +809,12 @@ func _defenders() -> Array:
 			# D37 v2: the Commander FIGHTS - but is never killed. He sits a raid out
 			# only while recovering at the barracks (see _defender_falls / notables).
 			var _nb = town.get("notables")
-			if _nb != null and String(_nb.get("_e3po_state")) == "withdrawn":
+			if _nb != null and String(_nb.get("_e3po_state")) in ["withdrawn", "down", "carried"]:
 				continue
 		if String((p as Townsfolk).gear_role) == "lookout":
 			continue          # the tower lookouts keep their towers
+		if (p as Townsfolk).has_meta("scar_guard"):
+			continue          # audit: a raid on the square emptied the post at the scar; that pair keeps the door
 		if not _fighters.has(p):
 			var st := {"target": null, "swing": _first_swing(false), "post": (p as Node3D).global_position,
 					   "yaw": (p as Node3D).rotation.y, "stay": (p as Townsfolk).stay}
@@ -1448,8 +1450,8 @@ func _musters(d: Node3D, st: Dictionary) -> bool:
 	if String((d as Townsfolk).notable_title) != "":
 		return false
 	var tg = st["target"]
-	if tg == null:
-		return false
+	if tg == null or not is_instance_valid(tg["node"]):
+		return false                  # audit: the mark can be freed between ticks ("cast a freed object")
 	var tp: Vector3 = (tg["node"] as Node3D).global_position
 	return _flat((d as Node3D).global_position, tp) > LINE_HOLD
 

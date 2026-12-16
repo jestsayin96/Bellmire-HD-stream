@@ -72,17 +72,6 @@ func _process(delta: float) -> void:
             (feed as Array).append(LorePool.pick("stray_lines", "emerge" if _live.size() == 1 else "spotted", {"name": nm, "place": "the guild road"}, fb))
         print("[STRAYS] ", _live.size(), " out of the scar")
 
-func _guard_near(p: Vector3):
-    var best = null
-    var bd := 30.0
-    for g in town.get("people"):
-        if is_instance_valid(g) and g is Townsfolk and not (g is HeroBody) and (g as Townsfolk).has_meta("scar_guard"):
-            var d: float = (g as Node3D).global_position.distance_to(p)
-            if d < bd:
-                bd = d
-                best = g
-    return best
-
 func _tick_live(delta: float) -> void:
     for e in _live.duplicate():
         var m = e["node"]
@@ -91,67 +80,87 @@ func _tick_live(delta: float) -> void:
             continue
         e["age"] += delta
         _engage(m, e, delta)
-        if not is_instance_valid(m):
-            continue
-        if e["age"] > LIFE and not bool(e["hit"]):
-            var g = _guard_near(m.global_position)
-            if g != null:
-                m.target = g
-                m.state = Monster.S.ATTACK
-            e["hit"] = true
-            e["age"] = LIFE
-        elif bool(e["hit"]) and e["age"] > LIFE + 5.0:
-            felled += 1
-            var feed = town.get("feed")
-            if feed != null:
-                (feed as Array).append(LorePool.pick("stray_lines", "slain", {"name": String(m.def.get("name", "creature")).to_lower()}, "The gate guards cut down a stray %s on the guild road." % String(m.def.get("name", "creature"))))
-            m.queue_free()
-            _live.erase(e)
 
 ## Mr E Dec 15: a stray stood still while a hero walked right past and the guards ignored it. Now anything
 ## defending (a post guard or a hero above ground) within reach draws it, and the fight resolves in seconds.
 func _defenders(p: Vector3, rad: float) -> Array:
     var out: Array = []
     for g in town.get("people"):
-        if not is_instance_valid(g) or not (g is Townsfolk):
+        if not is_instance_valid(g) or not (g is Townsfolk) or not (g as Townsfolk).visible:
             continue
         var ok: bool = (g is HeroBody) or (g as Townsfolk).has_meta("scar_guard")
         if not ok:
             continue
-        if g is HeroBody and (g.get("in_scar") == true or g.get("delving") == true):
-            continue
+        if (g as Node3D).global_position.y < -100.0:
+            continue                          # nothing on the surface reaches a delver
         if (g as Node3D).global_position.distance_to(p) < rad:
             out.append(g)
     return out
 
+## audit: strays stopped ~40 m short of the post and were then "cut down" by guards who never came near. Now
+## they walk down the road to whoever stands nearest (a hero close by, else the post), both sides swing, and
+## only a real blow ends it.
 func _engage(m: Monster, e: Dictionary, delta: float) -> void:
     if m.state == Monster.S.DEAD:
         return
+    m.state = Monster.S.IDLE                  # walked from here, not by the monster's own wander
     var pos := m.global_position
     var near := _defenders(pos, 24.0)
-    if near.is_empty():
-        return
-    var best = near[0]
+    var best = null
+    var bd := 1e9
     for g in near:
-        if (g as Node3D).global_position.distance_to(pos) < (best as Node3D).global_position.distance_to(pos):
+        var d: float = (g as Node3D).global_position.distance_to(pos)
+        if d < bd:
+            bd = d
             best = g
-    m.target = best
-    m.state = Monster.S.ATTACK
-    var hitters := _defenders(pos, 9.0)
+    if best == null:
+        for g in town.get("people"):
+            if is_instance_valid(g) and g is Townsfolk and (g as Townsfolk).has_meta("scar_guard"):
+                best = g
+                bd = (g as Node3D).global_position.distance_to(pos)
+                break
+    if best == null:
+        if e["age"] > LIFE:                   # nobody on the door at all: it slinks back
+            m.queue_free()
+            _live.erase(e)
+        return
+    var to: Vector3 = (best as Node3D).global_position - pos
+    to.y = 0.0
+    m.rotation.y = lerp_angle(m.rotation.y, atan2(to.x, to.z), minf(delta * 6.0, 1.0))
+    if to.length() > 2.2:
+        var p := pos + to.normalized() * float(m.def.get("spd", 3.5)) * 0.6 * delta
+        p.y = float(town.call("height_at", p.x, p.z))
+        m.global_position = p
+        m._play("walk")
+    else:
+        e["swing"] = float(e.get("swing", 0.0)) - delta
+        if e["swing"] <= 0.0:
+            e["swing"] = 1.6
+            m._play("attack")
+    var hitters := _defenders(m.global_position, 6.0)
     if hitters.is_empty():
         return
-    m.hp -= float(hitters.size()) * 5.5 * delta
+    for g in hitters:
+        var back: Vector3 = m.global_position - (g as Node3D).global_position
+        (g as Node3D).rotation.y = atan2(back.x, back.z)
+        var ap: AnimationPlayer = (g as Townsfolk)._anim
+        if ap != null and (not ap.is_playing() or String(ap.current_animation).contains("Idle")):
+            Rig.play(ap, "1H_Melee_Attack_Chop")
+    m.hp -= float(hitters.size()) * 4.0 * delta
     if m.hp <= 0.0:
         felled += 1
         var nm := String(m.def.get("name", "creature")).to_lower()
-        var who = hitters[0]
-        if who is HeroBody:
+        var who = null
+        for g in hitters:
+            if g is HeroBody:
+                who = g
+        if who != null:
             var r = who.get("roster")
             if r != null:
                 r.award(String(who.get("user_id")), 14, 12, 1)
-            town.call("chronicle_line", "%s cuts down a %s at the mouth of the scar." % [String(who.get("person_name")), nm], "town")
+            town.call("chronicle_line", "%s cuts down a %s on the guild road." % [String(who.get("person_name")), nm], "town")
         else:
-            town.call("chronicle_line", "The post guards cut down a %s at the mouth of the scar." % nm, "town")
+            town.call("chronicle_line", LorePool.pick("stray_lines", "slain", {"name": nm}, "The post guards cut down a stray %s on the guild road." % nm), "town")
         _live.erase(e)
         m.queue_free()
 

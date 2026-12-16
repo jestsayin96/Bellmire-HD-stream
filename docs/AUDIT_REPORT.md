@@ -19,3 +19,11 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | A3 bandit camps | FIXED | a3_campclose*: tents were flat brown prisms; now canvas tents with flaps, poles and pegs |
 | A3 raid from a camp | PASS | a3_raid_march*: bandits run from the camp toward town |
 | A3 Mire, woods, Old Footing, Shadow Guild, bridge, ford | PASS | a3_the_*, a3_bridge, a3_ford: all built, seated on the ground, roads meet them |
+| A4 hostile packs vs heroes | PASS | a4_wolf_fight, a4_bear_fight: wolves and a bear close and strike; boar/bear savaging lines in the Chronicle |
+| A4 shy and fantasy animals | PASS | a4_deer, a4_mammoth, a4_rhino. The bog brute is a flat glowing green by design; it reads as a solid block of colour |
+| A4 hunting job credit | PASS | a3_job_hunt and Chronicle: "... errand, pockets Ng" (jobs pay on their timer, not per kill) |
+| A5 stray and gate guards | FIXED | a5_stray_out / _fight* / _after: strays stopped 40 m short and were "cut down" by nobody; now they walk in, both sides swing |
+| A5 post guards | FIXED | a5_post: a raid on the square pulled the scar pair off the door; they now stay |
+| A6 E3PO falls and is carried | FIXED | a6_e3po_down*, a6_e3po_carry*: he drops; two bearers carry him to a gaol cell (before: he got up and walked off) |
+| A6 gaol and Harbinger | FIXED | a6_jail: a solid roof hid the cells; the cells are now barred overhead and the prisoner shows |
+| A6 script error in a raid | FIXED | "cast a freed object" in `raids._musters` |

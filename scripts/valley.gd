@@ -1244,6 +1244,8 @@ var biomes := {}          # name -> [centre, radius]; wildlife.gd reads these
 ## v3 (Mr E 15 Dec: "you can add swamp area"): the Mire, a drowned corner of the valley beyond the river: murky
 ## shallows in overlapping pools, dead trees, reeds, lily pads, toadstools, and will-o'-wisps. Bog boars and a bog
 ## brute live here (wildlife.gd); the wisps drift over it (animated in _process).
+var pool_spots: Array = []      # (x, z, radius) of each swamp pool, for the grass to keep out of
+
 func _swamp(want: Vector3, rad: float) -> void:
     var c := _find(want, 16.0)
     var water := StandardMaterial3D.new()
@@ -1297,6 +1299,7 @@ func _swamp(want: Vector3, rad: float) -> void:
         add_child(mb)
         town._objs.append([pc, pr * 0.5])
         n_pools += 1
+        pool_spots.append(Vector3(pc.x, pc.z, pr + 0.5))
         for l in range(3):
             var la := _rng.randf() * TAU
             var lp := pc + Vector3(cos(la), 0, sin(la)) * _rng.randf_range(0.0, pr * 0.85)
@@ -1351,6 +1354,13 @@ func _swamp(want: Vector3, rad: float) -> void:
         wisps.append({"node": orb, "home": wp, "ph": _rng.randf() * TAU, "r": _rng.randf_range(3.0, 9.0)})
     sites["the Mire"] = {"pos": c, "door": c + Vector3(0, 0, -rad - 4.0), "kind": "swamp"}
     biomes["swamp"] = [c, rad]
+    # Mr E 16 Dec: the toon grass (built before the valley) grew up through the pools
+    var grass = town.get_node_or_null("ToonGrass")
+    if grass != null and grass.get("material") != null:
+        var list := PackedVector3Array(pool_spots.slice(0, 12))
+        var mat: ShaderMaterial = grass.get("material")
+        mat.set_shader_parameter("pools", list)
+        mat.set_shader_parameter("pool_count", list.size())
     print("SWAMP at ", c, " pools=", n_pools, " dead trees=", n_dead)
 
 func _bandit_camp(want: Vector3, nm: String) -> void:

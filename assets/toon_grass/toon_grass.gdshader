@@ -115,6 +115,9 @@ uniform float town_fade = 0.22;
 uniform float water_y = -0.9;
 uniform vec3 scar_c = vec3(0.0, -9999.0, 0.0);
 uniform float scar_r = 30.0;
+// Bellmire: swamp pools (x, z, radius) - no blades standing in them
+uniform vec3 pools[12];
+uniform int pool_count = 0;
 uniform bool use_height = false;
 
 varying vec3 v_color;
@@ -158,6 +161,9 @@ void vertex() {
 		float sd = length(root - scar_c.xz);
 		gw *= smoothstep(scar_r * 0.55, scar_r * 1.25, sd + (nn - 0.5) * 12.0);
 		gw *= smoothstep(water_y + 0.15, water_y + 0.6, ground_h);
+		for (int i = 0; i < pool_count; i++) {
+			gw *= smoothstep(pools[i].z, pools[i].z + 1.5, length(root - pools[i].xy));
+		}
 		keep *= gw;
 	}
 	float dist = length(root - field_center);

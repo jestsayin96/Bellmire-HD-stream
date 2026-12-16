@@ -704,7 +704,14 @@ var _stalls := []             # [stall pos, yaw the stall faces]
 var people: Array[Townsfolk] = []
 var _market_pos := Vector3.ZERO
 
+## the licensed screen-effects pack is git-ignored: a fresh clone runs without it. Nothing in the game loads it.
+const SCREEN_FX_DIR := "res://assets/local_only/reeboo_screen_fx/"
+func _screen_fx_check() -> void:
+    if not FileAccess.file_exists(SCREEN_FX_DIR + "shaders/screen_fx_common.gdshaderinc"):
+        print("[SCREEN-FX] pack not installed (assets/local_only/reeboo_screen_fx) - skipped")
+
 func _ready() -> void:
+    _screen_fx_check()
     get_tree().node_added.connect(_on_node_added_doors)
     # SV-176 e13 / e14: warm the resource cache AND prime Godot's
     # material / shader / texture pipeline for every Bestiary monster

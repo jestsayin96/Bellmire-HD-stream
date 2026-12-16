@@ -6401,6 +6401,7 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     _fest_left = randf_range(float(ln[0]), float(ln[1]))
     _fest_t = randf_range(260.0, 420.0)     # a caused festival replaces the next timed one
     fests += 1
+    _festival_call_heroes()
     _dress_festival(fest_big)
     # SV-212-A: visible festival upgrade on top of _dress_festival's pennons.
     # Fireworks, confetti, forge boost, banner (when paid), fanfare.
@@ -6416,6 +6417,30 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     if _caravans.is_empty() and _caravan_t > 15.0:
         _caravan_t = randf_range(6.0, 15.0)
     return true
+
+## Mr E 15 Dec: "nobody is walking towards the festival, my character is not going either". A festival now CALLS every
+## hero who is out in the town (not below in the scar, not at the muster, not fighting the arena beast) to the square.
+func _festival_call_heroes() -> void:
+    var n := 0
+    for uid in heroes.keys():
+        var b: HeroBody = heroes[uid]
+        if not is_instance_valid(b) or not b.visible or b.global_position.y < -50.0:
+            continue
+        if solo_delves.has(uid) or _solo_walking.has(uid) or _at_mouth.has(uid) or chat.delve_queue.has(uid):
+            continue
+        if String(chat.away.get(uid, "")).contains("scar"):
+            continue
+        if rally != null and bool(rally.get("active")) and (rally.get("participants") as Dictionary).has(uid):
+            continue
+        var a := float(hash(String(uid)) % 628) / 100.0
+        var dest := festival_at + Vector3(cos(a), 0, sin(a)) * randf_range(4.0, 10.0)
+        b.go(dest, "festival", func() -> void:
+            if is_instance_valid(b):
+                b.errand = ""
+                b.stay = true
+                b._idle_t = 1.0)
+        n += 1
+    print("[FESTIVAL-CALL] ", n, " heroes called to the square")
 
 func _end_festival() -> void:
     festival = false

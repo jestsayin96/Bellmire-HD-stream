@@ -244,6 +244,9 @@ func _next_floor() -> void:
 	if not dark and not _warned_low and oil > 0.0 and oil <= float(alive_now):
 		_warned_low = true
 		_say("The oil is running low.")
+	if is_teleport_floor(floor_no):
+		_teleport_pad()
+		_say("A faint blue glow: an old teleporter pad stands by the stair. It only goes up.")
 	_initiative()
 	_lamp_lit = false
 	_light_check()
@@ -1892,7 +1895,7 @@ func _floor_decision(alive: Array) -> void:
 			decisions += 1
 			_say(p2_pick("ascent", "spent", "Out of oil, the party feels its way back up.", {"floor": str(floor_no), "name": _names()}, _rng))
 			_finish()
-		elif frac < turn_back_at or floor_no >= max_floors:
+		elif (frac < turn_back_at or (is_teleport_floor(floor_no) and frac < 0.6)) or floor_no >= max_floors:
 			decided["turn_back_hurt"] = int(decided.get("turn_back_hurt", 0)) + 1
 			decisions += 1
 			_say(p2_pick("ascent", "turn_around", "Battered, the party climbs back out.", {"floor": str(floor_no), "name": _names()}, _rng))
@@ -3229,7 +3232,55 @@ func _bags_sweep() -> void:
 ## party running the stairs and one line per floor, before the real hand-off home. Floor 1 goes straight out.
 var _climb_left := 0.0
 var _climb_floor := 0
+## Mr E 15 Dec: a free one-way teleporter on floors 30, 50, 70 and 90 - a party that turns back there steps onto it and is
+## home at once instead of climbing 30+ floors. It does not work in reverse: the next delve starts again from floor 1.
+func is_teleport_floor(f: int) -> bool:
+	return f >= 30 and (f - 30) % 20 == 0
+
+func _teleport_pad() -> void:
+	if dun == null or not is_instance_valid(dun) or not dun.info.has("entry"):
+		return
+	var at: Vector3 = dun.info["entry"] + dun.global_position + Vector3(2.5, 0.0, 2.5)
+	var pad := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 1.1
+	cm.bottom_radius = 1.1
+	cm.height = 0.12
+	pad.mesh = cm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.3, 0.8, 1.0)
+	mat.emission_enabled = true
+	mat.emission = Color(0.3, 0.8, 1.0)
+	mat.emission_energy_multiplier = 2.0
+	pad.material_override = mat
+	dun.add_child(pad)
+	pad.global_position = at
+	var beam := MeshInstance3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 0.7
+	bm.bottom_radius = 0.9
+	bm.height = 4.0
+	beam.mesh = bm
+	var bmat := StandardMaterial3D.new()
+	bmat.albedo_color = Color(0.4, 0.9, 1.0, 0.25)
+	bmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bmat.emission_enabled = true
+	bmat.emission = Color(0.3, 0.8, 1.0)
+	beam.material_override = bmat
+	dun.add_child(beam)
+	beam.global_position = at + Vector3(0, 2.0, 0)
+	var lt := OmniLight3D.new()
+	lt.light_color = Color(0.4, 0.85, 1.0)
+	lt.omni_range = 9.0
+	dun.add_child(lt)
+	lt.global_position = at + Vector3(0, 1.5, 0)
+
 func _finish() -> void:
+	if is_teleport_floor(floor_no) and state != "home" and not _alive().is_empty():
+		_say("%s find the old teleporter on floor %d and step onto it - a flash, and they are home. (It only goes up.)" % [_names(), floor_no])
+		print("[TELEPORT] floor ", floor_no, " party ", _names())
+		_finish_now()
+		return
 	if state == "climb" or state == "home" or floor_no <= 1 or _alive().is_empty() or dun == null or not is_instance_valid(dun):
 		_finish_now()
 		return

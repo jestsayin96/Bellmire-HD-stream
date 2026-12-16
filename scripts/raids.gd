@@ -797,6 +797,10 @@ func _defenders() -> Array:
 	for p in town.get("people"):
 		if not is_instance_valid(p) or not (p as Node3D).visible:
 			continue
+		# Mr E 15 Dec: nothing pulls a hero out of the dungeon. Delvers (floors are built far below the valley) are
+		# not defenders; only heroes standing in the town are called to the square.
+		if (p as Node3D).global_position.y < -100.0:
+			continue
 		var is_hero: bool = p is HeroBody
 		var role := String((p as Townsfolk).role)
 		if not is_hero and role != "guard" and role != "chief":

@@ -38,7 +38,7 @@ const TWITCH_CUTS := {
     "cheer_well":        {"min":  4.0, "max":  6.0, "pri": 50.0, "dist": 18.0, "pitch": -38.0},
     "cheer_supplies":    {"min":  5.0, "max":  8.0, "pri": 55.0, "dist": 22.0, "pitch": -40.0},
     "cheer_forge":       {"min":  5.0, "max":  8.0, "pri": 60.0, "dist": 20.0, "pitch": -40.0},
-    "cheer_festival":    {"min":  6.0, "max": 10.0, "pri": 75.0, "dist": 26.0, "pitch": -42.0},
+    "cheer_festival":    {"min":  8.0, "max": 12.0, "pri": 96.0, "dist": 26.0, "pitch": -42.0},
     "cheer_summon":      {"min": 10.0, "max": 15.0, "pri": 95.0, "dist": 32.0, "pitch": -44.0},
     # SV-190-E: Jestiny's intro beat - held 5s above everything else (incl.
     # follow_welcome at 110) so the viewer SEES her clearly before combat

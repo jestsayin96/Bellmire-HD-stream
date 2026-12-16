@@ -143,7 +143,8 @@ func _physics_process(delta: float) -> void:
     #     when errand != "muster" (still catches delve/work/scout overrides)
     #   * ALWAYS overrides delve-queue / work / scout / errand, never
     #     leaves a hero on their old errand while the town burns
-    if not npc and town != null:
+    # Mr E 15 Dec: nothing pulls a hero out of the dungeon (delve floors sit far below the valley)
+    if not npc and town != null and global_position.y > -100.0:
         var raids_node = town.get("raids")
         if raids_node != null and bool(raids_node.get("_bits_summon_active")) \
                 and raids_node.has_method("_raider_centroid"):

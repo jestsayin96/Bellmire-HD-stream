@@ -75,6 +75,7 @@ through, so I worked from your descriptions.
 - The cape is a single sheet: it can pass through the quiver strap, a banner or a very wide swing of an arm.
 - From the side a walking robe swings open and looks hollow above the boots.
 - The sash edge is ragged where it crosses layered belts.
+- A tip of the sash still shows through the cape at the right shoulder on some heroes.
 - The knight's great helm sits high and reads as a bucket.
 - Checked as posed stills and short strips; watching it live is still yours.
 

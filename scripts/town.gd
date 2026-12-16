@@ -3095,21 +3095,29 @@ func _build_exchange() -> void:
     # the clearest patch of the square: furthest from every stall, bench, statue and banner already down
     var sp := _market_pos
     var room := -1.0
+    var spots: Array = []
     for i in range(48):
         for rad: float in [15.0, 18.0, 27.0]:
-            var at := _market_pos + Vector3(cos(TAU * i / 48.0), 0.0, sin(TAU * i / 48.0)) * rad
-            if _square_rect.size.x > 0.0 and not _square_rect.grow(-4.0).has_point(Vector2(at.x, at.z)):
-                continue
-            var near := 99.0
-            for o in _objs:
-                near = minf(near, Vector2((o[0] as Vector3).x - at.x, (o[0] as Vector3).z - at.z).length() - float(o[1]))
-            for c in get_children():
-                if c is Node3D and (c as Node3D).scene_file_path.begins_with("res://assets/"):
-                    var q: Vector3 = (c as Node3D).position
-                    near = minf(near, Vector2(q.x - at.x, q.z - at.z).length() - 1.0)
-            if near > room:
-                room = near
-                sp = at
+            spots.append(_market_pos + Vector3(cos(TAU * i / 48.0), 0.0, sin(TAU * i / 48.0)) * rad)
+    if _auth_on:        # at the west end of the aisle, facing down it (the east end if something stands there)
+        spots = [_market_pos + Vector3(-23.0, 0.0, 0.0), _market_pos + Vector3(23.0, 0.0, 0.0),
+                _market_pos + Vector3(-27.0, 0.0, 0.0), _market_pos + Vector3(27.0, 0.0, 0.0)]
+    for at: Vector3 in spots:
+        if _square_rect.size.x > 0.0 and not _square_rect.grow(-4.0).has_point(Vector2(at.x, at.z)):
+            continue
+        var near := 99.0
+        for o in _objs:
+            near = minf(near, Vector2((o[0] as Vector3).x - at.x, (o[0] as Vector3).z - at.z).length() - float(o[1]))
+        for c in get_children():
+            if c is Node3D and (c as Node3D).scene_file_path.begins_with("res://assets/"):
+                var q: Vector3 = (c as Node3D).position
+                near = minf(near, Vector2(q.x - at.x, q.z - at.z).length() - 1.0)
+        if near > room:
+            room = near
+            sp = at
+        if _auth_on and near > 1.6:
+            sp = at
+            break
     var dir := Vector3(sp.x - _market_pos.x, 0.0, sp.z - _market_pos.z).normalized()
     sp.y = height_at(sp.x, sp.z)
     var face := atan2(-dir.x, -dir.z)
@@ -3223,6 +3231,7 @@ func _dress_exchange(sp: Vector3, face: float, counter: float) -> void:
             var g := get_child(get_child_count() - 1)
             g.reparent(_exchange_goods)
 
+const ROW_Z := 8.0              # each row of stalls this far off the square's middle line
 func _dress_square() -> void:
     if not _auth_on and not centre_of.has("market"):
         return
@@ -3256,6 +3265,14 @@ func _dress_square() -> void:
         var side := Vector3(-dir.z, 0.0, dir.x)
         var sp := c + dir * ring_r
         var face := atan2(-dir.x, -dir.z)        # front (+Z) toward the well
+        if _auth_on:
+            # Mr E 16 Dec: two facing rows with an aisle between, not a ring round an empty middle
+            var south := 1.0 if i >= 6 else -1.0
+            var col: float = [-17.5, -11.5, -5.5, 5.5, 11.5, 17.5][i % 6]
+            sp = c + Vector3(col, 0.0, south * ROW_Z)
+            face = 0.0 if south < 0.0 else PI             # front (+Z) onto the aisle
+            dir = Vector3(0.0, 0.0, south)
+            side = Vector3(-dir.z, 0.0, dir.x)
         var stall := "Stall_Empty" if i % 2 == 0 else "Stall_Cart_Empty"
         var made_stall := _spawn(PROPS, stall, sp, face)
         _props_made += int(made_stall)
@@ -3274,6 +3291,10 @@ func _dress_square() -> void:
             # other hand - a pocket every soak since D91c ended in (the five-body crush at
             # (33.4,-71.1)). Move the good along the ring, away from the door, until the step is clear.
             var gp := sp + off
+            if _auth_on:
+                if k == 1:
+                    continue                              # one crate or barrel, at the back between two stalls
+                gp = sp + Vector3(2.9, 0.0, dir.z * 1.1)
             var away := side * (1.0 if k == 0 else -1.0)
             for _try in range(3):
                 if _door_near(gp, MARKET_DOOR_CLEAR) == Vector3.INF:
@@ -3286,8 +3307,12 @@ func _dress_square() -> void:
             if _door_near(gp, MARKET_DOOR_CLEAR) != Vector3.INF:
                 continue                              # nowhere clear: the stall keeps one good
             _props_made += int(_spawn(PROPS, g, gp, gyaw))
-        if i % 3 == 0:
-            _props_made += int(_spawn(PROPS, "Banner_1", c + dir * (11.0 if _auth_on else 8.0) + side * 1.5, face))
+        if _auth_on:
+            if i % 6 == 0 or i % 6 == 5:                  # a banner at each end of each row
+                var end := Vector3(c.x + (-21.5 if i % 6 == 0 else 21.5), sp.y, sp.z)
+                _props_made += int(_spawn(PROPS, "Banner_1", end, face))
+        elif i % 3 == 0:
+            _props_made += int(_spawn(PROPS, "Banner_1", c + dir * 8.0 + side * 1.5, face))
     # Mr E 16 Dec: benches in two places only, square to what they face - four round the well here, the rest
     # along the square's edges (_street_furniture). The old rings at odd angles read as dropped planks.
     for k in 4:

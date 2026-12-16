@@ -143,6 +143,19 @@ func _walk_ok(p: Vector3) -> bool:
 func _spot_ok(p: Vector3) -> bool:
     return _walk_ok(p) and float(town.call("road_dist", p)) > 3.0
 
+## _spot_ok for a step being taken. road_dist walks every road segment (~0.5 ms) and ran for every
+## walking animal every frame (~7 ms of a 15 ms frame). A road cannot come nearer than the ground walked,
+## so the last answer stands until the animal has covered the margin it had.
+func _step_ok(a: Dictionary, p: Vector3) -> bool:
+    if not _walk_ok(p):
+        return false
+    if a.has("road_at") and p.distance_to(a["road_at"]) < float(a["road_d"]) - 3.0:
+        return true
+    var d := float(town.call("road_dist", p))
+    a["road_at"] = p
+    a["road_d"] = d
+    return d > 3.0
+
 func _biome_centre(name: String) -> Array:
     var v = town.get("valley")
     if v == null:
@@ -471,7 +484,7 @@ func _wander(a: Dictionary, n: Node3D, d: Dictionary, delta: float) -> void:
     _play(a, "walk")
     var dir := to.normalized()
     var np := pos + dir * float(a["speed"]) * delta
-    if not _spot_ok(np):
+    if not _step_ok(a, np):
         a["goal"] = pos
         return
     np.y = float(town.call("height_at", np.x, np.z))

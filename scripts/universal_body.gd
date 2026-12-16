@@ -132,11 +132,15 @@ static func hold(body: Node3D, path: String, side: String) -> void:
     var tool := (load(path) as PackedScene).instantiate() as Node3D
     var f := path.get_file()
     if f == "lantern.gltf" or f.begins_with("mug_") or f == "Bag.gltf":
-        var up: Node = preload("res://scripts/upright.gd").new()
+        var up: Node3D = preload("res://scripts/upright.gd").new()
+        up.face = body
         grip.add_child(up)
         up.add_child(tool)
         tool.scale = Vector3.ONE * (0.36 if f == "lantern.gltf" else (0.5 if f.begins_with("mug_") else 0.6))
-        tool.position = Vector3(0, -0.18 if f == "lantern.gltf" else (-0.08 if f.begins_with("mug_") else -0.3), 0)
+        tool.position = Vector3(0, -0.38 if f == "lantern.gltf" else (0.0 if f.begins_with("mug_") else -0.3), 0)
+        if f.begins_with("mug_"):      # handle to the hand, cup to the front
+            tool.rotation_degrees.y = 90.0
+            tool.position.z = 0.135
     else:
         tool.scale = Vector3.ONE * (0.42 if f == "journal_closed.gltf" else 0.55)
         # a fist held by the side points a handle level; let the head drop toward the ground

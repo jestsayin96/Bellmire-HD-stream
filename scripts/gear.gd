@@ -121,7 +121,11 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
     m.scale = Vector3.ONE * scale
     m.rotation_degrees = held_rot(path)
     m.position = held_pos(path, scale)
-    att.add_child(m)
+    var held_file := path.get_file()
+    if held_file == "lantern.gltf" or held_file.begins_with("mug_"):
+        _hang(att, m, model_root, held_file, scale)
+    else:
+        att.add_child(m)
     if path.begins_with(CUS) and path.get_file().contains("Staff"):
         ## roll the crescent / sun / orb head 45 deg about the shaft so it reads from the front AND the side camera
         for c in m.get_children():
@@ -141,6 +145,24 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
     if glow > 0.0:
         ignite(m, glow)
     return m
+
+## Mr E 15 Dec: "holding a lantern like a piece of bread", "drinking but not from the handle". Turned with
+## the hand slot, both lay sideways as soon as the arm swung (and the left slot is mirrored, so a lantern
+## there was upside down). Now the lantern hangs from its top ring (y 1.05 in the mesh) and the mug stands
+## upright, held by its handle (x 0.27) with the cup to the front; it follows the hand only while drinking.
+static func _hang(att: Node3D, m: Node3D, model_root: Node, file: String, scale: float) -> void:
+    var holder: Node3D = preload("res://scripts/upright.gd").new()
+    holder.face = model_root as Node3D
+    att.add_child(holder)
+    holder.add_child(m)
+    if file == "lantern.gltf":
+        m.position = Vector3(0.0, -1.05 * scale, 0.0)
+        return
+    m.rotation_degrees = Vector3(0, 90, 0)
+    m.position = Vector3(0.0, 0.0, 0.27 * scale)
+    holder.anim = Rig.find(model_root)
+    holder.tip_clip = "Use_Item"
+    holder.tipped = Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3(0, -0.27 * scale, 0)) * m.transform.affine_inverse()
 
 ## the old rig's smoulder: runed weapons ember, dragontooth burns cold-white
 static func ignite(n: Node, amount: float) -> void:
@@ -255,26 +277,17 @@ static func kind_path(kind: String, tier: int) -> String:
 ## A staff wants its shaft UP. MEASURED, not guessed (tools/_s19_hand.gd AXIS lines, posed idle): the
 ## slot's +Y is world-forward and its +X is world-DOWN (-0.99), so +90 about Z turns the mesh's +Y onto
 ## the slot's -X = world UP. (A first guess, -90 about X, laid it sideways across the body.)
-## Mr E 15 Dec: "holding a lantern like a piece of bread", "drinking but not from the handle". Both meshes are built
-## origin-at-the-middle/base, so held plain they lay along the forearm gripped by the wrong place. Stand them upright
-## (the same +90 about Z the staff uses) and slide the mesh so the HANDLE sits in the fist: the lantern hangs from its
-## top ring, the mug (handle on mesh +X, x 0.2..0.34) is gripped by its handle with the cup out in front.
+## Lanterns and mugs do not turn with the wrist: see _hang.
 static func held_pos(path: String, scale: float) -> Vector3:
     var f := path.get_file()
     # Mr E 16 Dec: shields are a metre deep and were cutting back through the cape. In the hand slot
     # +Y is the hero's front and +Z is away from the body, idle and walking alike.
     if f.begins_with("shield_"):
         return Vector3(0.0, 0.18, 0.12)
-    if f == "lantern.gltf":
-        return Vector3(0.9 * scale, 0, 0)
-    if f.begins_with("mug_"):
-        return Vector3(0, -0.27 * scale, 0)
     return Vector3.ZERO
 
 static func held_rot(path: String) -> Vector3:
     var hf := path.get_file()
-    if hf == "lantern.gltf" or hf.begins_with("mug_"):
-        return Vector3(0, 0, 90)
     if path.begins_with(DUN + "staff_"):
         return Vector3(0, 0, 90)
     ## Mr E's Blender models: Y-long like the _Golden set. Staffs stand the shaft UP (same +90 about Z as the pack staff);

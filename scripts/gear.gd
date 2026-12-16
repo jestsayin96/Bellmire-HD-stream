@@ -143,6 +143,9 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         att.remove_child(m)
         att.add_child(grip)
         grip.add_child(m)
+        UniversalBody.carry(model_root, grip, m, path)
+    if side == "" and held_file == "quiver.gltf" and model_root.has_meta("universal"):
+        UniversalBody.on_back(model_root, att, m)
     if path.begins_with(CUS) and path.get_file().contains("Staff"):
         ## roll the crescent / sun / orb head 45 deg about the shaft so it reads from the front AND the side camera
         for c in m.get_children():
@@ -155,6 +158,8 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
             if c is Node3D:
                 (c as Node3D).position.y += STAFF_GRIP_SHIFT
         m.set_meta("staff_grip", true)
+        if side != "":
+            return m          # the realistic hero's staff is stood upright by aim.gd
         var g: Node = STAFF_GRIP.new()
         g.name = "staff_grip"
         g.set("held", m)
@@ -266,7 +271,7 @@ const KINDS := {
     "greataxe":   {"family": "axe", "noun": "greataxe", "kit": [DUN + "axeDouble_common.glb", DUN + "axeDouble_uncommon.glb", DUN + "axeDouble_rare.glb", CUS + "AxeModel.glb", ART + "axe_double_golden.glb"]},
     "staff":      {"family": "arcane", "noun": "staff", "kit": [DUN + "staff_common.glb", DUN + "staff_uncommon.glb", DUN + "staff_rare.glb", CUS + "MoonStaff.glb", CUS + "GoldenStaff.glb"]},
     # D94b: an arcane MACE ("Parish Iron Mace") had no kind and fell back to a staff
-    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [KIT + "hammer_A.gltf", KIT + "hammer_A.gltf", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
+    "sceptre":    {"family": "arcane", "noun": "mace", "kit": [ART + "sceptre_golden.glb", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb", ART + "sceptre_golden.glb"]},   # S198: tier 5 wears the _Golden sceptre (was dead on disk)
     "wand":       {"family": "arcane", "noun": "wand", "kit": [ADV + "wand.gltf", KIT + "wand_A.gltf", ADV + "wand.gltf", CUS + "SunStaff.glb", CUS + "OrbStaff.glb"]},
     "crossbow":   {"family": "ranged", "noun": "crossbow", "kit": [DUN + "crossbow_common.glb", DUN + "crossbow_uncommon.glb", DUN + "crossbow_rare.glb", ADV + "crossbow_2handed.gltf", SKA + "Skeleton_Crossbow.gltf"]},
     "bow":        {"family": "ranged", "noun": "bow", "kit": [KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", KIT + "bow_A_withString.gltf", ART + "bow_golden.glb"]},

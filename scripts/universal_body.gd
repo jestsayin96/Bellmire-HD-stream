@@ -443,6 +443,56 @@ static func hand_slot(sk: Skeleton3D, side: String) -> Transform3D:
     var palm := z if z.dot(Vector3(-signf(h.x), -1.0, 0.0)) > 0.0 else -z
     return rest.affine_inverse() * Transform3D(Basis(x, y, z), h + (m - h) * 0.85 + palm * 0.025)
 
+## bows level with their limbs upright, crossbows level and pointing ahead, staffs stood up: in the
+## hand slot alone they pointed wherever the wrist did (a crossbow stuck up like a sword)
+static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
+    var f := path.get_file().to_lower()
+    var aim := Vector3.ZERO
+    var loose: Array = ["Death"]
+    if f.contains("crossbow"):
+        aim = Vector3.ZERO
+    elif f.begins_with("bow_golden"):
+        aim = Vector3(0, -90, 0)
+    elif f.begins_with("bow_"):
+        aim = Vector3(0, 0, 90)
+    elif f.contains("staff"):
+        aim = Vector3(12, 0, 0)          # leaning a little forward, clear of a hat brim
+        loose.append("Melee")
+    else:
+        return
+    var a: Node3D = preload("res://scripts/aim.gd").new()
+    a.name = "aim"
+    a.face = body as Node3D
+    a.anim = body.get_node_or_null("AnimationPlayer") as AnimationPlayer
+    a.held = m
+    a.aim = aim
+    a.in_hand = m.rotation_degrees
+    a.loose = loose
+    grip.remove_child(m)
+    grip.add_child(a)
+    a.add_child(m)
+
+## the rearmost (or foremost) point of the clothed body at this height, in the body's own space
+static func surface_z(body: Node3D, y: float, front: bool, x := 0.0) -> float:
+    var best := 0.0
+    for mi: MeshInstance3D in _meshes(body):
+        var mn := String(mi.name)
+        if not mi.visible or not (mn.contains("Body") or String(mi.get_meta("part", "")) == "Breast"):
+            continue
+        for s in mi.mesh.get_surface_count():
+            for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+                if absf(v.y - y) < 0.05 and absf(v.x - x) < 0.07:
+                    best = maxf(best, v.z) if front else minf(best, v.z)
+    return best
+
+## the quiver, slung across the back outside the cape
+static func on_back(body: Node3D, att: BoneAttachment3D, m: Node3D) -> void:
+    var sk := att.get_parent() as Skeleton3D
+    var rest := sk.get_bone_global_rest(sk.find_bone(att.bone_name))
+    var y := rest.origin.y - 0.05
+    var at := Vector3(0.03, y, surface_z(body, y, false) - 0.14)
+    m.transform = rest.affine_inverse() * Transform3D(Basis(Vector3.BACK, deg_to_rad(-28.0)).scaled(Vector3.ONE * 0.52), at)
+
 ## KayKit's weapons are sized for chibi fists
 const HAND_K := 0.62
 ## pieces still too big for a realistic fist after HAND_K

@@ -47,3 +47,4 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | B1 small wyrms | DONE | ember, frost, bog, ash whelps: floors 10+, own breath, a line the first time each shows (b1_small) |
 | B1 big wyrms | DONE | Emberdrake, Bog Wyrm, Ashwing, Stormwyrm: greater lords and rally beasts, each with its own breath / nova / summon (b1_big, b1_big_far). No `Dragon_Evolved` in the pack: one body |
 | B1 dragon attack event | DONE | `scripts/dragon_event.gd` (b1_attack_*): every 45-70 min from town level 3, about 90 s, 40g each; delvers and the scar pair stay; nobody can die. `JESTS_DRAGON=1` calls one at boot |
+| B3 chat bubbles | DONE | stable mood, quirk, like and dislike from the name; friends greet, rivals snipe, gossips repeat a real Chronicle line, nervous folk react to strays, the Harbinger and wyrms; heroes answer in a class voice; 535 lines in `lore_lines.json` "chat_bubbles" (b3_talk*) |

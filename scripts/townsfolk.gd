@@ -665,7 +665,8 @@ func _shout_label() -> void:
 		_shout.outline_size = 14
 		_shout.modulate = Color(1.0, 0.92, 0.6)
 		# D6: above a named person's two-line tag, not over it
-		_shout.position = Vector3(0, 3.1 if notable_title == "" else 3.75, 0)
+		# a hero's two-line plate sits where a townsperson's bubble would, so theirs goes higher
+		_shout.position = Vector3(0, 3.95 if get("user_id") != null else (3.1 if notable_title == "" else 3.75), 0)
 		add_child(_shout)
 		UiTheme.style_bubble(_shout)       # laptop L16 phone test (Mr. E): ink on a parchment plate, ~28 px at 1080p
 		# audit: bubbles hold one size on screen, so from far up they buried the town

@@ -1760,6 +1760,7 @@ func _drop_visual(tgt: Monster) -> void:
 	pile.name = "KillDrop"
 	pile.scale = Vector3.ONE * PURSE_SCALE * 0.7
 	dun.add_child(pile)
+	Rig.fix_vcol(pile)          # Mr E 16 Dec: the gold lives in the vertex colours; without this, dark coins
 	var at := tgt.global_position
 	pile.global_position = Vector3(at.x, dun.global_position.y - 0.0003 * PURSE_SCALE, at.z)
 	_drops_made += 1
@@ -1783,6 +1784,7 @@ func _drop_purse(tgt: Monster, purse: int) -> bool:
 	pile.name = "PursePile"
 	pile.scale = Vector3.ONE * PURSE_SCALE
 	dun.add_child(pile)
+	Rig.fix_vcol(pile)
 	var at := tgt.global_position
 	pile.global_position = Vector3(at.x, dun.global_position.y - 0.0003 * PURSE_SCALE, at.z)
 	pile.set_meta("purse", purse)
@@ -3237,10 +3239,23 @@ var _climb_floor := 0
 func is_teleport_floor(f: int) -> bool:
 	return f >= 30 and (f - 30) % 20 == 0
 
+var _pad_at := Vector3.INF
+
+## the flash the Chronicle promises when a party steps onto the pad
+func _teleport_flash() -> void:
+	if _pad_at == Vector3.INF:
+		return
+	var root: Node = town if town != null else get_parent()
+	Spells._flash(root, _pad_at + Vector3(0, 1.5, 0), Color(0.5, 0.9, 1.0), 1.2, 9.0, 14.0)
+	Spells.fx(root, "implosion", _pad_at + Vector3(0, 1.0, 0), 1.3)
+	Spells.fx(root, "moonbeam", _pad_at, 1.6, 1.0)
+
 func _teleport_pad() -> void:
 	if dun == null or not is_instance_valid(dun) or not dun.info.has("entry"):
 		return
-	var at: Vector3 = dun.info["entry"] + dun.global_position + Vector3(2.5, 0.0, 2.5)
+	# Mr E 16 Dec: entry + (2.5, 2.5) put it on the outer wall, half over the void: take a clear floor cell
+	var at: Vector3 = dun._out_of_props((dun.info["entry"] as Vector3) + Vector3(2.5, 0.0, 2.5)) + dun.global_position
+	_pad_at = at
 	var pad := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 1.1
@@ -3279,6 +3294,7 @@ func _finish() -> void:
 	if is_teleport_floor(floor_no) and state != "home" and not _alive().is_empty():
 		_say("%s %s the old teleporter on floor %d and %s onto it - a flash, and %s home." % [_names(), ("finds" if party.size() == 1 else "find"), floor_no, ("steps" if party.size() == 1 else "step"), ("they are" if party.size() > 1 else "they are")])
 		print("[TELEPORT] floor ", floor_no, " party ", _names())
+		_teleport_flash()
 		_finish_now()
 		return
 	if state == "climb" or state == "home" or floor_no <= 1 or _alive().is_empty() or dun == null or not is_instance_valid(dun):

@@ -5898,18 +5898,22 @@ func _town_center() -> Vector3:
 ## node each call rather than caching (Godot can rebuild it on scene reload).
 var _raid_amb_saved: Dictionary = {}
 
-## Reeboo Screen FX (licensed, git-ignored under assets/local_only): a shockwave ring over the whole picture. No-op when
-## the pack is not on this machine, so a fresh clone of the public repo still runs.
-var _fx_stack_node: Node = null
+## A shockwave ring over the whole picture, under the HUD. Mr E 16 Dec: it used to ask the Reeboo pack, whose
+## shader includes files from addons/ that are not there - it never showed. This is the project's own.
 func _screen_shockwave() -> void:
-    var path := "res://assets/local_only/reeboo_screen_fx/screen_fx_stack.gd"
-    if not ResourceLoader.exists(path):
-        return
-    if _fx_stack_node == null or not is_instance_valid(_fx_stack_node):
-        _fx_stack_node = (load(path) as GDScript).new()
-        add_child(_fx_stack_node)
-    var sz: Vector2 = get_viewport().get_visible_rect().size
-    _fx_stack_node.call("shockwave", sz * 0.5, 1.1)
+    var layer := CanvasLayer.new()
+    layer.layer = -1
+    var rect := ColorRect.new()
+    rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+    rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    var mat := ShaderMaterial.new()
+    mat.shader = load("res://assets/shaders/shockwave.gdshader")
+    rect.material = mat
+    layer.add_child(rect)
+    add_child(layer)
+    var tw := layer.create_tween()
+    tw.tween_method(func(p: float) -> void: mat.set_shader_parameter("progress", p), 0.0, 1.0, 1.1)
+    tw.tween_callback(layer.queue_free)
 
 func _set_raid_ambience(on: bool) -> void:
     if on:
@@ -11091,6 +11095,34 @@ func _weather_state(kind: String, intensity: float = 0.6) -> void:
     # Position over the market square + 40 m up.
     var anchor := _market_pos if _market_pos != Vector3.ZERO else Vector3.ZERO
     p.position = anchor + Vector3(0.0, 40.0, 0.0)
+    # Mr E 16 Dec: no mesh, so nothing was ever drawn - snow and storm were invisible. ("rain" is left
+    # as it is: daylight.gd already draws it.) Snow also died 30 m up; it now starts lower and lasts.
+    if kind == "snow" or kind == "thunder":
+        var mat := StandardMaterial3D.new()
+        mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+        mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+        mat.billboard_keep_scale = true
+        mat.vertex_color_use_as_albedo = true
+        if kind == "snow":      # round soft flakes, not little squares
+            var dot := GradientTexture2D.new()
+            dot.fill = GradientTexture2D.FILL_RADIAL
+            dot.fill_from = Vector2(0.5, 0.5)
+            dot.fill_to = Vector2(0.5, 0.0)
+            var g := Gradient.new()
+            g.set_color(0, Color(1, 1, 1, 1))
+            g.set_color(1, Color(1, 1, 1, 0))
+            dot.gradient = g
+            mat.albedo_texture = dot
+        var q := QuadMesh.new()
+        q.size = Vector2(1.0, 1.0) if kind == "snow" else Vector2(0.35, 9.0)
+        q.material = mat
+        p.mesh = q
+        p.emission_box_extents = Vector3(60.0, 4.0, 60.0)
+        p.position = anchor + Vector3(0.0, 14.0 if kind == "snow" else 24.0, 0.0)
+        p.amount = 1600 if kind == "snow" else 900
+        p.lifetime = 7.0 if kind == "snow" else 1.6
+        p.preprocess = p.lifetime
     add_child(p)
     _weather_particles = p
     print("[WEATHER] state=", kind, " intensity=", intensity, " amount=", p.amount, " at=", anchor + Vector3(0, 40, 0))

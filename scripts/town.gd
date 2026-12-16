@@ -5224,6 +5224,7 @@ func _build_scar() -> void:
     _box(Vector3(5.6, 0.7, 0.12), Vector3(post.x, pg + 3.35, post.z) + dir * 0.08, wood, face)
     _livery_banner(post + side * 2.6 - dir * 0.25, face, String(livery_of.get("garrison", "blue")), pg + 3.0)
     _objs.append([post, 4.0])
+    _post_comforts(post, -dir, side, pg)
     # the Delvers' Road: from the north gate's cobbles on to the guild post, then
     # a worn track the last stretch to the mouth
     var gate := Vector3.ZERO
@@ -5238,6 +5239,62 @@ func _build_scar() -> void:
     if gate != Vector3.ZERO:
         _road_strip([_north_from, gate + dir * 2.0], 7.5)
     _scar_info = {"pos": _scar, "mouth": mouth, "post": post, "fwd": -dir, "gate": gate}
+
+## brief B2: the post is somewhere men stand all night - a fire in an iron basket on each side and a bench
+var _post_spots: Array = []          # [spot, yaw] for the three who keep the door: two at the bar, one warming
+var _post_turn := 0
+
+func _post_comforts(post: Vector3, fwd: Vector3, side: Vector3, pg: float) -> void:
+    var iron := _iron()
+    var flame := StandardMaterial3D.new()
+    flame.albedo_color = Color(1.0, 0.55, 0.15)
+    flame.emission_enabled = true
+    flame.emission = Color(1.0, 0.45, 0.10)
+    flame.emission_energy_multiplier = 3.0
+    for sgn: float in [-1.0, 1.0]:
+        var p := post + side * (5.0 * sgn) - fwd * 1.2
+        p.y = height_at(p.x, p.z)
+        for leg in 3:
+            var a := TAU * float(leg) / 3.0
+            _box(Vector3(0.07, 0.9, 0.07), p + Vector3(cos(a) * 0.22, 0.45, sin(a) * 0.22), iron, 0.0)
+        _box(Vector3(0.62, 0.16, 0.62), p + Vector3(0, 0.95, 0), iron, 0.0)
+        var cm := CylinderMesh.new()
+        cm.top_radius = 0.02
+        cm.bottom_radius = 0.24
+        cm.height = 0.55
+        var fl := MeshInstance3D.new()
+        fl.mesh = cm
+        fl.material_override = flame
+        fl.position = p + Vector3(0, 1.3, 0)
+        add_child(fl)
+        var l := OmniLight3D.new()
+        l.light_color = Color(1.0, 0.62, 0.30)
+        l.light_energy = 1.3
+        l.omni_range = 9.0
+        l.position = p + Vector3(0, 1.6, 0)
+        add_child(l)
+        _objs.append([p, 0.6])
+    var bench := post - side * 5.2 + fwd * 1.3
+    bench.y = height_at(bench.x, bench.z)
+    _bench(bench, side)
+
+## the watch changes: each in turn takes the warm place by the fire
+func _post_relief() -> void:
+    var men: Array = people.filter(func(p): return is_instance_valid(p) and p.has_meta("scar_guard"))
+    if men.size() < 3 or _post_spots.size() < 3:
+        return
+    _post_turn += 1
+    for i in 3:
+        var g: Townsfolk = men[i]
+        var s: Array = _post_spots[(i + _post_turn) % 3]
+        g.stay = false
+        g.face_yaw = float(s[1])
+        g.stops = [[s[0], Vector3.ZERO, 100000.0]]
+        g._stop_i = 0
+        g._route = []
+        g._wait = 0.0
+    if _post_turn % 3 == 1:
+        chronicle_line("The watch changes at the guild post. Somebody else gets the fire.", "town")
 
 ## ---------------------------------------------------------------- A3 fields
 func _in_field(p: Vector3, pad: float) -> bool:
@@ -8888,6 +8945,23 @@ func _spawn_garrison() -> void:
             sg.set_meta("scar_guard", true)
             _put_folk(sg, sp2 + sd2 * (3.9 * float(sgn2)) + sf2 * 0.8)
             garrison.append([sg, 1])
+            _post_spots.append([sp2 + sd2 * (3.9 * float(sgn2)) + sf2 * 0.8, atan2(sf2.x, sf2.z)])
+        # the third, warming at the fire until it is their turn at the bar
+        var warm: Vector3 = sp2 + sd2 * 4.2 - sf2 * 1.4
+        _post_spots.append([warm, atan2(sd2.x, sd2.z)])
+        var sg3 := _folk("guard", "Knight.glb", Color(0.74, 0.82, 1.00), rng)
+        sg3.stay = true
+        sg3.gear_role = "gateguard"
+        sg3.livery = blue
+        sg3.face_yaw = atan2(sd2.x, sd2.z)
+        sg3.set_meta("scar_guard", true)
+        _put_folk(sg3, warm)
+        garrison.append([sg3, 1])
+        var relief := Timer.new()
+        relief.wait_time = 420.0
+        relief.autostart = true
+        relief.timeout.connect(_post_relief)
+        add_child(relief)
     _show_garrison(int(growth.level) if growth != null and int(growth.level) > 0 else 1, true)
 
 ## who of the garrison stands in Bellmire at this level; the rest wait unseen

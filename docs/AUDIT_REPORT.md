@@ -66,3 +66,4 @@ Checked with large close-ups (`tools/_fit.gd` sets `head`, `hats`, `body`, `kit`
 | shields floated over the groin | out on the left side, face turned front-left |
 
 Still imperfect: dark slivers can show behind the knee and at the collar; the crossbow is one-handed (no two-handed clip).
+| B2 door guards | DONE | b2_post_12/23/relief: three at the post day and night, two braziers and a bench, the warm place rotates every 7 minutes; strays are fought there; delvers are never pulled up |

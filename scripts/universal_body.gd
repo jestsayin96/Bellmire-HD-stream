@@ -224,6 +224,11 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         _straw_hat(body, d["straw"])
     body.set_meta("universal", true)
     body.set_meta("class", cls)
+    var named := {}
+    for mi: MeshInstance3D in _meshes(body):
+        if mi.has_meta("part"):
+            named[String(mi.get_meta("part"))] = mi
+    _skirted(_meshes(body), named)
     for mi: MeshInstance3D in _meshes(body):
         var mats: Array = []
         for s in mi.mesh.get_surface_count():
@@ -309,7 +314,13 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                 _cover(mi, m)
         if robe:
             if parts.has("Robe"):
-                _cover(parts["Robe"], m)
+                # the calling keeps its colour; the armour's stuff only tints it
+                var rm := _paint((d.get("robe", d["cloth"]) as Color).lerp(look["col"], 0.25))
+                if look.has("glow"):
+                    rm.emission_enabled = true
+                    rm.emission = look["glow"]
+                    rm.emission_energy_multiplier = float(look.get("e", 0.15)) * 0.5
+                _cover(parts["Robe"], rm)
         else:
             var plates: Array = ["Breast"]
             if tier >= 2 or bool(d.get("plate", false)):
@@ -363,6 +374,18 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                 mi.visible = false
             elif String(mi.get_meta("part", "")) == "hair":
                 mi.visible = true
+    _skirted(meshes, parts)
+
+## legs under a robe punched through it on every stride: under a skirt there are none
+static func _skirted(meshes: Array, parts: Dictionary) -> void:
+    var robed: bool = parts.has("Robe") and (parts["Robe"] as MeshInstance3D).visible
+    for mi: MeshInstance3D in meshes:
+        var mn := String(mi.name).to_lower()
+        if mn.contains("ranger") and (mn.contains("legs") or mn.contains("kneepads")):
+            mi.visible = not robed
+    for p: String in ["Cuisse", "Greave"]:
+        if parts.has(p) and robed:
+            (parts[p] as MeshInstance3D).visible = false
 
 static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
     mi.visible = show

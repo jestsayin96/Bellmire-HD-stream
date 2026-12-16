@@ -42,6 +42,8 @@ func _act(uid: String) -> void:
 	var h: Dictionary = r.get_hero(uid)
 	if h.is_empty() or not _idle(uid, h) or not r.is_alive(uid):
 		return
+	if town.rally != null and bool(town.rally.get("active")) and (town.rally.get("participants") as Dictionary).has(uid):
+		return    # on the arena sand
 	if town.chat != null and String(town.chat.away.get(uid, "")) != "":
 		return    # busy already
 	# 1) buy what they need (never sell)

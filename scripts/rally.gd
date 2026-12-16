@@ -156,6 +156,7 @@ func _draw_boss() -> Dictionary:
 # ── process ───────────────────────────────────────────────
 var _slam_t := 4.0
 var _walk_t := 3.0
+var _aggro_t := 2.0              # the beast swings at a fighter every few seconds (look only: the sand is never lethal)
 var _slam_n := 0
 var _enraged := false
 
@@ -192,6 +193,25 @@ func _process(delta: float) -> void:
 					if Vector2(_b.global_position.x - _ac.x, _b.global_position.z - _ac.z).length() > float(_ai["r"]) - 1.0:
 						_send_to_arena(_uid, _idx)
 				_idx += 1
+	# the beast fights back: it turns on a fighter standing on the sand, swings, and the blow lands as a flash and a stagger
+	_aggro_t -= delta
+	if _aggro_t <= 0.0 and is_instance_valid(boss_node):
+		_aggro_t = randf_range(2.2, 3.6)
+		var _ai2 := _arena_info()
+		var _near: Array = []
+		for _u2 in participants:
+			var _b2 = _body(_u2)
+			if _b2 != null and not _ai2.is_empty():
+				var _c2: Vector3 = _ai2["pos"]
+				if Vector2(_b2.global_position.x - _c2.x, _b2.global_position.z - _c2.z).length() <= float(_ai2["r"]) - 1.0:
+					_near.append(_b2)
+		if not _near.is_empty():
+			var _vic: Node3D = _near[randi() % _near.size()]
+			var _to: Vector3 = _vic.global_position - boss_node.global_position
+			boss_node.rotation.y = atan2(_to.x, _to.z)
+			boss_node.call("_play", "attack")
+			Spells.fx(town, "ground_slam", _vic.global_position + Vector3(0, 0.1, 0), 0.7)
+			Spells.fx(town, "energy_hit", _vic.global_position + Vector3(0, 1.1, 0), 0.9)
 	# the beast stamps the sand now and then - a dust ring and a thump the whole valley can see
 	_slam_t -= delta
 	if _slam_t <= 0.0 and is_instance_valid(boss_node) and not participants.is_empty():
@@ -345,7 +365,9 @@ func _send_to_arena(uid: String, idx: int) -> void:
 	b.go(dest, "rally", func() -> void:
 		if is_instance_valid(b) and is_instance_valid(boss_node):
 			var to: Vector3 = boss_node.global_position - b.global_position
-			b.rotation.y = atan2(to.x, to.z))
+			b.rotation.y = atan2(to.x, to.z)
+			b.errand = "rally"          # stay on the sand: arriving cleared the errand, and the delve queue took the hero back below
+			b.stay = true)
 
 ## a fighter whose rally is over (won, lapsed, aborted, or stepped back) walks home to the square
 func _release(uid: String) -> void:

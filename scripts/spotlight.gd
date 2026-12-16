@@ -359,6 +359,7 @@ func _follow_pane_weather() -> void:
 		fwd.y = 0.0
 		fwd = fwd.normalized() if fwd.length() > 0.01 else Vector3.ZERO
 		(w as Node3D).global_position = cam.global_position + fwd * 7.0 + Vector3(0, 9.0, 0)
+		(w as CPUParticles3D).emitting = cam.global_position.y > -100.0     # Mr E 15 Dec: it rained inside the dungeon (floors sit 400 m below the valley)
 
 func _process(delta: float) -> void:
 	if _suspended:

@@ -306,7 +306,7 @@ func _process(_dt: float) -> void:
         (g as StandardMaterial3D).emission_energy_multiplier = lerpf(0.0, 2.4, nt)
     if rain:
         var rmix := float(_wx["rain"])
-        rain.emitting = rmix > 0.05
+        rain.emitting = rmix > 0.05 and not (get_viewport() != null and get_viewport().get_camera_3d() != null and get_viewport().get_camera_3d().global_position.y < -100.0)   # no rain in the dungeon
         rain.amount_ratio = clampf(rmix, 0.05, 1.0)
         var rcam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
         if rcam:

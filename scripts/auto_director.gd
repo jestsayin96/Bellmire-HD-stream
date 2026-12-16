@@ -130,8 +130,8 @@ func setup(e: RtsCamera, t: Node3D) -> void:
     if on and eye:
         eye.quiet = true
 
-## F9: a LOOK-ONLY gear showcase for screenshots. Each press: every hero is dressed in tier 4 gear, then tier 5, then
-## put back exactly as saved. The showcase gear is never meant to be kept: press F9 until the log says "restored".
+## BACKSLASH (\): a LOOK-ONLY gear showcase for screenshots. Each press: every hero is dressed in tier 4 gear, then tier 5, then
+## put back exactly as saved. The showcase gear is never meant to be kept: press backslash until the log says "restored".
 var _showcase_step := 0
 var _showcase_saved := {}        # uid -> [weapon, armour]
 func _gear_showcase() -> void:
@@ -163,7 +163,7 @@ func _gear_showcase() -> void:
         _showcase_saved.clear()
         _showcase_step = 0
     else:
-        print("[SHOWCASE] tier ", tier, " gear on ", _showcase_saved.size(), " heroes (F9 again for the next step; the third press restores)")
+        print("[SHOWCASE] tier ", tier, " gear on ", _showcase_saved.size(), " heroes (press backslash again for the next step; the third press restores)")
         _showcase_step += 1
 
 func _notification(what: int) -> void:
@@ -182,7 +182,7 @@ func _unhandled_input(ev: InputEvent) -> void:
             _set_on(not on)
             get_viewport().set_input_as_handled()
             return
-        if ev.keycode == KEY_F9:
+        if ev.keycode == KEY_BACKSLASH:
             _gear_showcase()
             get_viewport().set_input_as_handled()
             return

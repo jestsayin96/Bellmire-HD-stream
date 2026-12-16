@@ -8805,6 +8805,8 @@ func solo_refusal(uid: String) -> String:
         return "You have no hero yet - !enlist first."
     if not roster.is_alive(uid):
         return "Your hero is not on their feet yet."
+    if rally != null and bool(rally.get("active")) and (rally.get("participants") as Dictionary).has(uid):
+        return "Your hero is fighting the arena beast."
     if not _scar_info.has("post"):
         return "The scar is not open yet."
     if solo_delves.has(uid) or _solo_walking.has(uid):

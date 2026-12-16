@@ -112,14 +112,17 @@ def frontage(r, side, tmin=None, tmax=None, dfn=None, skip=0.30, ring=False):
             continue
 
 # ---- landmarks first
+# Door gap: a landmark door stands 0.8 m in front of its footprint, so the footprint front is LMGAP-0.8 from the kerb. LMGAP=2.3 puts the door 1.5 m
+# from the road edge like every other facade (D93 DOOR_TOL is 2.0; the old 2.4+0.1*hz gap left the four landmark doors 2.4-3.1 m out).
+LMGAP = 2.3
 def lmplot(shape, cx, cz, yaw, dist):
     p = make(shape, cx, cz, yaw, dist, lm=True)
     assert fits(p, 0.5), ("landmark does not fit", shape, cx, cz)
     plots.append(p)
-lmplot("lm_hall", -26.0, RING[1] - RING_W / 2 - 2.4 - 7.85 * 1.1, 0.0, "keep")
-lmplot("lm_chapel", RING[2] + RING_W / 2 + 2.4 + 9.8 * 1.1 + 0.5, -22.0, -math.pi / 2, "temple")
-lmplot("lm_barracks", -110.0, -4 - AVE_W / 2 - 2.4 - 7.07 * 1.1 - 0.5, 0.0, "garrison")
-lmplot("lm_workshop", -55.0, ZS - ST_W / 2 - 2.4 - 7.07 * 1.1 - 0.5, 0.0, "craft")
+lmplot("lm_hall", -26.0, RING[1] - RING_W / 2 - LMGAP - 7.85, 0.0, "keep")
+lmplot("lm_chapel", RING[2] + RING_W / 2 + LMGAP + 9.8, -22.0, -math.pi / 2, "temple")
+lmplot("lm_barracks", -110.0, -4 - AVE_W / 2 - LMGAP - 7.07, 0.0, "garrison")
+lmplot("lm_workshop", -55.0, ZS - ST_W / 2 - LMGAP - 7.07, 0.0, "craft")
 # windmill stands apart, west of the west cross street, facing it
 lmplot("lm_windmill", -135 - ST_W / 2 - 2.6 - 2.8, 30.0, math.pi / 2, "mill")
 

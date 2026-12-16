@@ -331,8 +331,8 @@ static func def_of(k: String) -> Dictionary:
 const CREATURE_DIR := "res://assets/monsters/creatures/"
 static func own_body(k: String, d: Dictionary) -> Dictionary:
     var p := CREATURE_DIR + k + ".glb"
-    if not ResourceLoader.exists(p):
-        return d
+    if not ResourceLoader.exists(p) or String(d.get("path", "")).ends_with("Dragon.glb"):
+        return d            # a wyrm stays the winged dragon (the old pit wyrm model read as a pale horse)
     d["shared_path"] = String(d.get("path", ""))
     d["path"] = p
     d["anims"] = {}
@@ -467,10 +467,10 @@ const BOSS_DEFS := {
     "grubmother":   {"title": "The Grubmother", "body": "slime", "h": 4.5, "hp": 230.0, "atk": 10.0, "spd": 1.8, "tint": Color(0.62, 0.95, 0.45), "aura": Color(0.5, 1.0, 0.3), "note": "vast, slow, and patient"},
     "rattling_host":{"title": "The Rattling Host", "body": "warrior", "h": 4.4, "hp": 165.0, "atk": 14.0, "spd": 4.1, "tint": Color(0.92, 0.92, 0.86), "hand": ADV + "axe_2handed.gltf", "off": "", "wscale": 1.2, "glow": 0.6, "aura": Color(0.9, 0.9, 0.8), "note": "a hundred dead men in one harness"},
     "nightwing":    {"title": "Nightwing", "body": "bat", "h": 3.2, "hp": 110.0, "atk": 19.0, "spd": 6.6, "tint": Color(0.52, 0.40, 0.72), "aura": Color(0.5, 0.3, 0.9), "note": "too fast to see coming"},
-    "gravewyrm":    {"title": "The Gravewyrm", "body": "dragon", "h": 9.0, "hp": 260.0, "atk": 22.0, "spd": 3.0, "tint": Color(1.0, 1.0, 1.0), "aura": Color(0.6, 1.0, 0.6), "note": "the thing the dungeon was built to hold"},
+    "gravewyrm":    {"title": "The Gravewyrm", "body": "dragon", "h": 9.0, "hp": 260.0, "atk": 22.0, "spd": 3.0, "tint": Color(0.30, 0.85, 0.32), "aura": Color(0.6, 1.0, 0.6), "note": "the thing the dungeon was built to hold"},
     "ossuary_lord": {"title": "The Ossuary Lord", "body": "bones", "h": 7.0, "hp": 330.0, "atk": 18.0, "spd": 2.5, "tint": Color(0.98, 0.90, 0.60), "hand": ADV + "sword_2handed.gltf", "off": ADV + "shield_spikes.gltf", "wscale": 1.2, "glow": 0.7, "aura": Color(1.0, 0.85, 0.4), "note": "it does not hurry; it does not need to"},
     "pale_duchess": {"title": "The Pale Duchess", "body": "cutpurse", "h": 4.6, "hp": 200.0, "atk": 27.0, "spd": 5.7, "tint": Color(0.80, 0.62, 0.95), "hand": ADV + "dagger.gltf", "off": ADV + "dagger.gltf", "wscale": 1.3, "glow": 0.8, "aura": Color(0.85, 0.5, 1.0), "note": "she opens throats, not doors"},
-    "mourncoil":    {"title": "Mourncoil", "body": "dragon", "h": 10.0, "hp": 300.0, "atk": 24.0, "spd": 2.8, "tint": Color(0.62, 0.84, 1.0), "aura": Color(0.5, 0.85, 1.0), "note": "frost comes off it in sheets"},
+    "mourncoil":    {"title": "Mourncoil", "body": "dragon", "h": 10.0, "hp": 300.0, "atk": 24.0, "spd": 2.8, "tint": Color(0.85, 1.7, 3.6), "aura": Color(0.5, 0.85, 1.0), "note": "frost comes off it in sheets"},
     "emberdrake":    {"title": "The Emberdrake", "body": "dragon", "h": 9.0, "hp": 280.0, "atk": 26.0, "spd": 3.2, "tint": Color(1.0, 0.24, 0.12), "glow": 0.8, "aura": Color(1.0, 0.35, 0.05), "note": "the floor is warm a corridor before it"},
     "bog_wyrm":      {"title": "The Bog Wyrm", "body": "dragon", "h": 9.6, "hp": 340.0, "atk": 19.0, "spd": 2.4, "tint": Color(0.32, 0.66, 0.12), "glow": 0.8, "aura": Color(0.55, 0.9, 0.1), "note": "it has been under the water a long time"},
     "ashwing":       {"title": "Ashwing", "body": "dragon", "h": 8.4, "hp": 240.0, "atk": 23.0, "spd": 3.8, "tint": Color(0.26, 0.25, 0.28), "glow": 0.8, "aura": Color(1.0, 0.55, 0.2), "note": "what is left of whatever it was"},
@@ -798,7 +798,10 @@ static func boss_def(b: Dictionary, floor_no := 0) -> Dictionary:
     # one at its canon height (renders/art/lords/_report.json size z == BOSS_DEFS h, all eight),
     # so h above is already art's number - nothing re-derived. Static meshes: no armature, no
     # KayKit props, art's own paint. A lord with no model on disk is NAMED, not silently swapped.
-    var lp := lord_model(String(b.get("id", "")))
+    # Mr E 16 Dec: every great wyrm is the one winged dragon, told apart by size and colour (the static coiled
+    # lord models for the Gravewyrm and Mourncoil are not used)
+    var winged := String(b.get("body", "")) == "dragon"
+    var lp := "" if winged else lord_model(String(b.get("id", "")))
     if lp != "":
         out["path"] = lp
         out["anims"] = {}
@@ -809,7 +812,7 @@ static func boss_def(b: Dictionary, floor_no := 0) -> Dictionary:
         out["glow"] = Color(0, 0, 0)
         out["particle"] = ""
         out["lord_model"] = true
-    elif String(b.get("id", "")) != "" and not lord_no_model.has(String(b.get("id", ""))):
+    elif not winged and String(b.get("id", "")) != "" and not lord_no_model.has(String(b.get("id", ""))):
         lord_no_model.append(String(b.get("id", "")))
     # D97: the lord's numbers come OUT OF data/bosses.json (lesser / greater) where the writer
     # gave one; BOSS_DEFS is only the fallback for a stat the file does not carry.

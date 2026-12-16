@@ -877,7 +877,7 @@ static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
         aim = Vector3(0, -90, 0)
     elif f.begins_with("bow_"):
         aim = Vector3(0, 0, 90)
-    elif f.contains("staff") or f.contains("sceptre"):
+    elif f.contains("staff") or f.contains("sceptre") or f.contains("halberd") or f.contains("spear"):
         aim = Vector3(6, 0, 12)          # upright beside the body, the head leaning out, clear of face and brim
         shift = Vector3(-0.09, 0, 0.03)
         loose.append("Melee")

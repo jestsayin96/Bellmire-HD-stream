@@ -220,6 +220,8 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
             mi.set_surface_override_material(s, mat)
     part.free()
     _cloak(body, sk, d.get("cape", d["cloth"]), d.has("cape"))
+    if d.get("plate", false) and not (d.get("skip", []) as Array).has("Cuisse"):
+        _knees(sk, metal)
     body.set_meta("female", female)
     if d.has("helm"):
         wear_on_head(body, d["helm"], 1.0, Vector3(0, -0.07, 0.005) if d["helm"] == HELM else Vector3(0, 0.07, 0.0))
@@ -317,7 +319,17 @@ static func dress(body: Node3D, h: Dictionary) -> void:
             if wear:
                 _cover(mi, m)
         if robe:
-            if parts.has("Robe"):
+            if not d.has("robe"):
+                # a soft armour on a calling that wears no robe: it colours the tunic, no skirt
+                for mi: MeshInstance3D in meshes:
+                    if String(mi.name).contains("Ranger_Body"):
+                        for s in mi.mesh.get_surface_count():
+                            var src := mi.get_active_material(s) as BaseMaterial3D
+                            if src:
+                                var tm := src.duplicate() as BaseMaterial3D
+                                tm.albedo_color = src.albedo_color.lerp(look["col"], 0.5)
+                                mi.set_surface_override_material(s, tm)
+            elif parts.has("Robe"):
                 # the calling keeps its colour; the armour's stuff only tints it
                 var rm := _paint((d.get("robe", d["cloth"]) as Color).lerp(look["col"], 0.25))
                 if look.has("glow"):
@@ -330,7 +342,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
             if tier >= 2 or bool(d.get("plate", false)):
                 plates.append("Fauld")
             if bool(d.get("plate", false)):
-                plates.append_array(["Cuisse", "Greave", "Rerebrace"])
+                plates.append_array(["Cuisse", "Greave", "Rerebrace", "Kneecop_l", "Kneecop_r"])
             for p: String in plates:
                 if parts.has(p) and not (d.get("skip", []) as Array).has(p):
                     _cover(parts[p], m)
@@ -441,6 +453,21 @@ static func _cloak(body: Node3D, sk: Skeleton3D, col: Color, show: bool) -> void
             (bone.call("spine_02") as Vector3).z - surface_z(body, (bone.call("spine_02") as Vector3).y, false),
             (bone.call("pelvis") as Vector3).z - surface_z(body, (bone.call("pelvis") as Vector3).y, false)) + Vector3(0.065, 0.055, 0.045)
     mi.add_child(drive)
+
+## a dome over each knee, where the thigh and shin plates stop
+static func _knees(sk: Skeleton3D, mat: Material) -> void:
+    var dome := SphereMesh.new()
+    dome.radius = 0.066
+    dome.height = 0.132
+    for side in ["l", "r"]:
+        var i := sk.find_bone("calf_" + side)
+        var at := _on_bone(sk, "eq_knee_" + side, "calf_" + side, sk.get_bone_global_rest(i).origin + Vector3(0, -0.005, 0.072))
+        var mi := MeshInstance3D.new()
+        mi.mesh = dome
+        mi.scale = Vector3(1.0, 1.15, 0.75)
+        mi.set_surface_override_material(0, mat)
+        mi.set_meta("part", "Kneecop_" + side)
+        at.add_child(mi)
 
 ## the monk's wide straw cone, our own two primitives, on the stand-in head bone
 static func _straw_hat(body: Node3D, col: Color) -> void:

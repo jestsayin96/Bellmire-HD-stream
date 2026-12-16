@@ -1,6 +1,6 @@
 # Realistic heroes report (Dec 16 2026)
 
-All nine items are done. Nothing pushed. Both flags are **off**, so the game plays as before until you flip them.
+The heroes brief and the follow-up rounds are done. Nothing pushed. Both flags are **off**, so the game plays as before until you flip them.
 Per-item commits and screenshots: `docs/HEROES_CHECKLIST.md`.
 
 ## Look before flipping
@@ -19,31 +19,52 @@ Close that PowerShell window afterwards, or the two variables stay set in it.
 - Weapons, shields and lanterns sit on the new hands with the old angles; 87 held items all attach.
 - With `UNIVERSAL_TOWNSFOLK` on, every townsperson role now switches, not only the eight trades.
 
+## Round 3 (cosmetics, readability, raids, motion)
+
+**Shop cosmetics (`d4b26b97`).** All of them now show on realistic heroes: 146 hats, 120 banners, 254 titles,
+36 pets, 55 rings, 51 amulets, 49 cloaks, 48 boots, 51 gloves, 281 dyes, the rank sash and six armour tiers.
+`tools/_cos_check.gd` puts each one on a hero and reports **0 unsupported**. That proves each one builds; I looked
+at a sample of them, not all 1,091. Buying through the live shop was not tried.
+- A hat with no shape of its own takes one from its name (hood, helm, cap, coif, circlet, mask, brimmed hat).
+- Unlike the chibis, rogues, rangers, monks, bards and duelists see every hat they buy.
+
+**Dark classes (`9087e5a4`).** Rogue is slate with a crimson shoulder wrap; necromancer is green with bone-white
+shoulders.
+
+**Monk and sceptre (`695efde3`).** Monk has a straw hat and red cape. The casters' tier 3-4 sceptre is the gilded
+one with a blue stone. The sceptre is shared, so **chibi casters change too**. The white star-headed MoonStaff is
+a separate weapon and is unchanged.
+
+**Raid frame rate (`4fb4e3e9`).** Fleeing townsfolk asked for a new walking route every frame, and chasing
+fighters about three times a second. Both now ask only when it matters. This applies with the flags off too.
+The physics reading stayed near 23 ms; the saving was in the frame's script time. I measured FPS but did not
+watch a whole raid to confirm raiders and runners behave as before.
+
+**Watched in motion (`c20da202`).** Strips of frames about a tenth of a second apart, not live video.
+- Fixed: legs punched through robes on every stride, and robe armour turned the mage drab brown.
+- Still there: capes are stiff flat sheets that stick out, and legs pass through them in crouches.
+- Still there: the ranger aims the crossbow one-handed like a pistol.
+- Still there: the knight's shield swings wide behind on the sword attack.
+- Still there: a robe is rigid, so a hero leaning far over looks like a tipped cone.
+- The dungeon fight (floor 3, 9 kills, no errors) was only partly framed, so judge that one in the game.
+
 ## Decisions for you
 
 1. **Flip the flags?** `UNIVERSAL_HEROES` and `UNIVERSAL_TOWNSFOLK` in `scripts/townsfolk.gd`.
-2. **Outfits Source pack ($15-20):** not needed. Our plate deforms cleanly. Buy it only if you want richer armour:
-   ours has no engraving, the breastplate shows the muscle shape, and the cape is a flat sheet.
-3. **Shop cosmetics.** Hats, cloaks, banners, dyes, the rank sash and the change of look with armour tier do
-   **not** show on realistic heroes. Viewers who paid for them would lose them. I would rebuild these before
-   flipping the hero flag.
-4. **Weakest classes:** rogue and necromancer (near-black, hard to pick out without the ring), monk (no headgear
-   or cape), and the casters at tier 3, whose sceptre reads as a white mallet.
+2. **Outfits Source pack ($15-20):** still not needed. It would buy richer armour and better capes.
 
-## Frame rate (re-measured after your live run)
+## Frame rate
 
-The first figures here (62 against 64) came from a test harness with no Twitch and no game camera, so they were
-not your conditions. These are from a normal launch, 57 people, wildlife on (`JESTS_FPS`, `tools/_fps.gd`):
+Normal launch, 57 people, wildlife on (`JESTS_FPS`, `tools/_fps.gd`):
 
-| Live town | Before wildlife fix | After |
+| Live town | At the start | Now |
 |---|---|---|
 | Flags on, calm (Twitch on) | 52-65 | 92-116 |
 | Flags off, calm (Twitch on) | 56-65 | 105-121 |
-| Flags on, test raid (Twitch off) | 29 | 48 |
-| Flags off, test raid (Twitch off) | 33 | 54 |
+| Flags on, test raid (Twitch off) | 29 | 73-75 |
+| Flags off, test raid (Twitch off) | 33 | 79-81 |
 
-The cost was the wildlife script looking up the nearest road for every walking animal every frame. A raid is
-still the heaviest moment, with physics at about 23 ms of the frame; that has not been looked into.
+Calm was measured after the wildlife fix and before round 3.
 
 ## Chibi bodies
 
@@ -53,10 +74,9 @@ mounted riders (none exist at town level 1) and monsters that borrow the models 
 
 ## Not covered or not verified
 
-- **Judged from stills.** Smoothness of attacks, casting, walking and the cape in motion was not watched.
 - **Clips:** there is no bow and no two-handed-axe animation (a pistol shot and a heavy sword combo stand in),
   and only one death.
-- Robes can show a leg in a deep lunge.
+- Real-time smoothness is not verified; motion was judged from frame strips (see Round 3).
 - Mounted cavalry stay KayKit.
 - At the full RTS distance everyone is small; heroes are told apart mainly by the coloured ring. Name tags stay
   hidden as you chose earlier (key N shows them).

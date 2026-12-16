@@ -1746,7 +1746,7 @@ func _slide_round(was: Vector3, dir: Vector3, step: float, fallback: Vector3) ->
 ## look up and down the street and pace a step or two; stallholders reach for
 ## their wares and turn to passers-by. All of it stays on their own spot and
 ## off anything solid (the town's navmesh says where a step may land).
-const POST_GESTURES := ["Interact", "Use_Item", "PickUp", "Idle_B", "Interact", "Waving"]
+const POST_GESTURES := ["Interact", "Use_Item", "PickUp", "Idle_B", "Interact", "Holding_A"]
 var _post_at := Vector3.INF
 var _post_t := randf_range(2.0, 9.0)
 var _gest_t := 0.0

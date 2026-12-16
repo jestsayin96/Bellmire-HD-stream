@@ -119,9 +119,17 @@ func _run() -> void:
     _at = (mk if mk is Vector3 else Vector3.ZERO) + Vector3(0, 0, 9)
     _look(_at + Vector3(0, 10, 14), _at, 55.0)
     await _frames(340)
-    await _portraits()
-    await _motion()
-    await _frame_rate()
+    var only := OS.get_environment("UBC_ONLY")      # "" = everything
+    if only == "" or only.contains("look"):
+        await _portraits()
+    if only.contains("mannequin"):
+        await _mannequin()
+    if only.contains("idles"):
+        await _idles()
+    if only == "" or only.contains("motion"):
+        await _motion()
+    if only == "" or only.contains("fps"):
+        await _frame_rate()
     quit()
 
 func _portraits() -> void:
@@ -163,6 +171,55 @@ func _portraits() -> void:
             " tris: villager=", _tris(m), " female=", _tris(f) if is_instance_valid(f) else -1, " hero=", _tris(hero))
     hero.queue_free()
     m.queue_free()
+    await _frames(5)
+
+## the clip library's own mannequin beside our villager, same clip and moment
+func _mannequin() -> void:
+    _quiet = true
+    var src := (load("res://assets/local_only/ubc/anim/UAL1_Standard.glb") as PackedScene).instantiate() as Node3D
+    _t.add_child(src)
+    src.global_position = _at + Vector3(-0.6, 0, 0)
+    var v := _villager()
+    v.global_position = _at + Vector3(0.6, 0, 0)
+    var sap := src.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+    for pair: Array in [["Idle_Loop", "Idle"], ["Walk_Loop", "Walking_A"]]:
+        var theirs: String = pair[0] if sap.has_animation(pair[0]) else String(pair[0]).trim_suffix("_Loop")
+        sap.play(theirs)
+        sap.seek(0.3, true)
+        sap.pause()
+        _player(v).play(pair[1])
+        _player(v).seek(0.3, true)
+        _player(v).pause()
+        _look(_at + Vector3(0, 1.2, 4.6), _at + Vector3(0, 0.95, 0), 32.0)
+        await _save("10_mannequin_%s_front" % pair[1])
+        src.rotation.y = PI * 0.5
+        v.rotation.y = PI * 0.5
+        await _save("10_mannequin_%s_side" % pair[1])
+        src.rotation.y = 0.0
+        v.rotation.y = 0.0
+    src.queue_free()
+    v.queue_free()
+    await _frames(5)
+
+## the standing clips side by side, each at two moments
+func _idles() -> void:
+    _quiet = true
+    var made: Array = []
+    var clips := ["Idle", "Idle_Talk", "Idle_Arms"]
+    for i in 3:
+        var v := _villager(i == 2)
+        v.global_position = _at + Vector3((i - 1) * 1.1, 0, 0)
+        var ap := _player(v)
+        ap.play(clips[i])
+        made.append(ap)
+    _look(_at + Vector3(0, 1.45, 4.6), _at + Vector3(0, 0.95, 0), 36.0)
+    for moment in 2:
+        for ap: AnimationPlayer in made:
+            ap.seek(ap.current_animation_length * (0.15 + 0.45 * moment), true)
+            ap.pause()
+        await _save("9_idles_%d" % moment)
+    for ap: AnimationPlayer in made:
+        ap.get_parent().queue_free()
     await _frames(5)
 
 func _motion() -> void:

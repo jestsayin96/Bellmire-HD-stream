@@ -577,7 +577,9 @@ func _setpiece_miniboss(sp: Dictionary, _at: Vector3) -> void:
 		if mb_path != "":
 			def["path"] = mb_path
 			def["h"] = MB_HERO_H * miniboss_ratio(mb_key, mb_path)
-			def["anims"] = {}          # static meshes: no armature, no clip names apply
+			# static meshes have no armature and no clips. Audit: broodglut and lastcuff ARE rigged and stood in a
+			# T-pose here; they take the shared clips like any other rigged creature
+			def["anims"] = Bestiary.A_UAL if mb_key in ["broodglut", "lastcuff"] else {}
 			def["hand"] = ""           # the model carries its own tools; no KayKit props
 			def["off"] = ""
 			def["lift"] = 0.0

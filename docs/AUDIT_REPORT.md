@@ -32,3 +32,7 @@ normal launch with `JESTS_NO_TWITCH=1` (no chat, no hub publish).
 | A8 spells and slams | FIXED | a8_*: all nine spells and eight slam effects draw; Divine Smite read as solid beige pipes, now a thin shaft of light |
 | A8 white hex at the origin | PASS | a8_origin*: none |
 | A12 day, night, rain, snow, storm, river | FIXED | a12_*: weather and water read; the square was nearly black at night, now lamped |
+| A9 teleporter pads (one way up) | PASS | a9_pad, a9_pad_flash on floor 30; the pad logic only ever sends a party home |
+| A10 dungeon floors and traps | PASS | a10_f10_*, a10_f30_*: themed floors, spikes and plates, the Pale Duchess at the floor-10 stair |
+| A10 minibosses | FIXED | a10_mini_*: 14 spot-checked. `broodglut` and `lastcuff` stood in a T-pose; they now use the shared clips. The other models have no skeleton by design and breathe, lumber and lunge |
+| A10 Gravewyrm, Mourncoil | PASS | a10_wyrms*: both stand, fly and attack. Both are very pale at distance (see B1) |

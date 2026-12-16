@@ -229,7 +229,18 @@ func _play(a: Dictionary, which: String) -> void:
         clip = String(an.get("attack", "Idle"))
     elif which == "death":
         clip = String(an.get("death", "Death"))
+        if not ap.has_animation(clip):
+            _topple(a["node"], ap)      # Mr E 16 Dec: reindeer, starhart, frost bear ship no death clip and stood on
+            return
     Rig.play(ap, clip)
+
+## no death clip: stop where it is and roll onto its side
+func _topple(n: Node3D, ap: AnimationPlayer) -> void:
+    ap.pause()
+    var side := 1.0 if rng.randf() < 0.5 else -1.0
+    var tw := n.create_tween()
+    tw.tween_property(n, "rotation:z", 1.45 * side, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    tw.parallel().tween_property(n, "position:y", n.position.y + 0.25, 0.6)
 
 func _heroes() -> Array:
     var out: Array = []

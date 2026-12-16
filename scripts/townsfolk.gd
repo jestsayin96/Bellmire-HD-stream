@@ -488,6 +488,8 @@ func _ready() -> void:
 		_anim = Rig.find(_mdl)
 		if uacp:
 			Rig.alias_prefixed(_anim)
+		else:
+			Rig.alias_jobs(_anim)
 		Rig.prep(_anim)
 		if _anim:
 			_anim.callback_mode_process = POSE_MODE
@@ -584,7 +586,12 @@ func _cry(delta: float) -> void:
 	_shout.text = "\"" + String(shout_lines[randi() % shout_lines.size()]) + "\""
 	_shout.visible = true
 	UiTheme.fit_plate(_shout)
-	Rig.play(_anim, "Cheer")
+	# Mr E 16 Dec: "idle hands-up pose" - every trade bark threw both arms up. Only the crier cries like
+	# that; everyone else talks with a hand, and a walker just keeps walking.
+	if role == "crier":
+		Rig.play(_anim, "Cheer")
+	elif _anim and not Rig.is_gait(String(_anim.current_animation)):
+		Rig.play(_anim, "Interact")
 	_cry_voice_and_hide()
 
 ## D63b: one line in the shout bubble, once (a festival-goer's toast) - does NOT

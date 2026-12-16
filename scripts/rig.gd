@@ -81,6 +81,24 @@ static func alias_prefixed(ap: AnimationPlayer) -> int:
                 n += 1
     return n
 
+## Mr E 16 Dec: the trade clips JOB_ANIMS asks for ship with the newer KayKit rig only; the townsfolk's
+## bodies have 41 different bones, so they stood idle at their work. Each missing name gets a copy of the
+## nearest thing these bodies can do. A copy, because prep() sets looping by name.
+const JOB_STANDINS := {"Hammering": "1H_Melee_Attack_Chop", "Hammer": "1H_Melee_Attack_Chop",
+        "Chopping": "2H_Melee_Attack_Chop", "Chop": "2H_Melee_Attack_Chop", "Pickaxing": "2H_Melee_Attack_Chop",
+        "Pickaxe": "2H_Melee_Attack_Chop", "Digging": "2H_Melee_Attack_Slice", "Dig": "2H_Melee_Attack_Slice",
+        "Sawing": "1H_Melee_Attack_Slice_Horizontal", "Working_A": "Interact", "Working_B": "Use_Item",
+        "Working_C": "PickUp", "Work_B": "Use_Item", "Work_C": "PickUp", "Holding_A": "Interact",
+        "Holding_B": "Use_Item", "Holding_C": "Use_Item"}
+
+static func alias_jobs(ap: AnimationPlayer) -> void:
+    if ap == null or not ap.has_animation_library(""):
+        return
+    var lib := ap.get_animation_library("")      # shared by every body from the same file: filled once
+    for nm: String in JOB_STANDINS:
+        if not lib.has_animation(nm) and lib.has_animation(JOB_STANDINS[nm]):
+            lib.add_animation(nm, lib.get_animation(JOB_STANDINS[nm]).duplicate())
+
 static func prep(ap: AnimationPlayer) -> void:
     if ap == null:
         return

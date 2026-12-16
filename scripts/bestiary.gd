@@ -75,6 +75,8 @@ const A_CC_BITE := {"idle": "Idle", "walk": "Walk", "run": "Run", "attack": "Bit
 const A_CC_HYDRA := {"idle": "Idle", "walk": "Walk", "run": "Run", "attack": "Bite", "attack2": "TripleBite", "die": "Death", "hit": "Hit"}
 const A_CC_CRAWL := {"idle": "Idle", "walk": "Crawl", "run": "Crawl", "attack": "Lunge", "die": "Death", "hit": "Hit"}
 const A_CC_OOZE := {"idle": "Idle", "walk": "Crawl", "run": "Crawl", "attack": "Lash", "die": "Death", "hit": "Hit"}
+const A_QM := {"idle": "Idle", "walk": "Walk", "run": "Run", "attack": "Punch", "die": "Death", "hit": "HitReact"}
+const A_QM_FLY := {"idle": "Flying_Idle", "walk": "Flying_Idle", "run": "Fast_Flying", "attack": "Headbutt", "die": "Death", "hit": "HitReact"}
 const NEW_TYPES := {
     "bowman":     {"name": "bone bowman", "path": SKL + "Skeleton_Minion.glb", "anims": A_BOW, "hp": 0.7, "atk": 1.0, "spd": 3.8, "h": 1.6, "lift": 0.0,
                    "hand": SKA + "Skeleton_Crossbow.gltf", "off": "", "family": "undead",
@@ -99,6 +101,18 @@ const NEW_TYPES := {
                    "skin": {"Body": CC0M + "T_Centipede.png"}, "family": "beast", "ways": {"venom": 5.0}, "homes": ["wood", "grassland", "fogbound"]},
     "ooze":       {"name": "dungeon ooze", "path": CC0M + "Ooze.glb", "anims": A_CC_OOZE, "hp": 1.6, "atk": 0.9, "spd": 2.2, "h": 1.2, "lift": 0.0,
                    "skin": {"Body": CC0M + "T_Ooze.png", "Contents": CC0M + "T_OozeContents.png"}, "family": "ooze", "ways": {"splits": 2}, "homes": ["flooded", "mess"]},
+    "orc":        {"name": "orc brute", "path": CC0M + "quat/Orc.gltf", "anims": A_QM, "hp": 1.6, "atk": 1.3, "spd": 3.4, "h": 2.0, "lift": 0.0,
+                   "family": "beast", "homes": ["barracks", "mess", "keep"]},
+    "skullorc":   {"name": "skull orc", "path": CC0M + "quat/OrcSkull.gltf", "anims": A_QM, "hp": 1.5, "atk": 1.4, "spd": 3.6, "h": 2.0, "lift": 0.0,
+                   "family": "undead", "homes": ["barracks", "keep", "prison"]},
+    "fiend":      {"name": "horned fiend", "path": CC0M + "quat/Fiend.gltf", "anims": A_QM, "hp": 1.7, "atk": 1.5, "spd": 4.0, "h": 2.1, "lift": 0.0,
+                   "family": "fiend", "homes": ["prison", "keep"]},
+    "bluefiend":  {"name": "pit fiend", "path": CC0M + "quat/BlueFiend.gltf", "anims": A_QM, "hp": 2.2, "atk": 1.7, "spd": 3.8, "h": 2.3, "lift": 0.0,
+                   "family": "fiend", "homes": ["prison", "treasury"]},
+    "tribal":     {"name": "cave raider", "path": CC0M + "quat/Tribal.gltf", "anims": A_QM, "hp": 1.0, "atk": 1.2, "spd": 4.4, "h": 1.7, "lift": 0.0,
+                   "family": "beast", "homes": ["wood", "grassland", "fogbound"]},
+    "wraith":     {"name": "wraith", "path": CC0M + "quat/Wraith.gltf", "anims": A_QM_FLY, "hp": 1.1, "atk": 1.4, "spd": 4.6, "h": 1.9, "lift": 1.0,
+                   "family": "undead", "homes": ["treasury", "keep"]},
     "bloodleech": {"name": "giant leech", "path": CC0M + "Leech.glb", "anims": A_CC_CRAWL, "hp": 1.0, "atk": 1.1, "spd": 3.0, "h": 0.14, "lift": 0.0,
                    "skin": {"Body": CC0M + "T_Leech.png"}, "family": "beast", "ways": {"venom": 4.0}, "homes": ["flooded", "fogbound"]},
     "hydra":      {"name": "hydra", "path": CC0M + "Hydra.glb", "anims": A_CC_HYDRA, "hp": 2.2, "atk": 1.5, "spd": 3.4, "h": 2.6, "lift": 0.0,
@@ -550,10 +564,10 @@ const DEPTHS := [
     [1, 2,  ["slime", "bat", "minion", "rat", "frog", "puglin", "spider"]],
     [3, 4,  ["minion", "bones", "bat", "slime", "rat", "spider", "puglin", "bowman", "centipede"]],
     [5, 5,  ["warrior", "bones", "warlock", "spider", "bowman", "sentinel"]],
-    [6, 7,  ["warrior", "cutpurse", "bones", "snake", "wasp", "puglin", "bowman", "sentinel", "gravecaller", "hewer", "scarrat", "lurker", "centipede"]],
-    [8, 9,  ["warrior", "warlock", "bones", "bat", "adder", "imp", "sentinel", "gravecaller", "lost", "cutthroat", "ashwight", "gloombat", "silkmother", "scarrat", "centipede", "ooze"]],
-    [10, 24,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "centipede", "ooze", "bloodleech"]],
-    [25, 99,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "ooze", "bloodleech", "hydra", "broodmother"]],
+    [6, 7,  ["warrior", "cutpurse", "bones", "snake", "wasp", "puglin", "bowman", "sentinel", "gravecaller", "hewer", "scarrat", "lurker", "centipede", "orc", "tribal"]],
+    [8, 9,  ["warrior", "warlock", "bones", "bat", "adder", "imp", "sentinel", "gravecaller", "lost", "cutthroat", "ashwight", "gloombat", "silkmother", "scarrat", "centipede", "ooze", "orc", "tribal", "skullorc"]],
+    [10, 24,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "centipede", "ooze", "bloodleech", "orc", "tribal", "skullorc", "fiend", "wraith"]],
+    [25, 99,["warrior", "warlock", "cutpurse", "bones", "adder", "imp", "wasp", "bowman", "sentinel", "gravecaller", "lost", "whelp", "hewer", "cutthroat", "silkmother", "pitwyrm", "ashwight", "gloombat", "ooze", "bloodleech", "hydra", "broodmother", "orc", "skullorc", "fiend", "bluefiend", "wraith"]],
 ]
 
 static func pool(floor_no: int) -> Array:

@@ -261,6 +261,10 @@ static func kind_path(kind: String, tier: int) -> String:
 ## top ring, the mug (handle on mesh +X, x 0.2..0.34) is gripped by its handle with the cup out in front.
 static func held_pos(path: String, scale: float) -> Vector3:
     var f := path.get_file()
+    # Mr E 16 Dec: shields are a metre deep and were cutting back through the cape. In the hand slot
+    # +Y is the hero's front and +Z is away from the body, idle and walking alike.
+    if f.begins_with("shield_"):
+        return Vector3(0.0, 0.18, 0.12)
     if f == "lantern.gltf":
         return Vector3(0.9 * scale, 0, 0)
     if f.begins_with("mug_"):
@@ -279,7 +283,9 @@ static func held_rot(path: String) -> Vector3:
     if path.begins_with(CUS):
         var f := path.get_file()
         if f.contains("Staff"):
-            return Vector3(0, 0, 90)
+            # Mr E 16 Dec: upright, the head went through witch-hat brims; in this slot a turn about
+            # +Y leans the head out, away from the hero
+            return Vector3(0, 32, 90)
         if f.begins_with("GreatSword") or f.contains("Warhammer") or f.begins_with("PushDagger"):
             return Vector3(0, 90, 0)
     ## S45: the _Golden bow is built along +Y (limbs) with its belly toward +X; held plain it lay FLAT along the
@@ -325,6 +331,10 @@ const SHD_SCALE := {"shield_heater_2.fbx": 0.43, "shield_round_2.fbx": 0.54, "sh
 ## the KayKit weapon bits are modelled ~1.6x a KayKit hand
 ## D94b: except the bow - at x0.62 the KayKit bow was a toy in the fist and a "Greatbow" read small
 static func hand_scale(path: String) -> float:
+    if path.ends_with("GoldenStaff.glb"):
+        return 0.82
+    if path.ends_with("WarhammerModel.glb"):
+        return 0.68      # at x1.0 its head was bigger than the hero's and passed through witch hats
     if path.begins_with(CUS):
         ## exported at metre size; the wand slot borrows the short staffs at about half length, the push dagger is blown up to a knife
         if path.get_file() in ["PushDagger.glb"]:
@@ -1949,12 +1959,19 @@ static func deco_piece(n: Node3D, look: Dictionary) -> void:
             break
         pi = (pi + 1) % D94_PENNON.size()
     if f == 1 or f == 4:
+        # Mr E 16 Dec: they were rigid boxes set past the end of the bounds, so on a bow they floated in
+        # mid-air and on a haft they stuck out like rods. They now start on the weapon and hang.
+        var ranged := String(look.get("kind", "")) in ["bow", "crossbow"]      # curved: only the grip is certain
+        var rat := 0.0 if ranged else lo + span * 0.04
+        if n.has_meta("staff_grip"):
+            rat = hi - span * 0.20      # S24: under the finial, not off the butt (the butt is near the floor)
+        var tail := clampf(span * 0.16, 0.10, 0.20)
         for k in [-1.0, 1.0]:
-            # S24: a pack staff's ribbons hang under the finial, not off the butt (the butt is near the floor)
-            var rat := (hi - span * 0.20) if n.has_meta("staff_grip") else (lo - span * 0.14)
-            var rib := _part(n, _box(0.07, 0.045, 0.02), _m_cloth(D94_PENNON[pi], 0.7), dir * rat + Vector3(0.05 * k, 0, 0.05 * k) * (Vector3.ONE - dir), rot)
-            rib.scale = Vector3(1, maxf(2.0, span * 0.30 / 0.045), 1)
-            rib.name = "d94_ribbon"
+            var hang: Node3D = preload("res://scripts/upright.gd").new()
+            hang.name = "d94_ribbon"
+            hang.position = dir * rat
+            n.add_child(hang)
+            _part(hang, _box(0.04, tail, 0.012), _m_cloth(D94_PENNON[pi], 0.7), Vector3(0.028 * k, -tail * 0.5, 0.0))
     if f == 2 or f == 4:
         var sm := StandardMaterial3D.new()
         var sc: Color = gc if gc.a > 0.0 else Color(0.95, 0.72, 0.30)

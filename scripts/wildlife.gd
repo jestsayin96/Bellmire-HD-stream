@@ -133,7 +133,7 @@ func _in_town(p: Vector3) -> bool:
 func _walk_ok(p: Vector3) -> bool:
     if _in_town(p):
         return false
-    if town.call("river_dist", p.x, p.z) < 5.5:
+    if town.call("river_dist", p.x, p.z) < 8.8:      # Mr E 16 Dec: the water is drawn 8 m either side; deer stood in it
         return false
     if bool(town.call("in_scar", p)):
         return false

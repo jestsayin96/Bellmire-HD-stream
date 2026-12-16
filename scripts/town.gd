@@ -5599,6 +5599,10 @@ func _spawn_animals() -> void:
         _animal("Fox", fc, Vector3(0, 0, 1), Vector3(1, 0, 0), 10.0, 8.0, fc)
         # S108 System 11: deer and a stag graze the same woods' edge, a lone wolf further out
         var dc := sw + Vector3(-30, 0, 44)
+        # Mr E 16 Dec: this meadow lay in the river channel and the herd grazed under water
+        var away := signf(dc.z - river_z(dc.x))
+        while river_dist(dc.x, dc.z) < RIVER_W + 15.0:
+            dc.z += 3.0 * (away if away != 0.0 else 1.0)
         for kk in ["Deer", "Deer", "Stag"]:
             _animal(kk, dc, Vector3(0, 0, 1), Vector3(1, 0, 0), 12.0, 9.0, dc + Vector3(rng.randf_range(-8, 8), 0, rng.randf_range(-6, 6)))
         var wc := sw + Vector3(-48, 0, 62)

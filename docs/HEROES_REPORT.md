@@ -30,15 +30,26 @@ Close that PowerShell window afterwards, or the two variables stay set in it.
 4. **Weakest classes:** rogue and necromancer (near-black, hard to pick out without the ring), monk (no headgear
    or cape), and the casters at tier 3, whose sceptre reads as a white mallet.
 
-## Frame rate
+## Frame rate (re-measured after your live run)
 
-| Live town, 5 heroes, 60 s | Round 1 | Round 2 |
+The first figures here (62 against 64) came from a test harness with no Twitch and no game camera, so they were
+not your conditions. These are from a normal launch, 57 people, wildlife on (`JESTS_FPS`, `tools/_fps.gd`):
+
+| Live town | Before wildlife fix | After |
 |---|---|---|
-| Both flags off | 63.6 | 64.7 |
-| Both on (5 heroes + 82 townsfolk realistic) | 61.6 | 62.0 |
+| Flags on, calm (Twitch on) | 52-65 | 92-116 |
+| Flags off, calm (Twitch on) | 56-65 | 105-121 |
+| Flags on, test raid (Twitch off) | 29 | 48 |
+| Flags off, test raid (Twitch off) | 33 | 54 |
 
-Soak with both on, 8 minutes: median 61, 10th percentile 51, lowest 33. No script errors. The only errors in the
-log are Godot's own shutdown messages from ending the run.
+The cost was the wildlife script looking up the nearest road for every walking animal every frame. A raid is
+still the heaviest moment, with physics at about 23 ms of the frame; that has not been looked into.
+
+## Chibi bodies
+
+Six named townsfolk (chief, smith, healer, innkeeper, crier, priest) stayed chibi because their re-dress
+ignored the flags. Fixed; the `[BODIES]` log line 9 s after load now counts every body. Still KayKit on purpose:
+mounted riders (none exist at town level 1) and monsters that borrow the models (skeletons, ash wight).
 
 ## Not covered or not verified
 

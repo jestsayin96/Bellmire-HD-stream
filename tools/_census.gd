@@ -54,7 +54,7 @@ func _run() -> void:
         _cam = Camera3D.new()
         _t.add_child(_cam)
         _cam.fov = 55.0
-        root.get_window().size = Vector2i(1920, 1080)
+        root.size = Vector2i(1920, 1080)
         await _shot("town_wide", Vector3(0, 0, -4), 120.0)
         await _shot("square_wide", Vector3(0, 1, -4), 45.0)
         await _shot("square_close", Vector3(0, 1, -2), 16.0)

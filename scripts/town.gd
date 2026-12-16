@@ -908,6 +908,8 @@ func _ready() -> void:
         get_tree().create_timer(60.0, true, false, true).timeout.connect(_selftest_dump)
     # who is on which body, once everyone has been built (scripts/body_census.gd)
     get_tree().create_timer(9.0, true, false, true).timeout.connect(func(): load("res://scripts/body_census.gd").run(self))
+    if OS.get_environment("JESTS_FPS") != "":
+        add_child(load("res://tools/_fps.gd").new())          # frame-cost measurement, then quits
     if OS.get_environment("JESTS_WEATHER") != "":
         get_tree().create_timer(8.0, true, false, true).timeout.connect(func(): _weather_state(OS.get_environment("JESTS_WEATHER"), 0.9))
     var _shot_dir := OS.get_environment("JESTS_SHOT")      # FX-18 K: windowed run saves screenshots here

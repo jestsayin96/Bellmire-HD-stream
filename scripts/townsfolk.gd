@@ -1741,7 +1741,7 @@ func _slide_round(was: Vector3, dir: Vector3, step: float, fallback: Vector3) ->
 ## look up and down the street and pace a step or two; stallholders reach for
 ## their wares and turn to passers-by. All of it stays on their own spot and
 ## off anything solid (the town's navmesh says where a step may land).
-const POST_GESTURES := ["Interact", "Use_Item", "PickUp", "Idle_B", "Interact", "Cheer"]
+const POST_GESTURES := ["Interact", "Use_Item", "PickUp", "Idle_B", "Interact", "Waving"]
 var _post_at := Vector3.INF
 var _post_t := randf_range(2.0, 9.0)
 var _gest_t := 0.0
@@ -1841,22 +1841,22 @@ func make_notable(nm: String, title: String) -> void:
 ## now and then by day - Sit_Chair_Down into Sit_Chair_Idle, up again with
 ## Sit_Chair_StandUp. `job_out = 0` / `sit_ok = false` give the old town.
 const JOB_ANIMS := {
-	"smith": ["1H_Melee_Attack_Chop", "1H_Melee_Attack_Chop", "Use_Item", "PickUp"],
-	"blacksmith": ["1H_Melee_Attack_Chop", "1H_Melee_Attack_Chop", "Use_Item", "PickUp"],
-	"armorer": ["1H_Melee_Attack_Chop", "Use_Item", "Interact"],
-	"farmer": ["2H_Melee_Attack_Chop", "PickUp", "PickUp", "Use_Item"],
-	"miller": ["PickUp", "Use_Item", "Interact"],
-	"lumberjack": ["2H_Melee_Attack_Chop", "2H_Melee_Attack_Chop", "PickUp"],
-	"miner": ["2H_Melee_Attack_Chop", "2H_Melee_Attack_Chop", "PickUp"],
-	"fletcher": ["Use_Item", "1H_Ranged_Reload", "Interact"],
-	"merchant": ["Interact", "Cheer", "Use_Item", "PickUp"],
-	"trader": ["Interact", "Cheer", "Use_Item", "PickUp"],
-	"store": ["Interact", "PickUp", "Use_Item"],
-	"apothecary": ["Use_Item", "Interact", "PickUp"],
-	"tavern": ["Use_Item", "Interact", "Cheer"],
-	"innkeeper": ["Use_Item", "Interact", "Cheer"],
-	"baker": ["Use_Item", "PickUp", "Interact"],
-	"washer": ["PickUp", "Use_Item", "PickUp"],
+	"smith": ["Hammering", "Hammering", "Hammer", "Working_A", "PickUp"],
+	"blacksmith": ["Hammering", "Hammering", "Hammer", "Working_A", "PickUp"],
+	"armorer": ["Hammering", "Working_B", "Work_B", "Interact"],
+	"farmer": ["Digging", "Dig", "PickUp", "Digging", "Use_Item"],
+	"miller": ["PickUp", "Working_C", "Work_C", "Interact"],
+	"lumberjack": ["Chopping", "Chopping", "Chop", "Sawing", "PickUp"],
+	"miner": ["Pickaxing", "Pickaxing", "Pickaxe", "Digging", "PickUp"],
+	"fletcher": ["Working_C", "Use_Item", "1H_Ranged_Reload", "Holding_B"],
+	"merchant": ["Interact", "Holding_A", "Use_Item", "PickUp"],
+	"trader": ["Interact", "Holding_B", "Use_Item", "PickUp"],
+	"store": ["Interact", "Holding_A", "PickUp", "Use_Item"],
+	"apothecary": ["Working_B", "Use_Item", "Interact", "Holding_C"],
+	"tavern": ["Use_Item", "Interact", "Working_A"],
+	"innkeeper": ["Use_Item", "Interact", "Working_A"],
+	"baker": ["Working_A", "Working_C", "Use_Item", "Interact"],
+	"washer": ["Work_B", "PickUp", "Working_B", "PickUp"],
 }
 const NO_SIT := ["caravan", "carter", "bandit", "guard", "watch", "crier", "priest"]
 static var job_out := 0.5

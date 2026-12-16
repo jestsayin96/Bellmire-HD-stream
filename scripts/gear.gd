@@ -633,7 +633,7 @@ static func species_look(model_root: Node, species: String) -> void:
                     tp.size = Vector3(0.08, 0.16, 0.06)
                     t.mesh = tp
                     t.material_override = tm
-                    t.position = Vector3(0.15 * s, 0.10, 0.47)
+                    t.position = Vector3(0.14 * s, 0.27, 0.48)     # 15 Dec: sat at the chin, not the mouth corners
                     att.add_child(t)
             "shard":
                 pass

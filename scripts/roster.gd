@@ -973,7 +973,7 @@ func felled_lord(user_id: String, lord_name: String, floor_no: int) -> void:
     hero_moment.emit(user_id, "lord", "your hero struck the blow that felled %s on floor %d." % [lord_name, floor_no])
 
 func _xp_needed(level: int) -> int:
-    return 40 + level * 30
+    return 100 + level * 60 + level * level * 12     # Mr E 15 Dec: heroes hit level 17-19 after ~600 floor 1-3 kills; the old 40 + 30L curve was far too fast
 
 ## ---- L48: LEVELLING UNLOCKS, BY CLASS **AND** SPECIES.
 ## A level-up used to be "+1 to a random stat" and nothing else - nothing was unlocked, nothing

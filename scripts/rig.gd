@@ -2,7 +2,8 @@ class_name Rig
 
 const LOOPING := ["Idle", "Idle_B", "Idle_Combat", "Running_A", "Running_B", "Running_C",
     "Walking_A", "Walking_B", "Walking_C", "Walking_D_Skeletons", "2H_Melee_Idle",
-    "Spellcasting", "Blocking", "Unarmed_Idle", "Lie_Idle", "Sit_Floor_Idle",
+    "Spellcasting", "Blocking", "Unarmed_Idle", "Lie_Idle", "Sit_Floor_Idle", "Sit_Chair_Idle", "Fishing_Idle",
+    "Chopping", "Digging", "Hammering", "Pickaxing", "Sawing", "Lockpicking", "Working_A", "Working_B", "Working_C",
     # Quaternius creatures
     "Bat_Flying", "Slime_Idle", "Slime_Walk", "Skeleton_Idle", "Skeleton_Running",
     "Dragon_Flying"]

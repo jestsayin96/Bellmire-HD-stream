@@ -119,6 +119,9 @@ const WATER_Y := -0.9
 ## D12: the ford west of the bridge (valley.gd) - a gravel bar just above the water
 const FORD_X := -150.0
 const FORD_Y := -0.75
+## Mr E 16 Dec: people waded under the bridge - a walker's height came from the riverbed. These decks are floor.
+var _decks: Array = []           # [x, half width, z0, z1, top y]
+const DECK_RAMP := 2.5           # walked up to over this much ground at each end
 var ford_x := FORD_X
 var valley = null              # D12: Valley - the country beyond the wall
 var river_pts: PackedVector3Array = PackedVector3Array()
@@ -1551,7 +1554,17 @@ func height_at(x: float, z: float) -> float:
             var fd := absf(x - FORD_X)
             if fd < 7.5:
                 h = lerpf(h, maxf(h, FORD_Y), 1.0 - smoothstep(4.0, 7.5, fd))
+    for dk in _decks:
+        if absf(x - float(dk[0])) < float(dk[1]):
+            var out := maxf(float(dk[2]) - z, z - float(dk[3]))
+            if out < DECK_RAMP:
+                h = maxf(h, lerpf(float(dk[4]), h, clampf(out / DECK_RAMP, 0.0, 1.0)))
     return h
+
+## in the open water (not on the bridge or the ford)
+func in_river(p: Vector3) -> bool:
+    return river_pts.size() > 1 and absf(p.z - 134.0) < 32.0 and absf(p.x) > 3.2 and absf(p.x - FORD_X) > 3.5 \
+            and river_dist(p.x, p.z) < RIVER_W * 1.15
 
 func _ground_mesh(extent: float, steps: int) -> ArrayMesh:
     var verts := PackedVector3Array()
@@ -1639,6 +1652,20 @@ func _build_bridge() -> void:
     deck.material_override = wood
     deck.position = Vector3(x0, deck_y, rz)
     add_child(deck)
+    # a plank ramp up to each end - the slope height_at walks
+    var top := deck_y + 0.225
+    for e in [-1.0, 1.0]:
+        var lip: float = rz + float(e) * (half + 0.5)
+        var foot: float = lip + float(e) * DECK_RAMP
+        var drop := top - height_at(x0, foot)
+        var ramp := MeshInstance3D.new()
+        var rb := BoxMesh.new()
+        rb.size = Vector3(6.4, 0.16, sqrt(DECK_RAMP * DECK_RAMP + drop * drop) + 0.2)
+        ramp.mesh = rb
+        ramp.material_override = wood
+        ramp.position = Vector3(x0, top - drop * 0.5 - 0.08, (lip + foot) * 0.5)
+        ramp.rotation.x = float(e) * atan2(drop, DECK_RAMP)
+        add_child(ramp)
     # railings and posts
     for sx in [-1.0, 1.0]:
         var rail := MeshInstance3D.new()
@@ -1669,6 +1696,7 @@ func _build_bridge() -> void:
             pier.position = Vector3(x0 + sx * 2.4, deck_y - 1.9, rz + float(oz))
             add_child(pier)
     _bridge_z = rz
+    _decks.append([x0, 3.2, rz - half - 0.5, rz + half + 0.5, deck_y + 0.225])
 
 func _build_water() -> void:
     ## ONE continuous strip along the river, not a transparent quad per
@@ -2980,7 +3008,11 @@ func _bake_nav() -> void:
         var x2 := x + 1.0
         var mid := (x + x2) * 0.5
         if absf(mid) > 3.1 and absf(mid - FORD_X) > 3.0:
-            band.append([Vector3(x, 0, river_z_fast(x)), Vector3(x2, 0, river_z_fast(x2)), RIVER_W + 0.5])
+            # out to the water's visible edge. Beside the bridge the pieces lie square to it, or the gap
+            # slants with the river and walkers step off the side of the deck
+            var za := river_z_fast(mid) if absf(mid) < 16.0 else river_z_fast(x)
+            var zb := za if absf(mid) < 16.0 else river_z_fast(x2)
+            band.append([Vector3(x, 0, za), Vector3(x2, 0, zb), RIVER_W * 1.15 + 0.5])
         x = x2
     nav = TownNav.new()
     add_child(nav)
@@ -6057,6 +6089,7 @@ func _build_docks() -> void:
             add_child(bt)
         _objs.append([mid, L * 0.5 + 2.0])
         docks.append([Vector3(end.x, 0, end.z), fw])
+        _decks.append([mid.x, 1.5, land.z, end.z, DOCK_Y + 0.11])
     # lily pads drift in the slow water near the banks, away from docks and bridge
     var rng := RandomNumberGenerator.new()
     rng.seed = 909
@@ -10253,6 +10286,12 @@ func keep_walkable(p: Vector3) -> Vector3:
         if solid_at(q, FOOT_R).is_empty():
             p.x = q.x
             p.z = q.z
+    # Mr E 16 Dec: a crowd shove or a side-step never leaves anyone standing in the water
+    if nav != null and nav.ready_ok and in_river(p):
+        var bank: Vector3 = nav.closest(p)
+        if not in_river(bank):
+            p.x = bank.x
+            p.z = bank.z
     p.y = height_at(p.x, p.z)
     return p
 

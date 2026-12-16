@@ -642,7 +642,7 @@
     "_why": "L69: a viewer who does not know the commands still gets an answer. A line with NO leading ! is flattened to words and matched against these phrases; the first topic in `order` that matches answers. A topic with `reply` is a shared answer and is said to the channel at most once every `gap_s` seconds, so twelve people asking the same thing in a burst get one answer instead of twelve. A topic with `cmd` runs that command for the asker instead - their own sheet differs per viewer, so those are never held back. A pattern with + wants every one of those words present; any other pattern is the phrase itself, matched on a word boundary. A new answer is an edit here, not in code.",
     "gap_s": 45.0,
     "max_len": 140,
-    "order": [
+    "order": ["whatexchange", "whatwyrms", "whatdragonattack", 
       "whoharbinger",
       "whereinn",
       "whatcells",

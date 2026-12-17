@@ -107,6 +107,7 @@ func _tick_heroes() -> void:
 	for uid in r.heroes.keys():
 		var h: Dictionary = r.heroes[uid]
 		if String(h.get("errand", "")) != "":
+			_ensure_working(String(uid), h)
 			_check_complete(h, String(uid))
 
 func _npc_name() -> String:
@@ -143,6 +144,11 @@ func taken_by(j: Dictionary) -> String:
 	return ""
 
 func _tick_npc() -> void:
+	# Mr E 16 Dec: no unseen town folk "finishing" jobs for pay in the Chronicle - nobody was doing them.
+	# A job is held by a viewer's hero, who is seen doing it.
+	if not _npc.is_empty():
+		_npc.clear()
+	return
 	var now := Time.get_unix_time_from_system()
 	# finish
 	for jid in _npc.keys():
@@ -234,6 +240,7 @@ func accept(user_id: String, errand_id: String) -> String:
 	h["errand_giver"] = String(job.get("giver", ""))
 	h["errand_pay"] = pay
 	h["errand_at"] = Time.get_unix_time_from_system()
+	h["errand_worked"] = 0.0
 	r.changed.emit(user_id)
 	print("[ERRAND-CLAIM] viewer=%s name=%s job=%s pay=%dg" % [user_id, String(h.get("name", "")), jid, pay])
 	_walk_to_work(user_id, String(job.get("kind", "")))
@@ -246,8 +253,31 @@ func accept(user_id: String, errand_id: String) -> String:
 ## Mr E 15 Dec: a mine / wood / camp / hunt job is no longer a timer alone - the hero's body walks to the place
 ## (an ore rock, a grove, the nearest bandit camp, the Ashwood edge), works there with the trade's swing, and
 ## the usual pay arrives when the timer is up. Display jobs of other kinds are untouched.
+## every job is something the hero's body is SEEN doing: the trades at their place, the rest at the market
+const WORK_NEEDED := 150.0      # seconds of seen work (of the 300) before the pay is due
+var _loops := {}                # uid -> unix time of the last seen work beat
+
+func _ensure_working(uid: String, h: Dictionary) -> void:
+	var now := Time.get_unix_time_from_system()
+	if now - float(_loops.get(uid, 0.0)) < 8.0:
+		return
+	var hs = town.get("heroes") if town else null
+	if not (hs is Dictionary) or not (hs as Dictionary).has(uid):
+		return
+	var b = (hs as Dictionary)[uid]
+	if not is_instance_valid(b) or not (b as Node3D).is_visible_in_tree() or String(b.errand) != "":
+		return                      # below, inside, or busy: the work waits for them
+	if town.get("chat") != null and ((town.get("chat") as Object).get("away") as Dictionary).has(uid):
+		return
+	_loops[uid] = now
+	_walk_to_work(uid, String(h.get("errand_kind", "")))
+
 func _work_spot(kind: String, from: Vector3) -> Vector3:
 	var v = town.get("valley") if town else null
+	if kind not in ["mine", "wood", "camp", "hunt"]:
+		# carrying, messages, helping: out and about on the square, by the stalls
+		var mp: Vector3 = town.get("_market_pos")
+		return mp + Vector3(float(hash(from.snapped(Vector3.ONE * 8.0)) % 17) - 8.0, 0.0, 4.0)
 	if v == null:
 		return Vector3.ZERO
 	var best := Vector3.ZERO
@@ -275,7 +305,7 @@ func _work_spot(kind: String, from: Vector3) -> Vector3:
 	return best
 
 func _walk_to_work(user_id: String, kind: String) -> void:
-	if town == null or not (kind in ["mine", "wood", "camp", "hunt"]):
+	if town == null:
 		return
 	var hs = town.get("heroes")
 	if not (hs is Dictionary) or not (hs as Dictionary).has(user_id):
@@ -289,6 +319,8 @@ func _walk_to_work(user_id: String, kind: String) -> void:
 	# stand a few metres off the rock / camp edge, on the town side
 	var away := Vector3(-spot.x, 0.0, -spot.z).normalized()
 	var dest := spot + away * (3.0 if kind != "camp" else 15.0)
+	if kind not in ["mine", "wood", "camp", "hunt"]:
+		dest = spot
 	dest.y = float(town.call("height_at", dest.x, dest.z))
 	b.go(dest, "errand_" + kind, func() -> void:
 		_work_loop(user_id, kind, spot))
@@ -302,8 +334,14 @@ func _work_loop(user_id: String, kind: String, spot: Vector3) -> void:
 	if not is_instance_valid(b) or h.is_empty() or String(h.get("errand", "")) == "" or String(h.get("errand_kind", "")) != kind:
 		return                       # the job is done or dropped: the hero is free again
 	var to: Vector3 = spot - (b as Node3D).global_position
+	if Vector2(to.x, to.z).length() > 24.0 or not (b as Node3D).is_visible_in_tree():
+		return                       # taken off the job (below, indoors, sent elsewhere): _ensure_working sends them back
 	(b as Node3D).rotation.y = atan2(to.x, to.z)
-	if kind == "hunt":
+	_loops[user_id] = Time.get_unix_time_from_system()
+	h["errand_worked"] = float(h.get("errand_worked", 0.0)) + 3.2
+	if kind not in ["mine", "wood", "camp", "hunt"]:
+		Rig.play(b._anim, "Interact" if kind != "help" else "Working_B")
+	elif kind == "hunt":
 		Rig.play(b._anim, "1H_Melee_Attack_Chop")
 	elif kind == "camp":
 		Rig.play(b._anim, "1H_Melee_Attack_Chop")
@@ -328,6 +366,8 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 	var elapsed := Time.get_unix_time_from_system() - at
 	if elapsed < DURATION:
 		return
+	if float(h.get("errand_worked", 0.0)) < WORK_NEEDED:
+		return                       # the clock has run, but the work has not been seen: no pay yet
 	# Complete! Pay gold and increment total.
 	var pay := int(h.get("errand_pay", PAY_LOW))
 	h["gold"] = int(h.get("gold", 0)) + pay
@@ -351,6 +391,8 @@ func _clear(h: Dictionary, user_id: String) -> void:
 	h["errand_giver"] = ""
 	h["errand_pay"] = 0
 	h["errand_at"] = 0.0
+	h["errand_worked"] = 0.0
+	_loops.erase(user_id)
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)

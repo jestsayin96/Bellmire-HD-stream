@@ -381,7 +381,12 @@ var raids := 0
 const STATS_FILE := "user://town_stats.json"
 var raids_turned := 0
 var _stats_loaded := false
-var _raid_t := randf_range(110.0, 190.0)
+var _raid_t := randf_range(110.0, 190.0) if OS.get_environment("JESTS_RAID_T") == "" else float(OS.get_environment("JESTS_RAID_T"))
+## Mr E 16 Dec: a raid is called ahead - the lookout (or a scout come in from the road) gives the town this long
+const RAID_WARN_S := 40.0
+var _warned := false
+var _next_src := ""
+var _pre_spawn := Vector3.ZERO
 var _breach := 0.0
 var _rebuild_t := 22.0
 var _live := false
@@ -496,7 +501,7 @@ func raid(source := "") -> void:
 	# SV-177 e8 (11 Dec): log every call, and let a paid 'bits_summon' bypass
 	# the market-town level gate - viewers paid 1000+ bits for the host, it fires.
 	print("[RAIDS] raid('", source, "') level=", _level(), " gate=", RAIDS_FROM_LEVEL)
-	if source != "bits_summon" and _level() < RAIDS_FROM_LEVEL:
+	if source != "bits_summon" and _level() < RAIDS_FROM_LEVEL and OS.get_environment("JESTS_RAIDS_FORCE") == "":
 		print("[RAIDS] skipped - town level ", _level(), " < ", RAIDS_FROM_LEVEL)
 		return
 	raids += 1
@@ -538,7 +543,8 @@ func raid(source := "") -> void:
 		spawn = gw + Vector3(gw.x, 0, gw.z).normalized() * 40.0
 		var _vl = town.get("valley")      # Mr E 15 Dec: raids start from a bandit camp, not thin air
 		if _vl != null and _vl.has_method("raid_spawn"):
-			var _cs: Vector3 = _vl.call("raid_spawn")
+			var _cs: Vector3 = _pre_spawn if _pre_spawn != Vector3.ZERO else _vl.call("raid_spawn")
+			_pre_spawn = Vector3.ZERO
 			if _cs != Vector3.ZERO:
 				spawn = _cs
 	# SV-190-C: for bits_summon, build the Host as a shuffled mix (15 bandits +
@@ -990,9 +996,29 @@ func _process(delta: float) -> void:
 		_load_stats()
 	_clock += delta                             # SV-181-A: feeds Jestiny timers
 	_raid_t -= delta
+	if not _warned and _raid_t <= RAID_WARN_S and not _live and (_level() >= RAIDS_FROM_LEVEL or OS.get_environment("JESTS_RAIDS_FORCE") != ""):
+		_warned = true
+		_next_src = "scar" if randf() < 0.62 else "road"
+		var _where := Vector3.ZERO
+		var _sc: Dictionary = town.get("_scar_info")
+		if _next_src == "scar" and _sc.has("mouth"):
+			_where = _sc["mouth"]
+		else:
+			_next_src = "road"
+			var _vl2 = town.get("valley")
+			if _vl2 != null and _vl2.has_method("raid_spawn"):
+				_pre_spawn = _vl2.call("raid_spawn")
+				_where = _pre_spawn
+		if _where == Vector3.ZERO:
+			_next_src = ""
+		elif town.has_method("raid_warning"):
+			town.call("raid_warning", "raid" if _next_src == "road" else "scar", _where)
 	if _raid_t <= 0.0:
 		_raid_t = randf_range(110.0, 190.0)
-		raid()
+		_warned = false
+		raid(_next_src)
+		_next_src = ""
+		_pre_spawn = Vector3.ZERO
 	_rebuild_t -= delta
 	if _rebuild_t <= 0.0:
 		_rebuild_t = 22.0

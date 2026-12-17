@@ -1,4 +1,5 @@
 extends Node
+const Swings := preload("res://scripts/swings.gd")
 ## rally.gd — System 23 foundation
 ## S284 — Community Boss Rally: a great beast appears and all enlisted viewers
 ##         can join the fight. Each participant's hero deals damage on a timer
@@ -401,25 +402,6 @@ func _hide_boss(felled: bool) -> void:
 			boss_node.queue_free()
 	boss_node = null
 
-## what each calling swings with, in turn
-const SWINGS := {
-	"knight": ["1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Slice_Horizontal", "1H_Melee_Attack_Chop", "1H_Melee_Attack_Stab"],
-	"warden": ["1H_Melee_Attack_Slice_Horizontal", "1H_Melee_Attack_Chop", "Block_Attack", "1H_Melee_Attack_Slice_Diagonal"],
-	"duelist": ["1H_Melee_Attack_Stab", "1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Stab", "1H_Melee_Attack_Slice_Horizontal"],
-	"monk": ["Unarmed_Melee_Attack_Punch_A", "Unarmed_Melee_Attack_Kick", "Unarmed_Melee_Attack_Punch_A"],
-	"sage": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
-	"druid": ["Spellcast_Raise", "Spellcast_Shoot", "Spellcast_Shoot"],
-	"warlock": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
-	"bard": ["1H_Melee_Attack_Stab", "Spellcast_Raise", "1H_Melee_Attack_Slice_Diagonal"],
-	"barbarian": ["2H_Melee_Attack_Chop", "2H_Melee_Attack_Slice", "1H_Melee_Attack_Slice_Horizontal"],
-	"rogue": ["1H_Melee_Attack_Stab", "1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Stab"],
-	"ranger": ["2H_Ranged_Shoot", "2H_Ranged_Shoot", "2H_Ranged_Reload"],
-	"mage": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
-	"necromancer": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
-	"cleric": ["Spellcast_Raise", "1H_Melee_Attack_Chop", "Spellcast_Shoot"],
-	"paladin": ["1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Chop", "Block_Attack"],
-}
-
 func _strike(uid: String, p: Dictionary) -> bool:
 	if boss_hp <= 0:
 		return false
@@ -438,9 +420,8 @@ func _strike(uid: String, p: Dictionary) -> bool:
 			var to: Vector3 = boss_node.global_position - b.global_position
 			b.rotation.y = atan2(to.x, to.z)
 		var _cls := String(hero.get("class", ""))
-		var _swings: Array = SWINGS.get(_cls, SWINGS["knight"])
 		p["n"] = int(p.get("n", 0)) + 1
-		Rig.play(b._anim, String(_swings[int(p["n"]) % _swings.size()]))
+		Rig.play(b._anim, Swings.clip(_cls, int(p["n"])))
 		var _chest: Vector3 = b.global_position + Vector3(0, 1.2, 0)
 		if _cls == "knight" and randf() < 0.35:
 			Spells.fx(town, "shield_block", _chest, 0.8)

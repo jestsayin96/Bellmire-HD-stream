@@ -7221,7 +7221,13 @@ func _lay_sound_beds() -> void:
         anv.y = height_at(anv.x, anv.z) + 1.0
         sfx.bed("forge", anv, -1.0)
 
+var _fish_t := 0.0
 func _process(delta: float) -> void:
+    _fish_t += delta
+    if _fish_t >= 4.0:
+        _fish_t = 0.0
+        if not fish_pending.is_empty():
+            _fish_pending_tick()
     _bunching_pass(delta)
     _lookout_shifts(delta)
     _roof_tier_clock += delta
@@ -9424,7 +9430,78 @@ func _note_order(uid: String, kind: String, before: Array) -> void:
     if item != "":
         shop_orders[uid] = {"item": item, "shop": "Smithy"}
 
+## uid -> true: a fishing redeem held for a hero who is below (or on the road). It runs the moment they are back up.
+var fish_pending := {}
+
+## ---- Mr E 16 Dec: THE WARNING. A raid, or creatures leaving the scar, are called at least 35 s ahead - by a scout come
+## in from the wild if one is out and watching, else by the nearest tower lookout, who shouts and rings it. The feed line is
+## written when the shout is, never before.
+func _compass(at: Vector3) -> String:
+    var d := Vector2(at.x - _market_pos.x, at.z - _market_pos.z)
+    if absf(d.x) > absf(d.y) * 1.6:
+        return "east" if d.x > 0.0 else "west"
+    if absf(d.y) > absf(d.x) * 1.6:
+        return "south" if d.y > 0.0 else "north"
+    return ("south" if d.y > 0.0 else "north") + ("east" if d.x > 0.0 else "west")
+
+func raid_warning(kind: String, at: Vector3) -> void:
+    var dir := _compass(at)
+    var cry := ""
+    var line := ""
+    match kind:
+        "raid":
+            cry = "Raiders on the %s road! Close the gates!" % dir
+            line = "raiders are massing to the %s. The watch is called to the gates." % dir
+        "scar":
+            cry = "Raiders at the scar mouth! To the guild road!"
+            line = "raiders are climbing out of the scar. The guild road must be held."
+        _:
+            cry = "Something is stirring at the scar mouth!"
+            line = "something is stirring at the mouth of the scar. The post is warned."
+    var who := ""
+    if scout != null and scout.has_method("carry_warning") and bool(scout.call("carry_warning", cry)):
+        who = "A scout runs in from the wild: "
+    else:
+        var best: Townsfolk = null
+        var bd := 1e9
+        for p in people:
+            if is_instance_valid(p) and p is Townsfolk and String((p as Townsfolk).gear_role) == "lookout" and (p as Townsfolk).stay:
+                var dd := Vector2((p as Node3D).global_position.x - at.x, (p as Node3D).global_position.z - at.z).length()
+                if dd < bd:
+                    bd = dd
+                    best = p
+        if best == null:
+            return                                  # nobody to see it coming, so nobody calls it
+        best.say_once(cry)
+        Rig.play(best._anim, "Cheer")
+        who = "The lookout on the %s tower rings the bell: " % _compass(best.global_position)
+    chronicle_line(who + line, "town")
+    print("[WARNING] ", kind, " from the ", dir, " - ", who)
+
+func _hero_on_surface(uid: String) -> bool:
+    if chat != null and (chat.away as Dictionary).has(uid):
+        return false                              # waiting at the mouth, on the road, or below in the scar
+    if solo_delves.has(uid) or _solo_walking.has(uid):
+        return false
+    if not heroes.has(uid) or not is_instance_valid(heroes[uid]) or not (heroes[uid] as Node3D).is_visible_in_tree():
+        return false
+    return true
+
+func _fish_pending_tick() -> void:
+    for uid in fish_pending.keys():
+        if not roster.is_alive(String(uid)):
+            fish_pending.erase(uid)
+        elif _hero_on_surface(String(uid)):
+            fish_pending.erase(uid)
+            print("[FISH-HELD] ", uid, " is up - off to the docks")
+            _on_fish(String(uid))
+
 func _on_fish(uid: String) -> void:
+    # Mr E 16 Dec: never fish a hero who is in the dungeon. Hold the redeem until they are on the surface, then send them.
+    if roster != null and roster.is_alive(uid) and not _hero_on_surface(uid):
+        fish_pending[uid] = true
+        print("[FISH-HELD] ", uid, " is below - the trip waits")
+        return
     if not heroes.has(uid) or docks.is_empty():
         return
     var b: HeroBody = heroes[uid]

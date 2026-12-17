@@ -1247,9 +1247,11 @@ func _do_reward(uid: String, want: Dictionary, title: String, login: String = ""
         "fish":
             if town and town.has_method("_on_fish"):
                 town.call("_on_fish", uid)
-            _spot(uid, "points", 15.0, "sent their hero fishing")
+            var _held: bool = town != null and (town.get("fish_pending") as Dictionary).has(uid)
+            if not _held:
+                _spot(uid, "points", 15.0, "sent their hero fishing")      # the pane only when the hero really goes
             if login != "":
-                _on_twitch_reply(login, "your hero heads to the docks.")
+                _on_twitch_reply(login, "your hero is below - they head to the docks as soon as they are up." if _held else "your hero heads to the docks.")
         "patch":
             var r = town.get("roster") if town else null
             if r and r.has_method("get_hero"):

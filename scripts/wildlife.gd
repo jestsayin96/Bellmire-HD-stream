@@ -1,4 +1,5 @@
 extends Node
+const Swings := preload("res://scripts/swings.gd")
 ## Wild animals of the valley (Mr E, Dec 15: "wolves and bears are supposed to be hostile enemies ... as many animals as
 ## you can add ... fantasy animals on the top layer, not in the town"). Everything here lives OUTSIDE the walls, in the
 ## woods, the Mire and out on the meadow:
@@ -305,6 +306,11 @@ func _process(delta: float) -> void:
         # hidden and its animation switched off (it still walks and hunts - only the drawing stops).
         if cam != null and a["state"] != "dead":
             var far := cam.global_position.distance_to(n.global_position) > LOD_FAR
+            # Mr E 16 Dec: a beast in a fight with a hero is always drawn and animated - a fight nobody can see
+            # must not pay out. (A hidden beast kept hunting and credited gold and Chronicle lines unseen.)
+            var _tg = a["target"]
+            if far and _tg != null and is_instance_valid(_tg) and not (_tg as Node).has_meta("wild"):
+                far = false
             if far != bool(a.get("far", false)):
                 a["far"] = far
                 n.visible = not far
@@ -409,6 +415,14 @@ func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
 
 ## one round of the fight: the hero hits back for what a hero of his level hits for
 func _exchange(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:
+    # the hero answers with a real swing, facing the beast; no swing on screen, no blow
+    if not n.is_visible_in_tree() or h == null or not is_instance_valid(h) or h.get("_anim") == null:
+        return
+    var to: Vector3 = n.global_position - (h as Node3D).global_position
+    (h as Node3D).rotation.y = atan2(to.x, to.z)
+    var hd0: Dictionary = (h.get("roster") as Roster).get_hero(String(h.get("user_id"))) if h.get("roster") != null else {}
+    a["hswing"] = int(a.get("hswing", 0)) + 1
+    Rig.play(h._anim, Swings.clip(String(hd0.get("class", "knight")), int(a["hswing"])))
     _claw_fx(n.global_position)
     var lvl := _hero_level(h)
     a["hp"] = float(a["hp"]) - (7.0 + float(lvl) * 1.6 + rng.randf_range(0.0, 6.0))

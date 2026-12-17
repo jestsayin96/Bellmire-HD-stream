@@ -21,6 +21,8 @@ func _raid_on() -> bool:
     var r = town.get("raids")
     return r != null and bool(r.get("_live"))
 
+var _warned := false
+
 func _process(delta: float) -> void:
     if town == null:
         return
@@ -34,8 +36,14 @@ func _process(delta: float) -> void:
                 add_camp(cv, Vector3(-cv.x, 0, -cv.z).normalized())
     _tick_camps(delta)
     _t -= delta
+    if _t <= 35.0 and not _warned and not _raid_on() and _live.is_empty():
+        _warned = true
+        var _sc0 = town.get("_scar_info")
+        if typeof(_sc0) == TYPE_DICTIONARY and (_sc0 as Dictionary).has("mouth") and town.has_method("raid_warning"):
+            town.call("raid_warning", "stray", _sc0["mouth"])
     if _t > 0.0:
         return
+    _warned = false
     _t = rng.randf_range(180.0, 360.0)
     if _raid_on() or _live.size() > 0:
         return

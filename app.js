@@ -5729,7 +5729,7 @@ function inferCounterForShop(shopName, itemName) {
   const i = String(itemName || "").toLowerCase();
   const potionRe = /potion|elixir|tonic|draught|phial|vial|cordial|flask|dram|tea|cup|pour|water|wine|mead|ale|brew/;
   const oilRe = /oil|whetstone|wick|wax|tallow|candle|lantern|lamp/;
-  if (/smith|forge|blacksmith|weapon/.test(s)) { if (/mend|repair|broken|cracked/.test(i)) return "repair"; return "forge"; }
+  if (/smith|forge|blacksmith|weapon/.test(s)) { if (/mend|repair|broken|cracked/.test(i)) return "repair"; if (/armou?r|mail|plate|leather/.test(i)) return "armoury"; return "forge"; }   // v108: the smithy shelf lists armour too, and armour is bought at the armoury counter
   if (/armou?r/.test(s)) return "armoury";
   if (/apothec|alche|herbal/.test(s)) return "brew";
   if (/mend|repair/.test(s)) return "repair";

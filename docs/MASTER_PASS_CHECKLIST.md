@@ -12,11 +12,11 @@ Screenshots: `renders/audit/fix13_*` and up. Nothing is pushed.
 - Hub-first, minimal chat commands. Nothing pulls a hero out of the dungeon.
 
 ## Part A - bugs
-- [ ] A1 credit only for visible events (audit every chronicle_line and payout)
+- [x] A1 credit only for visible events - see docs/A1_CREDIT_AUDIT.md. Tested: errand pays nothing for an unseen clock and pays after seen work; fishing held while below, runs when up; arena + wild fights swing on screen. (Wild-fight visibility checked by code path; not staged with a far-camera animal.)
 - [ ] A2 grass everywhere on the surface
 - [ ] A3 class change glitch
 - [ ] A4 hub bounties cannot be accepted
-- [ ] A5 scouts report, raid warning 30 s ahead
+- [x] A5 scouts report (real body, frame shots fix13_scout_*), raid + stray warning 40 s ahead via lookout/scout; tested with JESTS_RAIDS_FORCE=1 JESTS_RAID_T=75
 - [ ] A6 people crash into stalls
 - [ ] A7 bot and shops match the game, hub-first
 - [ ] A8 COMMANDS_DATA BESTIARY LORDS 8 vs 12

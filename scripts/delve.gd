@@ -3018,6 +3018,10 @@ func _loot(alive: Array) -> void:
 		var f: Dictionary = seeker
 		roster.award(String(f["uid"]), found, 0, 0, floor_no)
 		_gold += found
+		_snd("chest_open", b_pos(f), -2.0)      # Mr E 16 Dec: the find is seen - the finder stoops for it, the coin rings, the sum floats up
+		_float_text(f, "+%d" % found, Color(1.0, 0.85, 0.35))
+		if f.get("body") != null and is_instance_valid(f["body"]) and (f["body"] as Object).get("_anim") != null:
+			Rig.play((f["body"] as Object).get("_anim"), "PickUp")
 		oil = maxf(0.0, oil - 0.5)
 		_say("%s searches (Investigation %d) and turns up %d gold on floor %d." % [f["h"]["name"], st, found, floor_no])
 		_maybe_betray(alive, f, found)      # FX-16

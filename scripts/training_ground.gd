@@ -1,4 +1,5 @@
 extends Node
+const Swings := preload("res://scripts/swings.gd")
 ## training_ground.gd — System 17 foundation
 ## S283 — Training Ground (Floor 0): a safe practice yard below the town.
 ##         No permadeath, no gold loss on "fall". Godric Fordbright watches.
@@ -115,16 +116,36 @@ func lesson(user_id: String, lesson_name: String) -> String:
 	var bits := int(h.get("training_lessons", 0))
 	if bits & bit:
 		return "You have already done that lesson."
-	bits = bits | bit
-	h["training_lessons"] = bits
+	# Mr E 16 Dec: the lesson is SEEN - the hero's body drills for a few seconds and the pay comes when the drill is done
+	var hs = town.get("heroes") if town else null
+	var body = (hs as Dictionary).get(user_id) if hs is Dictionary else null
+	if body == null or not is_instance_valid(body) or not (body as Node3D).is_visible_in_tree():
+		return "Your hero has to be in the yard (on the surface) to take a lesson."
+	if _drilling.has(user_id):
+		return "Your hero is mid-lesson."
+	_drilling[user_id] = true
+	var cls := String(h.get("class", "knight"))
+	for i in 3:
+		town.get_tree().create_timer(0.2 + 1.2 * float(i)).timeout.connect(func() -> void:
+			if is_instance_valid(body):
+				Rig.play(body._anim, Swings.clip(cls, i + int(bit))))
+	town.get_tree().create_timer(4.0).timeout.connect(func() -> void: _finish_lesson(user_id, bit))
+	return "Your hero begins the %s lesson. Godric watches." % lesson_name
+
+var _drilling := {}
+
+func _finish_lesson(user_id: String, bit: int) -> void:
+	_drilling.erase(user_id)
+	var h := _hero(user_id)
+	if h.is_empty():
+		return
+	h["training_lessons"] = int(h.get("training_lessons", 0)) | bit
 	h["gold"] = int(h.get("gold", 0)) + LESSON_GOLD
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)
-	var done := _lessons_done(h)
-	if done >= LESSON_COUNT:
-		return "Lesson done. +%dg. All %d lessons complete — you may graduate." % [LESSON_GOLD, LESSON_COUNT]
-	return "Lesson done. +%dg. %d of %d lessons." % [LESSON_GOLD, done, LESSON_COUNT]
+	if town and town.has_method("feed_line") and _lessons_done(h) >= LESSON_COUNT:
+		town.call("chronicle_line", "%s finishes the last lesson in the yard." % String(h.get("name", user_id)), "train", [String(h.get("name", user_id))])
 
 # ── graduate ───────────────────────────────────────────────
 

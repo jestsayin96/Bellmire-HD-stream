@@ -10197,6 +10197,9 @@ function finderOpen(r) {
   var BOUNTY_ICONS = { clear_ten: "web/icons/bounty/bounty_clear_ten.png", clear_thirty: "web/icons/bounty/bounty_clear_thirty.png", clear_three: "web/icons/bounty/bounty_clear_three.png", craft_five: "web/icons/bounty/bounty_craft_five.png", craft_twenty: "web/icons/bounty/bounty_craft_twenty.png", errand_five: "web/icons/bounty/bounty_errand_five.png", errand_twenty: "web/icons/bounty/bounty_errand_twenty.png", scout_ten: "web/icons/bounty/bounty_scout_ten.png", scout_three: "web/icons/bounty/bounty_scout_three.png", slay_fifty: "web/icons/bounty/bounty_slay_fifty.png", slay_hundred: "web/icons/bounty/bounty_slay_hundred.png", slay_ten: "web/icons/bounty/bounty_slay_ten.png", streak_five: "web/icons/bounty/bounty_streak_five.png" };
   function bountyIcon(key) { var src = BOUNTY_ICONS[key]; if (!src) return null; var img = document.createElement("img"); img.src = src; img.alt = ""; img.className = "bounty-icon"; img.width = 22; img.height = 22; return img; }
   const bountyRoot = $("bountyBody"), bountyStat = $("bountyStatus");
+  // v107: the order desk answers in My Room's status line, which a viewer on this tab never sees - so every button here
+  // shows the desk's answer on the Bounties tab itself (and it survives the next repaint for a while).
+  let bountyMsg = { m: "", t: 0 };
   function paintBounty() {
     if (!bountyRoot) return;
     bountyRoot.replaceChildren();
@@ -10230,6 +10233,14 @@ function finderOpen(r) {
     const card = el("div", "bounty-card");
     card.append(el("h3", "room-h", BOUNTY_TEXT.title || "Bounty board"));
     card.append(el("p", "note", BOUNTY_TEXT.intro || "A bounty is a price on a head. Whoever brings it down collects."));
+    const bst = el("p", "note bounty-feedback", Date.now() - bountyMsg.t < 30000 ? bountyMsg.m : "");
+    bst.setAttribute("role", "status");
+    card.append(bst);
+    const fb = function (ok) {
+      const rs = $("roomStatus"), said = clean(rs ? rs.textContent : "", 160);
+      bountyMsg = { t: Date.now(), m: ok ? (said || "Request filed. Your hero takes it up within a few seconds - check progress here.") : (said || "The order desk did not take that. Make sure you are signed in and your hero is in town, then try again.") };
+      bst.textContent = bountyMsg.m;
+    };
     if (!h) {
       card.append(el("p", "note", BOUNTY_TEXT.unpublished || "The board has not reported in yet."));
       bountyRoot.append(card);
@@ -10249,14 +10260,15 @@ function finderOpen(r) {
       mine.append(el("p", "bounty-mine-line", clean(String(h.bounty_name || activeId), 60) + (need ? " \u2014 " + prog + " of " + need : "")));
       const ready = !!h.bounty_done || (need > 0 && prog >= need);
       const row = el("p", "bounty-actions");
-      row.append(actBtn("Check progress", "bounty-check", "bounty_check", {}));
-      if (ready) row.append(actBtn("Claim reward", "bounty-claim primary", "bounty_claim", {}));
-      row.append(actBtn("Abandon bounty", "bounty-abandon quiet", "bounty_abandon", {}));
+      row.append(actBtn("Check progress", "bounty-check", "bounty_check", {}, fb));
+      if (ready) row.append(actBtn("Claim reward", "bounty-claim primary", "bounty_claim", {}, fb));
+      row.append(actBtn("Abandon bounty", "bounty-abandon quiet", "bounty_abandon", {}, fb));
       mine.append(row);
       card.append(mine);
     }
     const openCard = el("div", "bounty-open");
     openCard.append(el("h4", "room-h", BOUNTY_TEXT.open || "Open bounties"));
+    if (activeId && posted.length) openCard.append(el("p", "note", "You already hold a bounty. Claim it or abandon it above to take another."));
     if (posted.length === 0) {
       openCard.append(el("p", "note", BOUNTY_TEXT.open_empty || "No bounties are posted."));
     } else {
@@ -10279,7 +10291,7 @@ function finderOpen(r) {
         if (poster) li.append(el("span", "bounty-poster note", " " + (BOUNTY_TEXT.posted_by || "Posted by {name}").replace("{name}", poster)));
         if (expires) li.append(el("span", "bounty-expires note", " " + (BOUNTY_TEXT.expires || "Stands for {time}.").replace("{time}", expires)));
         if (bounty.desc) li.append(el("span", "bounty-desc note", " " + clean(String(bounty.desc), 90)));      // FX-31
-        if (bounty.id && !activeId) li.append(actBtn("Take", "bounty-take", "bounty", { bounty: String(bounty.id) }));
+        if (bounty.id && !activeId) li.append(actBtn("Take", "bounty-take", "bounty", { bounty: String(bounty.id) }, fb));
         // Status badge
         const statusKey = "status_" + status;
         const statusLabel = BOUNTY_TEXT[statusKey] || status;

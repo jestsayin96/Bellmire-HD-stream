@@ -13,14 +13,14 @@ Screenshots: `renders/audit/fix13_*` and up. Nothing is pushed.
 
 ## Part A - bugs
 - [x] A1 credit only for visible events - see docs/A1_CREDIT_AUDIT.md. Tested: errand pays nothing for an unseen clock and pays after seen work; fishing held while below, runs when up; arena + wild fights swing on screen. (Wild-fight visibility checked by code path; not staged with a far-camera animal.)
-- [ ] A2 grass everywhere on the surface
-- [ ] A3 class change glitch
-- [ ] A4 hub bounties cannot be accepted
+- [x] A2 grass: mask spans the valley, redrawn after the valley is built, clears grass past the town edge (fix13_grass_before_*/after_*)
+- [x] A3 class change: refused while away, body/class sync tick, all 210 pairs verified
+- [x] A4 hub bounties: hub v107 shows the desk's answer on the Bounties tab; game-side accept/check/abandon verified through the real request path. NOT click-tested signed in (needs a Twitch login)
 - [x] A5 scouts report (real body, frame shots fix13_scout_*), raid + stray warning 40 s ahead via lookout/scout; tested with JESTS_RAIDS_FORCE=1 JESTS_RAID_T=75
-- [ ] A6 people crash into stalls
-- [ ] A7 bot and shops match the game, hub-first
-- [ ] A8 COMMANDS_DATA BESTIARY LORDS 8 vs 12
-- [ ] A9 floor-1 build stutter
+- [x] A6 stalls: 2-minute watch, 99 walkers, 0 snags, 0 inside a stall frame (no code change beyond the earlier layout)
+- [x] A7 bot answers rewritten (delving = channel-points reward), hub tab names fixed, hub shelves gain Apothecary + Chandler (hub v108)
+- [x] A8 twelve lords in bot text; hub v109 adds the four lords; COMMANDS_DATA error gone
+- [ ] A9 floor-1 stutter: warm-up code written (floorgen.gd warm + town.gd timer), NOT yet measured or committed
 
 ## Part C - combat feel and waiting
 - [ ] C1 muster area at the scar entrance
@@ -41,3 +41,5 @@ Screenshots: `renders/audit/fix13_*` and up. Nothing is pushed.
 - [ ] B5 hub guide on every tab
 
 ## Notes (honest status)
+
+- PAUSED by Mr E on 17 Dec. Open: A9 measurement/commit; the chibi characters seen in the square need a cause (census not yet run on current code); Parts C, D (D1-D3), B not started. Arena swing rate (C2 part) done early.

@@ -18,7 +18,8 @@ var town: Node
 const SPAWN_MIN := 900.0          # 15 min between rallies
 const SPAWN_MAX := 1500.0         # 25 min
 const DURATION := 1200.0          # Mr E 15 Dec: 20 min (was 5) - time to click Rally on the hub AND walk out to the arena
-const STRIKE_CD := 10.0           # one blow every 10 s per hero
+const STRIKE_CD := 1.8            # Mr E 16 Dec: a swing every 1.8 s (was one blow every 10 s, which read as heroes standing about)
+const STRIKE_SCALE := STRIKE_CD / 10.0   # each swing is worth that much of the old blow: the same damage a second
 const REWARD_BASE := 20           # gold per participant (scales with tier)
 const REWARD_TOP := 10            # bonus for top 3 contributors
 const LESSER_CHANCE := 0.65       # 65 % lesser, 35 % greater
@@ -196,7 +197,7 @@ func _process(delta: float) -> void:
 	# the beast fights back: it turns on a fighter standing on the sand, swings, and the blow lands as a flash and a stagger
 	_aggro_t -= delta
 	if _aggro_t <= 0.0 and is_instance_valid(boss_node):
-		_aggro_t = randf_range(2.2, 3.6)
+		_aggro_t = randf_range(1.2, 2.0)
 		var _ai2 := _arena_info()
 		var _near: Array = []
 		for _u2 in participants:
@@ -400,6 +401,25 @@ func _hide_boss(felled: bool) -> void:
 			boss_node.queue_free()
 	boss_node = null
 
+## what each calling swings with, in turn
+const SWINGS := {
+	"knight": ["1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Slice_Horizontal", "1H_Melee_Attack_Chop", "1H_Melee_Attack_Stab"],
+	"warden": ["1H_Melee_Attack_Slice_Horizontal", "1H_Melee_Attack_Chop", "Block_Attack", "1H_Melee_Attack_Slice_Diagonal"],
+	"duelist": ["1H_Melee_Attack_Stab", "1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Stab", "1H_Melee_Attack_Slice_Horizontal"],
+	"monk": ["Unarmed_Melee_Attack_Punch_A", "Unarmed_Melee_Attack_Kick", "Unarmed_Melee_Attack_Punch_A"],
+	"sage": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
+	"druid": ["Spellcast_Raise", "Spellcast_Shoot", "Spellcast_Shoot"],
+	"warlock": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
+	"bard": ["1H_Melee_Attack_Stab", "Spellcast_Raise", "1H_Melee_Attack_Slice_Diagonal"],
+	"barbarian": ["2H_Melee_Attack_Chop", "2H_Melee_Attack_Slice", "1H_Melee_Attack_Slice_Horizontal"],
+	"rogue": ["1H_Melee_Attack_Stab", "1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Stab"],
+	"ranger": ["2H_Ranged_Shoot", "2H_Ranged_Shoot", "2H_Ranged_Reload"],
+	"mage": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
+	"necromancer": ["Spellcast_Shoot", "Spellcast_Raise", "Spellcast_Shoot"],
+	"cleric": ["Spellcast_Raise", "1H_Melee_Attack_Chop", "Spellcast_Shoot"],
+	"paladin": ["1H_Melee_Attack_Slice_Diagonal", "1H_Melee_Attack_Chop", "Block_Attack"],
+}
+
 func _strike(uid: String, p: Dictionary) -> bool:
 	if boss_hp <= 0:
 		return false
@@ -417,8 +437,10 @@ func _strike(uid: String, p: Dictionary) -> bool:
 		if is_instance_valid(boss_node):
 			var to: Vector3 = boss_node.global_position - b.global_position
 			b.rotation.y = atan2(to.x, to.z)
-		Rig.play(b._anim, "1H_Melee_Attack_Chop")
 		var _cls := String(hero.get("class", ""))
+		var _swings: Array = SWINGS.get(_cls, SWINGS["knight"])
+		p["n"] = int(p.get("n", 0)) + 1
+		Rig.play(b._anim, String(_swings[int(p["n"]) % _swings.size()]))
 		var _chest: Vector3 = b.global_position + Vector3(0, 1.2, 0)
 		if _cls == "knight" and randf() < 0.35:
 			Spells.fx(town, "shield_block", _chest, 0.8)
@@ -429,9 +451,7 @@ func _strike(uid: String, p: Dictionary) -> bool:
 	# damage = hero attack stat, clamped 1-50
 	var atk := clampi(int(hero.get("attack", 5)), 1, 50)
 	# variance ±20 %
-	var dmg := int(atk * randf_range(0.8, 1.2))
-	if dmg < 1:
-		dmg = 1
+	var dmg := maxi(1, int(round(float(atk) * randf_range(0.8, 1.2) * STRIKE_SCALE)))
 	boss_hp -= dmg
 	p["blows"] = p.get("blows", 0) + 1
 	p["damage"] = p.get("damage", 0) + dmg

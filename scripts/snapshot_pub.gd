@@ -909,6 +909,21 @@ func _shelves(e: Economy) -> Array:
     if not have_smith:
         out.push_front({"name": "Smithy", "level": e.shop_level("smithy"),
             "sells_to": e.shop_sells_to("smithy"), "stock": _smith_gear(e)})
+    # Mr E 16 Dec: the counters chat really sells from stand on the hub too, at the game's own prices (before this the
+    # hub showed no apothecary and no oil at all, though !brew and !oil have always sold from level 1)
+    var names_have := out.map(func(r): return String((r as Dictionary).get("name", "")))
+    if not names_have.has("Apothecary"):
+        var brews: Array = []
+        for k in ["mending", "greater", "superior", "supreme", "antidote", "emberward", "hearthwarm", "quickwater", "ogre", "shadow", "bravecup", "owl"]:
+            var p: Dictionary = Roster.potion(k)
+            if p.is_empty() or int(p.get("tier", 1)) > Roster.town_tier:
+                continue
+            brews.append({"name": clean_name(String(p["name"])), "cost": int(p["cost"]), "rarity": Economy.rarity_of(int(p.get("tier", 1)))})
+        if not brews.is_empty():
+            out.append({"name": "Apothecary", "level": tier, "sells_to": Economy.rarity_of(Roster.town_tier), "stock": brews})
+    if not names_have.has("Chandler"):
+        out.append({"name": "Chandler", "level": tier, "sells_to": "common",
+            "stock": [{"name": "Flask of lamp oil", "cost": Roster.OIL_COST, "rarity": Economy.rarity_of(1)}]})
     return out
 
 static var _plain_cache: Dictionary = {}

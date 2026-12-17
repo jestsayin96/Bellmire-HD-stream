@@ -266,9 +266,9 @@ const MOUTH_IN := [
 ## tools/_b11_muster.gd looks for the phrase "!delve to go with them", so every line keeps it.
 ## At most 47 characters - the same ceiling as MOUTH_FULL, so the MOUTH_BUDGET worst case holds.
 const MOUTH_OPEN := [
-    "!delve to go with them.",
-    "There is room. !delve to go with them.",
-    "A place is open. !delve to go with them.",
+    "Spend the Join the delve reward to go with them.",
+    "There is room. Spend the Join the delve reward to go with them.",
+    "A place is open. Spend the Join the delve reward to go with them.",
 ]
 ## B281: the head of the dungeon-mouth line - the count and the name list. Same two arguments in the
 ## same order as the line it replaces: the true count, then the names `_bits_cut` kept. Each head is at
@@ -431,9 +431,9 @@ const NO_BOARD := [
     "No names on the roll yet. !enlist writes the first.",
 ]
 const NO_DELVERS := [
-    "Nobody at the dungeon mouth. !delve puts your name in.",
-    "Nobody at the dungeon mouth yet. !delve puts your name in.",
-    "Nobody at the dungeon mouth. The dark waits. !delve puts your name in.",
+    "Nobody at the dungeon mouth. The Join the delve reward puts your name in.",
+    "Nobody at the dungeon mouth yet. The Join the delve reward puts your name in.",
+    "Nobody at the dungeon mouth. The dark waits. The Join the delve reward puts your name in.",
 ]
 const NO_SPOTLIGHT := [
     "The spotlight is not lit yet.",
@@ -489,9 +489,9 @@ const SOLO_BOUND := [
     "%s goes with the muster. Alone is not on offer as well.",
 ]
 const NO_CHRONICLE := [
-    "The Chronicle has nothing on %s yet - !delve and it will.",
-    "Nothing is written of %s yet. !delve and the Chronicle will have a line.",
-    "The Chronicle is blank on %s. !delve fills it.",
+    "The Chronicle has nothing on %s yet - go delving and it will.",
+    "Nothing is written of %s yet. Go delving and the Chronicle will have a line.",
+    "The Chronicle is blank on %s. A delve fills it.",
 ]
 const DICE_STAKE := [
     "%s - a stake is a number of gold. !dice 20, or !dice 20 <name> to dare someone.",
@@ -720,13 +720,13 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "armour":   out = _needs(user_id, func(): return _with_hub(_armour_line(user_id)))
         "delve":
                     # SV-177 e5 (11 Dec): free !delve retired for viewers. Delving is a channel-point
-                    # redeem - "Send my hero delving" (400 pts), wired in scripts/twitch_eventsub.gd.
+                    # redeem - "Send my hero delving", wired in scripts/twitch_eventsub.gd.
                     # Owner (138821183) and local_* test ids keep the free path. SV-177 e7: the viewer
                     # response is wrapped in _needs() so a hero-less viewer gets the usual enlist nudge,
                     # keeping the published needs_hero:true flag honest (bootchecker raised a
                     # COMMANDS_DATA NEEDS_HERO push_error otherwise).
                     if user_id != "138821183" and not user_id.begins_with("local_"):
-                        out = _needs(user_id, func(): return "Delves cost channel points - spend 'Send my hero delving' (400 pts), or ride along with !party once someone else is heading down.")
+                        out = _needs(user_id, func(): return "Delves cost channel points - spend 'Send my hero delving', or ride along with !party once someone else is heading down.")
                     else:
                         out = _delve(user_id)
         "muster", "mustered":
@@ -1377,7 +1377,7 @@ func _party(user_id: String, sub: String, who: String) -> String:
 ## of the handoff are documented at `wants_solo` and `solo_ask` at the top of this file.
 func _solo(user_id: String) -> String:
     # Mr. E ruling Dec 14 06:24 CT: !solo is OFF for launch. Viewers must join the muster via !delve.
-    return "Solo descent is off for now - come to the muster with !delve."
+    return "Solo descent is off for now - spend the Join the delve reward to come down with the muster."
     var gate := _needs(user_id, func(): return "ok")
     if gate != "ok":
         return gate

@@ -81,8 +81,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "Your hero's sheet. On the hub too, under My Room.",
-      "what": "Your hero's sheet: people and calling, rank, level, AC, HP, to-hit, abilities, saves, weapon and its dice, armour, potions, oil, gold, record, and any gear the dungeon wore, with what the smith wants to mend it. On the hub too, under My Room.",
+      "short": "Your hero's sheet. On the hub too, under My Hero > My Room.",
+      "what": "Your hero's sheet: people and calling, rank, level, AC, HP, to-hit, abilities, saves, weapon and its dice, armour, potions, oil, gold, record, and any gear the dungeon wore, with what the smith wants to mend it. On the hub too, under My Hero > My Room.",
       "example": "!hero"
     },
     "rank": {
@@ -93,8 +93,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "Your letter on the Adventurer's Guild ladder. On the hub too, under Guild Roll.",
-      "what": "Where you stand on the Adventurer's Guild ladder, F up to S, with the score behind it and what the next letter still wants. The floors you walked ALONE count heaviest - the ladder means to measure the player, not the party. Gear counts as it is carried, so a letter can go down as well as up. On the hub too, under Guild Roll.",
+      "short": "Your letter on the Adventurer's Guild ladder. On the hub too, under Guild > Guild Roll.",
+      "what": "Where you stand on the Adventurer's Guild ladder, F up to S, with the score behind it and what the next letter still wants. The floors you walked ALONE count heaviest - the ladder means to measure the player, not the party. Gear counts as it is carried, so a letter can go down as well as up. On the hub too, under Guild > Guild Roll.",
       "example": "!rank"
     },
     "catchup": {
@@ -118,8 +118,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "What your hero carries, down to the best fish caught. On the hub too, under My Room.",
-      "what": "What your hero carries: title, weapon, armour, accessories, dye, brews, oil, gold, and the best fish caught. On the hub too, under My Room.",
+      "short": "What your hero carries, down to the best fish caught. On the hub too, under My Hero > My Room.",
+      "what": "What your hero carries: title, weapon, armour, accessories, dye, brews, oil, gold, and the best fish caught. On the hub too, under My Hero > My Room.",
       "example": "!inventory"
     },
     "weapon": {
@@ -129,8 +129,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "The named steel you carry and its rarity step. On the hub too, under My Room.",
-      "what": "The weapon your hero carries by name, its step on the rarity ladder, the tier it was forged at, and its damage dice. The smithy forges the next tier - !forge. On the hub too, under My Room.",
+      "short": "The named steel you carry and its rarity step. On the hub too, under My Hero > My Room.",
+      "what": "The weapon your hero carries by name, its step on the rarity ladder, the tier it was forged at, and its damage dice. The smithy forges the next tier - !forge. On the hub too, under My Hero > My Room.",
       "example": "!weapon"
     },
     "armour": {
@@ -140,8 +140,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "The mail you wear, its rarity step, and your AC. On the hub too, under My Room.",
-      "what": "The armour your hero wears by name, its step on the rarity ladder, the tier it was made at, and the armour class it leaves you. The armoury sells the next tier - !armoury. On the hub too, under My Room.",
+      "short": "The mail you wear, its rarity step, and your AC. On the hub too, under My Hero > My Room.",
+      "what": "The armour your hero wears by name, its step on the rarity ladder, the tier it was made at, and the armour class it leaves you. The armoury sells the next tier - !armoury. On the hub too, under My Hero > My Room.",
       "example": "!armour"
     },
     "muster": {
@@ -162,7 +162,7 @@
       "args": "[invite/join/leave/list/kick/disband] [name]",
       "cost": "free",
       "needs_hero": true,
-      "short": "Your own party: gather friends and go down together. On the hub too, under My Room.",
+      "short": "Your own party: gather friends and go down together. On the hub too, under My Hero > My Room.",
       "what": "Your own party, kept apart from the open muster. !party on its own gathers one, or shows the party you are already in. invite, join, leave, list, kick and disband do the rest. Ten is the most the scar takes together, and only the leader invites or turns anyone out. Invite, join and leave are on the hub too, on the request form in My Room.",
       "example": "!party invite ash"
     },
@@ -178,10 +178,10 @@
     "forge": {
       "aliases": [],
       "args": "[kind | list]",
-      "short": "Next weapon tier at the smithy, in a kind of your calling (!forge list). On the hub too, under Shops.",
+      "short": "Next weapon tier at the smithy, in a kind of your calling (!forge list). On the hub too, under Town > Shops.",
       "cost": "60 / 160 / 420 / 1100 gold by tier (rework at the top: a quarter)",
       "needs_hero": true,
-      "what": "Buy the next weapon tier at the smithy, in your calling's kinds: sword, greatsword, dagger, spear / axe, mace, greataxe / staff, sceptre, wand / crossbow, bow / quarterstaff, wraps. !forge list shows yours and the next price. The best tiers need Bellmire to grow; scarforged steel is only found below. The smithy carries a level and the level is the ceiling: level 1 stocks common, level 4 stocks very rare, and no counter in Bellmire stocks higher. Buying at a counter is on the hub too, under Shops.",
+      "what": "Buy the next weapon tier at the smithy, in your calling's kinds: sword, greatsword, dagger, spear / axe, mace, greataxe / staff, sceptre, wand / crossbow, bow / quarterstaff, wraps. !forge list shows yours and the next price. The best tiers need Bellmire to grow; scarforged steel is only found below. The smithy carries a level and the level is the ceiling: level 1 stocks common, level 4 stocks very rare, and no counter in Bellmire stocks higher. Buying at a counter is on the hub too, under Town > Shops.",
       "example": "!forge spear"
     },
     "armoury": {
@@ -189,19 +189,19 @@
         "armory"
       ],
       "args": "",
-      "short": "Next armour tier: leather, chainmail, plate, warded plate. On the hub too, under Shops.",
+      "short": "Next armour tier: leather, chainmail, plate, warded plate. On the hub too, under Town > Shops.",
       "cost": "50 / 150 / 400 / 1000 gold by tier",
       "needs_hero": true,
-      "what": "Buy the next armour tier: leather, chainmail, plate, warded plate. It shows: boots, pauldrons, a helm. Scarwoven mail is only found below. The smithy carries a level and the level is the ceiling: level 1 stocks common, level 4 stocks very rare, and no counter in Bellmire stocks higher. Buying at a counter is on the hub too, under Shops.",
+      "what": "Buy the next armour tier: leather, chainmail, plate, warded plate. It shows: boots, pauldrons, a helm. Scarwoven mail is only found below. The smithy carries a level and the level is the ceiling: level 1 stocks common, level 4 stocks very rare, and no counter in Bellmire stocks higher. Buying at a counter is on the hub too, under Town > Shops.",
       "example": "!armoury"
     },
     "brew": {
       "aliases": [],
       "args": "[potion] [n]",
-      "short": "Brews at the apothecary; no name buys Mending. On the hub too, under Shops.",
+      "short": "Brews at the apothecary; no name buys Mending. On the hub too, under Town > Shops.",
       "cost": "Mending 35; others 12-500 gold",
       "needs_hero": true,
-      "what": "Buy brews at the apothecary. No name buys Draughts of Mending. Names: mending, greater, superior, supreme, antidote, emberward, hearthwarm, quickwater (haste), ogre (strength), shadow (unseen), bravecup (heroism), owl (darkvision). Heroes drink them below when they need to. Buying at a counter is on the hub too, under Shops.",
+      "what": "Buy brews at the apothecary. No name buys Draughts of Mending. Names: mending, greater, superior, supreme, antidote, emberward, hearthwarm, quickwater (haste), ogre (strength), shadow (unseen), bravecup (heroism), owl (darkvision). Heroes drink them below when they need to. Buying at a counter is on the hub too, under Town > Shops.",
       "example": "!brew quickwater 2"
     },
     "repair": {
@@ -209,10 +209,10 @@
         "mend"
       ],
       "args": "",
-      "short": "Have the smith mend gear the dungeon wore. On the hub too, under Shops.",
+      "short": "Have the smith mend gear the dungeon wore. On the hub too, under Town > Shops.",
       "cost": "40 gold for a broken common piece, 600 gold for a broken legendary one - less the more of the piece is left, and your guild rate comes off it",
       "needs_hero": true,
-      "what": "The smith mends your weapon and armour back to new. Gear wears when you fall below: while a quarter of a piece is left you feel nothing, under that you swing soft, and at nothing left a weapon hits like a bare fist and armour counts for none. The price is the piece's tier against how worn it is, so mending early is cheap. All or nothing - if you cannot pay for the whole job nothing is taken and nothing is mended. !hero shows what is worn and what the smith wants. Buying at a counter is on the hub too, under Shops.",
+      "what": "The smith mends your weapon and armour back to new. Gear wears when you fall below: while a quarter of a piece is left you feel nothing, under that you swing soft, and at nothing left a weapon hits like a bare fist and armour counts for none. The price is the piece's tier against how worn it is, so mending early is cheap. All or nothing - if you cannot pay for the whole job nothing is taken and nothing is mended. !hero shows what is worn and what the smith wants. Buying at a counter is on the hub too, under Town > Shops.",
       "example": "!repair"
     },
     "oil": {
@@ -223,14 +223,14 @@
       "args": "[n]",
       "cost": "12 gold a flask",
       "needs_hero": true,
-      "short": "Buy lamp oil: a flask lights a floor. Buying at a counter is on the hub too, under Shops.",
-      "what": "Buy lamp oil: one flask lights a floor for two delvers. A floor costs a flask at least, however few go down. Buying at a counter is on the hub too, under Shops.",
+      "short": "Buy lamp oil: a flask lights a floor. Buying at a counter is on the hub too, under Town > Shops.",
+      "what": "Buy lamp oil: one flask lights a floor for two delvers. A floor costs a flask at least, however few go down. Buying at a counter is on the hub too, under Town > Shops.",
       "example": "!oil 3"
     },
     "wear": {
       "aliases": [],
       "args": "<item> | off <slot>",
-      "short": "Buy and wear an accessory or a cosmetic. On the hub too, under My Room.",
+      "short": "Buy and wear an accessory or a cosmetic. On the hub too, under My Hero > My Room.",
       "cost": "30-520 gold, once",
       "needs_hero": true,
       "what": "Buy and wear an accessory (rings, amulets, cloaks, boots, gloves - small bonuses) or a cosmetic (hats, banners, a pet, a title). Owned things are worn again for nothing. !wear off ring takes one off. Wearing and swapping are on the hub too, on the request form in My Room.",
@@ -241,14 +241,14 @@
       "args": "<colour>",
       "cost": "25 gold",
       "needs_hero": true,
-      "short": "Dye an item: your armour and cloak, ten colours. On the hub too, under My Room.",
+      "short": "Dye an item: your armour and cloak, ten colours. On the hub too, under My Hero > My Room.",
       "what": "Dyeing is on the hub too, on the request form in My Room. Dye your armour and cloak: black, white, red, blue, green, gold, purple, teal, brown, grey.",
       "example": "!dye teal"
     },
     "reroll": {
       "aliases": [],
       "args": "",
-      "short": "Throw your scores again. On the hub too, under My Room.",
+      "short": "Throw your scores again. On the hub too, under My Hero > My Room.",
       "cost": "120 gold",
       "needs_hero": true,
       "what": "Throw your hero's ability scores again - a worse throw keeps the old ones. There is no dead hero to replace: a fallen hero wakes in town. Reroll is on the hub too, on the request form in My Room.",
@@ -259,7 +259,7 @@
       "args": "<class>",
       "cost": "200 gold",
       "needs_hero": true,
-      "short": "Take up another calling, keeping your hero. On the hub too, under My Room.",
+      "short": "Take up another calling, keeping your hero. On the hub too, under My Hero > My Room.",
       "what": "Take up another calling, keeping your hero. Respec is on the hub too, on the request form in My Room.",
       "example": "!respec cleric"
     },
@@ -271,8 +271,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "The roads your calling can take. On the hub too, under My Room.",
-      "what": "The roads open to your hero's calling - each road's name, what it does, and the first gift it brings. Reading costs nothing and commits nothing. A hero already on a road is told which road, and that it is for good. On the hub too, under My Room.",
+      "short": "The roads your calling can take. On the hub too, under My Hero > My Room.",
+      "what": "The roads open to your hero's calling - each road's name, what it does, and the first gift it brings. Reading costs nothing and commits nothing. A hero already on a road is told which road, and that it is for good. On the hub too, under My Hero > My Room.",
       "example": "!paths"
     },
     "specialize": {
@@ -282,7 +282,7 @@
       "args": "<path>",
       "cost": "free",
       "needs_hero": true,
-      "short": "Take one of your calling's roads. Once, and for good. On the hub too, under My Room.",
+      "short": "Take one of your calling's roads. Once, and for good. On the hub too, under My Hero > My Room.",
       "what": "Sets your hero on one of the roads !paths lists, from the level that road opens. It is permanent - no second choice and no retrain - and the hero learns that road's gifts. Name no road and the roads are named back to you. Specialize is on the hub too, on the request form in My Room: the same one choice, for good.",
       "example": "!specialize tracker"
     },
@@ -293,8 +293,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "The Guild Roll: who stands highest. On the hub too, under Guild Roll.",
-      "what": "The Guild Roll: who stands highest. On the hub too, under Guild Roll.",
+      "short": "The Guild Roll: who stands highest. On the hub too, under Guild > Guild Roll.",
+      "what": "The Guild Roll: who stands highest. On the hub too, under Guild > Guild Roll.",
       "example": "!guild"
     },
     "rep": {
@@ -314,8 +314,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "The falls, newest first - a war record, not a graveyard. On the hub too, under The Fallen.",
-      "what": "The falls, newest first. Every one of them woke in town - a war record, not a graveyard. On the hub too, under The Fallen.",
+      "short": "The falls, newest first - a war record, not a graveyard. On the hub too, under Delve > The Fallen.",
+      "what": "The falls, newest first. Every one of them woke in town - a war record, not a graveyard. On the hub too, under Delve > The Fallen.",
       "example": "!memorial"
     },
     "deepest": {
@@ -323,8 +323,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Who has been furthest down. On the hub too, under Boards.",
-      "what": "Who has been furthest down. On the hub too, under Boards.",
+      "short": "Who has been furthest down. On the hub too, under Live > Boards.",
+      "what": "Who has been furthest down. On the hub too, under Live > Boards.",
       "example": "!deepest"
     },
     "deadliest": {
@@ -332,8 +332,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Who has killed the most. On the hub too, under Boards.",
-      "what": "Who has killed the most. On the hub too, under Boards.",
+      "short": "Who has killed the most. On the hub too, under Live > Boards.",
+      "what": "Who has killed the most. On the hub too, under Live > Boards.",
       "example": "!deadliest"
     },
     "richest": {
@@ -341,8 +341,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Who carries the most gold. On the hub too, under Boards.",
-      "what": "Who carries the most gold. On the hub too, under Boards.",
+      "short": "Who carries the most gold. On the hub too, under Live > Boards.",
+      "what": "Who carries the most gold. On the hub too, under Live > Boards.",
       "example": "!richest"
     },
     "patrons": {
@@ -388,7 +388,7 @@
       "args": "",
       "cost": "free",
       "needs_hero": true,
-      "short": "What the counter would pay for what you carry: two fifths of shop cost. On the hub too, under Satchel.",
+      "short": "What the counter would pay for what you carry: two fifths of shop cost. On the hub too, under My Hero > Satchel.",
       "what": "What the counter would pay for what your hero carries. Anything you own and are not wearing is priced at two fifths of its shop cost, per item. Your own Satchel, priced row by row, is on the hub.",
       "example": "!satchel"
     },
@@ -464,8 +464,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "The bank. Gold is kept and drawn on the hub, under The bank.",
-      "what": "The bank, where gold is kept from the dungeon. It is run on the hub, under The bank. This command only points you there.",
+      "short": "The bank. Gold is kept and drawn on the hub, under My Hero > Bank.",
+      "what": "The bank, where gold is kept from the dungeon. It is run on the hub, under My Hero > Bank. This command only points you there.",
       "example": "!bank"
     },
     "room": {
@@ -473,8 +473,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Your room at the inn. It is kept on the hub, under The inn.",
-      "what": "Your room at the inn. It is kept on the hub, under The inn. This command only points you there.",
+      "short": "Your room at the inn. It is kept on the hub, under My Hero > My Room.",
+      "what": "Your room at the inn. It is kept on the hub, under My Hero > My Room. This command only points you there.",
       "example": "!room"
     },
     "store": {
@@ -482,8 +482,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Storing things in your room. Done on the hub, under The inn.",
-      "what": "Putting things by in your room. It is done on the hub, under The inn. This command only points you there.",
+      "short": "Storing things in your room. Done on the hub, under My Hero > My Room.",
+      "what": "Putting things by in your room. It is done on the hub, under My Hero > My Room. This command only points you there.",
       "example": "!store"
     },
     "take": {
@@ -491,8 +491,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Taking things out of your room. Done on the hub, under The inn.",
-      "what": "Taking what you put by out of your room. It is done on the hub, under The inn. This command only points you there.",
+      "short": "Taking things out of your room. Done on the hub, under My Hero > My Room.",
+      "what": "Taking what you put by out of your room. It is done on the hub, under My Hero > My Room. This command only points you there.",
       "example": "!take"
     },
     "upgrade": {
@@ -500,8 +500,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Room upgrades. Done on the hub, under The inn.",
-      "what": "Room upgrades are bought on the hub, under The inn, not in chat. This command only points you there.",
+      "short": "Room upgrades. Done on the hub, under My Hero > My Room.",
+      "what": "Room upgrades are bought on the hub, under My Hero > My Room, not in chat. This command only points you there.",
       "example": "!upgrade"
     },
     "checkin": {
@@ -518,8 +518,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Town jobs. Taken on the hub, under Town jobs.",
-      "what": "The town's errands. They are taken on the hub, under Town jobs. This command only points you there.",
+      "short": "Town jobs. Taken on the hub, under Work > Jobs.",
+      "what": "The town's errands. They are taken on the hub, under Work > Jobs. This command only points you there.",
       "example": "!errand"
     },
     "daily": {
@@ -547,8 +547,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "The town rally. Joined on the hub, under Rally.",
-      "what": "The town's rally against a great beast. It is joined on the hub, under Rally. This command only points you there.",
+      "short": "The town rally. Joined on the hub, under Delve > Rally.",
+      "what": "The town's rally against a great beast. It is joined on the hub, under Delve > Rally. This command only points you there.",
       "example": "!rally"
     },
     "train": {
@@ -556,8 +556,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Training. Done on the hub, under Training.",
-      "what": "Your hero's training. It is done on the hub, under Training. This command only points you there.",
+      "short": "Training. Done on the hub, under My Hero > Training.",
+      "what": "Your hero's training. It is done on the hub, under My Hero > Training. This command only points you there.",
       "example": "!train"
     },
     "shadow": {
@@ -574,7 +574,7 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Bets on the delvers. Placed on the hub, under Bets.",
+      "short": "Bets on the delvers. Placed on the hub in My Hero > My Room (More block, group Bets).",
       "what": "Bets on who comes back. They are placed on the hub, under Bets. This command only points you there.",
       "example": "!bets"
     },
@@ -583,8 +583,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Craft gear from materials. Done on the hub, under Craft.",
-      "what": "Turning ore and timber into gear at the smithy. It is done on the hub, under Craft. This command only points you there.",
+      "short": "Craft gear from materials. Done on the hub, under Work > Smithy.",
+      "what": "Turning ore and timber into gear at the smithy. It is done on the hub, under Work > Smithy. This command only points you there.",
       "example": "!craft"
     },
     "recipes": {
@@ -592,8 +592,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Smithy recipes and your materials. Seen on the hub, under Craft.",
-      "what": "The smithy's recipes and the materials you carry. They are seen on the hub, under Craft. This command only points you there.",
+      "short": "Smithy recipes and your materials. Seen on the hub, under Work > Smithy.",
+      "what": "The smithy's recipes and the materials you carry. They are seen on the hub, under Work > Smithy. This command only points you there.",
       "example": "!recipes"
     },
     "scout": {
@@ -601,20 +601,11 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "Scouting. Done on the hub, under Scout.",
-      "what": "Sending your hero out to scout. It is done on the hub, under Scout. This command only points you there.",
+      "short": "Scouting. Done on the hub, under Work > Scout.",
+      "what": "Sending your hero out to scout. It is done on the hub, under Work > Scout. This command only points you there.",
       "example": "!scout"
     },
-    "delve": {
-      "aliases": [],
-      "args": "",
-      "cost": "400 channel points",
-      "needs_hero": true,
-      "hidden": true,
-      "short": "Delving is a channel-points reward now - spend \"Send my hero delving\" (400 pts).",
-      "what": "The free !delve is retired. Spend the \"Send my hero delving\" channel-points reward (400 pts) to send your hero down; ride along with !party once someone else is heading down. Flasks of oil are pooled at the mouth between everyone going down.",
-      "example": "!delve"
-    },
+    "delve": {"aliases": [], "args": "", "cost": "channel points (see the reward)", "needs_hero": true, "hidden": true, "short": "Delving is a channel-points reward now - spend \"Send my hero delving\".", "what": "The free !delve is retired. Spend the \"Send my hero delving\" channel-points reward to send your hero down alone, or \"Join the delve\" to go with the party forming at the mouth. Your own party is !party, also on the hub. Flasks of oil are pooled at the mouth between everyone going down.", "example": "!delve"},
     "retreat": {
       "aliases": [
         "retreats"
@@ -872,7 +863,7 @@
     ],
     "topics": {
       "whatchronicle": {"reply": "The Chronicle is the town's diary: delves, falls, hunts, catches, raids, festivals, shop and Exchange deals and town growth. Hub > Live > Chronicle.", "phrases": ["what+is+the+chronicle", "what+chronicle", "whats+the+chronicle", "chronicle+show", "chronicle+shows", "chronicle+for", "chronicle+mean", "what+is+that+text+box", "what+is+the+box", "what+are+those+messages"]},
-      "howjoinparty": {"reply": "A party is called a band. Type !muster to join the next one at the dungeon mouth, then !delve. On the hub: My Hero > My Room, More block, group Party.", "phrases": ["join+party", "join+a+party", "join+band", "join+a+band", "join+the+party", "party+up", "team+up", "group+up", "how+delve+together", "play+together", "can+i+join+your+party"]},
+      "howjoinparty": {"reply": "A party is called a band. Spend the reward Join the delve to go down with the one forming at the scar mouth, or build your own with !party (also on the hub: My Hero > My Room, More block, group Party).", "phrases": ["join+party", "join+a+party", "join+band", "join+a+band", "join+the+party", "party+up", "team+up", "group+up", "how+delve+together", "play+together", "can+i+join+your+party"]},
       "tab_dropbag": {"reply": "Bags: open the hub, click My Hero on the top row, then Bags. What fallen heroes left behind.", "phrases": ["where+dropped+bag", "find+dropped+bag", "wheres+dropped+bag", "how+open+dropped+bag", "dropped+bag+tab", "where+dropped+bags", "find+dropped+bags", "wheres+dropped+bags", "how+open+dropped+bags", "dropped+bags+tab", "where+lost+bag", "find+lost+bag", "wheres+lost+bag", "how+open+lost+bag", "lost+bag+tab", "where+lost+bags", "find+lost+bags", "wheres+lost+bags", "how+open+lost+bags", "lost+bags+tab", "where+bags", "find+bags", "wheres+bags", "how+open+bags", "bags+tab"]},
       "tab_satchel": {"reply": "Satchel: open the hub, click My Hero on the top row, then Satchel. What you carry and what the counter pays.", "phrases": ["where+satchel", "find+satchel", "wheres+satchel", "how+open+satchel", "satchel+tab", "where+inventory", "find+inventory", "wheres+inventory", "how+open+inventory", "inventory+tab", "where+my+bag", "find+my+bag", "wheres+my+bag", "how+open+my+bag", "my+bag+tab", "where+my+items", "find+my+items", "wheres+my+items", "how+open+my+items", "my+items+tab", "where+backpack", "find+backpack", "wheres+backpack", "how+open+backpack", "backpack+tab", "where+my+stuff", "find+my+stuff", "wheres+my+stuff", "how+open+my+stuff", "my+stuff+tab"]},
       "tab_viewershop": {"reply": "Viewer Shops: open the hub, click Town on the top row, then Viewer Shops. Stalls run by viewers, and the Exchange.", "phrases": ["where+viewer+shops", "find+viewer+shops", "wheres+viewer+shops", "how+open+viewer+shops", "viewer+shops+tab", "where+viewer+shop", "find+viewer+shop", "wheres+viewer+shop", "how+open+viewer+shop", "viewer+shop+tab", "where+stalls", "find+stalls", "wheres+stalls", "how+open+stalls", "stalls+tab", "where+viewershop", "find+viewershop", "wheres+viewershop", "how+open+viewershop", "viewershop+tab"]},
@@ -945,36 +936,7 @@
           "hero+mine"
         ]
       },
-      "join": {
-        "reply": "Anyone can play. Type !enlist and you have a hero in Bellmire - name a calling and a people if you want them, or the valley picks. Then !oil, then !delve.",
-        "phrases": [
-          "how do i join",
-          "how to join",
-          "how do i play",
-          "how to play",
-          "can i play",
-          "can i join",
-          "how do i get in",
-          "can i get a hero",
-          "how+get+hero",
-          "how+make+hero",
-          "how+create+hero",
-          "how+join",
-          "join+game",
-          "where do i start",
-          "where to start",
-          "where+start",
-          "new here",
-          "im new",
-          "i am new",
-          "first time here",
-          "new to this",
-          "first+time",
-          "how+get+started",
-          "how+to+start",
-          "how+do+i+start"
-        ]
-      },
+      "join": {"reply": "Anyone can play. Type !enlist (or press Enlist on the hub) and you have a hero in Bellmire - name a calling and a people if you want them, or the valley picks. Buy oil (!oil, or Town > Shops), then spend the channel-points reward Send my hero delving.", "phrases": ["how do i join", "how to join", "how do i play", "how to play", "can i play", "can i join", "how do i get in", "can i get a hero", "how+get+hero", "how+make+hero", "how+create+hero", "how+join", "join+game", "where do i start", "where to start", "where+start", "new here", "im new", "i am new", "first time here", "new to this", "first+time", "how+get+started", "how+to+start", "how+do+i+start"]},
       "real": {
         "reply": "Real game. Bellmire is built in Godot and runs on this machine while the stream is up. Every hero, every delve and every death is written down.",
         "phrases": [
@@ -1013,7 +975,7 @@
           "how+upgrade"
         ]
       },
-      "gold": {"reply": "Two ways: !delve and bring something back, or !fish at the docks. The counter pays two fifths of shop cost for anything you own and are not wearing. On the hub: My Hero > Satchel.", "phrases": ["how do i get gold", "how+get+gold", "how+make+gold", "how+get+money", "how+make+money", "how+earn", "need gold", "how+do+i+get+rich", "how+earn+gold", "get+gold", "more+gold", "how+gold", "make+money", "making+money", "farm+gold", "im+broke", "earn+gold", "ways+gold"]},
+      "gold": {"reply": "Two ways: delve and bring something back (spend the reward Send my hero delving), or fish at the docks (!fish, or the reward Send my hero fishing). The counter pays two fifths of shop cost for anything you own and are not wearing. On the hub: My Hero > Satchel.", "phrases": ["how do i get gold", "how+get+gold", "how+make+gold", "how+get+money", "how+make+money", "how+earn", "need gold", "how+do+i+get+rich", "how+earn+gold", "get+gold", "more+gold", "how+gold", "make+money", "making+money", "farm+gold", "im+broke", "earn+gold", "ways+gold"]},
       "bits": {
         "reply": "Cheering lights a pane on your hero for the channel to watch - the bigger the cheer, the longer it holds. Subs and point redeems get their own pane.",
         "phrases": [
@@ -1102,29 +1064,8 @@
           "my hero+dead"
         ]
       },
-      "howdelve": {
-        "reply": "!delve sends your hero into the scar - deeper floors pay more but hit harder. Oil your lamp first (!oil) or you go nowhere. Nothing calls a hero out of the scar, not a festival and not the Host. Free teleporter pads wait on floors 30, 50, 70 and 90, and every 20 floors after that.",
-        "phrases": [
-          "how does delving work",
-          "what is a delve",
-          "what does delve do",
-          "how+delve",
-          "delve+work",
-          "what+delve"
-        ]
-      },
-      "howbands": {
-        "reply": "A band is a party of heroes delving together. !muster joins the next one forming - bands share the danger and split what they find.",
-        "phrases": [
-          "what are bands",
-          "what is a band",
-          "how do parties work",
-          "how+bands",
-          "how+party",
-          "band+work",
-          "what+band"
-        ]
-      },
+      "howdelve": {"reply": "Delving is a channel-points reward now: Send my hero delving sends your hero down alone, Join the delve puts them in the party forming at the scar mouth. Buy oil first (!oil or Town > Shops). Nothing calls a hero out of the scar, not a festival and not the Host. Free teleporter pads wait on floors 30, 50, 70 and 90.", "phrases": ["how does delving work", "what is a delve", "what does delve do", "how+delve", "delve+work", "what+delve"]},
+      "howbands": {"reply": "A band is a party of heroes delving together. Spend the reward Join the delve to go down with the one forming at the scar mouth; they share the danger and split what they find. Hub > Delve > Bands shows who is down.", "phrases": ["what are bands", "what is a band", "how do parties work", "how+bands", "how+party", "band+work", "what+band"]},
       "standing": {"reply": "Your guild title climbs with your deepest floor, kills and level. Hub > Guild > Guild Roll shows the roll; My Hero > Standing is how townsfolk see you. !rank shows your climb.", "phrases": ["what is standing", "what does standing do", "how do i rank up", "how+rank", "how+standing", "what+standing"]},
       "permadeath": {
         "reply": "Death is not the end of a hero. They wake in town, keep their gear and their level, and the fall goes on their record. What they were carrying stays on the floor until someone fetches it.",
@@ -1151,18 +1092,7 @@
           "who+built+this"
         ]
       },
-      "howoil": {
-        "reply": "Oil lights your lamp for the scar. No lamp, no delve. !oil before you !delve - the town gives one free.",
-        "phrases": [
-          "what is oil",
-          "why oil",
-          "need oil",
-          "what+oil",
-          "why+need+oil",
-          "oil+for",
-          "what does oil do"
-        ]
-      },
+      "howoil": {"reply": "Oil lights your lamp for the scar. No lamp, no delve. Buy it with !oil or on Town > Shops before you spend the delve reward - the town gives one free.", "phrases": ["what is oil", "why oil", "need oil", "what+oil", "why+need+oil", "oil+for", "what does oil do"]},
       "thanks": {
         "reply": "The town appreciates you.",
         "phrases": [
@@ -1188,15 +1118,7 @@
           "what+does+d20"
         ]
       },
-      "whatdelve_reward": {
-        "reply": "Send my hero delving costs channel points. It queues your hero for the next delve with a free place at the mouth. Need a hero first - !enlist raises one.",
-        "phrases": [
-          "what+does+send+my+hero+delving",
-          "what+is+send+my+hero+delving",
-          "delving+reward",
-          "point+reward+delve"
-        ]
-      },
+      "whatdelve_reward": {"reply": "Send my hero delving costs channel points. Your hero sets out for the scar alone, now. Need a hero first - !enlist raises one.", "phrases": ["what+does+send+my+hero+delving", "what+is+send+my+hero+delving", "delving+reward", "point+reward+delve"]},
       "whatjoin_reward": {
         "reply": "Join the delve costs channel points. It drops your hero into whichever party is forming at the scar mouth right now. First come, first down.",
         "phrases": [
@@ -1514,25 +1436,8 @@
           "what+is+hero+command"
         ]
       },
-      "howmuster": {
-        "reply": "!muster joins the next band forming at the scar mouth. Bands share danger and split what they find. Call it before a delve - !delve then follows.",
-        "phrases": [
-          "what+is+muster",
-          "how+muster",
-          "muster+bellmire",
-          "how+do+i+muster",
-          "join+band"
-        ]
-      },
-      "howsolo": {
-        "reply": "!solo sends your hero down alone, no band. Pays more and hits harder - the floor cannot be shared, the deaths are yours.",
-        "phrases": [
-          "what+is+solo",
-          "how+solo",
-          "solo+delve",
-          "go+down+alone"
-        ]
-      },
+      "howmuster": {"reply": "!muster shows who is waiting at the scar mouth and where you stand. To go down with them, spend the reward Join the delve.", "phrases": ["what+is+muster", "how+muster", "muster+bellmire", "how+do+i+muster", "join+band"]},
+      "howsolo": {"reply": "To go down alone, spend the reward Send my hero delving. No band: it pays more and hits harder, the floor cannot be shared, the deaths are yours.", "phrases": ["what+is+solo", "how+solo", "solo+delve", "go+down+alone"]},
       "howfish": {
         "reply": "!fish sends your hero to the docks. The rod comes out, the catch lands in your satchel - fish, scrap, old wonders. No cost, slow pay.",
         "phrases": [
@@ -2581,23 +2486,7 @@
           "where+see+commands"
         ]
       },
-      "wh_bands": {
-        "reply": "Hub > Delve > Bands lists the bands in the scar. To join or start a party, use hub > My Hero > My Room, More block, group Party. In chat, !muster.",
-        "phrases": [
-          "where+band",
-          "where+is+the+band",
-          "where+join+a+band",
-          "where+do+i+join+a+band",
-          "where+start+a+band",
-          "where+do+i+start+a+band",
-          "where+party",
-          "where+join+a+party",
-          "where+do+i+join+a+party",
-          "where+start+a+party",
-          "how+do+i+start+a+party",
-          "how+do+i+start+a+band"
-        ]
-      },
+      "wh_bands": {"reply": "Hub > Delve > Bands lists the bands in the scar. To start or join your own party, use hub > My Hero > My Room, More block, group Party, or !party. To go down with the open muster, spend the reward Join the delve.", "phrases": ["where+band", "where+is+the+band", "where+join+a+band", "where+do+i+join+a+band", "where+start+a+band", "where+do+i+start+a+band", "where+party", "where+join+a+party", "where+do+i+join+a+party", "where+start+a+party", "how+do+i+start+a+party", "how+do+i+start+a+band"]},
       "wh_shadow": {
         "reply": "In the valley, the Shadow Guild quarter lies south across the river. On the hub: Guild > Shadow, and Guild > Hall Business for its extras. Join from the Shadow tab.",
         "phrases": [
@@ -2829,12 +2718,7 @@
           "where+is+the+windmill"
         ]
       },
-      "wheredungeon": {
-        "reply": "The dungeon scar is far north of the town, about a day's walk past the north wall. Heroes go down it with !delve. Strays sometimes crawl out and the gate guards cut them down. Hub > Live > Map shows its pin.",
-        "phrases": [
-          "where+is+the+dungeon","where+is+the+scar","where+is+dungeon","where+is+the+delve","where+is+the+mouth","where+do+i+delve","where+is+the+mountain"
-        ]
-      },
+      "wheredungeon": {"reply": "The dungeon scar is far north of the town, about a day's walk past the north wall. Heroes go down it with the delve rewards. Strays sometimes crawl out and the gate guards cut them down. Hub > Live > Map shows its pin.", "phrases": ["where+is+the+dungeon", "where+is+the+scar", "where+is+dungeon", "where+is+the+delve", "where+is+the+mouth", "where+do+i+delve", "where+is+the+mountain"]},
       "whereinn": {
         "reply": "The inn is at the tavern, and the clerk there lets rooms: bunk, room, suite or loft. Book one on the hub: My Hero > My Room, then pick a tier. !room points you there.",
         "phrases": [

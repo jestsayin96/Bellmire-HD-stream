@@ -31,36 +31,7 @@
       "shape": "fast and fragile"
     }
   ],
-  "greater": [
-    {
-      "name": "Gravewyrm",
-      "hp": 260,
-      "speed": 3.0,
-      "attack": 22,
-      "shape": "breath first, then rage when it is low"
-    },
-    {
-      "name": "Ossuary Lord",
-      "hp": 330,
-      "speed": 2.5,
-      "attack": 18,
-      "shape": "slow, warded, and calls its bones up"
-    },
-    {
-      "name": "Pale Duchess",
-      "hp": 200,
-      "speed": 5.7,
-      "attack": 27,
-      "shape": "hits hardest"
-    },
-    {
-      "name": "Mourncoil",
-      "hp": 300,
-      "speed": 2.8,
-      "attack": 24,
-      "shape": "frost in sheets, and slow to cross a room"
-    }
-  ],
+  "greater": [{"name": "Gravewyrm", "hp": 260, "speed": 3.0, "attack": 22, "shape": "breath first, then rage when it is low"}, {"name": "Ossuary Lord", "hp": 330, "speed": 2.5, "attack": 18, "shape": "slow, warded, and calls its bones up"}, {"name": "Pale Duchess", "hp": 200, "speed": 5.7, "attack": 27, "shape": "hits hardest"}, {"name": "Mourncoil", "hp": 300, "speed": 2.8, "attack": 24, "shape": "frost in sheets, and slow to cross a room"}, {"name": "Emberdrake", "hp": 280, "speed": 3.2, "attack": 26, "shape": "fire over everyone who stands together - spread or burn"}, {"name": "Bog Wyrm", "hp": 340, "speed": 2.4, "attack": 19, "shape": "slow, poisonous, and its young crawl out to help"}, {"name": "Ashwing", "hp": 240, "speed": 3.8, "attack": 23, "shape": "blinds with ash, then drops on the weakest"}, {"name": "Stormwyrm", "hp": 290, "speed": 3.4, "attack": 25, "shape": "lightning off its hide in a ring, again and again"}],
   "rule": "Bosses are deliberately different SHAPES, not bigger numbers. Each carries a note that prints when it rises.",
   "uniques": "Rare modified versions of the EIGHT lords - never new lords. Each keeps its lord's shape and twists it: a different behaviour, with its stats skewed to match (lower hp for a faster one, and so on), never just a bigger number. 'shape' names the modifier and what it does.",
   "lesser_uniques": [

@@ -7225,6 +7225,10 @@ func _lay_sound_beds() -> void:
 
 var _fish_t := 0.0
 func _process(delta: float) -> void:
+    _cls_t += delta
+    if _cls_t >= 1.5:
+        _cls_t = 0.0
+        _class_sync_tick()
     _fish_t += delta
     if _fish_t >= 4.0:
         _fish_t = 0.0
@@ -9488,6 +9492,22 @@ func _hero_on_surface(uid: String) -> bool:
     if not heroes.has(uid) or not is_instance_valid(heroes[uid]) or not (heroes[uid] as Node3D).is_visible_in_tree():
         return false
     return true
+
+## a hero whose body still wears another calling (a change made while they were away, or any other path) is dressed anew:
+## model, weapon, offhand, outfit and animations come together in one rebuild, never piecemeal
+var _cls_t := 0.0
+func _class_sync_tick() -> void:
+    for uid in heroes.keys():
+        var b = heroes[uid]
+        if not is_instance_valid(b) or (b as Node).get_parent() != self:
+            continue
+        var h := roster.get_hero(String(uid))
+        var mdl = (b as HeroBody)._mdl
+        if h.is_empty() or mdl == null or not (mdl as Node).has_meta("universal"):
+            continue
+        if String((mdl as Node).get_meta("class", "")) != String(h.get("class", "")):
+            print("[CLASS-SYNC] ", uid, " ", (mdl as Node).get_meta("class", ""), " -> ", h.get("class", ""))
+            _reclass_body(String(uid))
 
 func _fish_pending_tick() -> void:
     for uid in fish_pending.keys():

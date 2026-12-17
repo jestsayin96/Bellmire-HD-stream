@@ -776,7 +776,12 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
         "oil", "lamp", "torch":
                     out = _oil(user_id, arg)
         "reroll":   out = _reroll(user_id, display)
-        "respec":   out = _needs(user_id, func(): return _with_hub(roster.respec(user_id, arg)))
+        "respec":   out = _needs(user_id, func():
+                        # Mr E 16 Dec: a new calling changes the weapon, outfit, animations and spells TOGETHER, which needs the
+                        # body here in town. A hero on the road or below changes calling once they are back up.
+                        if away.has(user_id):
+                            return "%s is %s. Change calling once they are back in Bellmire." % [String(roster.get_hero(user_id).get("name", "Your hero")), String(away[user_id])]
+                        return _with_hub(roster.respec(user_id, arg)))
         "paths":    out = _needs(user_id, func(): return roster.paths_line(user_id))
         "specialize":
                     out = _needs(user_id, func(): return _with_hub(roster.specialize(user_id, arg)))

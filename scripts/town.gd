@@ -3315,9 +3315,10 @@ func _dress_square() -> void:
             _props_made += int(_spawn(PROPS, "Banner_1", c + dir * 8.0 + side * 1.5, face))
     # Mr E 16 Dec: benches in two places only, square to what they face - four round the well here, the rest
     # along the square's edges (_street_furniture). The old rings at odd angles read as dropped planks.
-    for k in 4:
-        var wd := Vector3(cos(TAU * k / 4.0), 0.0, sin(TAU * k / 4.0))
-        _bench(c + wd * 5.0, -wd)
+    # (not on the middle: the crier, the bard, the priest's sermon and the beggar stand within 5 m of it - a bench on
+    # the crier's spot left him blocked for good. Two each side along the aisle, facing in.)
+    for bx: float in [-14.0, -8.5, 8.5, 14.0]:
+        _bench(c + Vector3(bx, 0.0, 0.0), Vector3(-signf(bx), 0.0, 0.0))
         _props_made += 1
     print("D91F_SQUARE goods moved off a door step: %d" % _square_goods_moved)
     _square_lamps(c)

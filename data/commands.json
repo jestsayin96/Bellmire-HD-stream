@@ -443,8 +443,8 @@
       "args": "",
       "cost": "free",
       "needs_hero": false,
-      "short": "What haunts the dark, depth by depth, and the eight lords.",
-      "what": "What haunts the dark, depth by depth: each beast's real size, its habits in a fight, where it is at home, and the eight lords that hold the deep. The whole Bestiary is on the hub.",
+      "short": "What haunts the dark, depth by depth, and the twelve lords.",
+      "what": "What haunts the dark, depth by depth: each beast's real size, its habits in a fight, where it is at home, and the twelve lords that hold the deep (four lesser, eight great wyrms and lords). The whole Bestiary is on the hub, under World > Bestiary.",
       "example": "!bestiary"
     },
     "miniboss": {

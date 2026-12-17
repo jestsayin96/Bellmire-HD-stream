@@ -1965,6 +1965,7 @@ func _build() -> void:
     gsm.set_shader_parameter("mask_half", MASK_HALF)
     gsm.set_shader_parameter("water_y", WATER_Y)
     gnd.material_override = gsm
+    _ground_mat = gsm
     add_child(gnd)
     _build_toon_grass()
 
@@ -2105,6 +2106,7 @@ func _build() -> void:
     _scatter_country()
     _meadow()
     _clear_range_lane()
+    _refresh_grass_mask()
     # D3: the town grows with its level - lots, upgrades, new buildings, the wall
     growth = preload("res://scripts/growth.gd").new()
     add_child(growth)
@@ -10808,8 +10810,21 @@ func npc_name() -> String:
 ## This mask (red = trodden) is painted from the streets and the house plots:
 ## the street verges and each house's own footprint and doorstep are dirt,
 ## the middle of every block is grass - kitchen gardens and greens.
-const MASK_HALF := 200.0
-const MASK_N := 400
+## Mr E 16 Dec: the mask covered only the middle 400 m and was drawn BEFORE the valley was built, so the valley roads,
+## steadings, mill, camps and the shadow quarter - everything past 200 m - stood in unmasked grass. It now spans 720 m,
+## paints the valley's sites, and is drawn again once the valley stands (_refresh_grass_mask).
+const MASK_HALF := 360.0
+const MASK_N := 720
+const SITE_BARE := {"steading": 14.0, "camp": 12.0, "bandit": 13.0, "mill": 9.0, "guild": 22.0, "ruin": 13.0, "ore": 11.0, "ford": 8.0}
+var _ground_mat: ShaderMaterial = null
+
+func _refresh_grass_mask() -> void:
+    var tex := _town_mask()
+    if _ground_mat != null:
+        _ground_mat.set_shader_parameter("town_mask", tex)
+    var tg := get_node_or_null("ToonGrass")
+    if tg != null and tg.get("material") != null:
+        (tg.get("material") as ShaderMaterial).set_shader_parameter("town_mask", tex)
 func _town_mask() -> ImageTexture:
     var img := Image.create(MASK_N, MASK_N, false, Image.FORMAT_L8)
     img.fill(Color(0, 0, 0))
@@ -10865,6 +10880,17 @@ func _town_mask() -> ImageTexture:
         paint.call(_market_pos.x, _market_pos.z, 26.0,
             func(w: Vector3) -> float:
                 return 1.0 - clampf((Vector2(w.x - _market_pos.x, w.z - _market_pos.z).length() - 20.0) / 5.0, 0.0, 1.0))
+    # the valley's built places stand on trodden ground, not in the meadow
+    if valley != null:
+        for nm in (valley.sites as Dictionary):
+            var sd: Dictionary = (valley.sites as Dictionary)[nm]
+            var br: float = float(SITE_BARE.get(String(sd.get("kind", "")), 0.0))
+            if br <= 0.0:
+                continue
+            var sp: Vector3 = sd["pos"]
+            paint.call(sp.x, sp.z, br + 5.0,
+                func(w: Vector3) -> float:
+                    return 1.0 - clampf((Vector2(w.x - sp.x, w.z - sp.z).length() - br) / 4.0, 0.0, 1.0))
     return ImageTexture.create_from_image(img)
 
 ## ---- HD: lived-in doorways (Fantasy Props MegaKit). A lantern on the wall

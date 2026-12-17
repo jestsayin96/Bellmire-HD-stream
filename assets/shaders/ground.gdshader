@@ -48,6 +48,8 @@ void fragment() {
         // ragged edges, not ruled lines
         trod = smoothstep(0.25, 0.75, trod + (n - 0.5) * 0.35);
         g = max(g, 1.0 - trod);
+        // Mr E 16 Dec: past the town edge the mask used to do nothing, so the valley's roads and places stood in meadow
+        g *= 1.0 - trod * smoothstep(1.0, 1.0 + town_fade, r);
     }
     vec3 dc = texture(dirt_tex, uvd).rgb * vec3(0.72, 0.66, 0.52);
     // D45: grass read as a flat olive/tan wash at pane + aerial distance. Fix:

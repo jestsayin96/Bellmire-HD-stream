@@ -157,6 +157,8 @@ void vertex() {
 			float trod = textureLod(town_mask, muv, 0.0).r;
 			trod = smoothstep(0.25, 0.75, trod + (nn - 0.5) * 0.35);
 			gw = max(gw, 1.0 - trod);
+			// Mr E 16 Dec: past the town edge the mask used to do nothing: valley roads and places grew blades through them
+			gw *= 1.0 - trod * smoothstep(1.0, 1.0 + town_fade, rn);
 		}
 		float sd = length(root - scar_c.xz);
 		gw *= smoothstep(scar_r * 0.55, scar_r * 1.25, sd + (nn - 0.5) * 12.0);

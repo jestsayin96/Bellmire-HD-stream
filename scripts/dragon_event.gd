@@ -56,12 +56,34 @@ func _process(delta: float) -> void:
 		return
 	start()
 
-## where it lands: open cobbles toward the edge of the square
+## where it lands: the roomiest patch of the square - furthest from every stall, prop and statue, so a 7 m body with a
+## 10 m wing span stands clear of them all (in practice the open cobbles north or south of the two rows of stalls)
 func _spot() -> Vector3:
 	var mp: Vector3 = town.get("_market_pos")
-	var at := mp + Vector3(0.0, 0.0, 11.0)      # clear of the stall ring at 22 m
-	at.y = float(town.call("height_at", at.x, at.z))
-	return at
+	var best := mp + Vector3(12.0, 0.0, 0.0)
+	var room := -1.0
+	var props: Array = []
+	for c in town.get_children():
+		if c is Node3D and not (c is Townsfolk) and String((c as Node3D).scene_file_path).begins_with("res://assets/"):
+			props.append((c as Node3D).global_position)
+	var sq: Rect2 = town.get("_square_rect")
+	for x in range(-28, 29, 4):
+		for z in range(-26, 27, 4):
+			var at := mp + Vector3(float(x), 0.0, float(z))
+			if sq.size.x > 0.0 and not sq.grow(-7.0).has_point(Vector2(at.x, at.z)):
+				continue
+			var near := 99.0
+			for q: Vector3 in props:
+				near = minf(near, Vector2(q.x - at.x, q.z - at.z).length())
+			for o in town.get("_objs"):
+				near = minf(near, Vector2((o[0] as Vector3).x - at.x, (o[0] as Vector3).z - at.z).length() - float(o[1]))
+			# 7 m clear is room enough; of those take the one nearest the middle of the square
+			var score := minf(near, 7.0) * 10.0 - Vector2(x, z).length() * 0.1
+			if score > room:
+				room = score
+				best = at
+	best.y = float(town.call("height_at", best.x, best.z))
+	return best
 
 func start(kind := "") -> bool:
 	if active or town == null or town.get("_market_pos") == Vector3.ZERO:

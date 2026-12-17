@@ -634,6 +634,17 @@ func _open_cells() -> Array:
     out.shuffle()
     return out
 
+const DRAGON_IN_ROOM := 0.6
+
+## an interior cell with open floor all round it, `ring` cells out
+func _roomy(c: Vector2i, ring := 1) -> bool:
+    var cells: Dictionary = info["cells"]
+    for dx in range(-ring, ring + 1):
+        for dy in range(-ring, ring + 1):
+            if not cells.has(c + Vector2i(dx, dy)):
+                return false
+    return true
+
 ## L-cycle 111: the floor cells a body can walk to from the entry stairs without crossing
 ## furniture (a cell whose centre an obstacle covers is not walked through - the same rule
 ## as Delve._blocked_cells). A creature set down in a pocket walled in by tables never
@@ -1003,7 +1014,18 @@ func _people() -> void:
             var entry: Vector3 = info["entry"]
             var far := Vector3.ZERO
             var fd := -1.0
-            for c in _open_cells():
+            var cand: Array = _open_cells()
+            # Mr E 16 Dec: a great wyrm is 10-12 m tall with a body 8 m long and a wing span past 15 m. In the room
+            # it fights in (walls 4 m, rooms 12 m across) it is drawn at 60%, on a spot with 12 x 12 m of clear
+            # floor round it (50% where a floor has none)
+            if String(lord.def.get("path", "")).ends_with("Dragon.glb"):
+                var roomy: Array = cand.filter(func(c: Vector2i) -> bool: return _roomy(c, 2))      # 20 x 20 m clear
+                if roomy.is_empty():
+                    roomy = cand.filter(func(c: Vector2i) -> bool: return _roomy(c, 1))            # 12 x 12 m clear
+                lord.def["h"] = float(lord.def["h"]) * (0.5 if roomy.is_empty() else DRAGON_IN_ROOM)
+                if not roomy.is_empty():
+                    cand = roomy
+            for c in cand:
                 var cp := _cell_pos(c)
                 if not _reachable().has(c) or not _clear_of_props(cp, 0.6):
                     continue        # (a lord in a sealed pocket never comes to the fight)

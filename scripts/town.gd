@@ -898,6 +898,7 @@ func _ready() -> void:
         sfx.name = "Sfx"
         add_child(sfx)
         sfx.setup(self)
+    call_deferred("_prewarm_fit")
     if OS.get_environment("JESTS_SELFTEST").contains("delve"):
         call_deferred("_selftest_delve")
     if OS.get_environment("JESTS_AUDIT") == "mayo":
@@ -6538,6 +6539,23 @@ func go_fish(hero_name: String, luck := 0, lure := 0, hook_bonus := Fishing.DOCK
     return res
 
 ## D20b: the signals the townsfolk read each frame.
+## The first time a body is dressed in plate, the clothing under it is re-cut to fit (up to 1.5 s); after that it is
+## kept. Done once here, during start-up, so buying armour mid-stream does not freeze the picture.
+func _prewarm_fit() -> void:
+    if not UniversalBody.available():
+        return
+    var t0 := Time.get_ticks_msec()
+    for cls in ["knight", "warden", "paladin", "cleric", "ranger", "mage"]:
+        for female in [false, true]:
+            var b := UniversalBody.hero(cls, female, 1)
+            if b == null:
+                continue
+            add_child(b)
+            for tier in [0, 3]:
+                UniversalBody.dress(b, {"class": cls, "armour": tier, "cos": {}})
+            b.queue_free()
+    print("[FIT] armour fit prepared in ", Time.get_ticks_msec() - t0, " ms")
+
 func is_raid_on() -> bool:
     return raids != null and bool(raids._live)
 

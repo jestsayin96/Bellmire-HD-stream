@@ -42,6 +42,9 @@ func refresh() -> void:
     Gear.tint_piece(held, look.get("piece", {}))
     # D94b: and its own furniture (wrap, ribbons, stone, collars), so siblings sharing a mesh differ
     Gear.deco_piece(held, look.get("piece", {}))
+    # rarity reads on the item itself: the named piece's own, else its tier's
+    var piece: Dictionary = look.get("piece", {})
+    preload("res://scripts/rarity.gd").dress(held, preload("res://scripts/rarity.gd").of_piece(piece, int(h.get("weapon", 0))))
     var off := _adv(roster.offhand_mesh(h))
     Gear.equip(_mdl, off, roster.offhand_bone(h), "offhand", Gear.offhand_scale(off))
     # the roster's own RANKS table (same guild roll as data/ranks.json)

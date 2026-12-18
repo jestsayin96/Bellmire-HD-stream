@@ -2198,6 +2198,8 @@ func wear(user_id: String, words: String) -> String:
     var owned: Array = h.get("owned", [])
     var note := ""
     if not owned.has(key):
+        if not preload("res://scripts/fit_flag.gd").ok(key, it):
+            return "%s is not on sale yet - the tailor has not got it to sit right." % it["name"]
         var price := haggle(h, cost_for(h, int(it["cost"])))
         if not spend(h, price, "gear", user_id):
             return "%s needs %d gold for %s - you have %d." % [h["name"], price, it["name"], int(h["gold"])]

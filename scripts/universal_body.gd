@@ -215,6 +215,8 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         elif FULL.has(piece) and d.get("plate", false) and not (d.get("skip", []) as Array).has(piece):
             mat = metal
         _move(mi, sk)
+        if piece == "Breast":
+            _stiffen(mi)        # a cuirass does not bend with the shoulders (fit audit: it stretched 3.5 times)
         mi.set_meta("part", piece)
         mi.visible = mat != null
         if mat == null:
@@ -440,6 +442,8 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                 mi.visible = true
     _skirted(meshes, parts)
     _waist(body, sk, d, look, tier, parts, dye)
+    _rarity(body, sk, h, tier, piece, meshes)
+    _tuck(sk, meshes)
 
 ## Mr E 16 Dec: plate left black under-cloth showing from the ribs to the knees' thighs, and a robe's skirt
 ## started in mid-air. Armoured callings wear a tasset round the hips; robed ones are belted over the join.
@@ -491,6 +495,221 @@ static func _skirted(meshes: Array, parts: Dictionary) -> void:
     for p: String in ["Cuisse", "Greave"]:
         if parts.has(p) and robed:
             (parts[p] as MeshInstance3D).visible = false
+
+## ---- what armour covers is drawn in under it (18 Dec fit audit: cloth showed through the breastplate and boots
+## through the greaves). A copy of each clothing mesh, with any vertex that lies at or just outside a plate moved
+## to a centimetre inside it, along the line from its bone. Built once per body and set of plates.
+const PLATE_PARTS := ["Breast", "Fauld", "Cuisse", "Greave", "Rerebrace"]
+static var _tuck_cache := {}
+
+static func _tuck(sk: Skeleton3D, meshes: Array) -> void:
+    var plates: Array = []
+    var key := ""
+    for mi: MeshInstance3D in meshes:
+        if mi.visible and mi.skin != null and String(mi.get_meta("part", "")) in PLATE_PARTS:
+            plates.append(mi)
+            key += String(mi.get_meta("part", ""))
+    for mi: MeshInstance3D in meshes:
+        if not String(mi.name).contains("Ranger") or String(mi.name).contains("Pauldron") or mi.skin == null:
+            continue
+        if String(mi.name).contains("Belts") and key.contains("Breast"):
+            mi.visible = false          # a belt under a cuirass is covered altogether
+            continue
+        if not mi.has_meta("whole"):
+            mi.set_meta("whole", mi.mesh)
+        var whole: Mesh = mi.get_meta("whole")
+        var mats: Array = []
+        for s in mi.mesh.get_surface_count():
+            mats.append(mi.get_surface_override_material(s))
+        var mesh: Mesh = whole
+        var over: Array = plates.duplicate()
+        var over_key := key
+        if String(mi.name).contains("Boots"):       # a robe's hem goes over the boot too
+            for r: MeshInstance3D in meshes:
+                if r.visible and r.skin != null and String(r.get_meta("part", "")) == "Robe":
+                    over.append(r)
+                    over_key += "Robe"
+        if not over.is_empty() and mi.visible:
+            var ck := "%d_%s" % [whole.get_instance_id(), over_key]
+            if not _tuck_cache.has(ck):
+                _tuck_cache[ck] = _tucked(sk, mi, whole, over)
+            mesh = _tuck_cache[ck]
+        mi.mesh = mesh
+        for s in mats.size():
+            mi.set_surface_override_material(s, mats[s])
+
+## a vertex's hold on the skeleton as [bone, weight] pairs
+static func _weights_of(sk: Skeleton3D, skin: Skin, arr: Array, i: int) -> Array:
+    var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+    var per := bones.size() / (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+    var out: Array = []
+    for j in per:
+        var b := skin.get_bind_bone(bones[i * per + j])
+        if b < 0:
+            b = sk.find_bone(skin.get_bind_name(bones[i * per + j]))
+        out.append([b, weights[i * per + j]])
+    return out
+
+## the bone that holds a vertex most, as a skeleton index
+static func _main_bone(sk: Skeleton3D, skin: Skin, arr: Array, i: int) -> int:
+    var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+    var per := bones.size() / (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+    var best := i * per
+    for j in per:
+        if weights[i * per + j] > weights[best]:
+            best = i * per + j
+    var b := skin.get_bind_bone(bones[best])
+    return b if b >= 0 else sk.find_bone(skin.get_bind_name(bones[best]))
+
+## a skinned mesh's rest vertex in the skeleton's space (bind pose and rest cancel for any one bone)
+static func _rest_at(sk: Skeleton3D, skin: Skin, arr: Array, i: int) -> Vector3:
+    var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+    var v: Vector3 = arr[Mesh.ARRAY_VERTEX][i]
+    var per := bones.size() / (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+    var p := Vector3.ZERO
+    for j in per:
+        var w := weights[i * per + j]
+        if w <= 0.0:
+            continue
+        var bind := bones[i * per + j]
+        var b := skin.get_bind_bone(bind)
+        if b < 0:
+            b = sk.find_bone(skin.get_bind_name(bind))
+        p += (sk.get_bone_global_rest(maxi(b, 0)) * skin.get_bind_pose(bind) * v) * w
+    return p
+
+static func _rest_frame(sk: Skeleton3D, skin: Skin, arr: Array, i: int) -> Transform3D:
+    var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+    var weights: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+    var per := bones.size() / (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+    var best := i * per
+    for j in per:
+        if weights[i * per + j] > weights[best]:
+            best = i * per + j
+    var b := skin.get_bind_bone(bones[best])
+    if b < 0:
+        b = sk.find_bone(skin.get_bind_name(bones[best]))
+    return sk.get_bone_global_rest(maxi(b, 0)) * skin.get_bind_pose(bones[best])
+
+static func _tucked(sk: Skeleton3D, mi: MeshInstance3D, whole: Mesh, plates: Array) -> Mesh:
+    var by_bone := {}           # bone -> plate triangles near it, three points each
+    for pl: MeshInstance3D in plates:
+        var src: Mesh = pl.mesh
+        for s in src.get_surface_count():
+            var arr := src.surface_get_arrays(s)
+            var n: int = (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+            var ids = arr[Mesh.ARRAY_INDEX]
+            var idx: PackedInt32Array = ids if ids != null else PackedInt32Array(range(n))
+            for f in range(0, idx.size(), 3):
+                var tri := [_rest_at(sk, pl.skin, arr, idx[f]), _rest_at(sk, pl.skin, arr, idx[f + 1]), _rest_at(sk, pl.skin, arr, idx[f + 2])]
+                tri.append(_weights_of(sk, pl.skin, arr, idx[f]))
+                var seen := {}
+                for c in 3:
+                    var b := _main_bone(sk, pl.skin, arr, idx[f + c])
+                    for near in [b, sk.get_bone_parent(b)] + Array(sk.get_bone_children(b)):
+                        if near >= 0 and not seen.has(near):
+                            seen[near] = true
+                            if not by_bone.has(near):
+                                by_bone[near] = []
+                            (by_bone[near] as Array).append(tri)
+    var bind_of := {}          # skeleton bone -> this cloth's own bind for it
+    for bi in mi.skin.get_bind_count():
+        var bb := mi.skin.get_bind_bone(bi)
+        bind_of[bb if bb >= 0 else sk.find_bone(mi.skin.get_bind_name(bi))] = bi
+    var out := ArrayMesh.new()
+    for s in whole.get_surface_count():
+        var arr := whole.surface_get_arrays(s)
+        var verts: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+        var vb: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+        var vw: PackedFloat32Array = arr[Mesh.ARRAY_WEIGHTS]
+        var per := vb.size() / verts.size()
+        for i in verts.size():
+            var b := _main_bone(sk, mi.skin, arr, i)
+            if not by_bone.has(b):
+                continue
+            var p := _rest_at(sk, mi.skin, arr, i)
+            var a := sk.get_bone_global_rest(b).origin
+            var kids := sk.get_bone_children(b)
+            var axis := a if kids.is_empty() else Geometry3D.get_closest_point_to_segment(p, a, sk.get_bone_global_rest(kids[0]).origin)
+            var r := p.distance_to(axis)
+            if r < 0.01:
+                continue
+            var dir := (p - axis) / r
+            var hit := -1.0
+            var like: Array = []
+            for tri: Array in by_bone[b]:
+                var q = Geometry3D.ray_intersects_triangle(axis, dir, tri[0], tri[1], tri[2])
+                if q != null and axis.distance_to(q) > hit:
+                    hit = axis.distance_to(q)
+                    like = tri[3]
+            # under the plate or a little past it; far past it is something else (the other leg, a sleeve)
+            if hit > 0.0 and r > hit - 0.012 and r - hit < 0.14:
+                var k := maxf(0.2, (hit - (0.025 if String(mi.name).contains("Boots") else 0.012)) / r)
+                var bind_back: Basis = (_rest_frame(sk, mi.skin, arr, i)).basis.inverse()
+                verts[i] += bind_back * ((axis - p) * (1.0 - k))
+                for j in per:
+                    var has: bool = j < like.size() and bind_of.has(like[j][0])
+                    vb[i * per + j] = int(bind_of[like[j][0]]) if has else 0
+                    vw[i * per + j] = float(like[j][1]) if has else 0.0
+        arr[Mesh.ARRAY_VERTEX] = verts
+        arr[Mesh.ARRAY_BONES] = vb
+        arr[Mesh.ARRAY_WEIGHTS] = vw
+        var flags := 0
+        if whole is ArrayMesh:
+            flags = (whole as ArrayMesh).surface_get_format(s) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS
+        out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
+        out.surface_set_material(s, whole.surface_get_material(s))
+    return out
+
+## every weight a plate has on an arm or a shoulder goes to the upper spine instead: the piece rides the chest
+static var _stiff_cache := {}
+static func _stiffen(mi: MeshInstance3D) -> void:
+    if mi.skin == null or not (mi.mesh is ArrayMesh):
+        return
+    if _stiff_cache.has(mi.mesh):
+        mi.mesh = _stiff_cache[mi.mesh]
+        return
+    var chest := -1
+    var loose := {}
+    var all := true           # the whole cuirass rides one bone of the back: a shell, not a shirt
+    for b in mi.skin.get_bind_count():
+        var n := String(mi.skin.get_bind_name(b))
+        if n == "" and mi.skin.get_bind_bone(b) >= 0 and mi.get_parent() is Skeleton3D:
+            n = (mi.get_parent() as Skeleton3D).get_bone_name(mi.skin.get_bind_bone(b))
+        if n == "spine_03":
+            chest = b
+        elif n.begins_with("upperarm") or n.begins_with("lowerarm") or n.begins_with("clavicle"):
+            loose[b] = true
+    if chest < 0 or loose.is_empty():
+        return
+    var whole := mi.mesh as ArrayMesh
+    var out := ArrayMesh.new()
+    for s in whole.get_surface_count():
+        var arr := whole.surface_get_arrays(s)
+        var bones: PackedInt32Array = arr[Mesh.ARRAY_BONES]
+        for i in bones.size():
+            if loose.has(bones[i]):
+                bones[i] = chest
+        arr[Mesh.ARRAY_BONES] = bones
+        out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, whole.surface_get_format(s) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+        out.surface_set_material(s, whole.surface_get_material(s))
+    _stiff_cache[whole] = out
+    mi.mesh = out
+
+static func _rarity(body: Node3D, sk: Skeleton3D, h: Dictionary, tier: int, piece: String, meshes: Array) -> void:
+    var R := preload("res://scripts/rarity.gd")
+    var worn: String = R.of_piece(Gear.armour_piece(piece), tier)
+    for mi: MeshInstance3D in meshes:
+        var p := String(mi.get_meta("part", ""))
+        if p in PLATE_PARTS:
+            mi.material_overlay = R.material(worn) if R.HUE.has(worn) and tier > 0 else null
+    var hat := String((h.get("cos", {}) as Dictionary).get("hat", ""))
+    var on_head := sk.get_node_or_null("eq_helm")
+    if on_head != null and on_head.has_meta("tier"):
+        R.dress(on_head, worn)
 
 static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
     mi.visible = show
@@ -819,7 +1038,7 @@ static func wear_small(body: Node3D, h: Dictionary) -> void:
                         and not d.has("helm") and not d.has("hat") and not d.has("straw"):
                     mi.visible = false
             var y := neck.y - 0.05
-            var at := _on_bone(sk, "eq_cloak", "spine_03", Vector3(0, y, surface_z(body, y, true) + 0.012))
+            var at := _on_bone(sk, "eq_cloak", "spine_03", Vector3(0, y, surface_z(body, y, true) - 0.004))
             var clasp := BoxMesh.new()
             clasp.size = Vector3(0.09, 0.022, 0.014)
             _solid(at, clasp, c["metal"], Vector3.ZERO, 0.8)
@@ -883,12 +1102,11 @@ static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
     var loose: Array = ["Death"]
     if f.begins_with("shield"):
         aim = Vector3(0, 52, 0)          # face turned out to the front-left, on the forearm side, clear of the hips
-        shift = Vector3(0.10, 0.03, -0.03)
+        shift = Vector3(0.08, 0.02, -0.02)
         loose.append("Block")
     elif f.contains("sword") or f.contains("axe") or f.contains("dagger") or f.contains("mace") or f.contains("hammer") \
             or f.contains("blade") or f.contains("knife") or f.contains("club"):
         aim = Vector3(152, 0, 6)         # point down and a little forward, the way an idle arm lets it hang
-        shift = Vector3(-0.03, 0, 0)
         loose.append_array(["Melee", "Attack", "Spell", "Hit", "Block"])
     elif f.contains("crossbow"):
         aim = Vector3.ZERO
@@ -898,7 +1116,6 @@ static func carry(body: Node, grip: Node3D, m: Node3D, path: String) -> void:
         aim = Vector3(0, 0, 90)
     elif f.contains("staff") or f.contains("sceptre") or f.contains("halberd") or f.contains("spear"):
         aim = Vector3(6, 0, 12)          # upright beside the body, the head leaning out, clear of face and brim
-        shift = Vector3(-0.09, 0, 0.03)
         loose.append("Melee")
     else:
         return

@@ -38,7 +38,16 @@ static func fit(body: Node3D, sk: Skeleton3D) -> Dictionary:
             x = maxf(x, absf(v.x))
             front = maxf(front, v.z)
             back = minf(back, v.z)
-    var out := {"top": top, "brow": brow, "chin": neck - 0.015, "cx": 0.0, "cz": (front + back) * 0.5,
+    # the back of the skull sits lower than the brow: a closed helm has to clear it too
+    var nape := back
+    var face := front
+    for v in pts:
+        nape = minf(nape, v.z)
+        face = maxf(face, v.z)
+    var wide := x
+    for v in pts:
+        wide = maxf(wide, absf(v.x))
+    var out := {"wide": wide + 0.008, "nape": nape, "face": face, "top": top, "brow": brow, "chin": neck - 0.015, "cx": 0.0, "cz": (front + back) * 0.5,
             "rx": x + 0.010, "rz": (front - back) * 0.5 + 0.012}
     _fit_cache[key] = out
     return out
@@ -113,6 +122,11 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
     var root := Node3D.new()
     root.transform = sk.get_bone_global_rest(sk.find_bone("Head")).affine_inverse()      # children in body space
     att.add_child(root)
+    if shape in ["guard_helm", "plumed_helm", "open_helm", "horned_helm", "bell_coif", "mask"]:
+        # these close round the back: sized to the whole skull, or the nape comes through (fit audit)
+        f = f.duplicate()
+        f.cz = (float(f.face) + float(f.nape)) * 0.5
+        f.rz = (float(f.face) - float(f.nape)) * 0.5 + 0.008
     var top: float = f.top
     var brow: float = f.brow
     var cx: float = f.cx
@@ -144,6 +158,7 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
             root.add_child(_turn(f, [[1.1, brow + 0.004], [1.06, brow + 0.035]], gold))
         "straw_hat":
             var straw := mat(col)
+            root.add_child(_turn(f, [[1.04, brow - 0.012], [1.03, brow + 0.04]], straw))      # the band that sits on the head
             root.add_child(_turn(f, [[2.05, brow - 0.02], [1.15, brow + 0.035], [0.55, top + 0.045], [0.0, top + 0.07]], straw))
         "feather_cap":
             root.add_child(_turn(f, _dome(f, brow - 0.004, 1.09, 0.03), cloth))
@@ -179,7 +194,17 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
         "great_helm":
             # closed, brow to chin, with a sight and breathing holes
             var chin: float = f.chin
+            f = f.duplicate()
+            f.cz = (float(f.face) + float(f.nape)) * 0.5
+            f.rz = (float(f.face) - float(f.nape)) * 0.5 + 0.008
+            f.rx = f.wide
+            rx = f.rx
+            cz = f.cz
+            rz = f.rz
             root.add_child(_turn(f, [[1.0, chin], [1.14, chin + 0.035], [1.17, brow], [1.12, top + 0.012], [0.8, top + 0.032], [0.0, top + 0.036]], steel))
+            # the back of the skull and the neck sit partly on the neck bone and swing out as the head tilts: a rear
+            # plate stands clear of them (fit audit: the back of a head showed through)
+            root.add_child(_turn(f, [[1.24, chin - 0.05], [1.34, chin + 0.04], [1.32, brow - 0.03], [1.13, top + 0.02]], steel, 2.1, top + 1.0))
             var slit := mat(Color(0.04, 0.04, 0.05))
             root.add_child(_turn(f, [[1.183, brow - 0.028], [1.185, brow - 0.012]], slit, 0.0))
             var zf := cz + rz * 1.175
@@ -191,7 +216,7 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
                     root.add_child(_bit(_box(0.008, 0.008, 0.01), slit, Vector3(cx + s * (0.022 + 0.014 * i), brow - 0.07, zf - 0.004 - 0.004 * i)))
         "guild_hood", "mire_hood":
             var chin2: float = f.chin
-            root.add_child(_turn(f, [[1.45, chin2 - 0.05], [1.12, chin2 + 0.03], [1.14, brow - 0.03]] + _dome(f, brow + 0.012, 1.13, 0.03),
+            root.add_child(_turn(f, [[1.65, chin2 - 0.035], [1.12, chin2 + 0.03], [1.14, brow - 0.03]] + _dome(f, brow + 0.012, 1.13, 0.03),
                     cloth, 0.95, brow + 0.01))
         "bell_coif":
             root.add_child(_turn(f, [[1.0, brow - 0.095], [1.07, brow - 0.04]] + _dome(f, brow + 0.004, 1.08, 0.014), cloth, 1.05, brow))

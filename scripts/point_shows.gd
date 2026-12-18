@@ -653,7 +653,8 @@ func on_sub(who: String) -> void:
 ## a small hat on the renewer's familiar; a lantern or two when they have none
 func on_resub(uid: String) -> void:
 	var h: Dictionary = town.roster.get_hero(uid)
-	if not h.is_empty() and not (h.get("familiar", {}) as Dictionary).is_empty():
+	# the pet hat has not passed a fit test yet (no pet test until the pet outfits are built), so it is not given out
+	if preload("res://scripts/fit_flag.gd").shape_ok("pet/hat") and not h.is_empty() and not (h.get("familiar", {}) as Dictionary).is_empty():
 		(h["familiar"] as Dictionary)["hat"] = true
 		_bought(h, "familiar", (h["familiar"] as Dictionary).duplicate())
 		var p = town._pets.get(uid)

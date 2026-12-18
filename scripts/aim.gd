@@ -26,4 +26,6 @@ func _process(_delta: float) -> void:
     var fwd := (face if face != null else p).global_transform.basis.z
     global_transform = Transform3D(Basis(Vector3.UP, atan2(fwd.x, fwd.z)).scaled(at.basis.get_scale()), at.origin)
     held.rotation_degrees = aim
-    held.position = shift / maxf(0.001, global_transform.basis.get_scale().x)
+    # the model's own offset (which puts its handle at the origin) turns with it; dropped, the handle left the fist
+    var own := Basis.from_euler(in_hand * PI / 180.0).inverse() * in_pos
+    held.position = Basis.from_euler(aim * PI / 180.0) * own + shift / maxf(0.001, global_transform.basis.get_scale().x)

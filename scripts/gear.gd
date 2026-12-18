@@ -1038,7 +1038,8 @@ static func _hat(model_root: Node, sk: Skeleton3D, key: String) -> void:
                 if key.contains(k):
                     shape_u = HAT_BY_WORD[k]
                     break
-        UniversalBody.HeadwearScript.wear(model_root as Node3D, sk, shape_u, col, "eq_hat")
+        var worn := UniversalBody.HeadwearScript.wear(model_root as Node3D, sk, shape_u, col, "eq_hat")
+        preload("res://scripts/rarity.gd").dress(worn, String(it.get("rarity", "")).to_lower())
         return
     var hat := _piece(sk, "head", "eq_hat", _mat_c(col, 0.0))
     if hat == null:

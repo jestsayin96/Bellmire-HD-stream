@@ -26,6 +26,8 @@ const POWERUPS := {
 	"bellmire: choose the next lord": ["lord", 500, true],
 	"bellmire: festival theme": ["theme", 500, true],
 	"bellmire: lord of the manor": ["manor", 5000, false],
+	"bellmire: statue in the square": ["statue", 2000, false],
+	"bellmire: season keepsake": ["season", 750, false],
 	"bellmire: adoption voucher (uncommon)": ["voucher_uncommon", 500, true],
 	"bellmire: adoption voucher (rare)": ["voucher_rare", 1500, true],
 	"bellmire: adoption voucher (legendary)": ["voucher_legendary", 5000, true],
@@ -48,6 +50,8 @@ const JOKES := ["Why did the knight take up gardening? He heard there were bulbs
 		"I'd tell you about the well, but it's too deep for you.", "My ranger friend never gets lost. He just explores on purpose."]
 const TUNES := {"reel": "the Miller's Reel", "lament": "the Ford Lament", "march": "the Gate March", "lullaby": "the Lamp Lullaby", "jig": "the Jester's Jig"}
 
+const Fit := preload("res://scripts/fit_flag.gd")
+const Wardrobe := preload("res://scripts/wardrobe.gd")
 var town: Node
 var data := {"v": 1, "people": {}, "plaques": [], "drinks": [], "goal": 0, "boss_name": "", "lord": "", "crier": [], "candles": [],
 		"held": [], "feast_month": ""}
@@ -68,7 +72,13 @@ func setup(t: Node) -> void:
 			for k in d:
 				data[k] = d[k]
 	_hour = int(Time.get_datetime_dict_from_system()["hour"])
+	for uid in data["people"]:
+		for k in (data["people"][uid].get("wardrobe", []) as Array):
+			if String(k).begins_with("season_circlet_"):
+				_define_season(int(String(k).trim_prefix("season_circlet_")))
 	_plaque_wall()
+	_statues()
+	_stall()
 	_tower()
 	_shrine()
 	_menu_board()
@@ -335,6 +345,21 @@ func perk(key: String, uid: String, who: String, input: String) -> bool:
 			_manor(nm)
 			_say("All hail %s, Lord of the Manor!" % nm, "cheer", 10.0)
 			town._festival_fireworks(2)
+		"statue":
+			var h: Dictionary = town.roster.get_hero(uid)
+			if h.is_empty():
+				return false
+			var list: Array = data.get("statues", [])
+			list.append({"uid": uid, "name": nm, "class": String(h["class"]), "female": String(h.get("gender", "")) == "female"})
+			data["statues"] = list
+			_statues()
+			_say("A statue of %s's hero is raised in the square. It will stand." % nm, "cheer", 10.0)
+		"season":
+			if uid == "" or town.roster.get_hero(uid).is_empty():
+				return false
+			var keep := season_key()
+			give(uid, who, keep)
+			_say("%s takes this season's keepsake." % nm, "cheer")
 		"voucher_uncommon", "voucher_rare", "voucher_legendary":
 			var tier := key.trim_prefix("voucher_")
 			p["vouchers"] = (p.get("vouchers", []) as Array) + [tier]
@@ -682,11 +707,219 @@ func choose(uid: String, what: String, value: String) -> String:
 	save()
 	return "Changed."
 
+# ------------------------------------------------------------------ Phase D: things that are worn
+## what may be handed out: cosmetics that are worn, pass the fit test and are not this season's exclusive
+func sellable() -> Array:
+	var out: Array = []
+	var all: Dictionary = Roster.items().get("cosmetics", {})
+	for key in all:
+		var it = all[key]
+		if it is Dictionary and String(it.get("kind", "")) in ["hat", "banner"] and Fit.ok(key, it):
+			out.append(key)
+	out.sort()
+	return out
+
+func unowned(uid: String) -> Array:
+	var have: Array = town.roster.get_hero(uid).get("owned", [])
+	return sellable().filter(func(k): return not have.has(k))
+
+## given for points or bits: owned and worn, and remembered here so a world reset gives it back
+func give(uid: String, who: String, key: String) -> void:
+	var p := person(uid, who)
+	var w: Array = p.get("wardrobe", [])
+	if not w.has(key):
+		w.append(key)
+	p["wardrobe"] = w
+	p["wearing"] = key
+	_restore(uid, p)
+	var h: Dictionary = town.roster.get_hero(uid)
+	var it := Roster.item(key)
+	if not h.is_empty() and not it.is_empty():
+		var cos: Dictionary = h.get("cos", {})
+		cos[String(it.get("kind", "hat"))] = key
+		h["cos"] = cos
+		town.roster.changed.emit(uid)
+		if town.heroes.has(uid):
+			town.heroes[uid].refresh()
+	save()
+
+func _restore(uid: String, p: Dictionary) -> void:
+	var h: Dictionary = town.roster.get_hero(uid)
+	var w: Array = p.get("wardrobe", [])
+	if h.is_empty() or w.is_empty():
+		return
+	var owned: Array = h.get("owned", [])
+	var missing := w.filter(func(k): return not owned.has(k))
+	if missing.is_empty():
+		return
+	h["owned"] = owned + missing
+	var key := String(p.get("wearing", ""))
+	var it := Roster.item(key)
+	if not it.is_empty():
+		var cos: Dictionary = h.get("cos", {})
+		cos[String(it.get("kind", "hat"))] = key
+		h["cos"] = cos
+	town.roster.changed.emit(uid)
+	if town.heroes.has(uid):
+		town.heroes[uid].refresh()      # a body already standing puts it on now
+
+## this thirty-day season's one exclusive: the same verified circlet shape in a colour of its own
+func season_key() -> String:
+	return _define_season(int(_now() / (SEASON_DAYS * 86400.0)))
+
+## the circlet is made in code, so every past season's one somebody owns has to be made again at start-up
+func _define_season(s: int) -> String:
+	var key := "season_circlet_%d" % s       # "circlet" in the key picks the circlet shape
+	var cos: Dictionary = Roster.items().get("cosmetics", {})
+	if not cos.has(key):
+		cos[key] = {"name": "Season %d Circlet" % (s % 100), "kind": "hat", "cost": 100000,
+				"colour": Color.from_hsv(fmod(float(s) * 0.137, 1.0), 0.6, 0.95).to_html(false), "rarity": "legendary", "flavour": "Only that season's friends have one."}
+		(Fit.items() as Dictionary)[key] = "hat/ford_circlet"
+	return key
+
+## three wares, changing every two days
+func merchant_wares() -> Array:
+	var pool := sellable()
+	if pool.size() < 3:
+		return pool
+	var r := RandomNumberGenerator.new()
+	r.seed = int(_now() / (2.0 * 86400.0))
+	var out: Array = []
+	while out.size() < 3:
+		var k = pool[r.randi() % pool.size()]
+		if not out.has(k):
+			out.append(k)
+	return out
+
+func _gift(uid: String, nm: String, input: String) -> String:
+	var parts := input.strip_edges().split(" ", false, 1)
+	if parts.size() == 0:
+		return ""
+	var want := String(parts[0]).trim_prefix("@").to_lower()
+	var to := ""
+	for other in town.roster.heroes:
+		if String(town.roster.heroes[other].get("name", "")).to_lower() == want and other != uid:
+			to = other
+	if to == "":
+		return ""
+	var pool := unowned(to)
+	if parts.size() > 1:
+		var words := String(parts[1]).to_lower()
+		var named := pool.filter(func(k): return String(Roster.item(k)["name"]).to_lower().contains(words))
+		if named.is_empty():
+			return ""
+		pool = named
+	if pool.is_empty():
+		return ""
+	var key: String = pool[_rng.randi() % pool.size()]
+	var theirs := String(town.roster.heroes[to].get("name", "a friend"))
+	var target := _body(to)
+	var at: Vector3 = target.global_position if target != null else town._market_pos
+	var courier := _npc("trader", at + Vector3(9.0, 0, 0), 25.0)
+	_label(courier, "a gift from %s" % nm, 2.5, Color(1.0, 0.8, 0.9), 32)
+	courier.stay = false
+	courier._route = town.route(courier.position, town.keep_walkable(at + Vector3(1.2, 0, 0)))
+	_speak(courier, "A parcel for %s, with %s's compliments!" % [theirs, nm], 5.0)
+	town._festival_fireworks(1)
+	give(to, theirs, key)
+	return "%s sends %s a gift: %s." % [nm, theirs, Roster.item(key)["name"]]
+
+## the travelling merchant's stall: an awning and a board with today's three wares and their numbers
+func _stall() -> void:
+	var wares := merchant_wares()
+	var sig := str(wares)
+	if wares.is_empty() or (_nodes.has("stall") and is_instance_valid(_nodes["stall"]) and String(_nodes["stall"].get_meta("wares", "")) == sig):
+		return
+	var n := _fresh("stall", _anchor("stall", "market", Vector3(-11.0, 0, 10.0)))
+	n.set_meta("wares", sig)
+	_box(n, Vector3(2.4, 0.9, 1.0), Vector3(0, 0.45, 0), Color(0.34, 0.22, 0.12))
+	for x in [-1.15, 1.15]:
+		_box(n, Vector3(0.1, 2.3, 0.1), Vector3(x, 1.15, -0.45), Color(0.28, 0.18, 0.1))
+	for i in 6:
+		_box(n, Vector3(0.42, 0.06, 1.35), Vector3(-1.05 + 0.42 * float(i), 2.35, -0.1), Color(0.16, 0.36, 0.44) if i % 2 == 0 else Color(0.88, 0.84, 0.72))
+	var text := "TRAVELLING MERCHANT"
+	for i in wares.size():
+		var k := String(wares[i])
+		_box(n, Vector3(0.35, 0.25, 0.35), Vector3(-0.7 + 0.7 * float(i), 1.03, 0.1), Color.html(String(Roster.item(k).get("colour", "8a6a2f"))))
+		text += "\n%d. %s" % [i + 1, Roster.item(k)["name"]]
+	_label(n, text, 3.0, Color(1.0, 0.92, 0.7), 30)
+
+func _statues() -> void:
+	var list: Array = data.get("statues", [])
+	for i in mini(list.size(), 8):
+		var key := "statue%d" % i
+		if _nodes.has(key) and is_instance_valid(_nodes[key]):
+			continue
+		var s: Dictionary = list[list.size() - 1 - i] if list.size() > 8 else list[i]
+		var st: Node3D = Wardrobe.statue(String(s["class"]), bool(s["female"]), String(s["name"]))
+		st.position = _anchor(key, "market", Vector3(11.0, 0, -11.0 + 3.0 * float(i)))
+		town.add_child(st)
+		_nodes[key] = st
+
+## worn things that come from this ledger, kept on the body as it is rebuilt
+func _dress_supporter(uid: String, p: Dictionary) -> void:
+	_restore(uid, p)
+	var b: Node3D = town.heroes.get(uid)
+	if b == null or b.get("_mdl") == null:
+		return
+	var model: Node3D = b.get("_mdl")
+	var sk := Gear.skeleton(model)
+	if sk == null:
+		return
+	if bool(p.get("subbed", false)) and int(p.get("months", 0)) > 0 and Fit.shape_ok("tabard/std"):
+		var t := sk.get_node_or_null("eq_tabard")
+		if t == null or int(t.get_meta("months", 0)) != int(p["months"]):
+			Wardrobe.tabard(model, int(p["months"]))
+			t = sk.get_node_or_null("eq_tabard")
+			if t != null:
+				t.set_meta("months", int(p["months"]))
+	var arms: Array = p.get("arms", [])
+	if arms.size() == 2 and Fit.shape_ok("heraldry/std"):
+		var f := sk.get_node_or_null("eq_heraldry")
+		if f == null or String(f.get_meta("arms", "")) != str(arms):
+			Wardrobe.heraldry(model, String(arms[0]), String(arms[1]))
+			f = sk.get_node_or_null("eq_heraldry")
+			if f != null:
+				f.set_meta("arms", str(arms))
+
 # ------------------------------------------------------------------ channel points (PointShows calls these)
 ## "" = could not (refund); else the Chronicle line
 func points(key: String, uid: String, who: String, input: String) -> String:
 	var nm := clean(who, 25)
 	match key:
+		"banner":
+			if not Fit.shape_ok("heraldry/std") or town.roster.get_hero(uid).is_empty():
+				return ""
+			var arms: Array = Wardrobe.read_arms(input)
+			person(uid, who)["arms"] = arms
+			save()
+			return "%s's banner now flies a %s %s." % [nm, arms[0], arms[1]]
+		"chest":
+			if town.roster.get_hero(uid).is_empty():
+				return ""
+			var pool := unowned(uid)
+			if pool.is_empty():
+				return ""
+			var won: String = pool[_rng.randi() % pool.size()]
+			give(uid, who, won)
+			return "%s opens a chest: %s!" % [nm, Roster.item(won)["name"]]
+		"gift":
+			return _gift(uid, nm, input)
+		"merchant":
+			var pick := int(input.strip_edges()) - 1
+			var wares := merchant_wares()
+			if pick < 0 or pick >= wares.size() or town.roster.get_hero(uid).is_empty() or (town.roster.get_hero(uid).get("owned", []) as Array).has(wares[pick]):
+				return ""
+			give(uid, who, wares[pick])
+			return "%s buys %s from the travelling merchant." % [nm, Roster.item(wares[pick])["name"]]
+		"pet_outfit":
+			if not Fit.shape_ok("pet/hat"):
+				return ""
+			var p2: Node3D = town._pets.get(uid)
+			if p2 == null:
+				return ""
+			Wardrobe.pet_outfit(p2, Color(0.6, 0.1, 0.12))
+			return "%s's familiar is dressed up." % nm
 		"adopt_penguin", "adopt_lamb":
 			return town.menagerie.adopt(uid, who, key.trim_prefix("adopt_"), input)
 		"candle":
@@ -772,8 +1005,10 @@ func _process(delta: float) -> void:
 				b.get_node("blessing").queue_free()
 		elif b != null:
 			_aura(b)
+	_stall()
 	for uid in data["people"]:
 		_flair(uid, data["people"][uid])
+		_dress_supporter(uid, data["people"][uid])
 	for e in (data["held"] as Array).duplicate():
 		if perk(String(e["key"]), String(e["uid"]), String(e["who"]), String(e["input"])):
 			(data["held"] as Array).erase(e)
@@ -811,4 +1046,5 @@ func snapshot() -> Dictionary:
 			"plaques": (data["plaques"] as Array).map(func(s): return s["name"]),
 			"drinks": (data["drinks"] as Array).map(func(d): return {"drink": d["drink"], "by": d["by"]}),
 			"candles": (data["candles"] as Array).size(),
+			"merchant": merchant_wares().map(func(k): return Roster.item(k)["name"]),
 			"menagerie": town.menagerie.snapshot() if town.get("menagerie") != null else {}}

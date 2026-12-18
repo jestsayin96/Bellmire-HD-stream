@@ -89,6 +89,9 @@ func _cases() -> Array:
 	for f: String in DirAccess.get_files_at(Gear.SHD):
 		if f.get_extension() in ["fbx", "glb", "gltf"]:
 			list.append({"name": "shield/" + f.get_basename(), "class": "ranger", "hero": {}, "offhand": Gear.SHD + f, "only": "offhand"})
+	for w in [["tabard", "eq_tabard"], ["heraldry", "eq_heraldry"]]:
+		for cls in ["ranger", "knight", "mage"]:
+			list.append({"name": "%s/%s" % [w[0], cls], "class": cls, "hero": {}, "extra": w[0], "only": w[1]})
 	var shapes := {}
 	var map := {}
 	for key: String in items.get("cosmetics", {}):
@@ -141,6 +144,11 @@ func _measure(h, stage: Node3D, c: Dictionary, female: bool) -> void:
 	hero["class"] = c["class"]
 	UniversalBody.dress(body, hero)
 	Gear.dress_cosmetics(body, hero)
+	var wardrobe := preload("res://scripts/wardrobe.gd")
+	if String(c.get("extra", "")) == "tabard":
+		wardrobe.tabard(body, 12)
+	elif String(c.get("extra", "")) == "heraldry":
+		wardrobe.heraldry(body, "blue", "moon")
 	if c.has("weapon"):
 		Gear.equip(body, String(c["weapon"]), "handslot.r", "weapon", 1.0)
 	if c.has("offhand"):

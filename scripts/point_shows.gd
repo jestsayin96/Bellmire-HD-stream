@@ -31,9 +31,13 @@ const REWARDS := {
 	"hero_title": {"title": "Bellmire: Hero title", "cost": 1500, "prompt": "Type a short title. It shows over your hero for a week.", "user_input": true},
 	"adopt_penguin": {"title": "Bellmire: Adopt a penguin", "cost": 2000, "prompt": "Type the penguin's name. It follows your hero.", "user_input": true},
 	"adopt_lamb": {"title": "Bellmire: Adopt a lamb", "cost": 2000, "prompt": "Type the lamb's name. It follows your hero.", "user_input": true},
+	"banner": {"title": "Bellmire: Design my banner", "cost": 2500, "prompt": "Type a colour and a sign, e.g. blue moon, red sword, gold crown.", "user_input": true},
+	"chest": {"title": "Bellmire: Mystery chest", "cost": 1500, "prompt": "A random hat or banner you do not have yet."},
+	"gift": {"title": "Bellmire: Gift a cosmetic", "cost": 2000, "prompt": "Type a name (and, if you like, what). A courier delivers it.", "user_input": true},
+	"merchant": {"title": "Bellmire: Merchant's ware", "cost": 2500, "prompt": "Type 1, 2 or 3 to buy from the travelling merchant's stall (see the hub).", "user_input": true},
 }
-const EXTRAS := ["adopt_penguin", "adopt_lamb", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]     # done by supporters.gd
-const NO_HERO := ["adopt_penguin", "adopt_lamb", "feast", "street", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]
+const EXTRAS := ["banner", "chest", "gift", "merchant", "adopt_penguin", "adopt_lamb", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]     # done by supporters.gd
+const NO_HERO := ["banner", "chest", "gift", "merchant", "adopt_penguin", "adopt_lamb", "feast", "street", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]
 const WALKS := ["tavern", "scout", "duel", "coven", "muster"]
 
 var town: Node

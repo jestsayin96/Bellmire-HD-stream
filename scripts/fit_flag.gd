@@ -13,6 +13,9 @@ static func _load() -> Dictionary:
 		_data = d if d is Dictionary else {"shapes": [], "items": {}}
 	return _data
 
+static func items() -> Dictionary:
+	return _load()["items"]
+
 static func shape_ok(shape: String) -> bool:
 	return (_load()["shapes"] as Array).has(shape)
 

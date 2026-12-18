@@ -20,7 +20,7 @@ extends Node
 
 ## Categories the hub expects (free-form; add new ones as FU wires more sites)
 const SafeFile := preload("res://scripts/safe_file.gd")
-const KNOWN_CATEGORIES := ["shop", "shop_tax", "craft", "training", "fines", "dark_tribute", "donation", "repair", "other"]
+const KNOWN_CATEGORIES := ["shop", "shop_tax", "craft", "training", "fines", "dark_tribute", "donation", "repair", "upkeep", "other"]
 
 var town: Node
 ## user_id -> {category: int_total}

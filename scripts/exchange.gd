@@ -9,7 +9,7 @@ const MAX_LISTINGS := 6
 const LIFE_S := 7 * 24 * 3600
 const MIN_PRICE := 1
 const MAX_PRICE := 99999
-const TAX := 0.10
+const TAX := 0.15
 
 var town: Node
 var listings: Array = []          # {id, seller, seller_name, kind, key, name, qty, price, slot, tier, listed_at}

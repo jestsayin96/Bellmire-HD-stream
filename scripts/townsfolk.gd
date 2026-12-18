@@ -647,8 +647,8 @@ func _cry(delta: float) -> void:
 ## D63b: one line in the shout bubble, once (a festival-goer's toast) - does NOT
 ## make them a crier (shout_lines stays empty, so seats and voices are unchanged)
 var said_once := 0
-func say_once(line: String) -> void:
-	if line == "" or not shout_lines.is_empty() or not _bubble_room():
+func say_once(line: String, paid := false) -> void:     # paid: a redeemed act is always heard
+	if line == "" or not shout_lines.is_empty() or not (paid or _bubble_room()):
 		return
 	_shout_label()
 	_shout.text = "\"" + line + "\""

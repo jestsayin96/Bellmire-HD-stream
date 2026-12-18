@@ -55,7 +55,8 @@ const MOMENT_GAP := 45.0            # D70.2: s between two non-death moments for
 const FORBIDDEN := ["boss", "monster", "spawn", "raid", "mob", "goblin", "horde", "loot",
         "drop", "chest", "treasure", "invade", "titan"]
 ## Bellmire's rewards: key -> settings. The key is ours; Twitch gives the id.
-const REWARDS := {
+const PointShows := preload("res://scripts/point_shows.gd")
+const BASE_REWARDS := {
     # SV-180-F-B: costs synced to Mr E's new dashboard prices. rewards_resync
     # stays false, so this const is the source of truth for any future
     # re-adopt path. 'delve' now sends the hero SOLO, so its prompt dropped
@@ -91,6 +92,21 @@ const REWARDS := {
         "prompt": "A d20 for the town. Type build, festival, or a law by name - anything else and fate picks. 20 is a triumph; 1 backfires.",
         "background_color": "#C9A227", "user_input": true},
 }
+
+## BASE_REWARDS plus the 18 Dec shows (PointShows.REWARDS). The new ones are marked "new": they are made on the
+## channel ONLY when rewards_resync is set, never by a first run.
+static func all_rewards() -> Dictionary:
+    var out := BASE_REWARDS.duplicate(true)
+    for k in PointShows.REWARDS:
+        var r: Dictionary = (PointShows.REWARDS[k] as Dictionary).duplicate()
+        r["action"] = "show"
+        r["show"] = k
+        r["new"] = true
+        r["background_color"] = "#8A6A2F"
+        out["show_" + k] = r
+    return out
+
+var REWARDS: Dictionary = all_rewards()
 
 var town: Node                       # spotlight(uid, lane, seconds, reason), feed, roster, chat
 var enabled := true
@@ -145,7 +161,9 @@ func setup(t: Node) -> void:
         if c.has_signal("twitch_reply") and not c.is_connected("twitch_reply", _on_twitch_reply):
             c.connect("twitch_reply", _on_twitch_reply)
         if "bits_tier_fn" in c:
-            c.set("bits_tier_fn", Callable(self, "_do_bits_tier"))
+            c.set("bits_tier_fn", Callable(self, "_test_bits"))
+        if "show_test_fn" in c:
+            c.set("show_test_fn", Callable(self, "_test_show"))
         # SV-185: owner-only !testgoal in chatcmd.gd calls _do_test_goal to fire a synthetic
         # channel.goal.begin / channel.goal.end event through handle_event. Wired here so chat
         # does not need a direct TwitchEventSub reference.
@@ -523,7 +541,7 @@ func ensure_rewards() -> bool:
         # no saved id and not bootstrapping -> never spawn a reward on our own. (FX-18 B tried creating "new" keys
         # here; a reward Mr E had deleted loses its saved id after one boot, so that resurrected "Roll for Bellmire".
         # New rewards come from rewards_resync=true, deliberately.)
-        if not bootstrap:
+        if not bootstrap or (bool(want.get("new", false)) and not rewards_resync):
             _say_log("[TWITCH-REWARD] not on channel, not bootstrapping, NOT created: %s (set rewards_resync=true to make it)" % want["title"])
             continue
         if not title_ok(String(want["title"])):
@@ -922,12 +940,12 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var bits := int(e.get("bits", 0))
             if bool(e.get("is_anonymous", false)) or uid == "":
                 _feed_line("A stranger tosses %d bits into Bellmire's well." % bits)
-                _do_bits_tier("", bits)
+                _cheer("", bits, "")
                 _push_cut(_cheer_cut_key(bits), _cheer_cut_pos(bits))     # SV-181-B
                 return
             _feed_line("%s cheers %d bits for Bellmire!" % [who, bits])
             _spot(uid, "bits", bits_seconds(bits), "cheered %d bits" % bits)
-            _do_bits_tier(uid, bits, who)
+            _cheer(uid, bits, who)
             _push_cut(_cheer_cut_key(bits), _cheer_cut_pos(bits))         # SV-181-B
             Sfx.play("twitch_cheer")        # D-SV165
             AudioBank.play_twitch_cheer(bits)  # SV-199-K: tiered cheer sfx
@@ -951,6 +969,8 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 _feed_line("%s is gifted a place in the guild." % who)    # the gifter has the pane
                 return
             _feed_line("%s joins the guild of Bellmire!" % who)
+            if _shows() != null:
+                _shows().on_sub(who)
             # SV-182-D: tier-aware celebration time. T1=5min, T2=8min, T3=10min.
             var sub_secs := sub_seconds(String(e.get("tier", "1000")))
             _spot(uid, "subs", sub_secs, "subscribed")
@@ -969,6 +989,9 @@ func handle_event(kind: String, e: Dictionary) -> void:
         "channel.subscription.message":
             var months := int(e.get("cumulative_months", 0))
             _feed_line("%s renews their oath to Bellmire - %d months." % [who, months])
+            if _shows() != null:
+                _shows().on_sub(who)
+                _shows().on_resub(uid)
             # SV-182-D: tier-aware. Stacking onto a current hold caps at SUB_STACK_CAP (30 min).
             var resub_secs := sub_seconds(String(e.get("tier", "1000")))
             _spot(uid, "subs", resub_secs, "resubscribed - %d months" % months)
@@ -998,6 +1021,8 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 announce("@%s gifts %d guild place%s - the inn fills tonight." % [login, n, "" if n == 1 else "s"])
         "channel.follow":
             _feed_line("%s now follows the banner of Bellmire." % who)
+            if _shows() != null:
+                _shows().on_follow(uid, who)
             _push_cut("follow_welcome", "gate")                           # SV-181-B
             Sfx.play("twitch_follow")       # D-SV165
             AudioBank.play_twitch_follow()  # SV-199-K: follow alert (2s throttle)
@@ -1014,6 +1039,10 @@ func handle_event(kind: String, e: Dictionary) -> void:
             if key == "":
                 return                   # not ours (fightoverlay's or any other) - leave it alone
             var want: Dictionary = REWARDS[key]
+            if String(want.get("action", "")) == "show":
+                _redeem_show(String(want["show"]), uid, who, login,
+                        String(e.get("user_input", "")) if e.get("user_input") != null else "", String(e.get("id", "")), rid)
+                return
             if String(want.get("action", "")) == "roll":
                 # T5: a roll is for the TOWN - no hero needed to cast it. SV-178-A1: capture the
                 # row so we can ACK the buyer in chat with the actual d20 result + outcome.
@@ -1062,6 +1091,8 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var from_name := String(e.get("from_broadcaster_user_name", from_login))
             var viewers := int(e.get("viewers", 0))
             _feed_line("%s raids Bellmire with %d viewer%s!" % [from_name, viewers, "" if viewers == 1 else "s"])
+            if _shows() != null:
+                _shows().on_raid(from_name, viewers)
             _push_cut("raid_arrive", "gate")                              # SV-181-B
             # SV-212-C: incoming-raid banner in bright orange for 8 s so it's
             # obviously an event (not confused with a bandit raid).
@@ -1082,6 +1113,8 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var ht_level := int(e.get("level", 1))
             var ht_points := int(e.get("total", 0))
             _feed_line("A hype train rolls into Bellmire! Level %d." % ht_level)
+            if _shows() != null:
+                _shows().on_hype()
             # SV-213-F: Twitch hype-train banner (purple palette via "incoming_raid" reuse).
             if town and town.has_method("_set_twitch_banner"):
                 town.call("_set_twitch_banner", "HYPE TRAIN! Level %d" % ht_level,
@@ -1700,6 +1733,53 @@ func _roll_law(nm: String, tier: String, law: Dictionary) -> Dictionary:
     return o
 
 # ---------------------------------------------------------------- bit tiers
+func _shows() -> Node:
+    return town.get("point_shows") if town != null else null
+
+## a cheer (not a Power-up button): the five shows, and Summon the Host from PointShows.SUMMON_BITS up
+func _cheer(uid: String, bits: int, buyer := "", skip_cooldown := false) -> void:
+    var s := _shows()
+    if s == null or s.cheer(bits, buyer):
+        return
+    _do_bits_tier(uid, maxi(bits, int(BIT_TIERS[BIT_TIERS.size() - 1]["min"])), buyer, skip_cooldown)
+
+## !testreward <key> [words] / !testevent follow|sub|resub|raid|hype
+func _test_show(uid: String, who: String, verb: String, rest: String) -> String:
+    var s := _shows()
+    if s == null:
+        return "The town is not ready."
+    var parts := rest.strip_edges().split(" ", false, 1)
+    var what := String(parts[0]).to_lower() if parts.size() > 0 else ""
+    var more := String(parts[1]) if parts.size() > 1 else ""
+    if verb == "testreward":
+        if not PointShows.REWARDS.has(what):
+            return "!testreward " + " | ".join(PointShows.REWARDS.keys())
+        _redeem_show(what, uid, who, "", more, "", "")
+        return "test redemption: %s" % what
+    match what:
+        "follow": s.on_follow(uid, who)
+        "sub": s.on_sub(who)
+        "resub": s.on_resub(uid)
+        "raid": s.on_raid(who, 6)
+        "hype": s.on_hype()
+        _: return "!testevent follow | sub | resub | raid | hype"
+    return "test event: %s" % what
+
+func _redeem_show(key: String, uid: String, who: String, login: String, input: String, redemption_id: String, reward_id: String) -> void:
+    var s := _shows()
+    if s == null:
+        _settle(redemption_id, reward_id, false)
+        return
+    s.redeem(key, uid, who, input, func(ok: bool, line: String) -> void:
+        if ok:
+            _spot(uid, "points", 15.0, "redeemed " + String(PointShows.REWARDS[key]["title"]))
+            Sfx.play("twitch_redeem")
+        if login != "" and line != "":
+            _on_twitch_reply(login, line if ok else line + " Your points were returned.")
+        _settle(redemption_id, reward_id, ok))
+    if login != "" and s.held(uid).has(key):
+        _on_twitch_reply(login, "your hero is busy - it happens as soon as they are free, or your points come back.")
+
 ## Mr. E: cheered bits -> town-wide effects. Five tiers; the buyer's hero gets
 ## personal bonuses at tier 3+. Anonymous cheers still fire the town-wide part
 ## (uid == "" means no personal bonus). All tiers include the lower ones.
@@ -1723,6 +1803,10 @@ const BIT_TIERS := [
 const SUMMON_COOLDOWN_FILE := "user://summon_cooldown.json"
 const SUMMON_COOLDOWN_SECS := 1_209_600.0   # 14 days
 var _last_summon_at: float = 0.0
+
+## !testbits: the same road a real cheer takes
+func _test_bits(uid: String, bits: int, buyer := "", skip_cooldown := false) -> void:
+    _cheer(uid, bits, buyer, skip_cooldown)
 
 ## Which tier index (0-4) does this cheer land in?
 static func bits_tier(bits: int) -> int:

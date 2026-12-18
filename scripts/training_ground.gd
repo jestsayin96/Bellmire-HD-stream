@@ -143,6 +143,7 @@ func _finish_lesson(user_id: String, bit: int) -> void:
 	h["gold"] = int(h.get("gold", 0)) + LESSON_GOLD
 	var r := _roster()
 	if r:
+		r.award(user_id, 0, 10)       # economy pass: a lesson is a little experience
 		r.changed.emit(user_id)
 	if town and town.has_method("feed_line") and _lessons_done(h) >= LESSON_COUNT:
 		town.call("chronicle_line", "%s finishes the last lesson in the yard." % String(h.get("name", user_id)), "train", [String(h.get("name", user_id))])

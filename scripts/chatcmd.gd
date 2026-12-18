@@ -135,6 +135,7 @@ var town_of: Callable
 var spot: Callable
 ## T1: the eventsub hands chat its _do_bits_tier(uid, bits) so !testbits fires town-wide effects
 var bits_tier_fn: Callable
+var show_test_fn: Callable      # !testreward / !testevent (PointShows)
 ## SV-185: eventsub hands chat its _do_test_goal(rest) so !testgoal fires synthetic goal events
 var goal_test_fn: Callable
 ## S42c: THE ANSWERING HALF OF `wants_solo`, AND IT IS THE GAME BUILD'S ONE LINE TO SET -
@@ -874,6 +875,11 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                         out = String(goal_test_fn.call(rest))
                     else:
                         out = "testgoal: eventsub not wired (chat has no goal_test_fn)."
+        "testreward", "testevent":
+                    # owner or local test user only: fake a redemption / a follow, sub, resub, raid or hype train
+                    if user_id != "138821183" and not user_id.begins_with("local_"):
+                        return ""
+                    out = String(show_test_fn.call(user_id, display, verb, rest)) if show_test_fn.is_valid() else "no shows wired."
         "testbits", "testsub", "testpoints":
                     # L17 test-only: the local chat box (Mr. E's keyboard) fakes a cheer / sub / redeem.
                     # Twitch users never reach these (their ids are not local_*); T1's EventSub calls the API.

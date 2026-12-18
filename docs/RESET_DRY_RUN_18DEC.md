@@ -1,0 +1,14 @@
+# World reset - DRY RUN (nothing was written)
+
+| hero | calling | level | gold | bank | weapon/armour | kills | errands | what goes |
+|---|---|---|---|---|---|---|---|---|
+| 1 | orc cleric | 4 -> 1 | 776 -> 50 | 0 -> 0 | 1/1 -> 1/1 | 95 -> 0 | 29 -> 0 | bounty_active, bounty_at, bounty_base, bounty_progress, bounty_target, deeds, deeds_recent, delves_completed, ency, errand, errand_at, errand_giver, errand_kind, errand_pay, errand_total, errand_worked, letter, mana, mana_max, mana_regen, materials, morality, notifications, reputation, solo_deepest |
+| 2 | orc necromancer | 4 -> 1 | 569 -> 50 | 0 -> 0 | 1/1 -> 1/1 | 94 -> 0 | 28 -> 0 | bounty_active, bounty_at, bounty_base, bounty_progress, bounty_target, brews, deeds, deeds_recent, delves_completed, ency, errand, errand_at, errand_giver, errand_kind, errand_pay, errand_total, errand_worked, fish, letter, lords, mana, mana_max, mana_regen, materials, morality, notifications, rally_gold, rally_total, reputation, solo_deepest |
+| 3 | human mage | 4 -> 1 | 1184 -> 50 | 0 -> 0 | 1/1 -> 1/1 | 88 -> 0 | 29 -> 0 | bounty_active, bounty_at, bounty_base, bounty_progress, bounty_target, brews, deeds, deeds_recent, delves_completed, ency, errand, errand_at, errand_giver, errand_kind, errand_pay, errand_total, errand_worked, letter, mana, mana_max, mana_regen, materials, morality, notifications, reputation, solo_deepest |
+| 4 | human mage | 2 -> 1 | 193 -> 50 | 0 -> 0 | 1/1 -> 1/1 | 32 -> 0 | 2 -> 0 | bounty_active, bounty_at, bounty_base, bounty_progress, bounty_target, deeds, deeds_recent, delves_completed, ency, errand, errand_at, errand_giver, errand_kind, errand_pay, errand_total, errand_worked, fish, letter, mana, mana_max, mana_regen, materials, morality, notifications, reputation, solo_deepest |
+| 5 | human monk | 3 -> 1 | 509 -> 50 | 0 -> 0 | 1/1 -> 1/1 | 29 -> 0 | 0 -> 0 | bounty_active, bounty_at, bounty_base, bounty_progress, bounty_target, deeds, ency, errand, errand_at, errand_giver, errand_kind, errand_pay, errand_total, errand_worked, letter, mana, mana_max, mana_regen, morality, notifications |
+| 6 | scarkin rogue | 4 -> 1 | 1085 -> 50 | 0 -> 0 | 1/1 -> 1/1 | 102 -> 0 | 29 -> 0 | bounty_active, bounty_at, bounty_base, bounty_progress, bounty_target, brews, deeds, deeds_recent, delves_completed, ency, errand, errand_at, errand_giver, errand_kind, errand_pay, errand_total, errand_worked, letter, lords, mana, mana_max, mana_regen, materials, morality, notifications, reputation, solo_deepest |
+
+Heroes: 6. Kept for every hero: id, name, class, spec, species, background, voice, sex, body, look, profile_image_url, avatar_checked_at, last_seen_at, points_bought; potions up to 3.
+Dropped bags cleared: 0. Memorial of the fallen and the bits patrons are kept.
+Emptied: reputation.json, guilds.json, gold_sinks.json, town_stats.json.

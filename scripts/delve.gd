@@ -1848,7 +1848,7 @@ func _open_chest(m: Dictionary, cd: Dictionary) -> void:
 	# not every chest pays out - "Not every monster drops" applies here too, and an empty one
 	# is what makes a find worth watching
 	if sd != 1 and (sd == 20 or st >= dc):
-		var gold := int(float(floor_no) * 9.0 * (1.6 if sd == 20 else 1.0)) + _rng.randi_range(4, 18)
+		var gold := int(float(mini(floor_no, Roster.FLOOR_PAY_CAP)) * 9.0 * (1.6 if sd == 20 else 1.0)) + _rng.randi_range(4, 18)
 		chests_found += 1
 		roster.award(String(m["uid"]), gold, 0, 0, floor_no)
 		_gold += gold
@@ -2221,7 +2221,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				if not was_dead and tgt.state == Monster.S.DEAD:
 					_kills += 1
 					_on_kill(tgt, m)
-					roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
+					roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 					if tgt.def.get("boss", false):
 						_say("%s falls to %s." % [tgt.def.get("name"), h["name"]])
 			elif tgt.state != Monster.S.DEAD:
@@ -3001,7 +3001,7 @@ func _loot(alive: Array) -> void:
 		mult = 0.6
 	elif st >= sdc:
 		mult = minf(1.35, 1.0 + 0.03 * float(st - sdc))
-	var found := int(float(floor_no) * 11.0 * boss_loot_mult(boss, uniq, rare_lord) * mult)
+	var found := int(float(mini(floor_no, Roster.FLOOR_PAY_CAP)) * 11.0 * boss_loot_mult(boss, uniq, rare_lord) * mult)
 	Sfx.play("coin", -4.0)
 	_snd("chest_open", (seeker["body"] as Node3D).global_position, -2.0)      # S2: a find
 	if boss:
@@ -3389,6 +3389,9 @@ func _finish_now() -> void:
 			var line := roster.kit_up_after_delve(String(uid))
 			if line != "":
 				_say(line)
+			var paid := roster.upkeep(String(uid))     # economy pass: said aloud, so the gold is seen to go
+			if paid != "":
+				_say(paid)
 	ended.emit(out)
 
 ## ---- L4: what the newer callings do in a fight
@@ -3464,7 +3467,7 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 				if not was_dead and best.state == Monster.S.DEAD:
 					_kills += 1
 					_on_kill(best, m)
-					roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
+					roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 		"luck":     # L48: halfling luck - now and then the blow lands twice
 			if is_instance_valid(tgt) and tgt.state != Monster.S.DEAD and _rng.randf() < 0.12:
 				var was2 := tgt.state == Monster.S.DEAD
@@ -3473,7 +3476,7 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 				if not was2 and tgt.state == Monster.S.DEAD:
 					_kills += 1
 					_on_kill(tgt, m)
-					roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
+					roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 		"hex":
 			if float(tgt.get_meta("hex_t", -1.0)) <= _t:
 				Spells._burst(tgt.get_parent(), tgt.global_position + Vector3(0, tgt._height() * 0.6, 0), Color(0.6, 0.2, 0.9))
@@ -3487,7 +3490,7 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 					if not was and o.state == Monster.S.DEAD:
 						_kills += 1
 						_on_kill(o, m)
-						roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
+						roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 
 ## ---- D2 spells below (the desktop's Spells, used the way raids.gd uses them).
 ## Each caster works through its book; a mending calling lays its own spell on
@@ -4139,7 +4142,7 @@ func _strike(m: Dictionary, tgt: Monster, dmg: float, crit: bool, kind := "") ->
 	if tgt.state == Monster.S.DEAD:
 		_kills += 1
 		_on_kill(tgt, m)
-		roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
+		roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 		if tgt.def.get("boss", false):
 			_say("%s falls to %s." % [tgt.def.get("name"), m["h"]["name"]])
 

@@ -1,60 +1,57 @@
-# 30-day balance model (brief D4)
+# Economy model, old rules against new
 
-`python tools/_balance_sim.py`. A model using the game's constants, not a run of the game.
+`python tools/_balance_sim.py`. A model on the game's constants, not a run of the game. Assumptions per active hour: 5 delves (40% in a party of four), 4 jobs, 1 beast; 20 stream days a month, a viewer turns up half the time for 1 to 4 active hours. Viewers: 40% never spend, 40% spend a little, 20% spend every trip.
 
-Assumptions: stream days per month = 20; hours streamed = 4; chance a viewer turns up = 0.5; errands per visit = (1, 8); delves per visit = (0, 3); party size = 4; floors per delve = 3 + 2 per gear tier; monster kills per floor (split) = 4; chance of a hoard per floor = 0.25; potions bought per delve = 1; death per delve = 0.12; dice throws per visit = (0, 4); Exchange trades per viewer per week = 1; banks what exceeds = 200.
+## Purses after one month
 
-## 10 viewers
+| viewers | rules | median purse | idle | casual | engaged | share of income leaving | median level |
+|---|---|---|---|---|---|---|---|
+| 10 | old | 24802 | 21163 | 24727 | 48652 | 7% | 17 |
+| 10 | new | 319 | 339 | 299 | 316 | 99% | 14 |
+| 50 | old | 24088 | 22100 | 34155 | 24724 | 6% | 17 |
+| 50 | new | 309 | 325 | 302 | 274 | 99% | 14 |
+| 200 | old | 39547 | 44459 | 34155 | 44234 | 5% | 21 |
+| 200 | new | 316 | 331 | 306 | 322 | 99% | 13 |
 
-Gold in 9308, out 8189 (sinks take 88%). Purse + bank after 30 days: median 157, top 404, bottom 38. 0 of 10 own the best forged gear.
+## Active hours to reach a level (target: 5 at about 3, 10 at about 15, 20 at about 60)
 
-| flow | gold | per viewer |
+| level | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 20 | 30 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| old | 1.0 | 2.0 | 4.0 | 5.0 | 6.0 | 7.5 | 9.0 | 10.0 | 12.0 | 25.0 | 46.0 |
+| new | 1.0 | 1.0 | 2.0 | 3.0 | 4.0 | 6.0 | 8.0 | 10.0 | 13.0 | 58.0 | 176.0 |
+
+## Active hours to each letter rank
+
+| rank | E | D | C | B | A | S |
+|---|---|---|---|---|---|---|
+| old | 1.0 | 4.0 | 6.0 | 9.0 | 13.0 | 17.0 |
+| new | 1.0 | 3.0 | 6.0 | 8.0 | 13.0 | 17.0 |
+
+## Per hero per active hour, by source (casual hero, first 40 hours)
+
+| old rules | gold/h | XP/h |
 |---|---|---|
-| in: errands | 5360 | 536 |
-| in: delve loot | 3114 | 311 |
-| in: dice winnings | 410 | 41 |
-| in: check-in | 384 | 38 |
-| in: bank interest | 40 | 4 |
-| out: potions | 3640 | 364 |
-| out: gear | 1710 | 171 |
-| out: oil | 744 | 74 |
-| out: lost on death (bag not reclaimed) | 618 | 61 |
-| out: dice losses | 583 | 58 |
-| out: repair | 570 | 57 |
-| out: inn | 225 | 22 |
-| out: Exchange tax | 99 | 9 |
+| beasts | 3 | 3 |
+| delve kills | 1067 | 2134 |
+| dice | 10 | 0 |
+| errands | 58 | 0 |
+| floor cleared | 0 | 540 |
+| hoards and chests | 1256 | 0 |
+| **total** | 2395 | 2679 |
 
-## 50 viewers
-
-Gold in 62797, out 56105 (sinks take 89%). Purse + bank after 30 days: median 149, top 533, bottom 10. 0 of 50 own the best forged gear.
-
-| flow | gold | per viewer |
+| new rules | gold/h | XP/h |
 |---|---|---|
-| in: errands | 33810 | 676 |
-| in: delve loot | 23721 | 474 |
-| in: dice winnings | 2806 | 56 |
-| in: check-in | 2270 | 45 |
-| in: bank interest | 190 | 3 |
-| out: potions | 23310 | 466 |
-| out: gear | 14840 | 296 |
-| out: oil | 4392 | 87 |
-| out: repair | 4001 | 80 |
-| out: dice losses | 3795 | 75 |
-| out: lost on death (bag not reclaimed) | 3781 | 75 |
-| out: inn | 1475 | 29 |
-| out: Exchange tax | 511 | 10 |
+| beasts | 3 | 0 |
+| delve kills | 431 | 557 |
+| dice | 3 | 0 |
+| errands | 31 | 18 |
+| floor cleared | 0 | 196 |
+| hoards and chests | 838 | 0 |
+| **total** | 1308 | 773 |
 
-## 200 viewers
+## Deep party ceiling: gold per member from one delve, party of four, average
 
-Gold in 233612, out 212561 (sinks take 91%). Purse + bank after 30 days: median 128, top 457, bottom 0. 0 of 200 own the best forged gear.
-
-| flow | gold | per viewer |
-|---|---|---|
-| in: errands | 127570 | 637 ## Reading it
-
-* Nothing runs away: sinks take back most of what the faucets give at 10, 50 and 200 viewers.
-* Errands are the biggest faucet, potions the biggest sink. Gear is bought once, so once viewers own it the gear
-  sink dries up and dice, potions and repair carry the load.
-* Delve loot is the one faucet with no ceiling (hoards are floor x 11): a very deep, well-geared party is the
-  case to watch live. The model caps parties at 3 + 2 floors per gear tier, so it does not test that.
-* Rank spread (F to S) is NOT modelled.
+| floor reached | 5 | 10 | 15 | 20 |
+|---|---|---|---|---|
+| old | 207 | 629 | 1264 | 2114 |
+| new | 137 | 418 | 770 | 1186 |

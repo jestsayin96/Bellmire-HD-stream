@@ -220,7 +220,7 @@ const OIL_COST := 12
 # `forge`.cost "a quarter" guard reads the engine rather than its own wording.
 const REWORK_DIVISOR := 4
 const REROLL_COST := 120
-const RESPEC_COST := 200
+const RESPEC_COST := 300        # economy pass 18 Dec (was 200)
 
 var heroes := {}        # user_id -> hero dictionary
 var patrons := {}       # user_id -> {name, given} - who has given to the valley
@@ -874,11 +874,15 @@ func respec(user_id: String, cls: String, prepaid := false) -> String:
         return "%s is already a %s." % [h["name"], cls]
     if spec_of(h) != "":     # S155: a path is permanent, so the calling under it is too
         return "%s walks the %s's road for good - the calling cannot be changed now." % [h["name"], calling_of(h)]
+    var wait := int(float(h.get("respec_at", 0.0)) + float(RESPEC_WAIT) - Time.get_unix_time_from_system())
+    if not prepaid and wait > 0:
+        return "%s retrained lately - the next change of calling is open in %d day(s)." % [h["name"], int(ceil(float(wait) / 86400.0))]
     if not prepaid and not spend(h, cost_for(h, RESPEC_COST), "respec", user_id):
         return "%s needs %d gold to retrain - you have %d." \
             % [h["name"], RESPEC_COST, int(h["gold"])]
     var was: String = h["class"]
     h["class"] = cls
+    h["respec_at"] = Time.get_unix_time_from_system()
     # a weapon kind of the old calling's family does not carry over (L3 kinds)
     if h.has("wkind") and not Gear.kinds_of(String(CLASSES[cls]["family"])).has(String(h["wkind"])):
         h.erase("wkind")
@@ -886,12 +890,65 @@ func respec(user_id: String, cls: String, prepaid := false) -> String:
     return "%s abandons the %s's path and takes up the %s. %s" \
         % [h["name"], was, cls, CLASSES[cls]["blurb"]]
 
+# ---------------------------------------------------- economy pass, 18 Dec (docs/ECONOMY_18DEC.md)
+const RESPEC_WAIT := 7 * 24 * 3600   # a calling may be changed once a week
+const XP_HOUR_BASE := 380       # XP in a rolling hour that counts in full: XP_HOUR_BASE + XP_HOUR_LEVEL x level
+const XP_HOUR_LEVEL := 12
+const XP_OVER_RATE := 0.25      # beyond that, a quarter
+const UPKEEP_FREE := 150        # a purse up to this pays no upkeep
+const UPKEEP_RATE := 0.30       # share of the gold above the free purse, taken when a hero comes home
+const FLOOR_PAY_CAP := 8        # hoards and chests stop growing with depth here
+
+## what one kill in the scar is worth
+static func kill_gold(floor_no: int) -> int:
+    return 2 + floor_no / 2
+
+## XP for a kill, smaller the further the hero has outgrown the floor
+func kill_xp(user_id: String, floor_no: int, base := -1) -> int:
+    var h := get_hero(user_id)
+    var lvl := int(h.get("level", 1))
+    var f := clampf(1.0 - 0.15 * float(maxi(0, lvl - (2 * maxi(1, floor_no) + 3))), 0.2, 1.0)
+    return maxi(1, int(round(float(base if base >= 0 else 6 + floor_no * 2) * f)))
+
+## the hourly pace: what of `xp` counts for this hero now
+func _paced_xp(h: Dictionary, xp: int, now: float) -> int:
+    if xp <= 0:
+        return 0
+    if now - float(h.get("xp_hr_at", 0.0)) >= 3600.0:
+        h["xp_hr_at"] = now
+        h["xp_hr"] = 0
+    var room := maxi(0, XP_HOUR_BASE + XP_HOUR_LEVEL * int(h.get("level", 1)) - int(h.get("xp_hr", 0)))
+    h["xp_hr"] = int(h.get("xp_hr", 0)) + xp
+    var full := mini(xp, room)
+    return full + int(ceil(float(xp - full) * XP_OVER_RATE))
+
+## a purse the hero keeps: enough for the next piece the smith will make for them, never less than UPKEEP_FREE
+func _saving_for(h: Dictionary) -> int:
+    var w := int(h.get("weapon", 0))
+    var a := int(h.get("armour", 0))
+    var nxt: int = (a + 1) if a <= w else (w + 1)
+    var table: Array = ARMOUR if a <= w else WEAPONS
+    if nxt >= table.size() or nxt > town_tier or bool((table[nxt] as Dictionary).get("found", false)):
+        return UPKEEP_FREE
+    return maxi(UPKEEP_FREE, cost_for(h, int((table[nxt] as Dictionary)["cost"])) + KIT_RESERVE)
+
+## Supper, lodging and mending, paid out of a fat purse when a hero comes home. Returns the line to say, or "".
+func upkeep(user_id: String) -> String:
+    var h := get_hero(user_id)
+    if h.is_empty() or not bool(h.get("alive", true)):
+        return ""
+    var cost := int(float(int(h.get("gold", 0)) - _saving_for(h)) * UPKEEP_RATE)
+    if cost < 1 or not spend(h, cost, "upkeep", user_id):
+        return ""
+    changed.emit(user_id)
+    return "%s pays %d gold for supper, lodging and mending." % [h["name"], cost]
+
 # -------------------------------------------------------------------- record
 func award(user_id: String, gold: int, xp: int, kills := 0, floor_no := 0) -> void:
     var h := get_hero(user_id)
     if h.is_empty(): return
     h["gold"] = int(h["gold"]) + gold
-    h["xp"] = int(h["xp"]) + xp
+    h["xp"] = int(h["xp"]) + _paced_xp(h, xp, Time.get_unix_time_from_system())
     h["kills"] = int(h["kills"]) + kills
     if floor_no > int(h["deepest"]):
         h["deepest"] = floor_no
@@ -974,7 +1031,7 @@ func felled_lord(user_id: String, lord_name: String, floor_no: int) -> void:
     hero_moment.emit(user_id, "lord", "your hero struck the blow that felled %s on floor %d." % [lord_name, floor_no])
 
 func _xp_needed(level: int) -> int:
-    return 100 + level * 60 + level * level * 12     # Mr E 15 Dec: heroes hit level 17-19 after ~600 floor 1-3 kills; the old 40 + 30L curve was far too fast
+    return 60 + level * 20 + level * level * 18       # economy pass 18 Dec: level 5 ~3 active hours, 10 ~13, 20 ~58. Was 100+60L+12LL. Mr E 15 Dec: heroes hit level 17-19 after ~600 floor 1-3 kills; the old 40 + 30L curve was far too fast
 
 ## ---- L48: LEVELLING UNLOCKS, BY CLASS **AND** SPECIES.
 ## A level-up used to be "+1 to a random stat" and nothing else - nothing was unlocked, nothing
@@ -2164,7 +2221,7 @@ func wear(user_id: String, words: String) -> String:
         return "%s now has %s at their heels.%s" % [h["name"], what, note]
     return "%s wears %s.%s %s" % [h["name"], what, note, String(it.get("flavour", ""))]
 
-func dye(user_id: String, colour: String) -> String:
+func dye(user_id: String, colour: String, paid := false) -> String:     # paid = bought with channel points
     var h := get_hero(user_id)
     if h.is_empty(): return "no hero"
     var c := colour.to_lower().strip_edges()
@@ -2176,7 +2233,7 @@ func dye(user_id: String, colour: String) -> String:
         names.shuffle()
         return "The dyer has %d colours - try %s." % [dyes.size(), ", ".join(names.slice(0, 6))]
     var price := haggle(h, cost_for(h, int(items().get("dye_cost", 25))))
-    if not spend(h, price, "dye", user_id):
+    if not paid and not spend(h, price, "dye", user_id):
         return "%s needs %d gold for the dyer - you have %d." % [h["name"], price, int(h["gold"])]
     if not h.has("cos"):
         h["cos"] = {}

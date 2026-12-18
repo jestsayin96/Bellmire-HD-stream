@@ -506,6 +506,8 @@ var notables: Notables
 var harbinger_node = null
 var strays_node = null
 var dragon_event = null
+const PointShows := preload("res://scripts/point_shows.gd")
+var point_shows: Node = null
 var exchange = null                 # B4: the consignment stall (scripts/exchange.gd)
 var exchange_spot := Vector3.ZERO
 var _exchange_goods: Node3D = null
@@ -5761,6 +5763,8 @@ func _familiar_tick(delta: float) -> void:
         lb.outline_size = 8
         lb.position = Vector3(0, 1.15, 0)
         a.add_child(lb)
+        if bool(fam.get("hat", false)) and point_shows != null:
+            point_shows.hat(a)
         _pets[uid] = a
 
 ## ---------------------------------------------------------------- D1: the standing spots stay clear
@@ -9201,6 +9205,9 @@ func _spawn_people() -> void:
     add_child(harbinger)
     harbinger.setup(self)
     harbinger_node = harbinger
+    point_shows = PointShows.new()
+    add_child(point_shows)
+    point_shows.setup.call_deferred(self)
     dragon_event = load("res://scripts/dragon_event.gd").new()
     add_child(dragon_event)
     dragon_event.call_deferred("setup", self)
@@ -10338,6 +10345,8 @@ func _road_watch(delta: float) -> void:
 
 ## the solo hero reaches the mouth and goes straight in - no muster, no wait
 func _solo_enter(uid: String) -> void:
+    if not _solo_walking.has(uid):
+        return                      # recalled on the way: the walk's end means nothing now
     _solo_walking.erase(uid)
     if solo_delves.has(uid) or not heroes.has(uid) or not roster.is_alive(uid):
         chat.away.erase(uid)
@@ -11550,6 +11559,7 @@ func _cheer_sparkle_t1(buyer: String, kind: String = "well") -> void:
     if kind == "shop" and _smithy_pos != Vector3.ZERO:
         at = _smithy_pos
     var p := CPUParticles3D.new()
+    p.mesh = _spark_mesh()
     p.emitting = true
     p.one_shot = true
     p.lifetime = 1.4
@@ -11593,6 +11603,7 @@ func _cheer_sparkle_t1(buyer: String, kind: String = "well") -> void:
 func _cheer_shower_t2(buyer: String) -> void:
     var at: Vector3 = _market_pos if _market_pos != Vector3.ZERO else Vector3.ZERO
     var p := CPUParticles3D.new()
+    p.mesh = _spark_mesh()
     p.emitting = true
     p.one_shot = true
     p.lifetime = 2.5
@@ -11637,6 +11648,7 @@ func _cheer_shower_t2(buyer: String) -> void:
 func _cheer_fortune_t3(buyer: String) -> void:
     var at: Vector3 = _market_pos if _market_pos != Vector3.ZERO else Vector3.ZERO
     var p := CPUParticles3D.new()
+    p.mesh = _spark_mesh()
     p.emitting = true
     p.one_shot = true
     p.lifetime = 3.0
@@ -11939,6 +11951,7 @@ func _raid_defeat_smoke(count: int) -> void:
         var at := _market_pos + Vector3(offx, 0.0, offz)
         at.y = float(height_at(at.x, at.z))
         var p := CPUParticles3D.new()
+        p.mesh = _spark_mesh()
         p.emitting = true
         p.one_shot = false
         p.lifetime = 3.0
@@ -12020,6 +12033,7 @@ func _promotion_burst(hero: Node3D, text: String = "RANK UP") -> void:
     var at: Vector3 = hero.global_position + Vector3(0, 1.8, 0)
     # Gold burst
     var p := CPUParticles3D.new()
+    p.mesh = _spark_mesh()
     p.emitting = true
     p.one_shot = true
     p.lifetime = 1.0
@@ -12076,6 +12090,21 @@ func _promotion_burst(hero: Node3D, text: String = "RANK UP") -> void:
 ##   * arcade fanfare on start
 ## Called from start_festival when festival turns on.
 
+## 18 Dec: CPUParticles3D draws nothing without a mesh - every firework, coin shower and sparkle had been invisible
+var _spark: SphereMesh = null
+func _spark_mesh() -> SphereMesh:
+    if _spark == null:
+        _spark = SphereMesh.new()
+        _spark.radius = 0.5
+        _spark.height = 1.0
+        _spark.radial_segments = 6
+        _spark.rings = 3
+        var m := StandardMaterial3D.new()
+        m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+        m.vertex_color_use_as_albedo = true
+        _spark.material = m
+    return _spark
+
 func _festival_fireworks(cycles: int = 4) -> void:
     if _market_pos == Vector3.ZERO:
         return
@@ -12097,6 +12126,7 @@ func _festival_fireworks(cycles: int = 4) -> void:
         var col: Color = _fw_cols[i % _fw_cols.size()]
         get_tree().create_timer(delay).timeout.connect(func() -> void:
             var fw := CPUParticles3D.new()
+            fw.mesh = _spark_mesh()
             fw.emitting = true
             fw.one_shot = true
             fw.lifetime = 1.2
@@ -12108,8 +12138,9 @@ func _festival_fireworks(cycles: int = 4) -> void:
             fw.initial_velocity_max = 8.0
             fw.gravity = Vector3(0.0, -6.0, 0.0)
             fw.color = col
-            fw.scale_amount_min = 0.14
-            fw.scale_amount_max = 0.30
+            fw.scale_amount_min = 0.35        # read from the far panes
+            fw.scale_amount_max = 0.70
+            fw.lifetime = 1.8
             fw.position = base + Vector3(offx, 14.0, offz)
             add_child(fw)
             var fid := fw.get_instance_id()
@@ -12123,6 +12154,7 @@ func _festival_confetti(duration: float = 30.0) -> void:
     if _market_pos == Vector3.ZERO:
         return
     var p := CPUParticles3D.new()
+    p.mesh = _spark_mesh()
     p.emitting = true
     p.one_shot = false
     p.lifetime = 3.0
@@ -12260,6 +12292,7 @@ func _weather_state(kind: String, intensity: float = 0.6) -> void:
         print("[WEATHER] state=clear (cleared)")
         return
     var p := CPUParticles3D.new()
+    p.mesh = _spark_mesh()
     p.emitting = true
     p.one_shot = false
     # Large box above the playable area; emit from a flat plane-ish box.

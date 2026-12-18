@@ -5,7 +5,7 @@ extends Node
 ## Membership is by uid and a guild is keyed by its lower-cased name; a hero belongs to at most one.
 
 const SafeFile := preload("res://scripts/safe_file.gd")
-const FOUND_FEE := 500
+const FOUND_FEE := 800
 const NAME_MIN := 3
 const NAME_MAX := 24
 const MAX_GUILDS := 40

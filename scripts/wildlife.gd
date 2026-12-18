@@ -443,7 +443,7 @@ func _die(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:
     var gold := maxi(2, int(round(float(rng.randi_range(int(pay[0]), int(pay[1]))) * 0.3)))   # Mr E 15 Dec: heroes levelled far too fast on valley hunts (a wolf paid ~17 gold AND ~17 xp)
     var r = h.get("roster")
     if r != null:
-        r.award(String(h.get("user_id")), gold, mini(gold, 25), 1)
+        r.award(String(h.get("user_id")), gold, r.kill_xp(String(h.get("user_id")), 1, mini(gold, 25)), 1)
     town.call("chronicle_line", "%s slew a %s and took %d gold off the carcass." % [String(h.get("person_name")), String(d["name"]), gold], "town")
     var pl: int = int(a["plan"])
     _respawn.append([rng.randf_range(150.0, 260.0), pl])

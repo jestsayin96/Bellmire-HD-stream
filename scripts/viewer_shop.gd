@@ -3,7 +3,7 @@ extends Node
 # Viewers open a market stall and sell consumables to other viewers.
 # Hub actions: shop_open, shop_close, shop_stock, shop_unstock, shop_browse, shop_buy
 
-const MARKET_TAX := 0.10
+const MARKET_TAX := 0.15
 const MAX_LISTINGS := 4
 const MIN_PRICE := 1
 const MAX_PRICE := 9999

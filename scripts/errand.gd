@@ -8,8 +8,25 @@ extends Node
 
 const BOARD_SIZE := 5           # jobs posted per rotation
 const DURATION := 300.0         # 5 real-time minutes to complete a job
-const PAY_LOW := 10             # pay_band 1
-const PAY_HIGH := 20            # pay_band 2
+const PAY_LOW := 6              # pay_band 1 (economy pass 18 Dec: was 10)
+const PAY_HIGH := 12            # pay_band 2 (was 20)
+const REPEAT_PAY := [1.0, 0.75, 0.5, 0.35, 0.25]   # the same job again the same day pays less each time
+const ERRAND_XP := 15           # a job seen done teaches a little
+
+## how often this hero has done this job today
+func _done_today(h: Dictionary, title: String) -> int:
+	var d: Dictionary = h.get("errand_days", {})
+	if String(d.get("day", "")) != Time.get_date_string_from_system():
+		return 0
+	return int((d.get("jobs", {}) as Dictionary).get(title, 0))
+
+func _note_done(h: Dictionary, title: String) -> void:
+	var today := Time.get_date_string_from_system()
+	var d: Dictionary = h.get("errand_days", {})
+	if String(d.get("day", "")) != today:
+		d = {"day": today, "jobs": {}}
+	(d["jobs"] as Dictionary)[title] = int((d["jobs"] as Dictionary).get(title, 0)) + 1
+	h["errand_days"] = d
 
 var town: Node
 var _pool: Array = []           # all jobs from lore_lines.json
@@ -230,8 +247,9 @@ func accept(user_id: String, errand_id: String) -> String:
 			break
 	if job.is_empty():
 		return "That job is not on the board."
-	var pay := _pay(int(job.get("pay_band", 1)))
 	var jid := String(job.get("id", ""))
+	var again := _done_today(h, String(job.get("title", jid)))
+	var pay := maxi(1, int(round(float(_pay(int(job.get("pay_band", 1)))) * float(REPEAT_PAY[mini(again, REPEAT_PAY.size() - 1)]))))
 	if _npc.has(jid):
 		print("[ERRAND-REAL-WINS] npc=%s job=%s viewer=%s" % [String((_npc[jid] as Dictionary).get("npc", "")), jid, user_id])
 		_npc.erase(jid)
@@ -381,6 +399,13 @@ func _check_complete(h: Dictionary, user_id: String) -> void:
 	var pay := int(h.get("errand_pay", PAY_LOW))
 	h["gold"] = int(h.get("gold", 0)) + pay
 	h["errand_total"] = int(h.get("errand_total", 0)) + 1
+	_note_done(h, String(h.get("errand", "")))
+	var rr := _roster()
+	if rr:
+		rr.award(user_id, 0, ERRAND_XP)
+		var paid := rr.upkeep(user_id)
+		if paid != "" and town:
+			town.chronicle_line(paid, "town", [String(h.get("name", ""))])
 	# S300: notification_lines wiring (capture errand name before _clear resets it)
 	var _ename := String(h.get("errand", ""))
 	print("[ERRAND-COMPLETE] viewer=%s pay=%dg" % [user_id, pay])

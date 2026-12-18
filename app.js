@@ -545,6 +545,7 @@ function renderTown(t) {
   if (typeof t.day_phase === "string" && t.day_phase) { const dp = cleanName(t.day_phase).trim(); if (dp) pill(TOWN_TEXT.phase || "Phase", dp.charAt(0).toUpperCase() + dp.slice(1)); }
   if (typeof t.weather === "string" && t.weather) { const ww = cleanName(t.weather).trim(); if (ww) pill(TOWN_TEXT.weather || "Weather", ww.charAt(0).toUpperCase() + ww.slice(1)); }
   if (t.treasury != null) pill(TOWN_TEXT.treasury || "Treasury", num(t.treasury) + " g");
+  if (t.mustering != null && (t.mustering > 0 || t.muster_on_road > 0)) pill("Mustering", num(t.mustering) + " at the scar" + (t.muster_on_road > 0 ? ", " + num(t.muster_on_road) + " on the road" : ""));   // v110: the party forming at the scar mouth
   if (t.renown) pill(TOWN_TEXT.renown || "Renown", num(t.renown));
   // Raids: forward-compatible. The town block in scripts/snapshot_pub.gd carries no
   // raids count today, so this shows ONLY if the publisher adds one - never a made-up

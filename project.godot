@@ -32,8 +32,8 @@ window/vsync/vsync_mode=0
 [physics]
 
 common/physics_ticks_per_second=30
-common/physics_interpolation=true
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [rendering]
 

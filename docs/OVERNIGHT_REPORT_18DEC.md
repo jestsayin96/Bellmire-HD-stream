@@ -64,5 +64,5 @@ paid. **The full soak was not run again** after these last fixes.
 - "material is null" renderer messages around hit effects; standing-spot warnings for roaming crier, priest, bard
   and beggar; a HUD overlay warning. None crashed anything.
 - The new hub pick-lists and Exchange message are checked for syntax only, not clicked while signed in.
-- The hub's copy of `commands.json` is older than the game's and was left alone.
+- The hub's copy of `commands.json` is older than the game's; only its two changed prices were updated.
 - `project.godot` shows a line-order change made by Godot; not committed.

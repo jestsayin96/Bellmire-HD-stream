@@ -976,8 +976,23 @@ func _play_now(key: String) -> void:
         _hold_until = _t + clampf(ln * 0.9, 0.3, 2.0)
         if key in ["attack", "attack2", "cast"]:
             _swing_len = ln
+            if String(an.get("hit", "")) == "":
+                _thrust()           # the small simple rigs bite on the spot: the whole body darts at the mark with it
     elif _ap.current_animation != nm:
         _ap.play(nm, 0.2)
+
+## a short dart forward and back on top of the attack clip (timing and damage are the clip's, as before)
+var thrusts := 0
+func _thrust() -> void:
+    if _body == null or not is_inside_tree():
+        return
+    thrusts += 1
+    var z0 := 0.0
+    var reach := clampf(_height() * 0.35, 0.25, 0.7)
+    var tw := create_tween()
+    tw.tween_property(_body, "position:z", z0 - reach * 0.3, 0.12)
+    tw.tween_property(_body, "position:z", z0 + reach, 0.12).set_ease(Tween.EASE_IN)
+    tw.tween_property(_body, "position:z", z0, 0.25)
 
 ## ---- L26a: no creature stands frozen for want of a clip
 ## when the body lacks the asked-for clip, the nearest one it does have. A missing walk
@@ -1504,8 +1519,8 @@ func _flash() -> void:
     for d in _flash_mats:
         var mm: StandardMaterial3D = d
         mm.emission_enabled = true
-        mm.emission = Color(1, 1, 1)
-        mm.emission_energy_multiplier = 1.6
+        mm.emission = Color(1.0, 0.42, 0.30)      # Mr E 17 Dec: a warm wince - a solid white body read as a glitch
+        mm.emission_energy_multiplier = 0.55
     _flash_t = 0.12
 
 func _tick_flash(delta: float) -> void:

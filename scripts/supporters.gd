@@ -26,6 +26,9 @@ const POWERUPS := {
 	"bellmire: choose the next lord": ["lord", 500, true],
 	"bellmire: festival theme": ["theme", 500, true],
 	"bellmire: lord of the manor": ["manor", 5000, false],
+	"bellmire: adoption voucher (uncommon)": ["voucher_uncommon", 500, true],
+	"bellmire: adoption voucher (rare)": ["voucher_rare", 1500, true],
+	"bellmire: adoption voucher (legendary)": ["voucher_legendary", 5000, true],
 }
 const COLOURS := {"gold": Color(1.0, 0.82, 0.3), "red": Color(1.0, 0.35, 0.3), "blue": Color(0.45, 0.65, 1.0),
 		"green": Color(0.5, 0.95, 0.45), "purple": Color(0.75, 0.5, 1.0), "white": Color(1, 1, 1), "pink": Color(1.0, 0.6, 0.8), "teal": Color(0.35, 0.9, 0.85)}
@@ -332,6 +335,18 @@ func perk(key: String, uid: String, who: String, input: String) -> bool:
 			_manor(nm)
 			_say("All hail %s, Lord of the Manor!" % nm, "cheer", 10.0)
 			town._festival_fireworks(2)
+		"voucher_uncommon", "voucher_rare", "voucher_legendary":
+			var tier := key.trim_prefix("voucher_")
+			p["vouchers"] = (p.get("vouchers", []) as Array) + [tier]
+			# the animal typed with the Power-up is taken at once; if none (or not of this tier), the voucher waits
+			var want := input.to_lower()
+			for kind in town.menagerie.ADOPT:
+				var row: Dictionary = town.menagerie.ADOPT[kind]
+				if row["tier"] == tier and (want.contains(kind) or want.contains(String(row["title"]).to_lower().get_slice(" ", 0))):
+					if choose(uid, "adopt", kind) != "":
+						break
+			if (p.get("vouchers", []) as Array).has(tier):
+				_say("%s holds an adoption voucher (%s): choose your animal on the hub." % [nm, tier], "cheer")
 		_:
 			return false
 	done.append([key, uid])
@@ -642,6 +657,19 @@ func feast() -> void:
 ## the hub's choice on a perk already owned; "" = not theirs, or words that cannot be shown
 func choose(uid: String, what: String, value: String) -> String:
 	var p: Dictionary = data["people"].get(uid, {})
+	if what == "active":
+		return town.menagerie.set_active(uid, value.to_lower())
+	if what == "adopt":
+		var kind := value.to_lower().get_slice(" ", 0)
+		var row: Dictionary = town.menagerie.ADOPT.get(kind, {})
+		var held: Array = p.get("vouchers", [])
+		if row.is_empty() or not held.has(row["tier"]):
+			return ""
+		var line: String = town.menagerie.adopt(uid, String(p.get("name", "")), kind, value.substr(kind.length()))
+		if line != "":
+			held.erase(row["tier"])
+			save()
+		return line
 	var own: Dictionary = (p.get("perks", {}) as Dictionary).get(what, {})
 	if float(own.get("until", 0.0)) <= _now():
 		return ""
@@ -659,6 +687,8 @@ func choose(uid: String, what: String, value: String) -> String:
 func points(key: String, uid: String, who: String, input: String) -> String:
 	var nm := clean(who, 25)
 	match key:
+		"adopt_penguin", "adopt_lamb":
+			return town.menagerie.adopt(uid, who, key.trim_prefix("adopt_"), input)
 		"candle":
 			(data["candles"] as Array).append({"name": nm, "until": _now() + 7.0 * 86400.0})
 			_shrine()
@@ -774,10 +804,11 @@ func snapshot() -> Dictionary:
 		var score := int(p["bits"]) + 500 * int(p["months"]) + 500 * int(p["gifts"])
 		rows.append({"name": p["name"], "bits": int(p["bits"]), "months": int(p["months"]), "gifts": int(p["gifts"]), "score": score,
 				"frame": "gold" if score >= 5000 else ("silver" if score >= 1500 else ("bronze" if score > 0 else "")),
-				"rewards": p["rewards"], "perks": (p["perks"] as Dictionary).keys()})
+				"rewards": p["rewards"], "perks": (p["perks"] as Dictionary).keys(), "vouchers": p.get("vouchers", [])})
 	rows.sort_custom(func(a, b): return int(a["score"]) > int(b["score"]))
 	return {"goal": {"have": int(data["goal"]), "want": GOAL_BITS, "name": "The bell tower"},
 			"people": rows.slice(0, 40),
 			"plaques": (data["plaques"] as Array).map(func(s): return s["name"]),
 			"drinks": (data["drinks"] as Array).map(func(d): return {"drink": d["drink"], "by": d["by"]}),
-			"candles": (data["candles"] as Array).size()}
+			"candles": (data["candles"] as Array).size(),
+			"menagerie": town.menagerie.snapshot() if town.get("menagerie") != null else {}}

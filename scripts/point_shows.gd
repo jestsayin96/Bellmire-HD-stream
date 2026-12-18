@@ -29,9 +29,11 @@ const REWARDS := {
 	"reroll_bounty": {"title": "Bellmire: Reroll my bounty", "cost": 400, "prompt": "Your hero swaps to a different bounty from the board."},
 	"skip_queue": {"title": "Bellmire: Skip the queue", "cost": 800, "prompt": "Your hero's waiting business happens next, and a mustering party goes now."},
 	"hero_title": {"title": "Bellmire: Hero title", "cost": 1500, "prompt": "Type a short title. It shows over your hero for a week.", "user_input": true},
+	"adopt_penguin": {"title": "Bellmire: Adopt a penguin", "cost": 2000, "prompt": "Type the penguin's name. It follows your hero.", "user_input": true},
+	"adopt_lamb": {"title": "Bellmire: Adopt a lamb", "cost": 2000, "prompt": "Type the lamb's name. It follows your hero.", "user_input": true},
 }
-const EXTRAS := ["candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]     # done by supporters.gd
-const NO_HERO := ["feast", "street", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]
+const EXTRAS := ["adopt_penguin", "adopt_lamb", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]     # done by supporters.gd
+const NO_HERO := ["adopt_penguin", "adopt_lamb", "feast", "street", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]
 const WALKS := ["tavern", "scout", "duel", "coven", "muster"]
 
 var town: Node

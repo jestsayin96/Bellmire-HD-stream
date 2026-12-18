@@ -1280,6 +1280,8 @@ func _pet(user_id: String, arg: String, arg2: String) -> String:
         hd["familiar"] = cur
         roster.save_all()
         return "%s's %s is now called %s." % [hd["name"], cur["kind"], cur["name"]]
+    if Familiars.ADOPTED.has(a):
+        return "The %s lives at the Menagerie; it is adopted, not picked." % a
     if kinds.has(a):
         var nn: String = String(cur.get("name", Familiars.pick_name(user_id)))
         hd["familiar"] = {"kind": a, "name": nn}

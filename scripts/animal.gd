@@ -181,6 +181,17 @@ func _ready() -> void:
                 _idle = s
         # Mr E 17 Dec: the corgi and duck files hold ONE long clip with a roll-over in the middle (from ~2.8 s the
         # beast lies on its side or back); only the standing part is looped
+        if kind == "Drake":      # the pack's dragon comes out bone-white: an ember hatchling
+            for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+                for sf in mi.mesh.get_surface_count():
+                    var src := mi.get_active_material(sf) as BaseMaterial3D
+                    if src:
+                        var dm := src.duplicate() as BaseMaterial3D
+                        dm.albedo_color = src.albedo_color * Color(0.95, 0.38, 0.22)
+                        mi.set_surface_override_material(sf, dm)
+        if _walk == "" and _idle == "" and _ap.has_animation("Dragon_Flying"):     # the baby dragon hovers
+            _walk = "Dragon_Flying"
+            _idle = "Dragon_Flying"
         if _walk == "clip" and _ap.has_animation("clip"):
             var an := _ap.get_animation("clip")
             an.length = minf(an.length, 2.4)

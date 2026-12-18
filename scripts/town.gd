@@ -508,6 +508,7 @@ var strays_node = null
 var dragon_event = null
 const PointShows := preload("res://scripts/point_shows.gd")
 var supporters: Node
+var menagerie: Node3D
 var point_shows: Node = null
 var exchange = null                 # B4: the consignment stall (scripts/exchange.gd)
 var exchange_spot := Vector3.ZERO
@@ -6137,6 +6138,12 @@ const ANIMALS := {
     "Husky":  ["res://assets/animals/uaa/Husky.gltf", 0.28, 1.5],
     "Shiba":  ["res://assets/animals/uaa/ShibaInu.gltf", 0.22, 1.4],
     "Foal":  ["res://assets/animals/Horse.glb", 0.17, 0.9],
+    "Penguin":  ["res://assets/animals/Penguin.glb", 0.73, 0.8],
+    "Lamb":     ["res://assets/animals/Sheep.glb", 0.126, 1.0],
+    "HuskyPup": ["res://assets/animals/uaa/Husky.gltf", 0.20, 1.5],
+    "Fawn":     ["res://assets/animals/uaa/Deer.gltf", 0.187, 1.3],
+    "PolarCub": ["res://assets/animals/PolarBear.glb", 0.75, 0.9],
+    "Drake":    ["res://addons/quaternius_monsters/Dragon.glb", 0.23, 1.6],
     "Hen":   ["proc:hen", 1.0, 0.7],
     "Cat":   ["proc:cat", 1.0, 0.9],
 }
@@ -9229,6 +9236,10 @@ func _spawn_people() -> void:
     supporters.name = "Supporters"
     add_child(supporters)
     supporters.setup.call_deferred(self)
+    menagerie = preload("res://scripts/menagerie.gd").new()
+    menagerie.name = "Menagerie"
+    add_child(menagerie)
+    menagerie.setup.call_deferred(self, supporters)
     dragon_event = load("res://scripts/dragon_event.gd").new()
     add_child(dragon_event)
     dragon_event.call_deferred("setup", self)

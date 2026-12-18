@@ -73,6 +73,31 @@ function paintSupporters(p) {
   if (arr(sp.plaques).length) box.append(el("p", "note", "Plaques in the hall: " + arr(sp.plaques).slice(-24).map((n) => txt(n)).join(", ")));
   if (arr(sp.drinks).length) box.append(el("p", "note", "Today's pours: " + arr(sp.drinks).slice(0, 8).map((d) => txt(d.drink) + " (" + txt(d.by) + ")").join(", ")));
   if (sp.candles) box.append(el("p", "note", "Candles lit at the shrine: " + Number(sp.candles)));
+  const men = sp.menagerie || {};
+  if (arr(men.kinds).length) {
+    box.append(el("h3", "room-h", "The Menagerie"));
+    const ul = el("ul", "sup-list");
+    arr(men.kinds).forEach((k) => {
+      const owners = arr(men.pets).filter((x) => x.kind === k.kind);
+      const li = el("li", "");
+      li.append(el("b", "", txt(k.title)), el("span", "sup-what", txt(k.tier) + (owners.length ? " · " + owners.map((x) => txt(x.name, 14) + " (#" + Number(x.no) + ", " + txt(x.by, 25) + ")").join(", ") : " · waiting for a home")));
+      ul.append(li);
+    });
+    box.append(ul, el("p", "note", "Penguins and lambs are channel-point rewards. Husky pups, fawns, polar cubs and baby dragons need an adoption voucher (a Power-up)."));
+    const pf = el("form", "room-form sup-claim");
+    const act = el("select", "suggest-input suggest-select"); [["adopt", "Use my voucher on"], ["active", "Walk with my"]].forEach(([v, n]) => { const o = el("option", "", n); o.value = v; act.append(o); });
+    const kind = el("select", "suggest-input suggest-select"); arr(men.kinds).forEach((k) => { const o = el("option", "", txt(k.title)); o.value = String(k.kind); kind.append(o); });
+    const nm = el("input", "suggest-input"); nm.type = "text"; nm.maxLength = 14; nm.placeholder = "pet name (when adopting)";
+    const go2 = el("button", "roller", "Send"); go2.type = "submit";
+    const said2 = el("p", "note", ""); said2.setAttribute("role", "status");
+    pf.append(act, kind, nm, go2, said2);
+    pf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!hubSupport) { said2.textContent = "Sign in first."; return; }
+      hubSupport(act.value, act.value === "adopt" ? kind.value + " " + nm.value : kind.value).then((ok) => { said2.textContent = ok ? "Sent. The town takes it up when the game is running." : "Not sent. Sign in, and check the desk is open."; });
+    });
+    box.append(pf);
+  }
   const form = el("form", "room-form sup-claim");
   form.append(el("p", "note", "Own a coloured nameplate or a hero title? Change it here."));
   const what = el("select", "suggest-input suggest-select"); [["nameplate", "Nameplate colour"], ["hero_title", "Hero title"]].forEach(([v, n]) => { const o = el("option", "", n); o.value = v; what.append(o); });

@@ -1,0 +1,18 @@
+extends RefCounted
+## B1: a hero's familiar. One small animal that trots at the hero's heel through the town. The viewer picks the kind and
+## names it (!pet, or the hub: My Hero > My Room > More > group Familiar); it is stored on the hero as
+## hero["familiar"] = {"kind": "fox", "name": "Biscuit"}. The body is an Animal (scripts/animal.gd) with pet_of set.
+## kind -> the key in Town.ANIMALS
+const KINDS := {"corgi": "Corgi", "pug": "Pug", "fox": "Fox", "cat": "Cat", "duck": "Duck", "hen": "Hen", "pig": "Pig", "shiba": "Shiba"}
+const BLURB := {
+	"corgi": "short legs, big opinions", "pug": "snores through every fight", "fox": "sly, and never far",
+	"cat": "goes where it likes, which is beside you", "duck": "waddles loyally", "hen": "a loud little guard",
+	"pig": "follows anyone who carries food", "shiba": "proud, quick, a little aloof",
+}
+const NAMES := ["Biscuit", "Pip", "Moss", "Tansy", "Bramble", "Nutmeg", "Dusty", "Clover", "Pickle", "Sorrel", "Wick", "Juniper"]
+
+static func kinds_line() -> String:
+	return ", ".join(KINDS.keys())
+
+static func pick_name(uid: String) -> String:
+	return NAMES[hash(uid) % NAMES.size()]

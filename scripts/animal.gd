@@ -60,6 +60,7 @@ var _voice_t := -1.0
 ## D20c: herds drift and cluster, dogs follow, the sheepdog works its flock.
 var herd: HerdMind = null         # cow/sheep/pig/horse: graze near the herd's drifting centre
 var follow := false               # a town dog: trots after whoever is nearest
+var pet_of: Node3D = null         # B1: a hero's familiar - follows that one body, keeps close, hides when they do
 var orbit := false                # the sheepdog: circles its flock's centre
 const COHERE := 3.2               # how far a herd beast strays from the herd centre
 const LEASH := 4.0                # how close a following dog keeps
@@ -358,6 +359,8 @@ func _physics_process(delta: float) -> void:
         return
     var d := to.normalized()
     var spd := speed * (3.0 if _flee_t > 0.0 else 1.0)
+    if pet_of != null and is_instance_valid(pet_of):
+        spd *= clampf(global_position.distance_to(pet_of.global_position) / 2.5, 1.0, 4.5)     # B1: a pet keeps up with a running hero
     var p := global_position + d * spd * delta
     if float_y == INF and town.has_method("crowd_push"):
         # D16a: room for folk and each other, and step round whoever is ahead
@@ -453,6 +456,20 @@ func _voice(delta: float) -> void:
 ## D20c: a town dog trots after whoever is nearest, keeping a short leash, and
 ## picks someone new when it loses them (they go indoors, or walk out of range).
 func _follow_scan(delta: float) -> void:
+    if pet_of != null:
+        if not is_instance_valid(pet_of):
+            queue_free()
+            return
+        visible = pet_of.visible and pet_of.global_position.y > -50.0
+        _follow = pet_of
+        var fp0: Vector3 = pet_of.global_position
+        var gap := global_position.distance_to(fp0)
+        if gap > 30.0:
+            global_position = Vector3(fp0.x - 1.0, global_position.y, fp0.z - 1.0)      # left far behind (a flight, a gate): catches up
+        elif gap > 2.6 and (_target == Vector3.ZERO or Vector2(_target.x - fp0.x, _target.z - fp0.z).length() > 2.5):
+            _target = fp0 + (global_position - fp0).normalized() * 1.6
+            _wait = 0.0
+        return
     _follow_t -= delta
     if is_instance_valid(_follow) and _follow.visible and not bool(_follow.get("inside")) \
             and global_position.distance_to(_follow.global_position) < 26.0:

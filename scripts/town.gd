@@ -5685,6 +5685,66 @@ func _muster_life(delta: float) -> void:
         else:
             _muster_idle.erase(uid)
 
+## ---------------------------------------------------------------- B1: familiars
+const Familiars := preload("res://scripts/familiars.gd")
+var _pets := {}                       # uid -> Animal
+var _pet_t := 2.0
+
+func _familiar_tick(delta: float) -> void:
+    _pet_t -= delta
+    if _pet_t > 0.0 or roster == null:
+        return
+    _pet_t = 3.0
+    for uid in _pets.keys():
+        var pa = _pets[uid]
+        if not is_instance_valid(pa) or not heroes.has(uid):
+            if is_instance_valid(pa):
+                pa.queue_free()
+            _pets.erase(uid)
+    for uid in heroes.keys():
+        var hb: HeroBody = heroes[uid]
+        var hd: Dictionary = roster.get_hero(String(uid))
+        var fam: Dictionary = hd.get("familiar", {})
+        if fam.is_empty() or not is_instance_valid(hb):
+            continue
+        var kind := String(fam.get("kind", ""))
+        if not Familiars.KINDS.has(kind):
+            continue
+        var cur = _pets.get(uid)
+        if cur != null and is_instance_valid(cur) and String(cur.get_meta("fam_kind", "")) == kind and String(cur.get_meta("fam_name", "")) == String(fam.get("name", "")):
+            continue
+        if cur != null and is_instance_valid(cur):
+            cur.queue_free()
+        var key: String = Familiars.KINDS[kind]
+        var d: Array = ANIMALS[key]
+        var a := Animal.new()
+        a.model = d[0]
+        a.scale_f = float(d[1])
+        a.speed = float(d[2])
+        a.town = self
+        a.kind = key
+        a.follow = true
+        a.pet_of = hb
+        a.centre = hb.global_position
+        a.hw = 4.0
+        a.hd = 4.0
+        var at := keep_walkable(hb.global_position + Vector3(1.2, 0, 1.2))
+        a.position = Vector3(at.x, height_at(at.x, at.z), at.z)
+        a.name = "Familiar_" + String(fam.get("name", kind))
+        a.set_meta("fam_kind", kind)
+        a.set_meta("fam_name", String(fam.get("name", "")))
+        add_child(a)
+        var lb := Label3D.new()
+        lb.text = String(fam.get("name", kind))
+        lb.font_size = 30
+        lb.pixel_size = 0.006
+        lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+        lb.modulate = Color(1.0, 0.92, 0.7)
+        lb.outline_size = 8
+        lb.position = Vector3(0, 0.9, 0)
+        a.add_child(lb)
+        _pets[uid] = a
+
 ## ---------------------------------------------------------------- D1: the standing spots stay clear
 ## Mr E 17 Dec rule (docs/NPC_STANDING_SPOTS.md): nothing solid - furniture, stalls, benches, barrels, statues - within
 ## SPOT_CLEAR (1.5 m) of the place the crier, the bard, the priest or the beggar stands. A bench on the crier's spot made
@@ -7463,6 +7523,7 @@ func _process(delta: float) -> void:
     if chat:
         _viewer_muster(delta)
         _muster_life(delta)
+        _familiar_tick(delta)
     _festival_pass(delta)
     # SV-205-E: wipe detector. When no hero body in the people list has hp > 0
     # during an active bits_summon raid, fire raids.on_jestiny_loss() exactly

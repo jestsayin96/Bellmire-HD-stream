@@ -84,6 +84,7 @@ signal wants_shop(user_id: String, kind: String)
 ## Do not change this signature without telling the desktop.
 signal twitch_reply(user_login: String, text: String)
 
+const Familiars := preload("res://scripts/familiars.gd")
 const COOLDOWN := 1.5          # seconds per viewer, anti-spam
 ## S42a (Mr. E, 27 Nov 18:44 - DIRECTIVE sup-nov27-1844): TEN, not six. This constant is the
 ## ONLY cap on how many heroes go down together: town.gd `_begin_delve` takes the WHOLE of
@@ -731,6 +732,8 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                         out = _delve(user_id)
         "muster", "mustered":
                     out = _muster(user_id)
+        "pet", "pets", "familiar":
+                    out = _needs(user_id, func(): return _pet(user_id, arg, arg2))
         "party", "parties":
                     out = _party(user_id, arg, arg2)
         "solo", "alone":
@@ -1239,6 +1242,33 @@ static func _bits_cut(bits: Array, budget: int) -> String:
         # not even one name fits the budget: the head already carries the true count
         return "+%d more" % bits.size()
     return ", ".join(kept) + ("" if left <= 0 else ", +%d more" % left)
+
+## B1: !pet shows the familiar, !pet <kind> picks one, !pet name <name> names it
+func _pet(user_id: String, arg: String, arg2: String) -> String:
+    var hd: Dictionary = roster.get_hero(user_id)
+    var kinds: Dictionary = Familiars.KINDS
+    var a := arg.to_lower().strip_edges()
+    var cur: Dictionary = hd.get("familiar", {})
+    if a == "":
+        if cur.is_empty():
+            return "%s has no familiar yet. !pet <kind> picks one: %s." % [hd["name"], Familiars.kinds_line()]
+        return "%s's familiar is %s the %s, %s. !pet name <name> renames it, !pet <kind> swaps it." % [hd["name"], cur["name"], cur["kind"], Familiars.BLURB.get(cur["kind"], "loyal")]
+    if a == "name":
+        var nm := arg2.strip_edges().replace("!", "").replace("@", "").left(14)
+        if cur.is_empty():
+            return "Pick a familiar first: !pet <kind>. Kinds: %s." % Familiars.kinds_line()
+        if nm.length() < 2:
+            return "Give it a name of two to fourteen letters: !pet name <name>."
+        cur["name"] = nm.capitalize()
+        hd["familiar"] = cur
+        roster.save_all()
+        return "%s's %s is now called %s." % [hd["name"], cur["kind"], cur["name"]]
+    if kinds.has(a):
+        var nn: String = String(cur.get("name", Familiars.pick_name(user_id)))
+        hd["familiar"] = {"kind": a, "name": nn}
+        roster.save_all()
+        return "%s gains a familiar: %s the %s. !pet name <name> to rename it." % [hd["name"], nn, a]
+    return "No such familiar. Kinds: %s." % Familiars.kinds_line()
 
 func _muster(user_id: String) -> String:
     var uids: Array = []

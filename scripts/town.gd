@@ -9727,6 +9727,8 @@ func _start_guild() -> void:
     # heroes persist between streams (old rule: user://roster.json, saved every
     # 30 s). Test harnesses run with --script and must never touch the real save.
     persist = not OS.get_cmdline_args().has("--script") and OS.get_environment("JESTS_NO_PERSIST") != "1"   # FX-18 K: self-driven runs never touch the real save
+    if not persist:
+        roster._save_blocked = true      # Mr E 17 Dec: !pet and the orders call save_all() themselves; a no-save run wrote test heroes over the real roster
     if persist:
         roster.load_all()
         for uid in roster.heroes:

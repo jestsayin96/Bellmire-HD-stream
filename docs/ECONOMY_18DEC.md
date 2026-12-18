@@ -63,3 +63,13 @@ model has it, and upkeep took 30% above the free purse, said aloud in the Chroni
 
 ## Channel-point prices against this gold pace
 No reward gives gold or XP, so rewards do not move these numbers. See [REWARDS_18DEC.md](REWARDS_18DEC.md).
+
+## Rank S (changed after the overnight report)
+| | threshold | active hours in the model |
+|---|---|---|
+| before | 1,500 points | about 17 |
+| after | 11,500 points | about 57 (fastest of 60 modelled heroes: 55) |
+
+Ranks E to A are unchanged (1, 3, 6, 8 and 13 hours), so the step from A to S is now the long one. The letter is worked
+out live, so a hero who is S today and has under 11,500 points would show A. In `docs/BALANCE_SIM.md` the "old" row of
+the rank table also uses the new threshold.

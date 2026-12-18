@@ -1649,7 +1649,7 @@ const LETTER_RANKS := [
     {"letter": "C", "at": 280},
     {"letter": "B", "at": 520},
     {"letter": "A", "at": 900},
-    {"letter": "S", "at": 1500},
+    {"letter": "S", "at": 11500},   # about 55 active hours in the model (was 1500, about 17)
 ]
 
 func letter_parts(h: Dictionary) -> Dictionary:

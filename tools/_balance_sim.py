@@ -13,7 +13,7 @@ KILLS_PER_FLOOR = 6            # solo (soak: 7 on a floor-1 delve)
 KEEP, UPKEEP_RATE = 150, 0.30
 PARTY = 4
 CHECKIN = [(5, 15), (15, 40), (50, 150)]
-LETTERS = [("S", 1500), ("A", 900), ("B", 520), ("C", 280), ("D", 120), ("E", 40), ("F", 0)]
+LETTERS = [("S", 11500), ("A", 900), ("B", 520), ("C", 280), ("D", 120), ("E", 40), ("F", 0)]
 TRIPS_H, ERRANDS_H, BEASTS_H = 5, 4, 1          # per ACTIVE hour (a trip with the walk each way is about 7 minutes)
 DAYS, HOURS_DAY = 20, 4
 

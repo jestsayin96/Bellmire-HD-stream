@@ -8651,8 +8651,12 @@ function finderOpen(r) {
           const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
           const li = el("li", "room-row room-" + st);
           const top = el("div", "pr-top");
-          top.append(el("b", "", typeof PP_LINES[r.kind] === "string" ? cleanName(PP_LINES[r.kind]).trim().slice(0, 60) : ((partyAction(r.kind) || {}).label || "Party request")));
-          if (a) top.append(el("span", "pr-who", a));
+          // the words may hold "{name}": it is filled from the request's own arguments, and then not shown a second time
+          let words = typeof PP_LINES[r.kind] === "string" ? cleanName(PP_LINES[r.kind]).trim().slice(0, 60) : ((partyAction(r.kind) || {}).label || "Party request");
+          const named = words.indexOf("{name}") >= 0;
+          if (named) words = words.replace("{name}", a || "a friend");
+          top.append(el("b", "", words));
+          if (a && !named) top.append(el("span", "pr-who", a));
           const badge = el("span", "pst-badge " + (STATUS_BADGE[st] || "pst-unknown"));
           badge.textContent = typeof PP_STATUS[st] === "string" ? cleanName(PP_STATUS[st]).trim().slice(0, 20) : (STATUS_TXT[st] || "Unknown");
           top.append(badge);

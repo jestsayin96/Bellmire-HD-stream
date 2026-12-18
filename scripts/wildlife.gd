@@ -416,7 +416,8 @@ func _maul(a: Dictionary, d: Dictionary, prey: Dictionary) -> void:
 ## one round of the fight: the hero hits back for what a hero of his level hits for
 func _exchange(a: Dictionary, n: Node3D, d: Dictionary, h) -> void:
     # the hero answers with a real swing, facing the beast; no swing on screen, no blow
-    if not n.is_visible_in_tree() or h == null or not is_instance_valid(h) or h.get("_anim") == null:
+    # Soak 18 Dec: nor from a hero who is not on screen - no unseen fight, no unseen pay
+    if not n.is_visible_in_tree() or h == null or not is_instance_valid(h) or h.get("_anim") == null or not (h as Node3D).is_visible_in_tree():
         return
     var to: Vector3 = n.global_position - (h as Node3D).global_position
     (h as Node3D).rotation.y = atan2(to.x, to.z)

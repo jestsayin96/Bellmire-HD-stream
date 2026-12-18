@@ -130,7 +130,7 @@ func _call_out(at: Vector3) -> void:
 		if p is HeroBody:
 			var h: HeroBody = p
 			# above ground, standing, and free: a delver stays below, a prisoner stays put
-			if h.visible and h.global_position.y > -100.0 and h.roster != null and h.roster.is_alive(h.user_id) \
+			if h.visible and not (town.chat.away as Dictionary).has(h.user_id) and h.global_position.y > -100.0 and h.roster != null and h.roster.is_alive(h.user_id) \
 					and not h.fallen and not String(h.errand) in ["delve", "rally", "errand_mine", "errand_wood", "errand_camp", "errand_hunt"] \
 					and float(h.roster.get_hero(h.user_id).get("jail_until", 0.0)) <= Time.get_unix_time_from_system():
 				heroes.append(h)

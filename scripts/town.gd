@@ -7618,6 +7618,7 @@ func _process(delta: float) -> void:
     if chat:
         _viewer_muster(delta)
         _muster_life(delta)
+        _road_watch(delta)
         _porter_tick(delta)
         _familiar_tick(delta)
     _festival_pass(delta)
@@ -10069,6 +10070,9 @@ func _on_teleport_home(uid: String) -> void:
     var was_away := chat.away.has(uid)
     chat.away.erase(uid)
     chat.delve_queue.erase(uid)
+    _solo_walking.erase(uid)
+    _solo_held.erase(uid)
+    _at_mouth.erase(uid)
     if was_away:
         feed.append("A column of light sets %s down in Bellmire square - the way out of wherever." % hname)
     else:
@@ -10087,6 +10091,10 @@ func _on_delve(uid: String) -> void:
     if not chat.delve_queue.has(uid):
         chat.delve_queue.append(uid)
     chat.away[uid] = "on the road to the scar"
+    _muster_walk(uid)
+
+func _muster_walk(uid: String) -> void:
+    var b: HeroBody = heroes[uid]
     var post: Vector3 = _scar_info["post"]
     var mouth: Vector3 = _scar_info["mouth"]
     var gate: Vector3 = _scar_info.get("gate", post)
@@ -10097,17 +10105,25 @@ func _on_delve(uid: String) -> void:
         # past the guild post, up the track to wait at the mouth
         b._route = [post - fw * 3.0 + side, mouth + fw * (6.0 + float(k / 4) * 2.0) + side]
         b.stay = false
+        b.errand = "delve"          # still on an errand for the last leg: nothing else may take this hero off the road
         b._route_done = func() -> void:
-            b.face_yaw = atan2(-fw.x, -fw.z)
-            b.rotation.y = b.face_yaw
-            feed.append("%s stands at the mouth of the scar." % b.person_name)
-            tag_feed("delve", [b.person_name])
-            chat.away[uid] = "waiting at the mouth of the scar"
-            print("FEED ", feed.back())
-            _at_mouth.append(uid)
-            if _muster_t < 0.0:
-                _muster_t = 0.0
-            _since_last = 0.0)
+            _muster_arrive(uid))
+
+func _muster_arrive(uid: String) -> void:
+    if not heroes.has(uid) or _at_mouth.has(uid) or String(chat.away.get(uid, "")) != "on the road to the scar":
+        return
+    var b: HeroBody = heroes[uid]
+    var fw: Vector3 = _scar_info["fwd"]
+    b.face_yaw = atan2(-fw.x, -fw.z)
+    b.rotation.y = b.face_yaw
+    feed.append("%s stands at the mouth of the scar." % b.person_name)
+    tag_feed("delve", [b.person_name])
+    chat.away[uid] = "waiting at the mouth of the scar"
+    print("FEED ", feed.back())
+    _at_mouth.append(uid)
+    if _muster_t < 0.0:
+        _muster_t = 0.0
+    _since_last = 0.0
 
 func _begin_delve() -> void:
     if delve != null or _at_mouth.is_empty():
@@ -10121,6 +10137,8 @@ func _begin_delve() -> void:
     # the flag was false but raiders were still on the field).
     if raids != null and raids.has_method("is_bits_summon_live") and bool(raids.call("is_bits_summon_live")):
         print("[DELVE-BLOCKED] party delve held - bits_summon raid live")
+        _muster_t = 0.0             # try again when the raid is over: -1 here left the party at the mouth for good
+        _since_last = 0.0
         return
     delve = Delve.new()
     delve.town = self
@@ -10246,19 +10264,77 @@ func _on_solo(uid: String) -> String:
     var b: HeroBody = heroes[uid]
     _solo_walking[uid] = true
     chat.away[uid] = SOLO_AWAY
+    feed.append("%s sets out for the scar alone." % b.person_name)
+    tag_feed("delve", [b.person_name])
+    print("FEED ", feed.back())
+    _solo_walk(uid)
+    return ""
+
+func _solo_walk(uid: String) -> void:
+    var b: HeroBody = heroes[uid]
     var post: Vector3 = _scar_info["post"]
     var mouth: Vector3 = _scar_info["mouth"]
     var gate: Vector3 = _scar_info.get("gate", post)
     var fw: Vector3 = _scar_info["fwd"]
-    feed.append("%s sets out for the scar alone." % b.person_name)
-    tag_feed("delve", [b.person_name])
-    print("FEED ", feed.back())
     b.go(gate, "delve", func() -> void:
         b._route = [post - fw * 3.0, mouth + fw * 3.0]
         b.stay = false
+        b.errand = "delve"
         b._route_done = func() -> void:
             _solo_enter(uid))
-    return ""
+
+## A walk to the scar can be lost: another call takes the body (dragon, arena, a chore), or no route is found. Every
+## few seconds each hero "on the road" is checked and sent again; after three tries they are taken as arrived.
+## A solo delver held back by a raid goes down as soon as it is over.
+var _solo_held := {}
+var _road_t := 0.0
+var _road_lost := {}            # uid -> checks in a row with no walk under way
+func _road_watch(delta: float) -> void:
+    _road_t -= delta
+    if _road_t > 0.0 or chat == null or not _scar_info.has("post"):
+        return
+    _road_t = 5.0
+    var raid_holds: bool = raids != null and bool(raids.call("is_bits_summon_live"))
+    for uid in _solo_held.keys():
+        if not raid_holds:
+            _solo_held.erase(uid)
+            _solo_enter(uid)
+    for uid in chat.away.keys():
+        var st := String(chat.away[uid])
+        var solo: bool = st == SOLO_AWAY
+        if not solo and st != "on the road to the scar":
+            _road_lost.erase(uid)
+            continue
+        if not heroes.has(uid) or not is_instance_valid(heroes[uid]):
+            continue
+        var b: HeroBody = heroes[uid]
+        if b.errand == "delve" and not b._route.is_empty():
+            _road_lost.erase(uid)
+            continue
+        if rally != null and bool(rally.get("active")) and (rally.get("participants") as Dictionary).has(uid):
+            continue
+        _road_lost[uid] = int(_road_lost.get(uid, 0)) + 1
+        var n: int = _road_lost[uid]
+        print("[ROAD-WATCH] ", b.person_name, " lost the way to the scar (", n, "), errand='", b.errand, "'")
+        b.visible = true
+        if n <= 3:
+            if solo:
+                _solo_walk(uid)
+            else:
+                _muster_walk(uid)
+            continue
+        _road_lost.erase(uid)
+        var mouth: Vector3 = _scar_info["mouth"]
+        var at: Vector3 = mouth + (_scar_info["fwd"] as Vector3) * 5.0
+        b._route = []
+        b._route_done = Callable()
+        b.errand = ""
+        b.stay = true
+        b.global_position = Vector3(at.x, height_at(at.x, at.z), at.z)
+        if solo:
+            _solo_enter(uid)
+        else:
+            _muster_arrive(uid)
 
 ## the solo hero reaches the mouth and goes straight in - no muster, no wait
 func _solo_enter(uid: String) -> void:
@@ -10272,6 +10348,8 @@ func _solo_enter(uid: String) -> void:
     if raids != null and raids.has_method("is_bits_summon_live") and bool(raids.call("is_bits_summon_live")):
         chat.away[uid] = "waiting at the scar - the town is under raid"
         print("[DELVE-BLOCKED] solo delve for ", uid, " held - bits_summon raid live")
+        _solo_walking[uid] = true
+        _solo_held[uid] = true
         return
     var d := Delve.new()
     d.town = self

@@ -3568,6 +3568,139 @@ const SMITE_DEAD := 1.5     # smite on the dead and the lost
 const WARD_SOAK := 0.35     # of the warded delver's max, soaked for WARD_T s
 const WARD_T := 8.0
 
+## ---------------------------------------------------------------- B3: each big spell is SEEN
+## Mr E 17 Dec: a cast bar and then a number was not a meteor. Each big spell puts its own thing in the room, in front
+## of the camera: what falls, rises or flows. Returns the seconds until it strikes (the damage waits for it).
+func _glow_mat(col: Color, e := 3.0, alpha := 1.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(col.r, col.g, col.b, alpha)
+	m.emission_enabled = true
+	m.emission = col
+	m.emission_energy_multiplier = e
+	if alpha < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return m
+
+func _show_mesh(mesh: Mesh, mat: Material, at: Vector3) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_fx_host().add_child(mi)
+	mi.global_position = at
+	return mi
+
+func _show_light(at: Vector3, col: Color, energy: float, secs: float) -> void:
+	var l := OmniLight3D.new()
+	l.light_color = col
+	l.light_energy = energy
+	l.omni_range = 11.0
+	_fx_host().add_child(l)
+	l.global_position = at
+	var tw := l.create_tween()
+	tw.tween_property(l, "light_energy", 0.0, secs)
+	tw.tween_callback(l.queue_free)
+
+func _sphere(r: float) -> SphereMesh:
+	var s := SphereMesh.new()
+	s.radius = r
+	s.height = r * 2.0
+	s.radial_segments = 10
+	s.rings = 6
+	return s
+
+func _spell_show(kind: String, at: Vector3, caster: Node3D) -> float:
+	match kind:
+		"meteor":
+			var from := at + Vector3(-3.5, 8.0, 2.0)
+			var rock := _show_mesh(_sphere(0.65), _glow_mat(Color(1.0, 0.35, 0.05), 2.2), from)
+			for i in range(1, 9):                        # its burning tail, lagging behind it
+				var ember := _show_mesh(_sphere(0.5 - 0.045 * i), _glow_mat(Color(1.0, 0.65, 0.1), 2.0, 0.75 - 0.07 * i), from)
+				var te := ember.create_tween()
+				te.tween_interval(0.035 * i)
+				te.tween_property(ember, "global_position", at + Vector3(0, 0.4, 0), 0.7)
+				te.tween_callback(ember.queue_free)
+			var tw := rock.create_tween()
+			tw.tween_property(rock, "global_position", at + Vector3(0, 0.4, 0), 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tw.tween_callback(rock.queue_free)
+			_show_light(at + Vector3(0, 2.0, 0), Color(1.0, 0.5, 0.15), 6.0, 1.3)
+			return 0.7
+		"blizzard":
+			var pr := PrismMesh.new()
+			pr.size = Vector3(0.14, 0.6, 0.14)
+			for i in 70:
+				var a := randf() * TAU
+				var r := sqrt(randf()) * 4.0
+				var top := at + Vector3(cos(a) * r, 4.0 + randf() * 3.0, sin(a) * r)
+				var shard := _show_mesh(pr, _glow_mat(Color(0.65, 0.9, 1.0), 1.8), top)
+				shard.rotation.x = PI
+				var ts := shard.create_tween()
+				ts.tween_interval(randf() * 0.7)
+				ts.tween_property(shard, "global_position", Vector3(top.x, at.y + 0.2, top.z), 0.45)
+				ts.tween_interval(0.35)
+				ts.tween_callback(shard.queue_free)
+			_show_light(at + Vector3(0, 2.5, 0), Color(0.55, 0.8, 1.0), 4.0, 1.6)
+			return 0.55
+		"tempest":
+			for i in 7:                                   # a funnel of spinning rings
+				var tm := TorusMesh.new()
+				tm.inner_radius = 0.35 + 0.28 * i
+				tm.outer_radius = tm.inner_radius + 0.14
+				var ring := _show_mesh(tm, _glow_mat(Color(0.75, 0.95, 0.85), 1.4, 0.65), at + Vector3(0, 0.25 + 0.42 * i, 0))
+				ring.scale.y = 0.35
+				var tr := ring.create_tween()
+				tr.set_parallel(true)
+				tr.tween_property(ring, "rotation", Vector3(randf_range(-0.25, 0.25), TAU * 3.0, randf_range(-0.25, 0.25)), 1.4)
+				tr.chain().tween_callback(ring.queue_free)
+			_show_light(at + Vector3(0, 1.5, 0), Color(0.6, 1.0, 0.8), 2.5, 1.4)
+			return 0.35
+		"hex":
+			var tm2 := TorusMesh.new()
+			tm2.inner_radius = 1.25
+			tm2.outer_radius = 1.45
+			var seal := _show_mesh(tm2, _glow_mat(Color(0.75, 0.2, 1.0), 2.5), at + Vector3(0, 0.08, 0))
+			seal.scale = Vector3(0.2, 0.08, 0.2)
+			var th := seal.create_tween()
+			th.tween_property(seal, "scale", Vector3(1.0, 0.08, 1.0), 0.45)
+			th.tween_interval(1.0)
+			th.tween_callback(seal.queue_free)
+			for i in 10:
+				var a2 := TAU * i / 10.0
+				var wisp := _show_mesh(_sphere(0.14), _glow_mat(Color(0.6, 0.1, 0.9), 2.5), at + Vector3(cos(a2) * 1.6, 0.2, sin(a2) * 1.6))
+				var tq := wisp.create_tween()
+				tq.tween_property(wisp, "global_position", at + Vector3(0, 1.3, 0), 0.6).set_delay(0.04 * i)
+				tq.tween_callback(wisp.queue_free)
+			_show_light(at + Vector3(0, 1.5, 0), Color(0.7, 0.2, 1.0), 3.5, 1.5)
+			return 0.55
+		"siphon":
+			var home := caster.global_position + Vector3(0, 1.3, 0)
+			for i in 16:                                  # life drawn out of the mark and into the caster
+				var bead := _show_mesh(_sphere(0.15), _glow_mat(Color(1.0, 0.15, 0.25), 2.8), at + Vector3(randf_range(-0.3, 0.3), 1.0 + randf_range(-0.3, 0.3), randf_range(-0.3, 0.3)))
+				var tb := bead.create_tween()
+				tb.tween_interval(0.06 * i)
+				tb.tween_property(bead, "global_position", (at + home) * 0.5 + Vector3(0, 1.4, 0), 0.22)
+				tb.tween_property(bead, "global_position", home, 0.22)
+				tb.tween_callback(bead.queue_free)
+			_show_light(home, Color(1.0, 0.2, 0.3), 3.0, 1.4)
+			return 0.3
+		"sunfire":
+			var cm := CylinderMesh.new()
+			cm.top_radius = 1.1
+			cm.bottom_radius = 1.5
+			cm.height = 7.0
+			var beam := _show_mesh(cm, _glow_mat(Color(1.0, 0.82, 0.35), 2.0, 0.42), at + Vector3(0, 3.5, 0))
+			beam.scale = Vector3(0.1, 1.0, 0.1)
+			var tu := beam.create_tween()
+			tu.tween_property(beam, "scale", Vector3(1.0, 1.0, 1.0), 0.3)
+			tu.tween_interval(0.55)
+			tu.tween_property(beam, "scale", Vector3(0.05, 1.0, 0.05), 0.35)
+			tu.tween_callback(beam.queue_free)
+			_show_light(at + Vector3(0, 2.0, 0), Color(1.0, 0.75, 0.3), 6.0, 1.3)
+			return 0.3
+	return 0.0
+
 ## ---------------------------------------------------------------- C2: a blow you can see land
 ## the host the floor's effects live under
 func _fx_host() -> Node:
@@ -3804,7 +3937,7 @@ func _cast_tick(m: Dictionary, delta: float) -> bool:
 		_mend_land(m, c["mend"], kind, float(c["hp_pow"]))
 	else:
 		m["cast_k"] = maxf(1.0, (float(c["T"]) + float(CAST_CD.get(kind, 1.0))) / CAST_BASE)
-		_cast_at(m, tgt, int(c["roll"]), int(c["ac"]), c["ability"])
+		_cast_at(m, tgt, int(c["roll"]), int(c["ac"]), c["ability"], kind)
 		m["swing"] = float(CAST_CD.get(kind, 1.0))
 	return true
 
@@ -3845,11 +3978,11 @@ func _exit_tree() -> void:
 		if m.has("cast"):
 			_cast_fx_free(m)
 
-func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
+func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability, begun := "") -> void:
 	var b: HeroBody = m["body"]
 	var h: Dictionary = m["h"]
 	var book: Array = BOOKS.get(String(h["class"]), ["bolt"])
-	var kind := String(book[int(m.get("spell_i", 0)) % book.size()])
+	var kind := begun if begun != "" else String(book[int(m.get("spell_i", 0)) % book.size()])      # what was wound up is what lands
 	m["spell_i"] = int(m.get("spell_i", 0)) + 1
 	var hit: Array = [tgt]
 	var more: Array = []
@@ -3901,10 +4034,15 @@ func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
 	var t := Spells.flight(String(SPELL_ALIAS.get(actual, actual)), b, tgt)
 	get_tree().create_timer(t).timeout.connect(_spell_lands.bind(actual, m, hit, dmg, roll == 20, ability))
 
-func _spell_lands(kind: String, m: Dictionary, hit: Array, dmg: float, crit: bool, ability) -> void:
+func _spell_lands(kind: String, m: Dictionary, hit: Array, dmg: float, crit: bool, ability, shown := false) -> void:
 	if state != "fight" or dun == null or not is_instance_valid(dun):
 		return
 	var first: Monster = hit[0] if is_instance_valid(hit[0]) else null
+	if not shown and SPELL_ALIAS.has(kind) and first != null:
+		var wait := _spell_show(kind, first.global_position, m["body"])
+		if wait > 0.0:
+			get_tree().create_timer(wait).timeout.connect(_spell_lands.bind(kind, m, hit, dmg, crit, ability, true))
+			return
 	match kind:
 		"fire":
 			if first == null:
@@ -3931,8 +4069,8 @@ func _spell_lands(kind: String, m: Dictionary, hit: Array, dmg: float, crit: boo
 			if first == null:
 				return
 			var mp := first.global_position
-			Spells.fx(_fx_host(), "comet", mp + Vector3(0, 0.1, 0), 1.5)
-			Spells.fx(_fx_host(), "ground_slam", mp + Vector3(0, 0.1, 0), 1.6)
+			Spells.fx(_fx_host(), "ground_slam", mp + Vector3(0, 0.1, 0), 1.9)
+			Spells.fx(_fx_host(), "critical_hit", mp + Vector3(0, 0.8, 0), 1.6)
 			_cam_nudge(0.16)
 			for f in _foes():
 				if _flat((f as Node3D).global_position, mp) <= 4.0:
@@ -4085,6 +4223,8 @@ static func scar_dc(floor_no: int) -> int:
 
 func _scar_check(m: Dictionary, kind: String) -> bool:
 	var h: Dictionary = m["h"]
+	if bool(m.get("no_scar", false)):            # test hook: capture runs must show the spell itself, not a misfire
+		return false
 	# ---- L54 (raised by the content writer): SCARWATER. data/potions.json has given the state
 	# "scar_touched" for a while - "its next spell is doubled, or misfires; the scar decides" -
 	# and NOTHING in the scripts ever read it. Verified before writing a line: the only

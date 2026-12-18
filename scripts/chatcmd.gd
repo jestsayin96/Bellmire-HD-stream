@@ -1255,7 +1255,7 @@ static func _bits_cut(bits: Array, budget: int) -> String:
 
 ## B2: !coven / !blades [join|job|rank|leave]
 func _order_cmd(user_id: String, order: String, arg: String) -> String:
-    var tw = town_of.call() if town_of.is_valid() else null
+    var tw = roster.get_parent() if roster != null else null     # town_of is never set (as in _shadow_verb)
     if tw == null or tw.get("orders") == null:
         return ""
     return String(tw.orders.command(user_id, order, arg))

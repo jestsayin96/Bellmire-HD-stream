@@ -126,7 +126,7 @@ func _start_job(uid: String, h: Dictionary, order: String) -> String:
 	return "%s heads to %s to work: %s." % [h["name"], o["place"], job_text]
 
 ## every 1.5 s: if the hero is not at the door, send them back to it; if they are, they work (and only that time counts).
-## Paid when JOB_WORK_S of seen work is done; given up, unpaid, after 150 s.
+## Paid when JOB_WORK_S of seen work is done; given up, unpaid, after 420 s (the walk across town counts).
 func _work_loop(uid: String) -> void:
 	if not _busy.has(uid):
 		return
@@ -150,7 +150,7 @@ func _work_loop(uid: String) -> void:
 		b.go(dst, "order", func() -> void: pass)
 	if float(st["worked"]) >= JOB_WORK_S:
 		_finish_job(uid, order, String(st["job"]))
-	elif float(st["t"]) > 150.0:
+	elif float(st["t"]) > 420.0:          # was 150: less than the walk alone can take
 		_busy.erase(uid)
 		town.chat.away.erase(uid)
 		jobs_unpaid += 1

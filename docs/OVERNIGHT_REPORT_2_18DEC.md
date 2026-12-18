@@ -3,8 +3,8 @@
 All phases are built and committed locally (game branch `laptop`, hub branch `hub`). Nothing is pushed, nothing
 connected to Twitch, no reward or Power-up was created, the world reset was not run, no bits were cheered.
 
-**Before you stream:** nothing here has been fed by real Twitch, and the three-hour soak on this build had not run
-when this was written (its result is added at the bottom).
+**Before you stream:** nothing here has been fed by real Twitch. The soak on this build was cut to one hour; see
+[the soak and the later changes](#soak-and-later-changes-18-dec-afternoon) at the bottom.
 
 ## Phase A: fit (details: [FIT_AUDIT_18DEC.md](FIT_AUDIT_18DEC.md))
 | slot | cases | passed before | passed after |
@@ -89,3 +89,64 @@ reward and Power-up (v119). BellmireBro has answers for the new rewards.
 - The typed-text filter is a short word list plus a link block. It will not catch everything.
 - Guild-hall "seats" are pieces standing near the hall, not inside it.
 - Start-up is about 8 s longer (armour fit prepared once).
+
+## Soak and later changes (18 Dec, afternoon)
+
+### Owner's instruction
+"Let's just do, instead of 3 hours, we'll do 1 hour ... 3 hours is too long. I am a content creator, so I need to be
+creating content. So we can't be doing long hours. So we'll just start doing 1 hour soaks." From now on a soak is one
+hour. The three-hour run that had started was stopped after it had passed one hour.
+
+### The soak
+Build `1a13665e` (phases A to E, before the reward trim). 15:36 to 16:45, **68 minutes**, one run, no restart.
+Isolated test folder, saving off, ledger on, no Twitch.
+
+| measure | result |
+|---|---|
+| Script errors, parse errors, crashes, freezes | none |
+| Live save files (roster, reputation, gold sinks, town stats, guilds) | unchanged (same checksums) |
+| Frame rate | average 76, slowest minute 52 |
+| Lowest 1% | average 26, worst minute 16 |
+| Longest single frame | 335 ms, in the first ten minutes |
+| Memory | 833 to 962 MB, level after the first half hour; no orphan nodes |
+| People in town | 70 to 75 |
+| Events that fired (2 or 3 times each) | delve, muster, wild fight, raid warning, raid, cart trip, arena rally, market and grand festival, dragon attack, hero-return festival, pet following |
+| Stuck on the road to the scar (the morning's blocker) | not seen; longest stretch on the road was 13 minutes, with gold, XP and kills moving across the run |
+
+**Open items from this run**
+- Three muster warnings: a hero stood idle near the scar for over 90 s, at three different musters. All three heroes
+  show later delves or gold and XP changes. Not investigated.
+- Two heroes were indoors with no destination for the last 11 to 14 minutes. One had just come home and paid for
+  lodging. I could not confirm that this is ordinary resting and not another way of getting stuck.
+- Seven things the soak was waiting to see had not happened yet when it was stopped. Because it was stopped early, it
+  did not print their names or the final event tally.
+- Eight "material is null" engine errors when hero bodies are rebuilt (`universal_body.gd`). Nothing visibly wrong.
+- Whether you were using the PC for anything else in this window is not known; no time was excluded.
+- One hour does not test what only shows after several hours.
+
+For comparison, the morning's three-hour run (`487b8079`, [SOAK_3H_FINAL.md](SOAK_3H_FINAL.md)) **failed** with
+heroes stranded. The cause was fixed and checked in two 14-minute runs before this one.
+
+### Reward trim (after the soak build)
+The channel has 28 custom rewards (9 Bellmire, 19 Jesters Village) and Twitch allows 50.
+- New Bellmire rewards defined before: 25. Now: **22**. Cut: Scout ahead, Light a candle, Muster the party.
+- Renamed: Duel in the arena to **Arena bout**, Cast a grand spell to **Wizard's flourish**, Hold a feast to
+  **Feast in my name**, Jester's joke to **Court fool's joke**, Mystery chest to **Mystery trunk**, and the Power-up
+  Name the Rally Boss to **Name the Arena Beast**.
+- **Bug found:** "Mystery chest" would never have been created, because the game refuses titles containing "chest".
+- The nine older rewards are unchanged. Nothing was created, renamed, deleted or re-priced on the channel.
+- 28 + 22 = 50: there is no spare slot. If any other reward is added first, the last ones will not be made.
+- Also updated: bot answers (`data/commands.json`), reward and supporter docs, hub guide (**v119**, branch `hub`).
+
+### Tests after the trim
+- Full self-test: no script errors, no failures.
+- All 31 Bellmire titles: none refused by the title filter, none duplicated, 22 marked new.
+- Redeemed with a local test hero: Wizard's flourish, Feast in my name, Court fool's joke and Mystery trunk were all
+  fulfilled. Arena bout was accepted but the hero had not reached the arena when the test ended; only its title
+  changed, and it was tested before the rename.
+- Not tested: anything against real Twitch.
+
+### A mistake of mine
+A first title check was started outside the test wrapper, so it ran headless against the **real** Godot user folder.
+It failed to compile, hung, and I stopped it. It wrote only Godot's own log files there (which also drops the oldest
+log); the save files have the same checksums as before. The check was then rerun in the test folder.

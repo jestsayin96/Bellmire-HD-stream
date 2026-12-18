@@ -201,39 +201,68 @@ func build_places() -> void:
 			continue
 		_hut(mk[i], spots[i])
 
+const HOUSE := "res://assets/buildings/mk_house_b.glb"      # 6.4 x 7.6 m, 13 m tall, round front door at (1, 0, 3), front +Z
+const HOUSE_K := 0.7
+const HALF := 3.4                                            # half of the footprint and its props, with room to spare
+
+## the ground every standing thing takes up (houses, trees, stalls, walls), as XZ rects
+func _taken() -> Array:
+	var out: Array = []
+	for mi in town.find_children("*", "MeshInstance3D", true, false):
+		var bx: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		if bx.size.y < 1.0 or bx.size.x > 40.0 or bx.size.z > 40.0 or bx.position.y > 8.0:
+			continue
+		out.append(Rect2(bx.position.x, bx.position.z, bx.size.x, bx.size.z))
+	return out
+
 func _find_spots() -> Array:
 	var out: Array = []
+	var taken := _taken()
 	var c: Vector3 = town._market_pos if town._market_pos != Vector3.ZERO else Vector3.ZERO
-	for ring: float in [50.0, 56.0, 62.0, 68.0, 76.0, 84.0, 92.0, 100.0, 112.0, 124.0]:
-		for k in 36:
-			var a := TAU * float(k) / 36.0 + 0.3
+	for ring: float in [44.0, 50.0, 56.0, 62.0, 68.0, 76.0, 84.0, 92.0, 100.0, 112.0, 124.0]:
+		for k in 48:
+			var a := TAU * float(k) / 48.0 + 0.3
 			var p := c + Vector3(cos(a), 0, sin(a)) * ring
 			p.y = town.height_at(p.x, p.z)
 			if absf(p.x) < 48.0 and p.z > -44.0 and p.z < 36.0:
-				continue                                  # never on the market square itself (x -40..40, z -36..28, plus a margin)
-			if town.road_dist(p) < 4.5 or town._near_npc_spot(p, 12.0):
+				continue                                  # never on the market square itself
+			if town.road_dist(p) < 3.0 or town._near_npc_spot(p, 12.0):
 				continue
-			var clear := true
-			for ob in town._objs:
-				if Vector2((ob[0] as Vector3).x - p.x, (ob[0] as Vector3).z - p.z).length() < float(ob[1]) + 5.5:
-					clear = false
+			var mine := Rect2(p.x - HALF - 1.0, p.z - HALF - 1.0, (HALF + 1.0) * 2.0, (HALF + 1.0) * 2.0)
+			var hit := false
+			for r: Rect2 in taken:
+				if r.intersects(mine):
+					hit = true
 					break
-			if not clear or not town.solid_at(p, 8.0).is_empty():
+			if hit:
 				continue
-			# the door must be reachable on foot without a detour: the route from the square ends at it and is not much longer than the line
-			var mkt := Vector3(town._market_pos.x, p.y, town._market_pos.z)
-			var dpos: Vector3 = p + (mkt - p).normalized() * 3.2
+			# and the front is open: nothing standing within 11 m before the door, so the building can be seen
+			var fr := (Vector3(c.x, p.y, c.z) - p).normalized()
+			for step in range(4, 12):
+				var q: Vector3 = p + fr * float(step)
+				var strip := Rect2(q.x - 2.8, q.z - 2.8, 5.6, 5.6)
+				for r: Rect2 in taken:
+					if r.intersects(strip):
+						hit = true
+						break
+				if hit:
+					break
+			if hit:
+				continue
+			# the front faces the square, and the door step must be reachable on foot without a long way round
+			var mkt := Vector3(c.x, p.y, c.z)
+			var dpos: Vector3 = p + (mkt - p).normalized() * 4.6
 			var rt: Array = town.route(mkt, dpos)
-			if rt.is_empty() or (rt.back() as Vector3).distance_to(dpos) > 1.0:
+			if rt.is_empty() or (rt.back() as Vector3).distance_to(dpos) > 1.2:
 				continue
 			var rl := 0.0
 			for ri in range(1, rt.size()):
 				rl += (rt[ri] as Vector3).distance_to(rt[ri - 1] as Vector3)
-			if rl > mkt.distance_to(dpos) * 1.5 + 6.0:
+			if rl > mkt.distance_to(dpos) * 1.6 + 8.0:
 				continue
 			var near_other := false
 			for q in out:
-				if (q as Vector3).distance_to(p) < 14.0:
+				if (q as Vector3).distance_to(p) < 18.0:
 					near_other = true
 			if not near_other:
 				out.append(p)
@@ -241,88 +270,139 @@ func _find_spots() -> Array:
 					return out
 	return out
 
+func _flat_mat(col: Color, glow := 0.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = col
+	m.roughness = 0.85
+	if glow > 0.0:
+		m.emission_enabled = true
+		m.emission = col
+		m.emission_energy_multiplier = glow
+	return m
+
+func _part(root: Node3D, mesh: Mesh, pos: Vector3, mat: Material, rot := Vector3.ZERO) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	mi.material_override = mat
+	mi.position = pos
+	mi.rotation_degrees = rot
+	root.add_child(mi)
+	return mi
+
+func _bx(x: float, y: float, z: float) -> BoxMesh:
+	var m := BoxMesh.new()
+	m.size = Vector3(x, y, z)
+	return m
+
+func _cyl(top: float, bottom: float, h: float) -> CylinderMesh:
+	var m := CylinderMesh.new()
+	m.top_radius = top
+	m.bottom_radius = bottom
+	m.height = h
+	return m
+
+## the house kit's own surfaces, retinted by material name (a copy per order: the town's houses are untouched)
+func _retint(house: Node3D, tints: Dictionary) -> void:
+	for mi: MeshInstance3D in house.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var src := mi.get_active_material(i)
+			if src is StandardMaterial3D and tints.has(src.resource_name):
+				var d := (src as StandardMaterial3D).duplicate()
+				d.albedo_color = tints[src.resource_name]
+				mi.set_surface_override_material(i, d)
+
 func _hut(order: String, p: Vector3) -> void:
 	var o: Dictionary = ORDERS[order]
 	var front := (Vector3(town._market_pos.x, p.y, town._market_pos.z) - p).normalized()     # the door faces the square
-	var yaw := atan2(front.x, front.z)
-	var rt := Vector3(front.z, 0, -front.x)
-	var wall := StandardMaterial3D.new()
-	var roof := StandardMaterial3D.new()
-	if order == "witches":
-		wall.albedo_color = Color(0.34, 0.27, 0.20)
-		roof.albedo_color = Color(0.16, 0.30, 0.20)
-	else:
-		wall.albedo_color = Color(0.17, 0.16, 0.19)
-		roof.albedo_color = Color(0.10, 0.09, 0.12)
 	var root := Node3D.new()
 	root.name = "Order_" + order
 	root.position = p
-	root.rotation.y = yaw
+	root.rotation.y = atan2(front.x, front.z)
 	town.add_child(root)
-	var box := func(size: Vector3, pos: Vector3, mat: Material, rot := Vector3.ZERO) -> void:
-		var m := MeshInstance3D.new()
-		var bm := BoxMesh.new()
-		bm.size = size
-		m.mesh = bm
-		m.material_override = mat
-		m.position = pos
-		m.rotation = rot
-		root.add_child(m)
-	# local frame: +Z is the front (toward the square), +X to the right
-	box.call(Vector3(5.0, 2.6, 0.25), Vector3(0, 1.3, -2.0), wall)             # back
-	box.call(Vector3(0.25, 2.6, 4.0), Vector3(-2.4, 1.3, 0), wall)             # left
-	box.call(Vector3(0.25, 2.6, 4.0), Vector3(2.4, 1.3, 0), wall)              # right
-	box.call(Vector3(1.6, 2.6, 0.25), Vector3(-1.6, 1.3, 2.0), wall)           # front, left of the door
-	box.call(Vector3(1.6, 2.6, 0.25), Vector3(1.6, 1.3, 2.0), wall)            # front, right of the door
-	box.call(Vector3(1.6, 0.7, 0.25), Vector3(0, 2.25, 2.0), wall)             # lintel
-	box.call(Vector3(5.6, 0.15, 2.9), Vector3(0, 3.15, -1.0), roof, Vector3(deg_to_rad(-28), 0, 0))
-	box.call(Vector3(5.6, 0.15, 2.9), Vector3(0, 3.15, 1.0), roof, Vector3(deg_to_rad(28), 0, 0))
-	var floor_m := StandardMaterial3D.new()
-	floor_m.albedo_color = wall.albedo_color.darkened(0.4)
-	box.call(Vector3(4.8, 0.06, 3.8), Vector3(0, 0.03, 0), floor_m)
+	var house: Node3D = load(HOUSE).instantiate()
+	house.scale = Vector3.ONE * HOUSE_K
+	root.add_child(house)
+	var witch := order == "witches"
+	if witch:
+		_retint(house, {"MI_RoundTiles": Color(0.22, 0.55, 0.28), "MI_Plaster": Color(0.62, 0.52, 0.78), "MI_WoodTrim": Color(0.55, 0.40, 0.30)})
+	else:
+		_retint(house, {"MI_RoundTiles": Color(0.22, 0.18, 0.28), "MI_Plaster": Color(0.30, 0.28, 0.33), "MI_WoodTrim": Color(0.28, 0.22, 0.22),
+			"MI_Brick": Color(0.45, 0.42, 0.45), "MI_UnevenBrick": Color(0.42, 0.40, 0.44), "MI_RockTrim": Color(0.40, 0.38, 0.42)})
+	var front_z := 3.0 * HOUSE_K + 0.35
+	var door_x := 1.0 * HOUSE_K
+	var wood := _flat_mat(Color(0.30, 0.20, 0.12))
+	var iron := _flat_mat(Color(0.08, 0.08, 0.09))
+	# the sign: a post at the front corner with a board and the order's device
+	var sx := -2.6
+	_part(root, _bx(0.16, 3.2, 0.16), Vector3(sx, 1.6, front_z + 0.9), wood)
+	_part(root, _bx(1.1, 0.1, 0.1), Vector3(sx + 0.5, 3.1, front_z + 0.9), wood)
+	var board := _part(root, _bx(1.15, 1.3, 0.08), Vector3(sx + 0.6, 2.25, front_z + 0.9), _flat_mat(Color(0.14, 0.09, 0.20) if witch else Color(0.12, 0.10, 0.10)))
+	var bz := front_z + 0.97
+	if witch:
+		var hat := _flat_mat(Color(0.55, 0.30, 0.85), 0.5)
+		_part(root, _cyl(0.0, 0.26, 0.72), Vector3(sx + 0.6, 2.38, bz), hat, Vector3(0, 0, -8))
+		_part(root, _cyl(0.46, 0.46, 0.05), Vector3(sx + 0.6, 2.02, bz), hat, Vector3(14, 0, 0))
+		_part(root, _bx(0.50, 0.08, 0.06), Vector3(sx + 0.6, 2.09, bz + 0.2), _flat_mat(Color(0.95, 0.75, 0.2), 0.8))
+	else:
+		var steel := _flat_mat(Color(0.85, 0.87, 0.92), 0.35)
+		_part(root, _bx(0.13, 0.72, 0.04), Vector3(sx + 0.6, 2.10, bz), steel)
+		var tip := PrismMesh.new()
+		tip.size = Vector3(0.13, 0.2, 0.04)
+		_part(root, tip, Vector3(sx + 0.6, 1.64, bz), steel, Vector3(0, 0, 180))
+		_part(root, _bx(0.46, 0.09, 0.07), Vector3(sx + 0.6, 2.50, bz), _flat_mat(Color(0.75, 0.55, 0.2), 0.4))
+		_part(root, _bx(0.10, 0.28, 0.06), Vector3(sx + 0.6, 2.68, bz), _flat_mat(Color(0.45, 0.08, 0.08)))
 	var lb := Label3D.new()
 	lb.text = String(o["name"]).to_upper()
-	lb.font_size = 44
-	lb.pixel_size = 0.0046
-	lb.modulate = Color(0.85, 1.0, 0.75) if order == "witches" else Color(0.85, 0.80, 0.95)
-	lb.outline_size = 8
-	lb.position = Vector3(0, 3.0, 2.12)
+	lb.font_size = 46
+	lb.pixel_size = 0.0048
+	lb.modulate = Color(0.85, 1.0, 0.75) if witch else Color(0.9, 0.82, 0.95)
+	lb.outline_size = 12
+	lb.position = Vector3(0, 3.9, front_z + 0.6)
 	root.add_child(lb)
 	var glow := OmniLight3D.new()
-	glow.light_color = Color(0.45, 1.0, 0.45) if order == "witches" else Color(0.95, 0.70, 0.35)
-	glow.light_energy = 1.4
-	glow.omni_range = 8.0
-	glow.position = Vector3(0, 1.4, 1.2)
+	glow.light_color = Color(0.4, 1.0, 0.45) if witch else Color(1.0, 0.62, 0.25)
+	glow.light_energy = 1.8
+	glow.omni_range = 7.0
 	root.add_child(glow)
-	if order == "witches":
-		var cm := CylinderMesh.new()
-		cm.top_radius = 0.55
-		cm.bottom_radius = 0.4
-		cm.height = 0.7
-		var cauldron := MeshInstance3D.new()
-		cauldron.mesh = cm
-		var iron := StandardMaterial3D.new()
-		iron.albedo_color = Color(0.07, 0.07, 0.08)
-		cauldron.material_override = iron
-		cauldron.position = Vector3(0, 0.4, 0.2)
-		root.add_child(cauldron)
-		var brew := MeshInstance3D.new()
-		var disc := CylinderMesh.new()
-		disc.top_radius = 0.5
-		disc.bottom_radius = 0.5
-		disc.height = 0.04
-		brew.mesh = disc
-		var bm2 := StandardMaterial3D.new()
-		bm2.albedo_color = Color(0.3, 1.0, 0.35)
-		bm2.emission_enabled = true
-		bm2.emission = Color(0.2, 1.0, 0.3)
-		bm2.emission_energy_multiplier = 2.2
-		brew.material_override = bm2
-		brew.position = Vector3(0, 0.74, 0.2)
-		root.add_child(brew)
-	town._objs.append([p, 3.4])
-	door[order] = p + front * 3.2
-	var d: Vector3 = door[order]
+	if witch:
+		glow.position = Vector3(2.0, 1.2, front_z + 1.1)
+		# the cauldron on three stones, brew glowing, steam balls rising
+		_part(root, _cyl(0.62, 0.42, 0.75), Vector3(2.0, 0.55, front_z + 0.9), iron)
+		_part(root, _cyl(0.56, 0.56, 0.04), Vector3(2.0, 0.93, front_z + 0.9), _flat_mat(Color(0.25, 1.0, 0.3), 2.4))
+		for i in 3:
+			var an := TAU * float(i) / 3.0
+			_part(root, _bx(0.28, 0.2, 0.28), Vector3(2.0 + cos(an) * 0.4, 0.1, front_z + 0.9 + sin(an) * 0.4), _flat_mat(Color(0.35, 0.33, 0.3)))
+		for i in 4:
+			var puff := SphereMesh.new()
+			puff.radius = 0.09 + 0.025 * i
+			puff.height = puff.radius * 2.0
+			_part(root, puff, Vector3(2.0 + 0.13 * (i % 2), 1.15 + 0.28 * i, front_z + 0.9), _flat_mat(Color(0.6, 1.0, 0.65), 1.2))
+		# herbs drying on a rail by the door
+		_part(root, _bx(2.6, 0.08, 0.08), Vector3(-0.7, 2.55, front_z + 0.28), wood)
+		for i in 7:
+			var hx := -1.9 + 0.4 * i
+			_part(root, _bx(0.03, 0.22, 0.03), Vector3(hx, 2.42, front_z + 0.28), wood)
+			_part(root, _cyl(0.03, 0.17, 0.42), Vector3(hx, 2.12, front_z + 0.28), _flat_mat([Color(0.35, 0.55, 0.2), Color(0.55, 0.45, 0.2), Color(0.45, 0.3, 0.55)][i % 3]))
+	else:
+		# a black door with iron bands over the house's own, and a hooded lantern on a post
+		_part(root, _bx(1.25, 2.2, 0.12), Vector3(door_x, 1.1, front_z - 0.12), _flat_mat(Color(0.06, 0.045, 0.05)))
+		for y in [0.5, 1.6]:
+			_part(root, _bx(1.27, 0.09, 0.02), Vector3(door_x, y, front_z - 0.05), _flat_mat(Color(0.35, 0.06, 0.06)))
+		_part(root, _bx(0.1, 0.1, 0.05), Vector3(door_x + 0.42, 1.05, front_z - 0.04), _flat_mat(Color(0.75, 0.55, 0.2), 0.5))
+		var lx := 2.5
+		_part(root, _bx(0.12, 2.5, 0.12), Vector3(lx, 1.25, front_z + 0.8), iron)
+		_part(root, _bx(0.30, 0.36, 0.30), Vector3(lx, 2.66, front_z + 0.8), _flat_mat(Color(1.0, 0.65, 0.2), 2.6))
+		_part(root, _cyl(0.04, 0.36, 0.34), Vector3(lx, 3.0, front_z + 0.8), iron)
+		for c in [Vector2(-0.16, -0.16), Vector2(0.16, -0.16), Vector2(-0.16, 0.16), Vector2(0.16, 0.16)]:
+			_part(root, _bx(0.03, 0.4, 0.03), Vector3(lx + c.x, 2.66, front_z + 0.8 + c.y), iron)
+		glow.position = Vector3(lx, 2.5, front_z + 1.0)
+	town._objs.append([p, HALF])
+	if town.has_method("_keep_grass_out"):                       # trodden ground round the door, not meadow to the knee
+		var g1: Vector3 = p + front * 3.5
+		town._keep_grass_out([Vector3(p.x, p.z, 5.0), Vector3(g1.x, g1.z, 4.0)])
+		if town.has_method("_refresh_grass_mask"):
+			town._refresh_grass_mask()
+	var d: Vector3 = p + front * 4.6
 	d.y = town.height_at(d.x, d.z)
 	door[order] = d
-	print("[ORDERS] ", o["name"], " built at ", p, " door ", door[order])
+	print("[ORDERS] ", o["name"], " built at ", p, " door ", d)

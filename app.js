@@ -72,6 +72,7 @@ function paintSupporters(p) {
   }
   if (arr(sp.plaques).length) box.append(el("p", "note", "Plaques in the hall: " + arr(sp.plaques).slice(-24).map((n) => txt(n)).join(", ")));
   if (arr(sp.drinks).length) box.append(el("p", "note", "Today's pours: " + arr(sp.drinks).slice(0, 8).map((d) => txt(d.drink) + " (" + txt(d.by) + ")").join(", ")));
+  if (arr(sp.merchant).length) box.append(el("p", "note", "Travelling merchant: " + arr(sp.merchant).slice(0, 3).map((n, i) => (i + 1) + ". " + txt(n)).join(", ")));
   if (sp.candles) box.append(el("p", "note", "Candles lit at the shrine: " + Number(sp.candles)));
   const men = sp.menagerie || {};
   if (arr(men.kinds).length) {

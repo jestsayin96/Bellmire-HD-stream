@@ -19,6 +19,10 @@ class_name RtsCamera
 var town: Node3D
 var cam: Camera3D
 var focus := Vector3.ZERO
+var _nudge := 0.0
+## C2: a short shake of the eye, for a heavy blow or a landed ability (it never stacks past 0.35 m)
+func nudge(amount: float) -> void:
+	_nudge = minf(0.35, maxf(_nudge, amount))
 var yaw := deg_to_rad(35.0)
 var pitch := deg_to_rad(-48.0)
 var dist := 34.0
@@ -249,6 +253,9 @@ func _process(delta: float) -> void:
 		var ey := yaw + _swing
 		off = Vector3(sin(ey) * cos(ep), -sin(ep), cos(ey) * cos(ep)) * dist
 	cam.global_position = focus + off
+	if _nudge > 0.002:                       # C2: a heavy blow shakes the eye for a moment
+		cam.global_position += Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * _nudge
+		_nudge = maxf(0.0, _nudge - delta * 1.6)
 	# never under the ground
 	var gy := _ground(cam.global_position) + 1.5
 	if cam.global_position.y < gy:

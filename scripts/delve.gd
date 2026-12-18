@@ -14,6 +14,7 @@ const DELVE_Y := -400.0
 const REACH := 1.9
 var town: Node3D
 var roster: Roster
+const Swings := preload("res://scripts/swings.gd")
 var party: Array = []            # [{uid, h, body, hp, max, saved, swing}]
 var floor_no := 0
 var dun: DungeonHD
@@ -2175,31 +2176,43 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 			continue
 		elif caster:
 			mana_dry_swings += 1
-			Rig.play(b._anim, "1H_Melee_Attack_Chop")
-		else:
-			Rig.play(b._anim, "1H_Melee_Attack_Chop" if String(h["class"]) != "ranger" else "1H_Ranged_Shoot")
+		# C2: the class's own swing clips, in turn; the blow lands at the contact of the swing (or when the arrow
+		# arrives), not on the frame it begins - it used to be one chop clip for everyone, applied instantly
+		var cls := String(h["class"])
+		Rig.play(b._anim, Swings.clip(cls, int(m.get("swing_n", 0))))
+		m["swing_n"] = int(m.get("swing_n", 0)) + 1
 		var lands := roll == 20 or (roll != 1 and roll + roster.attack_bonus(h) + _inspired() + (2 if has_st(m, "giant") else 0) >= ac)
 		_blow_snd(m, tgt, lands, roll == 20)          # S2
-		if lands:
-			var dmg := _hero_damage(h, roll == 20) + (4.0 if has_st(m, "giant") else 0.0)
-			dmg *= _ward(tgt) * _ability_mult(ability, tgt)
-			_ability_hit(ability, m, tgt, dmg, foes)
-			var was_dead := tgt.state == Monster.S.DEAD
-			tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 else "")      # D61.1
-			# a natural 20 reaches the Chronicle when it kills, or lands on a lord
-			if roll == 20 and not was_dead:
-				if tgt.state == Monster.S.DEAD:
-					_big(m, "rolls a 20 - and the %s is gone." % String(tgt.def.get("name", "thing")))
-				elif bool(tgt.def.get("boss", false)):
-					_big(m, "rolls a 20 - %s reels." % String(tgt.def.get("name", "it")))
-			if not was_dead and tgt.state == Monster.S.DEAD:
-				_kills += 1
-				_on_kill(tgt, m)
-				roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
-				if tgt.def.get("boss", false):
-					_say("%s falls to %s." % [tgt.def.get("name"), h["name"]])
-		elif is_instance_valid(tgt) and tgt.state != Monster.S.DEAD:
-			tgt.show_result("miss")      # D61.1: a miss says so
+		var delay := 0.28
+		if cls == "ranger" and not caster:
+			delay = 0.3 + _arrow(b, tgt)               # drawn, aimed, loosed: it lands when the arrow does
+		else:
+			_trail(b, cls)
+		var strike := func() -> void:
+			if state != "fight" or not is_instance_valid(tgt) or not is_instance_valid(b):
+				return
+			if lands:
+				var dmg := _hero_damage(h, roll == 20) + (4.0 if has_st(m, "giant") else 0.0)
+				dmg *= _ward(tgt) * _ability_mult(ability, tgt)
+				_ability_hit(ability, m, tgt, dmg, foes)
+				var was_dead := tgt.state == Monster.S.DEAD
+				tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 else "")      # D61.1
+				_impact(b, tgt, roll == 20, ability.size() > 1 and dmg > 0.0 and roll == 20)
+				# a natural 20 reaches the Chronicle when it kills, or lands on a lord
+				if roll == 20 and not was_dead:
+					if tgt.state == Monster.S.DEAD:
+						_big(m, "rolls a 20 - and the %s is gone." % String(tgt.def.get("name", "thing")))
+					elif bool(tgt.def.get("boss", false)):
+						_big(m, "rolls a 20 - %s reels." % String(tgt.def.get("name", "it")))
+				if not was_dead and tgt.state == Monster.S.DEAD:
+					_kills += 1
+					_on_kill(tgt, m)
+					roster.award(String(m["uid"]), 3 + floor_no, 6 + floor_no * 2, 1, floor_no)
+					if tgt.def.get("boss", false):
+						_say("%s falls to %s." % [tgt.def.get("name"), h["name"]])
+			elif tgt.state != Monster.S.DEAD:
+				tgt.show_result("miss")      # D61.1: a miss says so
+		get_tree().create_timer(delay).timeout.connect(strike)
 	# the creatures answer
 	for f in foes:
 		var mon: Monster = f
@@ -3536,6 +3549,67 @@ const FROST_SLOW := 4.0     # s a frosted creature moves and swings at half pace
 const SMITE_DEAD := 1.5     # smite on the dead and the lost
 const WARD_SOAK := 0.35     # of the warded delver's max, soaked for WARD_T s
 const WARD_T := 8.0
+
+## ---------------------------------------------------------------- C2: a blow you can see land
+## the host the floor's effects live under
+func _fx_host() -> Node:
+	return dun.info["root"] if dun and dun.info.has("root") else self
+
+## an arrow from the bow to the mark; returns its flight time, s
+func _arrow(b: Node3D, tgt: Node3D) -> float:
+	var from := b.global_position + Vector3(0, 1.3, 0) + b.global_transform.basis.z * 0.5
+	var to := tgt.global_position + Vector3(0, 0.9, 0)
+	var t := clampf(from.distance_to(to) / 26.0, 0.1, 0.7)
+	var a := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.012
+	cm.bottom_radius = 0.012
+	cm.height = 0.7
+	a.mesh = cm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.85, 0.78, 0.6)
+	mat.emission_enabled = true
+	mat.emission = Color(1.0, 0.9, 0.6)
+	mat.emission_energy_multiplier = 0.6
+	a.material_override = mat
+	a.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var host := _fx_host()
+	host.add_child(a)
+	a.global_position = from
+	a.look_at_from_position(from, to, Vector3.UP)
+	a.rotate_object_local(Vector3.RIGHT, PI * 0.5)     # the cylinder lies along its own Y; point that at the mark
+	var tw := a.create_tween()
+	tw.tween_interval(0.3)                              # the draw
+	tw.tween_property(a, "global_position", to, t)
+	tw.tween_callback(a.queue_free)
+	return t
+
+## the slash of a weapon: a short bright arc in front of the fighter that fades in 0.25 s
+func _trail(b: Node3D, cls: String) -> void:
+	if cls in ["mage", "sage", "druid", "warlock", "necromancer"]:
+		return
+	var fx := Spells.fx(_fx_host(), "claw_swipe", b.global_position + Vector3(0, 1.1, 0) + b.global_transform.basis.z * 0.7, 0.55, 0.0, b.global_position + Vector3(0, 1.1, 0) + b.global_transform.basis.z * 2.0)
+	if fx == null:
+		return
+
+## contact: the spark on the mark, a hit-stop on the attacker, a nudge of the camera on a crit or a heavy hit
+func _impact(b: Node3D, tgt: Node3D, crit: bool, heavy: bool) -> void:
+	var at := tgt.global_position + Vector3(0, 1.0, 0)
+	Spells.fx(_fx_host(), "critical_hit" if crit else "energy_hit", at, 0.55 if crit else 0.4)
+	var an = (b as HeroBody)._anim if b is HeroBody else null
+	if an != null:
+		an.speed_scale = 0.15                           # hit-stop: the blade bites for an instant
+		get_tree().create_timer(0.07).timeout.connect(func() -> void:
+			if is_instance_valid(an):
+				an.speed_scale = 1.0)
+	if crit or heavy:
+		var cam = null
+		for c in town.get_children():
+			if c is RtsCamera:
+				cam = c
+				break
+		if cam != null:
+			(cam as RtsCamera).nudge(0.12 if crit else 0.07)
 
 ## ---------------------------------------------------------------- C3: a spell takes time
 ## Mr E 17 Dec: spells fired the instant the swing timer ran out. Now a caster winds up: hands raised, a glow and a

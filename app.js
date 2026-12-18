@@ -4352,6 +4352,7 @@ const LORE_CHAPTERS = [
   { id: "growth",  label: "The town's growth", icon: "town",  blurb: "Every stage the town can reach", build: loreGrowth   },
   { id: "e3po",    label: "Commander E3PO", icon: "shield", blurb: "The Commander, in his own words", build: loreE3po    },
   { id: "lords",   label: "The dark lords", icon: "raid",  blurb: "Who waits at the bottom", build: loreLords   },
+  { id: "spells",  label: "Spells & moves", icon: "raid",  blurb: "What each calling casts and does", build: loreSpells  },
   { id: "tales",   label: "Tales of the valley", icon: "lore", blurb: "Stories told about the valley", build: loreTales  },
 ];
 let loreTab = "town";
@@ -4461,6 +4462,52 @@ function loreE3po(box, src) {
       box.append(loreLines(arr));
     }
   }
+}
+
+// v111: the spellbook, page-owned (the game's scripts/delve.gd BOOKS, SPELL_ALIAS, CAST_T and MOVES)
+const SPELLBOOK = {
+  casters: [
+    { cls: "Mage", spells: [["Lightning Bolt", "1 s"], ["Fireball", "3.2 s"], ["Chain Lightning", "2 s"], ["Meteor", "3.6 s", "a falling star: everything near the mark"]] },
+    { cls: "Sage", spells: [["Frostbite", "1.2 s"], ["Lightning Bolt", "1 s"], ["Divine Smite", "1.4 s"], ["Blizzard", "2.6 s", "ice over a wide patch and a long slow"], ["Renew", "1.2 s", "mends over time"]] },
+    { cls: "Cleric", spells: [["Divine Smite", "1.4 s"], ["Lightning Bolt", "1 s"], ["Fireball", "3.2 s"], ["Sunfire", "2.4 s", "holy fire - the dead take half again"], ["Ward", "1.6 s", "soaks a share of the next blows"]] },
+    { cls: "Necromancer", spells: [["Lightning Bolt", "1 s"], ["Chain Lightning", "2 s"], ["Fireball", "3.2 s"], ["Siphon Life", "1.8 s", "drinks half of what it deals"]] },
+    { cls: "Druid", spells: [["Frostbite", "1.2 s"], ["Lightning Bolt", "1 s"], ["Chain Lightning", "2 s"], ["Tempest", "2.6 s", "a whirlwind that slows what it catches"]] },
+    { cls: "Warlock", spells: [["Lightning Bolt", "1 s"], ["Fireball", "3.2 s"], ["Chain Lightning", "2 s"], ["Hex", "2 s", "a curse: the mark is slowed"]] },
+    { cls: "Paladin", spells: [["Heal", "1.2 s", "lays on hands when someone is close to falling"]] },
+  ],
+  moves: [
+    ["Knight", "Shield Bash", "a heavy blow that slows the foe"], ["Warden", "Bulwark Slam", "a slam that slows the foe"],
+    ["Barbarian", "Whirlwind", "hits every foe within reach"], ["Rogue", "Backstab", "more than double damage"],
+    ["Duelist", "Riposte", "a quick heavy cut"], ["Ranger", "Triple Shot", "three arrows in a breath"],
+    ["Monk", "Flurry", "three fast strikes"], ["Paladin", "Judgement", "a bright heavy cut"],
+  ],
+};
+function loreSpells(box) {
+  box.append(el("p", "lore-line", "Spells take time. A caster raises their hands, a rune turns at their feet and a bar fills over their head; the spell leaves on the last of it. A blow taken in the middle can break the cast. Bigger spells take longer and hit harder. Every fourth swing of a fighter is their calling's heavy move."));
+  box.append(loreSubhead("Casters", "raid"));
+  const list = el("div", "lore-lords");
+  for (const c of SPELLBOOK.casters) {
+    const row = el("div", "lore-lord");
+    const nm = el("div", "lore-lord-name");
+    nm.append(icon("raid", "lore-ic"));
+    nm.append(el("span", "lore-lord-key", c.cls));
+    row.append(nm);
+    row.append(el("p", "lore-line", c.spells.map((s) => s[0] + " (" + s[1] + ")" + (s[2] ? ": " + s[2] : "")).join("  ·  ")));
+    list.append(row);
+  }
+  box.append(list);
+  box.append(loreSubhead("Heavy moves", "raid"));
+  const list2 = el("div", "lore-lords");
+  for (const m of SPELLBOOK.moves) {
+    const row = el("div", "lore-lord");
+    const nm = el("div", "lore-lord-name");
+    nm.append(icon("raid", "lore-ic"));
+    nm.append(el("span", "lore-lord-key", m[0]));
+    row.append(nm);
+    row.append(el("p", "lore-line", m[1] + ": " + m[2]));
+    list2.append(row);
+  }
+  box.append(list2);
 }
 
 function loreLords(box, src) {

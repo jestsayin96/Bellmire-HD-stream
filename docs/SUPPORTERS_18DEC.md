@@ -17,7 +17,7 @@ The game matches on the TITLE, so type it exactly. "Text" = turn on viewer input
 | Bellmire: Hero Crown | 200 | no | a crown over their hero, a season |
 | Bellmire: Choose the Weather | 300 | yes (rain, snow, fog, sun) | 10 minutes, every pane |
 | Bellmire: Phoenix Feather | 300 | no | lost bag and fallen hero come back; held if nothing is lost |
-| Bellmire: Name the Rally Boss | 300 | yes | the arena beast's name, this fight or the next |
+| Bellmire: Name the Arena Beast | 300 | yes | the arena beast's name, this fight or the next |
 | Bellmire: Hero Frame | 300 | no | gold frame on their hub card |
 | Bellmire: Choose the Next Lord | 500 | yes (lord's name) | that lord rises on the next boss floor of its rank |
 | Bellmire: Festival Theme | 500 | yes (harvest, winter, masked) | a themed festival in the square |
@@ -28,7 +28,7 @@ Any other Power-up keeps the old town-wide tier for its bits.
 **Power-ups cannot be refunded** (Twitch documents no way). A perk that cannot happen at once is held and retried.
 
 ## New channel-point rewards (made only when you set `rewards_resync=true`)
-Light a candle 100 · Jester's joke 300 · Reroll my bounty 400 · Skip the queue 800 · Request a tune 1000 · Hero title 1500.
+Court fool's joke 300 · Reroll my bounty 400 · Skip the queue 800 · Request a tune 1000 · Hero title 1500.
 
 ## Automatic
 Bell tower: rises a quarter at a time to 7,500 bits (all cheers and Power-ups), then chimes on the hour.

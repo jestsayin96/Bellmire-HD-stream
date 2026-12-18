@@ -21,7 +21,7 @@ const POWERUPS := {
 	"bellmire: hero crown": ["crown", 200, false],
 	"bellmire: choose the weather": ["weather", 300, true],
 	"bellmire: phoenix feather": ["phoenix", 300, false],
-	"bellmire: name the rally boss": ["boss", 300, true],
+	"bellmire: name the arena beast": ["boss", 300, true],
 	"bellmire: hero frame": ["frame", 300, false],
 	"bellmire: choose the next lord": ["lord", 500, true],
 	"bellmire: festival theme": ["theme", 500, true],

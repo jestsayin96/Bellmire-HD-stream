@@ -16,15 +16,12 @@ const REWARDS := {
 	"cry": {"title": "Bellmire: Battle cry", "cost": 400, "prompt": "Your hero raises the war shout where they stand."},
 	"serenade": {"title": "Bellmire: Serenade me", "cost": 500, "prompt": "A bard comes to play for your hero."},
 	"dye": {"title": "Bellmire: Dye my cloak", "cost": 1000, "prompt": "Type a colour. Your hero's cloak and armour take it.", "user_input": true},
-	"muster": {"title": "Bellmire: Muster the party", "cost": 1500, "prompt": "Your party gathers in the square around your hero."},
-	"scout": {"title": "Bellmire: Scout ahead", "cost": 1500, "prompt": "Your hero goes to the scar mouth and reports what stirs below."},
-	"spell": {"title": "Bellmire: Cast a grand spell", "cost": 2000, "prompt": "Your hero calls down a great working over the town. It harms no one."},
-	"duel": {"title": "Bellmire: Duel in the arena", "cost": 2500, "prompt": "Your hero walks to the arena and fights a sparring match."},
+	"spell": {"title": "Bellmire: Wizard's flourish", "cost": 2000, "prompt": "Your hero calls down a great working over the town. It harms no one."},
+	"duel": {"title": "Bellmire: Arena bout", "cost": 2500, "prompt": "Your hero walks to the arena and fights a sparring match."},
 	"coven": {"title": "Bellmire: Open the coven", "cost": 3000, "prompt": "Your hero is taken into the Hollow Coven. Once only."},
-	"feast": {"title": "Bellmire: Hold a feast", "cost": 5000, "prompt": "A feast in the square in your name."},
+	"feast": {"title": "Bellmire: Feast in my name", "cost": 5000, "prompt": "A feast in the square in your name."},
 	"street": {"title": "Bellmire: Name a street", "cost": 10000, "prompt": "A signpost with your name stands in the town for the season."},
-	"candle": {"title": "Bellmire: Light a candle", "cost": 100, "prompt": "A candle at the town shrine. The more are lit, the brighter it glows."},
-	"joke": {"title": "Bellmire: Jester's joke", "cost": 300, "prompt": "The Jester comes to the square and tells one."},
+	"joke": {"title": "Bellmire: Court fool's joke", "cost": 300, "prompt": "The Jester comes to the square and tells one."},
 	"tune": {"title": "Bellmire: Request a tune", "cost": 1000, "prompt": "Type reel, lament, march, lullaby or jig.", "user_input": true},
 	"reroll_bounty": {"title": "Bellmire: Reroll my bounty", "cost": 400, "prompt": "Your hero swaps to a different bounty from the board."},
 	"skip_queue": {"title": "Bellmire: Skip the queue", "cost": 800, "prompt": "Your hero's waiting business happens next, and a mustering party goes now."},
@@ -32,13 +29,13 @@ const REWARDS := {
 	"adopt_penguin": {"title": "Bellmire: Adopt a penguin", "cost": 2000, "prompt": "Type the penguin's name. It follows your hero.", "user_input": true},
 	"adopt_lamb": {"title": "Bellmire: Adopt a lamb", "cost": 2000, "prompt": "Type the lamb's name. It follows your hero.", "user_input": true},
 	"banner": {"title": "Bellmire: Design my banner", "cost": 2500, "prompt": "Type a colour and a sign, e.g. blue moon, red sword, gold crown.", "user_input": true},
-	"chest": {"title": "Bellmire: Mystery chest", "cost": 1500, "prompt": "A random hat or banner you do not have yet."},
+	"chest": {"title": "Bellmire: Mystery trunk", "cost": 1500, "prompt": "A random hat or banner you do not have yet."},
 	"gift": {"title": "Bellmire: Gift a cosmetic", "cost": 2000, "prompt": "Type a name (and, if you like, what). A courier delivers it.", "user_input": true},
 	"merchant": {"title": "Bellmire: Merchant's ware", "cost": 2500, "prompt": "Type 1, 2 or 3 to buy from the travelling merchant's stall (see the hub).", "user_input": true},
 }
-const EXTRAS := ["banner", "chest", "gift", "merchant", "adopt_penguin", "adopt_lamb", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]     # done by supporters.gd
-const NO_HERO := ["banner", "chest", "gift", "merchant", "adopt_penguin", "adopt_lamb", "feast", "street", "candle", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]
-const WALKS := ["tavern", "scout", "duel", "coven", "muster"]
+const EXTRAS := ["banner", "chest", "gift", "merchant", "adopt_penguin", "adopt_lamb", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]     # done by supporters.gd
+const NO_HERO := ["banner", "chest", "gift", "merchant", "adopt_penguin", "adopt_lamb", "feast", "street", "joke", "tune", "reroll_bounty", "skip_queue", "hero_title"]
+const WALKS := ["tavern", "duel", "coven"]
 
 var town: Node
 var pending: Array = []         # {key, uid, who, input, settle: Callable(ok, line), t, state: "wait"|"go", go_t}

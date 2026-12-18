@@ -1,6 +1,6 @@
 # Rewards, bits and welcomes, 18 Dec
 
-Code: `scripts/point_shows.gd`. **Nothing was created, renamed or re-priced on the channel.** The 13 new rewards are
+Code: `scripts/point_shows.gd`. **Nothing was created, renamed or re-priced on the channel.** The new rewards (22 in all, with those in SUPPORTERS_18DEC.md and MENAGERIE_18DEC.md) are
 made only when you set `rewards_resync=true` in `twitch.cfg`; a first run or a normal start never makes them.
 
 Common rules: none gives gold or XP. A redemption is marked fulfilled only when the act has happened on screen. A hero
@@ -20,16 +20,17 @@ points an hour for watching (Twitch's rates, not measured here).
 | Battle cry | 400 | shout, ground slam, folk answer | speech, effects | no hero | screenshot | 1 to 2 |
 | Serenade me | 500 | a minstrel plays, notes rise | townsfolk | no hero | screenshot | 1 to 2 |
 | Dye my cloak | 1000 | cloak and armour take the colour, kept at reset | dyer | unknown colour | screenshot | 2 to 5 |
-| Muster the party | 1500 | party gathers in the square | parties | no party | screenshot | 3 to 7 |
-| Scout ahead | 1500 | hero goes to the scar and reports (no gold) | town walk | hero never arrives | screenshot | 3 to 7 |
-| Cast a grand spell | 2000 | pillar of light, lightning ring, fireworks | effects | no hero | screenshot | 4 to 9 |
-| Duel in the arena | 2500 | walks to the arena and spars; waits while the arena beast is up | arena, swings | hero never arrives | screenshot | 5 to 11 |
+| Wizard's flourish | 2000 | pillar of light, lightning ring, fireworks | effects | no hero | screenshot | 4 to 9 |
+| Arena bout | 2500 | walks to the arena and spars; waits while the arena beast is up | arena, swings | hero never arrives | screenshot | 5 to 11 |
 | Open the coven | 3000 | walks to the hedge-hut and is sworn in; once, kept at reset | Coven | already in an order | screenshot | 6 to 14 |
-| Hold a feast | 5000 | festival in the square in their name | festivals | never (waits out a raid) | screenshot | 10 to 23 |
+| Feast in my name | 5000 | festival in the square in their name | festivals | never (waits out a raid) | screenshot | 10 to 23 |
 | Name a street | 10000 | signpost with their name for 90 days | new | one each; 16 posts in all | screenshot | 20 to 45 |
 
 The old rewards (Spotlight 100, Delving 150, Fishing 150, Join 150, Patch 300, Rally 500, Reclaim 500, Roll 750,
 Teleport 1000) are untouched.
+
+Cut on 18 Dec to fit the channel's cap of 50: Scout ahead, Light a candle, Muster the party. Renamed so nothing reads
+like a Jesters Village reward: Arena bout, Wizard's flourish, Feast in my name, Court fool's joke, Mystery trunk.
 
 ## Bits
 
@@ -59,7 +60,7 @@ exactly what they did. Say if you want cheers to keep the old effects too.
 ## Local test commands (owner or a local test user only)
 
 ```
-!testreward fetch            (fetch tavern rename cry serenade dye muster scout spell duel coven feast street)
+!testreward fetch            (fetch tavern rename cry serenade dye spell duel coven feast street)
 !testreward dye crimson
 !testevent follow            (follow sub resub raid hype)
 !testbits 10                 (10, 60, 200, 600, 1200; 5000 and up summons the Host)

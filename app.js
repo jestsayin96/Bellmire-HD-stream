@@ -6117,6 +6117,7 @@ function actBtn(label, cls, kind, vals, after) {
 let hubRallyLeave = null;
 // B4: the Exchange sends its own argument names on the stall kinds ("at": "exchange"); set by the order desk.
 let hubExchange = null;
+let exSaid = "";              // the last answer from the order desk, shown on the counter itself
 let exFilter = "", exText = "";      // the counter's filter survives a repaint
 // SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open.
@@ -8011,7 +8012,7 @@ function finderOpen(r) {
   const CALLINGS = ["knight", "warden", "barbarian", "rogue", "duelist", "ranger", "mage", "sage", "cleric", "paladin", "necromancer", "monk", "druid", "warlock", "bard"];
   // !paths on the hub: the two roads each calling may take at SPEC_AT, mirroring Roster.SPECS (scripts/roster.gd) by
   // stem + display name. A page-owned lookup keyed by the viewer's own class; the engine still validates and may refuse.
-  const SPEC_AT = 10;
+  const SPEC_AT = 5;          // scripts/roster.gd SPEC_AT
   const PATHS = Object.assign(Object.create(null), {
     knight: [["guardian", "Guardian"], ["crusader", "Crusader"]], warden: [["bastion", "Bastion"], ["reaver", "Reaver"]],
     barbarian: [["berserker", "Berserker"], ["chieftain", "Chieftain"]], rogue: [["shadow", "Shadow"], ["tracker", "Tracker"]],
@@ -8306,7 +8307,12 @@ function finderOpen(r) {
   hubExchange = (kind, vals) => {
     if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }
     const full = Object.assign({ at: "exchange" }, vals);
-    return send({ kind: kind, args: Object.keys(full).map((k) => [k]) }, full).then((ok) => !!ok);
+    return send({ kind: kind, args: Object.keys(full).map((k) => [k]) }, full).then((ok) => {
+      const st = document.getElementById("roomStatus");
+      exSaid = ok ? "Sent to the counter. The town takes it up when the game is running." : ((st && st.textContent) || "Not sent. Try again.");
+      const here = document.getElementById("exStatus"); if (here) here.textContent = exSaid;
+      return !!ok;
+    });
   };
   // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
   hubRallyJoin = () => {
@@ -8328,6 +8334,19 @@ function finderOpen(r) {
 
   // ---- painting. Everything below builds nodes with el(); nothing is markup.
   const arguments_opts = (a, k) => { const d = a.args.find((x) => x[0] === k); return d && Array.isArray(d[2]) ? d[2] : null; };
+  // 18 Dec: the game wants its own ids for these, which a viewer cannot know. Offer today's board instead; an empty
+  // board (no snapshot yet) leaves the text box.
+  const boardChoices = (kind, k) => {
+    const t = (last && last.payload) || {}, h = myHeroRow() || {};
+    const rows = (list, val, lab) => (Array.isArray(list) ? list : []).filter((r) => r && r[val]).map((r) => [clean(r[val], 60), clean(r[lab] || r[val], 60)]);
+    if (kind === "bounty" && k === "bounty") return rows(t.bounty_board, "id", "name");
+    if (kind === "errand_accept" && k === "errand") return rows(((t.errand_board || {}).posted || []).filter((r) => r && r.status !== "taken"), "id", "title");
+    if (kind === "quest_accept" && k === "quest") return rows((t.quest_board || {}).posted, "title", "title");
+    if (kind === "craft" && k === "recipe") return rows(h.craft_recipes, "id", "output");
+    if (kind === "train_lesson" && k === "lesson") return ["move", "strike", "guard", "potion", "gear", "party"].map((x) => [x, x]);
+    if (kind === "room_rent" && k === "tier") return ["bunk", "room", "suite", "loft"].map((x) => [x, x]);
+    return [];
+  };
   function actionForm() {
     const f = el("form", "room-form"); f.setAttribute("aria-label", typeof ACT_TEXT.title === "string" ? cleanName(ACT_TEXT.title).trim().slice(0, 40) : "File a request with the inn");
     const sel = el("select", "suggest-input suggest-select"); sel.id = "roomKind"; sel.setAttribute("aria-label", "What do you want done");
@@ -8351,6 +8370,7 @@ function finderOpen(r) {
           const h = myHeroRow(), lv = h ? pickNum(h.level) : 0;
           slot.append(el("p", "note", "Roads open at level " + SPEC_AT + (lv && lv < SPEC_AT ? " (you are level " + lv + ")" : "") + ", and the choice is for good."));
         } else if (opts) { i = el("select", "suggest-input suggest-select"); opts.forEach((o) => { const op = el("option", "", o); op.value = o; i.append(op); }); }
+        else if (boardChoices(a.kind, k).length) { i = el("select", "suggest-input suggest-select"); boardChoices(a.kind, k).forEach(([v, n]) => { const op = el("option", "", n); op.value = v; i.append(op); }); }
         else { i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; }
         i.setAttribute("aria-label", lab);
         inputs[k] = i; l.append(i); slot.append(l);
@@ -9017,6 +9037,12 @@ function finderOpen(r) {
     pw.replaceChildren();
     if (authOn === false && !session) return;       // provider not enabled - no tease
     if (authOn === null && !session) return;         // still probing
+    const head = $("signinBtn");
+    if (head) {
+      const chatOn = typeof twToken !== "undefined" && !!(twToken && twLogin);
+      head.hidden = !!session && chatOn;
+      head.textContent = session ? "Signed in - tap once to turn guild chat on" : "Sign in with Twitch (one step: your hero + guild chat)";
+    }
     if (!session) {
       const b = el("button", "pw-signin");
       b.append(twitchGlyph(), document.createTextNode("Sign In"));
@@ -11954,6 +11980,7 @@ function finderOpen(r) {
       return { item: item.value, price: price.value, qty: qty.value || "1" };
     }));
     box.append(form);
+    const said = el("p", "note", exSaid); said.id = "exStatus"; said.setAttribute("role", "status"); box.append(said);
     return box;
   }
   function paintViewershop() {

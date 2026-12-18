@@ -9463,7 +9463,7 @@ func carry_crate(b: Node3D, on: bool) -> void:
         band.material_override = dark
         band.position = Vector3(sx, 0, 0)
         m.add_child(band)
-    m.position = Vector3(0, 1.05, 0.5)
+    m.position = Vector3(0, 1.02, 0.36)
     b.add_child(m)
 
 func _porter_tick(delta: float) -> void:

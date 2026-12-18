@@ -663,6 +663,7 @@ func _process(delta: float) -> void:
     if _trip_t <= 0.0:
         _trip_t = _rng.randf_range(16.0, 32.0)
         if travellers.size() < MAX_TRAVELLERS and (town.nav as TownNav).synced():
+            clear_cart_lanes()
             send(TRIPS[_rng.randi() % TRIPS.size()])
     for tr in travellers.duplicate():
         if not is_instance_valid(tr["v"]):
@@ -690,13 +691,64 @@ func _process(delta: float) -> void:
                 trips_done += 1
                 _drop(tr)
 
+## Mr E 17 Dec: a cart drove through a tree and a branch went through the carter. Once, before the first cart sets out,
+## every tree standing within LANE of a cart's way (both directions, the ends included, and the caravan's road to the
+## hub) is taken down. LANE covers the wagon's half width and the low boughs of a full-grown pine.
+const LANE := 3.8
+var lanes_cleared := -1          # trees taken down (-1 = not run yet)
+func clear_cart_lanes() -> void:
+    if lanes_cleared >= 0:
+        return
+    lanes_cleared = 0
+    var ways: Array = []
+    for trip in TRIPS:
+        if bool(trip[2]) and ends.has(trip[0]) and ends.has(trip[1]):
+            var e0 := _trip_end(String(trip[0]), true)
+            var e1 := _trip_end(String(trip[1]), true)
+            ways.append(town.route(e0, e1))
+            ways.append(town.route(e1, e0))
+    var hub: Vector3 = town.get("hub_stand")
+    if hub != Vector3.ZERO:
+        ways.append(town.route(hub + Vector3(-60.0, 0, 6.0), hub))
+    for n in town.find_children("*", "Node3D", true, false):
+        var path := String((n as Node3D).scene_file_path)
+        if not path.contains("/nature/") or not (path.contains("Tree") or path.contains("Pine") or path.contains("Bush")):
+            continue
+        var tp: Vector3 = (n as Node3D).global_position
+        var q := Vector2(tp.x, tp.z)
+        var hit := false
+        for way: Array in ways:
+            for i in range(1, way.size()):
+                var a := Vector2((way[i - 1] as Vector3).x, (way[i - 1] as Vector3).z)
+                var b := Vector2((way[i] as Vector3).x, (way[i] as Vector3).z)
+                if Geometry2D.get_closest_point_to_segment(q, a, b).distance_to(q) < LANE:
+                    hit = true
+                    break
+            if hit:
+                break
+        if hit:
+            lanes_cleared += 1
+            for k in range(town._objs.size() - 1, -1, -1):
+                if ((town._objs[k] as Array)[0] as Vector3).distance_to(tp) < 0.3:
+                    town._objs.remove_at(k)
+            (n as Node3D).queue_free()
+    print("[CART-LANES] ", ways.size(), " cart ways checked, ", lanes_cleared, " trees and bushes taken down")
+
+## Mr E 17 Dec: no wagons in the middle of town - a cart bound for "the market" goes to the Logistics Hub
+func _trip_end(place: String, cart: bool) -> Vector3:
+    if cart and place == "the market":
+        var hub: Vector3 = town.get("hub_stand")
+        if hub != Vector3.ZERO:
+            return hub
+    return ends[place]
+
 ## start one trip; returns the traveller (tests call it directly)
 func send(trip: Array) -> Townsfolk:
     if not ends.has(trip[0]) or not ends.has(trip[1]):
         return null
-    var a: Vector3 = ends[trip[0]]
-    var b: Vector3 = ends[trip[1]]
     var cart: bool = trip[2]
+    var a: Vector3 = _trip_end(String(trip[0]), cart)
+    var b: Vector3 = _trip_end(String(trip[1]), cart)
     var v := Townsfolk.new()
     v.role = "carter" if cart else "traveller"
     v.model = "Rogue.glb" if cart else String(FOLK_MODELS[_rng.randi() % FOLK_MODELS.size()])

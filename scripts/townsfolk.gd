@@ -808,7 +808,9 @@ func _follow(delta: float) -> void:
 ## D20b: who takes cover when raiders are in the valley - ordinary folk, not
 ## the watch, the chief, a tower lookout, a posted stallholder, or a raider.
 func _flee_ok() -> bool:
-	return rank < 0 and not stay and leader == null and cart == null \
+	# heroes fight, they do not hide (18 Dec soak: a hero walking to the scar fled indoors, the doorway counted as
+	# "arrived", and they stayed hidden and stuck for hours)
+	return not (self is HeroBody) and rank < 0 and not stay and leader == null and cart == null \
 		and role != "guard" and role != "chief" and role != "bandit" \
 		and gear_role != "lookout"
 

@@ -1469,15 +1469,11 @@ func _swamp(want: Vector3, rad: float) -> void:
     sites["the Mire"] = {"pos": c, "door": c + Vector3(0, 0, -rad - 4.0), "kind": "swamp"}
     biomes["swamp"] = [c, rad]
     # Mr E 16 Dec: the toon grass (built before the valley) grew up through the pools
-    var grass = town.get_node_or_null("ToonGrass")
-    if grass != null and grass.get("material") != null:
-        var list := PackedVector3Array(town.hub_grass_holes)
-        list.append(Vector3(town.ARENA_C.x, town.ARENA_C.y, town.ARENA_R))      # the arena's sand, not meadow
-        list.append_array(PackedVector3Array(pool_spots))
-        list = list.slice(0, 24)
-        var mat: ShaderMaterial = grass.get("material")
-        mat.set_shader_parameter("pools", list)
-        mat.set_shader_parameter("pool_count", list.size())
+    # one list for every keep-out circle: setting the shader here alone was undone by the next building to clear
+    # its yard (18 Dec: grass back over the arena sand and the pools)
+    var circles: Array = [Vector3(town.ARENA_C.x, town.ARENA_C.y, town.ARENA_R)]      # the arena's sand, not meadow
+    circles.append_array(pool_spots)
+    town._keep_grass_out(circles)
     print("SWAMP at ", c, " pools=", n_pools, " dead trees=", n_dead)
 
 func _bandit_camp(want: Vector3, nm: String) -> void:

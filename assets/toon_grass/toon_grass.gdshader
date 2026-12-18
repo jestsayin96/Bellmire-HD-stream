@@ -116,7 +116,7 @@ uniform float water_y = -0.9;
 uniform vec3 scar_c = vec3(0.0, -9999.0, 0.0);
 uniform float scar_r = 30.0;
 // Bellmire: swamp pools (x, z, radius) - no blades standing in them
-uniform vec3 pools[24];
+uniform vec3 pools[64];
 uniform int pool_count = 0;
 uniform bool use_height = false;
 

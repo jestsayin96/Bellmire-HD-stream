@@ -4607,16 +4607,11 @@ func _build_logistics_hub(wood: Material) -> void:
     _signpost(Vector3(cx + hw + 1.5, g, cz + hd + 1.0), Vector3(0, 0, 1), "LOGISTICS HUB", wood, Color(0.9, 0.85, 0.7))
     hub_stand = Vector3(cx, g, cz + 3.5)
     # Mr E 16 Dec: no toon grass growing up through the yard's packed earth (circles the grass shader keeps out of)
-    var grass := get_node_or_null("ToonGrass")
-    if grass != null and grass.get("material") != null:
-        var mat: ShaderMaterial = grass.get("material")
-        var list := PackedVector3Array(hub_grass_holes)
-        for zz in [-hd * 0.5, hd * 0.5]:
-            for xx in [-hw * 0.66, 0.0, hw * 0.66]:
-                list.append(Vector3(cx + xx, cz + zz, maxf(hd * 0.55, hw * 0.36)))
-        hub_grass_holes = list
-        mat.set_shader_parameter("pools", list)
-        mat.set_shader_parameter("pool_count", list.size())
+    var yards: Array = []
+    for zz in [-hd * 0.5, hd * 0.5]:
+        for xx in [-hw * 0.66, 0.0, hw * 0.66]:
+            yards.append(Vector3(cx + xx, cz + zz, maxf(hd * 0.55, hw * 0.36)))
+    _keep_grass_out(yards)
     _objs.append([hub_pos, 14.0])
     _solid_rects.append([Vector2(cx - hw, cz), Vector2(1, 0), Vector2(0, 1), Vector2(0.3, hd)])
     _solid_rects.append([Vector2(cx, cz - hd), Vector2(1, 0), Vector2(0, 1), Vector2(hw, 0.3)])
@@ -4975,6 +4970,7 @@ func _build_range(wood: Material) -> void:
 ## Mr E 15 Dec: a stray tree stood in the archery lane. The country and meadow scatters run after the range is
 ## built, so they can plant into it. Free any tree (a node whose name carries "Tree") inside the lane's box.
 var hub_grass_holes := PackedVector3Array()
+const GRASS_HOLES := 64          # the size of pools[] in toon_grass.gdshader
 
 ## circles (x, z, radius) the toon grass stays out of
 func _keep_grass_out(circles: Array) -> void:
@@ -4983,8 +4979,8 @@ func _keep_grass_out(circles: Array) -> void:
     var grass := get_node_or_null("ToonGrass")
     if grass != null and grass.get("material") != null:
         var mat: ShaderMaterial = grass.get("material")
-        mat.set_shader_parameter("pools", hub_grass_holes.slice(0, 24))
-        mat.set_shader_parameter("pool_count", mini(hub_grass_holes.size(), 24))
+        mat.set_shader_parameter("pools", hub_grass_holes.slice(0, GRASS_HOLES))
+        mat.set_shader_parameter("pool_count", mini(hub_grass_holes.size(), GRASS_HOLES))
 
 func _clear_range_lane() -> void:
     var n_freed := 0
@@ -5264,6 +5260,8 @@ func _meadow() -> void:
                 continue
             if road_dist(p) < 0.4 or _in_field(p, 0.5):
                 continue
+            if Vector2(p.x - ARENA_C.x, p.z - ARENA_C.y).length() < ARENA_R + 0.5:
+                continue                      # the arena floor is bare sand
             if _scar != Vector3.ZERO and Vector2(p.x - _scar.x, p.z - _scar.z).length() < 34.0:
                 continue
             var sc := rng.randf_range(0.7, 1.3) * float(kd[2])
@@ -10296,6 +10294,7 @@ func _solo_walk(uid: String) -> void:
 var _solo_held := {}
 var _road_t := 0.0
 var _road_lost := {}            # uid -> checks in a row with no walk under way
+var _road_pos := {}             # uid -> where they stood at the last check
 func _road_watch(delta: float) -> void:
     _road_t -= delta
     if _road_t > 0.0 or chat == null or not _scar_info.has("post"):
@@ -10309,17 +10308,35 @@ func _road_watch(delta: float) -> void:
     for uid in chat.away.keys():
         var st := String(chat.away[uid])
         var solo: bool = st == SOLO_AWAY
+        if st == "waiting at the mouth of the scar":
+            _road_lost.erase(uid)
+            if delve == null and heroes.has(uid):
+                if not _at_mouth.has(uid):
+                    print("[ROAD-WATCH] ", uid, " waiting at the mouth but on no muster list: listed again")
+                    _at_mouth.append(uid)
+                if _muster_t < 0.0:
+                    _muster_t = 0.0
+                    _since_last = 0.0
+            continue
         if not solo and st != "on the road to the scar":
             _road_lost.erase(uid)
             continue
         if not heroes.has(uid) or not is_instance_valid(heroes[uid]):
             continue
         var b: HeroBody = heroes[uid]
-        if b.errand == "delve" and not b._route.is_empty():
+        # walking means MOVING: a hero can hold a route and never step it (raid defence and other duties leave
+        # "stay" set on the body), and then read as walking for hours
+        var stood: Vector3 = _road_pos.get(uid, Vector3.INF)
+        _road_pos[uid] = b.global_position
+        if b.errand == "delve" and not b._route.is_empty() and not b.stay and b.global_position.distance_to(stood) > 1.0:
             _road_lost.erase(uid)
             continue
+        if raids != null and bool(raids._live):
+            continue        # fighting on the way: judged again when the raid is over
         if rally != null and bool(rally.get("active")) and (rally.get("participants") as Dictionary).has(uid):
             continue
+        if stood == Vector3.INF:
+            continue        # first sight of this walk: nothing to compare with yet
         _road_lost[uid] = int(_road_lost.get(uid, 0)) + 1
         var n: int = _road_lost[uid]
         print("[ROAD-WATCH] ", b.person_name, " lost the way to the scar (", n, "), errand='", b.errand, "'")

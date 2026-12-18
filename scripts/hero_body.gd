@@ -118,6 +118,9 @@ func _ready() -> void:
 func go(dest: Vector3, why: String, then: Callable = Callable()) -> void:
     errand = why
     stay = false
+    if inside:                  # sent out from indoors: step out, or the walk is made unseen
+        inside = false
+        visible = true
     stops = []
     _route = town.call("route", global_position, dest)
     _enter_at = Vector3.ZERO

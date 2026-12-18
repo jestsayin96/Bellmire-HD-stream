@@ -24,3 +24,18 @@
 | B4 grand festival | done | fix20_grand_* | stage, maypole, tables, bard on stage |
 | B5 hub guide | done | - | all 43 tabs have a guide line |
 | Extra: wagons / crates | done | fix19_* | carters at hub, porters carry crates, shafts at hand height |
+
+## Follow-up pass (17 Dec), screenshots in renders/audit/
+
+| # | Item | Status | Screenshots | How tested |
+|---|---|---|---|---|
+| 1 | Familiars | done | fix21_pet_kinds, fix21_pet_corgi_duck, fix21_pet_walk_strip | each kind beside a standing hero; fox walking |
+| 2 | Six big spells | done | fix21_spell_{meteor,blizzard,tempest,hex,siphon,sunfire} | real delve floor; marks staged 4.5 m off, cast forced, scar misfire off for capture |
+| 3 | Grand festival | done; no mouth movement (no face shapes) | fix21_grand_{wide,pole,bard}_strip | festival started by script; 26 visitors; music playing flag |
+| 4 | Order buildings | done | fix21_hut_fronts, fix21_huts | built at boot; a coven job walked and paid |
+| 5 | Muster benches | done | fix21_muster_sheet | five heroes placed at the mouth, five seated |
+| - | Armour fit (ranger) | done | fix21_rg_sheet (before), fix21_rg_sheet_after, fix21_lineup_m | six angles x three clips; all 15 classes |
+| 6 | Cart lanes + porter | done; porter arms swing rather than cradle the crate | fix21_cart_strip, fix21_porter_strip, fix21_porter_5 | one cart trip followed; one porter followed to a stall |
+| 7 | Monster attack/react | done | fix21_monster_strip | skeleton, slime, rat held still and made to attack and take a hit |
+| 8 | Hub bounties | game side only; not click-tested signed in | - | see report for steps |
+| 9 | Floor-1 spike | not reproduced | - | 4 builds, 2 launches: worst frame 31 ms |

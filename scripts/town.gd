@@ -5725,7 +5725,7 @@ func _familiar_tick(delta: float) -> void:
         var d: Array = ANIMALS[key]
         var a := Animal.new()
         a.model = d[0]
-        a.scale_f = float(d[1])
+        a.scale_f = float(d[1]) * float(Familiars.SIZE.get(kind, 1.0))
         a.speed = float(d[2])
         a.town = self
         a.kind = key
@@ -5740,6 +5740,9 @@ func _familiar_tick(delta: float) -> void:
         a.set_meta("fam_kind", kind)
         a.set_meta("fam_name", String(fam.get("name", "")))
         add_child(a)
+        for ch in a.get_children():
+            if ch is Node3D and not (ch is Label3D):
+                (ch as Node3D).position.y += float(Familiars.LIFT.get(kind, 0.0))
         var lb := Label3D.new()
         lb.text = String(fam.get("name", kind))
         lb.font_size = 30
@@ -5747,7 +5750,7 @@ func _familiar_tick(delta: float) -> void:
         lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
         lb.modulate = Color(1.0, 0.92, 0.7)
         lb.outline_size = 8
-        lb.position = Vector3(0, 0.9, 0)
+        lb.position = Vector3(0, 1.15, 0)
         a.add_child(lb)
         _pets[uid] = a
 

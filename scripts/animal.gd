@@ -179,6 +179,11 @@ func _ready() -> void:
             if s == "clip":
                 _walk = s
                 _idle = s
+        # Mr E 17 Dec: the corgi and duck files hold ONE long clip with a roll-over in the middle (from ~2.8 s the
+        # beast lies on its side or back); only the standing part is looped
+        if _walk == "clip" and _ap.has_animation("clip"):
+            var an := _ap.get_animation("clip")
+            an.length = minf(an.length, 2.4)
         for a in [_walk, _idle, _run]:
             if a != "" and _ap.has_animation(a):
                 _ap.get_animation(a).loop_mode = Animation.LOOP_LINEAR
@@ -466,9 +471,16 @@ func _follow_scan(delta: float) -> void:
         var gap := global_position.distance_to(fp0)
         if gap > 30.0:
             global_position = Vector3(fp0.x - 1.0, global_position.y, fp0.z - 1.0)      # left far behind (a flight, a gate): catches up
-        elif gap > 2.6 and (_target == Vector3.ZERO or Vector2(_target.x - fp0.x, _target.z - fp0.z).length() > 2.5):
-            _target = fp0 + (global_position - fp0).normalized() * 1.6
+        # at heel: beside the hero's right leg, a little forward - not wherever it happened to stop
+        var by: float = pet_of.rotation.y
+        var heel := fp0 + Vector3(-cos(by), 0.0, sin(by)) * 1.35 + Vector3(sin(by), 0.0, cos(by)) * 0.25
+        var off := Vector2(global_position.x - heel.x, global_position.z - heel.z).length()
+        if off > 0.55 and (_target == Vector3.ZERO or Vector2(_target.x - heel.x, _target.z - heel.z).length() > 0.5):
+            _target = heel
             _wait = 0.0
+        elif off <= 0.55 and _target == Vector3.ZERO:
+            rotation.y = by + yaw_off          # stood at heel, facing the way the hero faces
+            _wait = 1.0
         return
     _follow_t -= delta
     if is_instance_valid(_follow) and _follow.visible and not bool(_follow.get("inside")) \

@@ -9730,6 +9730,7 @@ func _start_guild() -> void:
     if not persist:
         roster._save_blocked = true      # Mr E 17 Dec: !pet and the orders call save_all() themselves; a no-save run wrote test heroes over the real roster
     if persist:
+        roster.backup_on_launch()
         roster.load_all()
         for uid in roster.heroes:
             if roster.is_alive(String(uid)):

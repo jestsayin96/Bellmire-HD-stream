@@ -5,7 +5,28 @@ extends RefCounted
 
 const DAY_S := 6 * 3600
 
+## Mr E 17 Dec: A TEST MAY NEVER WRITE THE REAL SAVES. Test runs overwrote the viewers' heroes. A run is a test run when
+## it is headless, a --script run, or any of the test switches is set; such a run may write only inside its own user
+## data folder (tools/test_run.sh / .ps1 point APPDATA at ../jests_test_userdata). Anywhere else every save is refused.
+const TEST_DIR := "/jests_test_userdata/"
+const TEST_ENV := ["JESTS_CAP", "JESTS_NO_TWITCH", "JESTS_NO_PERSIST", "JESTS_SOAK", "JESTS_SHOT", "JESTS_DRAGON",
+	"JESTS_RAIDS_FORCE", "JESTS_RAID_T", "JESTS_SCOUT_S"]
+static var _locked := -1
+
+static func locked() -> bool:
+	if _locked < 0:
+		var test := DisplayServer.get_name() == "headless" or OS.get_cmdline_args().has("--script")
+		for v: String in TEST_ENV:
+			if OS.get_environment(v) != "":
+				test = true
+		_locked = 1 if test and not OS.get_user_data_dir().replace("\\", "/").contains(TEST_DIR) else 0
+		if _locked == 1:
+			print("[SAVE-LOCKED] test run outside a test data folder: nothing will be saved (use tools/test_run)")
+	return _locked == 1
+
 static func write(path: String, text: String) -> bool:
+	if locked():
+		return false
 	var tmp := path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:

@@ -3,6 +3,7 @@ extends Node
 ## sold. The thing is held in escrow; a buyer gets it at once; the seller's share goes straight into their bank,
 ## online or not; the market keeps a tenth. Open to everyone, no unlock. Personal stalls are untouched.
 
+const SafeFile := preload("res://scripts/safe_file.gd")
 const FILE := "user://exchange.json"
 const MAX_LISTINGS := 6
 const LIFE_S := 7 * 24 * 3600
@@ -304,6 +305,8 @@ func snapshot_data() -> Dictionary:
 ## written beside itself first, the last good copy kept: a crash mid-write cannot empty the counter
 func save_all() -> void:
 	var tmp := FILE + ".tmp"
+	if SafeFile.locked():
+		return
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return

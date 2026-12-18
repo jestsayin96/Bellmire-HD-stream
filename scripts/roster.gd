@@ -1904,6 +1904,34 @@ func boon_ability() -> String:
 ## save_all writes these, never the showcase tiers, so a live save can never keep showcase gear.
 var showcase_orig := {}
 
+## Mr E 17 Dec: every normal launch keeps a dated copy of the roster as it was found, the last BACKUPS_KEPT of them
+const BACKUP_DIR := "user://roster_backups"
+const BACKUPS_KEPT := 20
+func backup_on_launch() -> void:
+    if SafeFile.locked() or not FileAccess.file_exists(SAVE_PATH):
+        return
+    var text := FileAccess.get_file_as_string(SAVE_PATH)
+    var j := JSON.new()
+    var tag := "" if j.parse(text) == OK else "-unreadable"
+    DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(BACKUP_DIR))
+    var stamp := Time.get_datetime_string_from_system().replace("-", "").replace(":", "").replace("T", "-")
+    var path := "%s/roster-%s%s.json" % [BACKUP_DIR, stamp, tag]
+    var n := 1
+    while FileAccess.file_exists(path):
+        n += 1
+        path = "%s/roster-%s_%d%s.json" % [BACKUP_DIR, stamp, n, tag]
+    var f := FileAccess.open(path, FileAccess.WRITE)
+    if f == null:
+        push_warning("roster backup: cannot write %s" % path)
+        return
+    f.store_string(text)
+    f.close()
+    var kept: Array = Array(DirAccess.get_files_at(BACKUP_DIR)).filter(func(x): return String(x).begins_with("roster-") and String(x).ends_with(".json"))
+    kept.sort()
+    while kept.size() > BACKUPS_KEPT:
+        DirAccess.remove_absolute(ProjectSettings.globalize_path("%s/%s" % [BACKUP_DIR, kept.pop_front()]))
+    print("[ROSTER-BACKUP] ", path, " (", kept.size(), " kept)")
+
 func save_all() -> void:
     if _save_blocked:
         return                      # the save was unreadable and had no backup: never write over it

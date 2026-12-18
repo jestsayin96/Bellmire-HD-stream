@@ -485,7 +485,7 @@ const FEED_TAG_MAX := 256
 # the market square. Market bustle is D20a's midday errands; the festival is new.
 var festival := false
 var festival_name := ""      # FX-26: what the running festival is called (set at start, cleared at the end)
-const FEST_NAMES := {"market": "Market Day Festival", "raid": "Victory Festival", "level": "Town Level Festival", "hero": "Hero's Feast", "gift": "Gift Festival"}
+const FEST_NAMES := {"market": "Market Day Festival", "raid": "Victory Festival", "level": "Town Level Festival", "hero": "Hero's Feast", "gift": "Gift Festival", "grand": "Grand Festival of Bellmire"}
 var festival_at := Vector3.ZERO
 var _fest_t := randf_range(150.0, 260.0)
 var _fest_census_t := 5.0
@@ -7015,13 +7015,14 @@ func quest_accept(uid: String, quest_key: String) -> String:
 
 const FEST_GAP := 240.0          # a caused festival (not level/gift) needs this quiet first
 const FEST_LEN := {"market": [55.0, 85.0], "raid": [80.0, 110.0], "level": [100.0, 130.0],
-    "hero": [70.0, 95.0], "gift": [160.0, 200.0]}
+    "hero": [70.0, 95.0], "gift": [160.0, 200.0], "grand": [170.0, 210.0]}
 const FEST_OPEN := {
     "market": ["A festival gathers in the market square - music, stalls, and a crowd!"],
     "raid": ["The gates held. Bellmire pours into the square to drink to the Watch."],
     "level": ["Bellmire is {town} now, and the square says so with music and bunting."],
     "hero": ["{who} comes home from the scar, and the square turns out to welcome them."],
     "gift": ["A Festival of Plenty, the gift of {buyer}! The square is strung with gold and the town drinks their health."],
+    "grand": ["The Grand Festival of Bellmire! A stage goes up, the bard takes it, the maypole turns and the tables groan - the whole town is out."],
 }
 const FEST_CLOSE := ["The festival in the square winds down; folk drift back to their work."]
 const FEST_GIFT_CLOSE := ["The lanterns of {buyer}'s festival burn down, and Bellmire will talk of it for days."]
@@ -7182,7 +7183,7 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     festival_name = String(FEST_NAMES.get(reason, "Town Festival"))
     fest_who = who.duplicate()
     fest_buyer = buyer
-    fest_big = paid
+    fest_big = paid or reason == "grand"
     fest_trades = 0
     fest_gold = 0
     _fest_trade_t = 4.0
@@ -7236,6 +7237,14 @@ func _festival_call_heroes() -> void:
 
 func _end_festival() -> void:
     festival = false
+    if not _bard_home.is_empty():
+        for pp in people:
+            if is_instance_valid(pp) and pp is Townsfolk and (pp as Townsfolk).role == "bard":
+                (pp as Townsfolk).stops = _bard_home[0]
+                (pp as Townsfolk)._stop_i = 0
+                (pp as Townsfolk).stay = bool(_bard_home[1])
+                (pp as Townsfolk)._route = route((pp as Townsfolk).global_position, ((_bard_home[0] as Array)[0] as Array)[0] if not (_bard_home[0] as Array).is_empty() else (pp as Townsfolk).global_position)
+        _bard_home = []
     if events_pub != null:      # FX-26: tell the Events feed before the name is cleared
         events_pub.festival_ended(festival_name)
     festival_name = ""
@@ -7309,9 +7318,123 @@ func _festival_pass(delta: float) -> void:
         # later cycle can re-enable by flipping ALLOW_AUTO_FESTIVAL to true.
         if ALLOW_AUTO_FESTIVAL:
             print("[FESTIVAL-GATE] auto market festival firing (ALLOW_AUTO_FESTIVAL=true)")
-            start_festival("market")
+            _grand_count += 1
+            start_festival("grand" if _grand_count % 4 == 0 else "market")      # B4: every fourth is the Grand Festival
         else:
             print("[FESTIVAL-GATE] auto market festival SKIPPED (gated for launch)")
+
+var _grand_count := 0
+var _bard_home: Array = []            # the bard's own stops, put back when the Grand Festival ends
+## ---- B4: the Grand Festival's extras: a stage with the bard on it, a maypole with ribbons, food tables and games
+func _grand_extras(root: Node3D) -> void:
+    var c := _market_pos
+    var stage_c := c + Vector3(12.0, 0.0, -25.0)
+    stage_c.y = height_at(stage_c.x, stage_c.z)
+    var wood := _fest_mat(Color(0.42, 0.29, 0.17))
+    var cloth := _fest_mat(Color(0.75, 0.15, 0.15))
+    var gold := _fest_mat(Color(0.95, 0.78, 0.25))
+    var bx := func(size: Vector3, pos: Vector3, mat: Material) -> void:
+        var m := MeshInstance3D.new()
+        var b := BoxMesh.new()
+        b.size = size
+        m.mesh = b
+        m.material_override = mat
+        m.position = pos
+        root.add_child(m)
+    # the stage: a platform, two posts and a hung curtain, facing the square
+    bx.call(Vector3(8.0, 0.5, 5.0), stage_c + Vector3(0, 0.25, 0), wood)
+    for sx in [-3.8, 3.8]:
+        bx.call(Vector3(0.2, 3.2, 0.2), stage_c + Vector3(sx, 1.6 + 0.5, -2.2), wood)
+    bx.call(Vector3(8.0, 2.2, 0.08), stage_c + Vector3(0, 2.0, -2.3), cloth)
+    bx.call(Vector3(8.2, 0.25, 0.3), stage_c + Vector3(0, 3.3, -2.2), gold)
+    var sl := OmniLight3D.new()
+    sl.light_color = Color(1.0, 0.85, 0.55)
+    sl.light_energy = 2.2
+    sl.omni_range = 14.0
+    sl.position = stage_c + Vector3(0, 3.6, 0.5)
+    root.add_child(sl)
+    # the maypole: a tall pole with eight ribbons, in front of the stage
+    var pole_at := stage_c + Vector3(0, 0, 9.0)
+    pole_at.y = height_at(pole_at.x, pole_at.z)
+    bx.call(Vector3(0.18, 6.0, 0.18), pole_at + Vector3(0, 3.0, 0), wood)
+    for i in 8:
+        var a := TAU * float(i) / 8.0
+        var col: Color = FEST_COLS[i % FEST_COLS.size()]
+        var rb := MeshInstance3D.new()
+        var rbm := BoxMesh.new()
+        rbm.size = Vector3(0.06, 5.2, 0.12)
+        rb.mesh = rbm
+        rb.material_override = _fest_mat(col)
+        rb.position = pole_at + Vector3(cos(a) * 1.4, 3.1, sin(a) * 1.4)
+        rb.rotation = Vector3(sin(a) * 0.28, 0, -cos(a) * 0.28)
+        root.add_child(rb)
+    # food tables: three trestles with bread, apples and pies (boxes and spheres), east of the stage
+    for k in 3:
+        var tp := stage_c + Vector3(-8.0 + float(k) * 8.0, 0.0, 12.0 + float(k % 2) * 1.5)
+        tp.y = height_at(tp.x, tp.z)
+        bx.call(Vector3(3.0, 0.08, 1.0), tp + Vector3(0, 0.9, 0), wood)
+        for lx in [-1.3, 1.3]:
+            bx.call(Vector3(0.08, 0.9, 0.8), tp + Vector3(lx, 0.45, 0), wood)
+        for j in 4:
+            var fm := MeshInstance3D.new()
+            var sm := SphereMesh.new()
+            sm.radius = 0.13
+            sm.height = 0.26
+            fm.mesh = sm
+            fm.material_override = _fest_mat([Color(0.8, 0.2, 0.15), Color(0.85, 0.6, 0.25), Color(0.9, 0.75, 0.4), Color(0.55, 0.75, 0.25)][j])
+            fm.position = tp + Vector3(-1.0 + float(j) * 0.65, 1.07, 0)
+            root.add_child(fm)
+    # games: an archery target on hay and a ring-toss post
+    var ga := stage_c + Vector3(-14.0, 0.0, 6.0)
+    ga.y = height_at(ga.x, ga.z)
+    bx.call(Vector3(1.4, 1.0, 0.7), ga + Vector3(0, 0.5, 0), _fest_mat(Color(0.8, 0.7, 0.35)))
+    var tgt := MeshInstance3D.new()
+    var tm := CylinderMesh.new()
+    tm.top_radius = 0.6
+    tm.bottom_radius = 0.6
+    tm.height = 0.08
+    tgt.mesh = tm
+    tgt.material_override = _fest_mat(Color(0.9, 0.2, 0.2))
+    tgt.position = ga + Vector3(0, 1.4, 0.38)
+    tgt.rotation.x = PI * 0.5
+    root.add_child(tgt)
+    bx.call(Vector3(0.1, 1.2, 0.1), ga + Vector3(3.0, 0.6, 0), wood)
+    # the bard takes the stage and sings
+    for pp in people:
+        if is_instance_valid(pp) and pp is Townsfolk and (pp as Townsfolk).role == "bard":
+            var bd: Townsfolk = pp
+            _bard_home = [bd.stops.duplicate(), bd.stay]
+            bd.stops = [[stage_c + Vector3(0, 0.5, 0.8), Vector3.ZERO, 100000.0]]
+            bd._stop_i = 0
+            bd.stay = false
+            bd._wait = 0.0
+            bd._linger = 99999.0
+            bd._route = route(bd.global_position, stage_c + Vector3(0, 0, 3.5))
+            bd.face_yaw = 0.0
+            get_tree().create_timer(3.0).timeout.connect(func() -> void: _bard_sings(bd))
+            break
+    print("[GRAND] stage at ", stage_c, " maypole ", pole_at)
+
+func _bard_sings(bd: Townsfolk) -> void:
+    if not festival or fest_reason != "grand" or not is_instance_valid(bd):
+        return
+    var stage_c := _market_pos + Vector3(12.0, 0.0, -25.0)
+    var d := Vector2(bd.global_position.x - stage_c.x, bd.global_position.z - stage_c.z).length()
+    if d > 5.0:
+        # not on the stage yet (or pulled off it by the crowd): walk up again
+        if bd._route.is_empty():
+            bd.stay = false
+            bd._route = route(bd.global_position, stage_c + Vector3(0, 0, 3.5))
+        get_tree().create_timer(4.0).timeout.connect(func() -> void: _bard_sings(bd))
+        return
+    bd.stay = true
+    var lines := ["A song for Bellmire, and the wall that holds!", "Oh, the scar is deep and the ale is dear...", "Raise a cup to the ones who came back!", "Dance, you lot - the night is young!"]
+    bd.say_once(lines[randi() % lines.size()])
+    if bd._anim != null:
+        Rig.play(bd._anim, "Cheer" if randf() < 0.5 else "Spellcast_Raise")
+    Spells.fx(self, "wind_aura", bd.global_position + Vector3(0, 1.0, 0), 0.5)
+    bd.global_position.y = maxf(bd.global_position.y, height_at(stage_c.x, stage_c.z) + 0.5)
+    get_tree().create_timer(7.0).timeout.connect(func() -> void: _bard_sings(bd))
 
 ## ---- D63.1: the square dresses itself
 const FEST_COLS := [Color(0.82, 0.16, 0.13), Color(0.95, 0.76, 0.20), Color(0.16, 0.36, 0.78),
@@ -7365,6 +7488,8 @@ func _dress_festival(big: bool) -> void:
     root.name = "FestivalDressing"
     add_child(root)
     _fest_dress = root
+    if fest_reason == "grand":
+        _grand_extras(root)
     var c := _market_pos
     var g0 := height_at(c.x, c.z)
     var pal: Array = FEST_GOLD if big else FEST_COLS

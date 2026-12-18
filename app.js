@@ -34,6 +34,59 @@ const OVERLAY = params.has("overlay");  // ?overlay=1 : the thin on-stream (OBS)
 if (OVERLAY) document.documentElement.classList.add("overlay");
 
 const $ = (id) => document.getElementById(id);
+let hubSupport = null;        // set by the order desk: files a supporter's own choice
+let supPainted = "";
+// Phase B: the bell tower, the friends of Bellmire, the plaques and the tavern's named drinks
+function supportersOf(p) { return p && typeof p === "object" && p.supporters && typeof p.supporters === "object" ? p.supporters : null; }
+function supFrame(p, name) {
+  const sp = supportersOf(p); if (!sp) return "";
+  const row = arr(sp.people).find((r) => r && String(r.name).toLowerCase() === String(name || "").toLowerCase());
+  return row && /^(bronze|silver|gold)$/.test(row.frame) ? row.frame : "";
+}
+function paintSupporters(p) {
+  const box = $("supporters"); if (!box) return;
+  const sp = supportersOf(p), sig = JSON.stringify(sp || {});
+  if (sig === supPainted) return;          // never wipe what somebody is typing
+  supPainted = sig;
+  box.replaceChildren();
+  if (!sp) return;
+  const txt = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").slice(0, n || 40);
+  const g = sp.goal || {}, want = Math.max(1, Number(g.want) || 1), have = Math.min(want, Number(g.have) || 0);
+  box.append(el("h3", "room-h", "The bell tower"));
+  const bar = el("div", "sup-bar"), fill = el("div", "sup-fill"); fill.style.width = Math.round(100 * have / want) + "%"; bar.append(fill);
+  box.append(bar, el("p", "note", have + " of " + want + " bits" + (have >= want ? " - the tower stands." : "")));
+  const people = arr(sp.people).slice(0, 15);
+  if (people.length) {
+    box.append(el("h3", "room-h", "Friends of Bellmire this season"));
+    const ol = el("ol", "sup-list");
+    people.forEach((r) => {
+      const li = el("li", "sup-" + (/^(bronze|silver|gold)$/.test(r.frame) ? r.frame : "none"));
+      const bits = [];
+      if (r.bits) bits.push(Number(r.bits) + " bits");
+      if (r.months) bits.push(Number(r.months) + " months");
+      if (r.gifts) bits.push("Patron, " + Number(r.gifts) + " gifted");
+      li.append(el("b", "", txt(r.name)), el("span", "sup-what", bits.join(" · ")));
+      ol.append(li);
+    });
+    box.append(ol);
+  }
+  if (arr(sp.plaques).length) box.append(el("p", "note", "Plaques in the hall: " + arr(sp.plaques).slice(-24).map((n) => txt(n)).join(", ")));
+  if (arr(sp.drinks).length) box.append(el("p", "note", "Today's pours: " + arr(sp.drinks).slice(0, 8).map((d) => txt(d.drink) + " (" + txt(d.by) + ")").join(", ")));
+  if (sp.candles) box.append(el("p", "note", "Candles lit at the shrine: " + Number(sp.candles)));
+  const form = el("form", "room-form sup-claim");
+  form.append(el("p", "note", "Own a coloured nameplate or a hero title? Change it here."));
+  const what = el("select", "suggest-input suggest-select"); [["nameplate", "Nameplate colour"], ["hero_title", "Hero title"]].forEach(([v, n]) => { const o = el("option", "", n); o.value = v; what.append(o); });
+  const val = el("input", "suggest-input"); val.type = "text"; val.maxLength = 24; val.placeholder = "gold, red, blue… or your title";
+  const go = el("button", "roller", "Send"); go.type = "submit";
+  const said = el("p", "note", ""); said.setAttribute("role", "status");
+  form.append(what, val, go, said);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!hubSupport) { said.textContent = "Sign in first."; return; }
+    hubSupport(what.value, val.value).then((ok) => { said.textContent = ok ? "Sent. The town takes it up when the game is running." : "Not sent. Sign in, and check the desk is open."; });
+  });
+  box.append(form);
+}
 let last = null;               // {payload, updated_at} of the last good read
 let lastError = "";
 let heroFilter = "";
@@ -437,6 +490,7 @@ async function load() {
     if (payload) {
       last = row;
       render(MOCK ? withMock(payload) : payload);
+      paintSupporters(payload);
     } else if (MOCK) {
       // local check only: the town has not reported, but a ?mock= was asked for.
       // Render the mock over an empty town so the checks run without live data.
@@ -1817,7 +1871,8 @@ function carryChip(iconId, text) {
 }
 
 function heroCard(h, isOpen, isMine) {
-  const det = el("details", "hero" + (isMine ? " mine" : ""));
+  const fr = supFrame(last && last.payload, h && h.name);
+  const det = el("details", "hero" + (isMine ? " mine" : "") + (fr ? " frame-" + fr : ""));
   const sum = el("summary");
   // the crest: the hero's initials in a class-tinted ring, with the calling's icon
   const sg = el("span", "hsigil cls-" + classIcon(h.class), initials(h.name));
@@ -8303,6 +8358,10 @@ function finderOpen(r) {
     if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }
     const a = ACTIONS.find((x) => x.kind === kind); if (!a) return Promise.resolve(false);
     return send(a, vals || {}).then((ok) => !!ok);
+  };
+  hubSupport = (what, value) => {
+    if (!session || desk !== "open") return Promise.resolve(false);
+    return send({ kind: "achievement_claim", args: [["supporter"], ["value"]] }, { supporter: what, value: value }).then((ok) => !!ok);
   };
   hubExchange = (kind, vals) => {
     if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }

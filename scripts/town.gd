@@ -5766,8 +5766,8 @@ func standing_spot_check() -> Array:
         if not is_instance_valid(pp) or not (pp is Townsfolk):
             continue
         var tf: Townsfolk = pp
-        if not SPOT_ROLES.has(tf.role):
-            continue
+        if not SPOT_ROLES.has(tf.role) or festival or not tf._route.is_empty():
+            continue                           # someone on their way somewhere is not standing on their spot
         var spot: Vector3 = tf.global_position
         if not tf.stops.is_empty():
             spot = tf.stops[0][0]
@@ -7204,6 +7204,11 @@ func start_festival(reason: String, who: Array = [], buyer := "") -> bool:
     _festival_dress_upgrade(fest_big, buyer)
     # SV-213-E: swap to festival music bed.
     _music_bed("res://assets/audio/music/music_victory.wav", 2.0)        # FX-18 I: every festival has its music, not only gifted ones
+    if reason == "grand":      # a real dance tune, looped for the length of the day (the victory jingle stops after a few seconds)
+        var tune: AudioStream = load("res://assets/audio/music/day_minstrel_dance.ogg")
+        if tune != null:
+            tune.set("loop", true)
+            _music_bed("res://assets/audio/music/day_minstrel_dance.ogg", 2.0)
     get_tree().create_timer(2.5).timeout.connect(func() -> void:
         print("[FESTIVAL-MUSIC] bed_playing=", _music_bed_player != null and _music_bed_player.playing, " path=", _music_bed_current_path))
     feed.append(_fest_pick("gift_openings") if paid else _fest_pick("openings", reason))
@@ -7240,14 +7245,6 @@ func _festival_call_heroes() -> void:
 
 func _end_festival() -> void:
     festival = false
-    if not _bard_home.is_empty():
-        for pp in people:
-            if is_instance_valid(pp) and pp is Townsfolk and (pp as Townsfolk).role == "bard":
-                (pp as Townsfolk).stops = _bard_home[0]
-                (pp as Townsfolk)._stop_i = 0
-                (pp as Townsfolk).stay = bool(_bard_home[1])
-                (pp as Townsfolk)._route = route((pp as Townsfolk).global_position, ((_bard_home[0] as Array)[0] as Array)[0] if not (_bard_home[0] as Array).is_empty() else (pp as Townsfolk).global_position)
-        _bard_home = []
     if events_pub != null:      # FX-26: tell the Events feed before the name is cleared
         events_pub.festival_ended(festival_name)
     festival_name = ""
@@ -7327,7 +7324,6 @@ func _festival_pass(delta: float) -> void:
             print("[FESTIVAL-GATE] auto market festival SKIPPED (gated for launch)")
 
 var _grand_count := 0
-var _bard_home: Array = []            # the bard's own stops, put back when the Grand Festival ends
 ## ---- B4: the Grand Festival's extras: a stage with the bard on it, a maypole with ribbons, food tables and games
 func _grand_extras(root: Node3D) -> void:
     var c := _market_pos
@@ -7356,21 +7352,8 @@ func _grand_extras(root: Node3D) -> void:
     sl.omni_range = 14.0
     sl.position = stage_c + Vector3(0, 3.6, 0.5)
     root.add_child(sl)
-    # the maypole: a tall pole with eight ribbons, in front of the stage
-    var pole_at := stage_c + Vector3(0, 0, 9.0)
+    var pole_at := stage_c + Vector3(11.5, 0, 8.0)        # clear of the well
     pole_at.y = height_at(pole_at.x, pole_at.z)
-    bx.call(Vector3(0.18, 6.0, 0.18), pole_at + Vector3(0, 3.0, 0), wood)
-    for i in 8:
-        var a := TAU * float(i) / 8.0
-        var col: Color = FEST_COLS[i % FEST_COLS.size()]
-        var rb := MeshInstance3D.new()
-        var rbm := BoxMesh.new()
-        rbm.size = Vector3(0.06, 5.2, 0.12)
-        rb.mesh = rbm
-        rb.material_override = _fest_mat(col)
-        rb.position = pole_at + Vector3(cos(a) * 1.4, 3.1, sin(a) * 1.4)
-        rb.rotation = Vector3(sin(a) * 0.28, 0, -cos(a) * 0.28)
-        root.add_child(rb)
     # food tables: three trestles with bread, apples and pies (boxes and spheres), east of the stage
     for k in 3:
         var tp := stage_c + Vector3(-8.0 + float(k) * 8.0, 0.0, 12.0 + float(k % 2) * 1.5)
@@ -7402,42 +7385,11 @@ func _grand_extras(root: Node3D) -> void:
     tgt.rotation.x = PI * 0.5
     root.add_child(tgt)
     bx.call(Vector3(0.1, 1.2, 0.1), ga + Vector3(3.0, 0.6, 0), wood)
-    # the bard takes the stage and sings
-    for pp in people:
-        if is_instance_valid(pp) and pp is Townsfolk and (pp as Townsfolk).role == "bard":
-            var bd: Townsfolk = pp
-            _bard_home = [bd.stops.duplicate(), bd.stay]
-            bd.stops = [[stage_c + Vector3(0, 0.5, 0.8), Vector3.ZERO, 100000.0]]
-            bd._stop_i = 0
-            bd.stay = false
-            bd._wait = 0.0
-            bd._linger = 99999.0
-            bd._route = route(bd.global_position, stage_c + Vector3(0, 0, 3.5))
-            bd.face_yaw = 0.0
-            get_tree().create_timer(3.0).timeout.connect(func() -> void: _bard_sings(bd))
-            break
+    # ribbons, dancers, the crowd and the bard on the boards: scripts/festival_show.gd
+    var show: Node3D = load("res://scripts/festival_show.gd").new()
+    root.add_child(show)
+    show.setup(self, stage_c, pole_at)
     print("[GRAND] stage at ", stage_c, " maypole ", pole_at)
-
-func _bard_sings(bd: Townsfolk) -> void:
-    if not festival or fest_reason != "grand" or not is_instance_valid(bd):
-        return
-    var stage_c := _market_pos + Vector3(12.0, 0.0, -25.0)
-    var d := Vector2(bd.global_position.x - stage_c.x, bd.global_position.z - stage_c.z).length()
-    if d > 5.0:
-        # not on the stage yet (or pulled off it by the crowd): walk up again
-        if bd._route.is_empty():
-            bd.stay = false
-            bd._route = route(bd.global_position, stage_c + Vector3(0, 0, 3.5))
-        get_tree().create_timer(4.0).timeout.connect(func() -> void: _bard_sings(bd))
-        return
-    bd.stay = true
-    var lines := ["A song for Bellmire, and the wall that holds!", "Oh, the scar is deep and the ale is dear...", "Raise a cup to the ones who came back!", "Dance, you lot - the night is young!"]
-    bd.say_once(lines[randi() % lines.size()])
-    if bd._anim != null:
-        Rig.play(bd._anim, "Cheer" if randf() < 0.5 else "Spellcast_Raise")
-    Spells.fx(self, "wind_aura", bd.global_position + Vector3(0, 1.0, 0), 0.5)
-    bd.global_position.y = maxf(bd.global_position.y, height_at(stage_c.x, stage_c.z) + 0.5)
-    get_tree().create_timer(7.0).timeout.connect(func() -> void: _bard_sings(bd))
 
 ## ---- D63.1: the square dresses itself
 const FEST_COLS := [Color(0.82, 0.16, 0.13), Color(0.95, 0.76, 0.20), Color(0.16, 0.36, 0.78),

@@ -532,7 +532,7 @@ func _viewer_muster(delta: float) -> void:
             on_road += 1
     # Mr. E: hold the mouth open a short while so others can !delve / "Join the delve"
     # and go in TOGETHER - a lone arrival no longer launches a party of one instantly.
-    if _muster_t > 45.0 or (on_road == 0 and _since_last > 4.0 and _muster_t >= MUSTER_HOLD):
+    if _muster_t > MUSTER_CAP or (on_road == 0 and _since_last > 4.0 and _muster_t >= MUSTER_HOLD):
         _muster_t = -1.0
         _begin_delve()
 var raids: Raids
@@ -5496,6 +5496,182 @@ func _build_scar() -> void:
     if gate != Vector3.ZERO:
         _road_strip([_north_from, gate + dir * 2.0], 7.5)
     _scar_info = {"pos": _scar, "mouth": mouth, "post": post, "fwd": -dir, "gate": gate}
+    _muster_area(mouth, -dir)
+
+## ---------------------------------------------------------------- C1: the muster at the scar mouth
+## Mr E 17 Dec: heroes who reach the scar stood in a row on bare ground, doing nothing, until the party left. Now there is
+## somewhere to wait: two benches facing each other, a brazier, a notice board and a few barrels to the side of the
+## waiting spots (the heroes stand 6-8 m up the track from the mouth, within 2.4 m of its centre line), nothing within
+## 5 m of the stairhead. Waiting heroes sit, talk and check their gear; one says who they are waiting for.
+const MUSTER_CAP := 50.0              # s, from the first arrival: the party goes down with whoever is there
+var _muster_props: Array = []         # [pos, radius, kind] - the automated check reads these
+var _muster_act := {}                 # uid -> {"until": s, "what": kind}
+var _muster_tick_t := 0.0
+var _muster_say_t := 0.0
+var _muster_idle := {}                # uid -> s spent idle near the scar outside a muster
+var muster_fails := 0
+
+func _muster_area(mouth: Vector3, fw: Vector3) -> void:
+    var side := Vector3(-fw.z, 0.0, fw.x)
+    for sg: float in [-1.0, 1.0]:
+        var bp := mouth + fw * 8.0 + side * (6.0 * sg)
+        bp.y = height_at(bp.x, bp.z)
+        _bench(bp, side * -sg)
+        _muster_props.append([bp, 1.3, "bench"])
+    # a brazier: an iron basket with a flame and a light, off to one side of the waiting spots
+    var fp := mouth + fw * 5.5 - side * 5.0
+    fp.y = height_at(fp.x, fp.z)
+    var iron := _iron()
+    var flame := StandardMaterial3D.new()
+    flame.albedo_color = Color(1.0, 0.55, 0.15)
+    flame.emission_enabled = true
+    flame.emission = Color(1.0, 0.45, 0.10)
+    flame.emission_energy_multiplier = 3.0
+    for leg in 3:
+        var a := TAU * float(leg) / 3.0
+        _box(Vector3(0.07, 0.9, 0.07), fp + Vector3(cos(a) * 0.22, 0.45, sin(a) * 0.22), iron, 0.0)
+    _box(Vector3(0.62, 0.16, 0.62), fp + Vector3(0, 0.95, 0), iron, 0.0)
+    var cm := CylinderMesh.new()
+    cm.top_radius = 0.02
+    cm.bottom_radius = 0.24
+    cm.height = 0.55
+    var fl := MeshInstance3D.new()
+    fl.mesh = cm
+    fl.material_override = flame
+    fl.position = fp + Vector3(0, 1.3, 0)
+    add_child(fl)
+    var lt := OmniLight3D.new()
+    lt.light_color = Color(1.0, 0.62, 0.30)
+    lt.light_energy = 1.3
+    lt.omni_range = 9.0
+    lt.position = fp + Vector3(0, 1.6, 0)
+    add_child(lt)
+    _objs.append([fp, 0.6])
+    _muster_props.append([fp, 0.7, "brazier"])
+    # the notice board, facing the track
+    var np := mouth + fw * 12.5 + side * 9.5
+    np.y = height_at(np.x, np.z)
+    var wood := StandardMaterial3D.new()
+    wood.albedo_color = Color(0.36, 0.24, 0.13)
+    var yaw := atan2(fw.x, fw.z)
+    for sx in [-0.8, 0.8]:
+        _box(Vector3(0.12, 2.2, 0.12), np + side * float(sx) + Vector3(0, 1.1, 0), wood, yaw)
+    _box(Vector3(1.9, 1.1, 0.08), np + Vector3(0, 1.5, 0), wood, yaw)
+    var lb := Label3D.new()
+    lb.text = "THE MUSTER\nSpend the Join the delve\nreward to go down\nwith the next party."
+    lb.font_size = 40
+    lb.pixel_size = 0.0042
+    lb.modulate = Color(0.98, 0.93, 0.78)
+    lb.outline_size = 8
+    lb.position = np + fw * 0.07 + Vector3(0, 1.5, 0)
+    lb.rotation.y = yaw
+    add_child(lb)
+    _objs.append([np, 1.3])
+    _muster_props.append([np, 1.3, "board"])
+    # barrels and a crate by the board
+    for i in 3:
+        var q := np + side * (1.6 + float(i % 2) * 0.9) + fw * (0.4 + float(i / 2) * 0.8)
+        q.y = height_at(q.x, q.z)
+        if _spawn(PROPS, "Barrel" if i != 2 else "Crate_Wooden", q, float(i) * 1.1):
+            _objs.append([q, 0.55])
+            _muster_props.append([q, 0.55, "barrel"])
+    print("[MUSTER-AREA] mouth=", mouth, " props=", _muster_props.size())
+
+## every 2 s: the waiting heroes do something, one says who they wait for, and a hero idling near the scar for 90 s
+## with no muster to explain it is reported (the automated check)
+func _muster_life(delta: float) -> void:
+    _muster_tick_t -= delta
+    if _muster_tick_t > 0.0 or _scar_info.is_empty():
+        return
+    _muster_tick_t = 2.0
+    var mouth: Vector3 = _scar_info["mouth"]
+    var fw: Vector3 = _scar_info["fwd"]
+    var now := float(Time.get_ticks_msec()) / 1000.0
+    var on_road := 0
+    for uid in chat.away:
+        if String(chat.away[uid]) == "on the road to the scar":
+            on_road += 1
+    var waiting: Array = []
+    for uid in _at_mouth:
+        if heroes.has(uid) and is_instance_valid(heroes[uid]) and (heroes[uid] as Node3D).visible:
+            waiting.append(uid)
+    for uid in waiting:
+        var b: HeroBody = heroes[uid]
+        var act: Dictionary = _muster_act.get(uid, {})
+        if now < float(act.get("until", 0.0)):
+            continue
+        if bool(b._sat):
+            continue                     # seated: the sit routine stands them when its time is up
+        if b._seat_i < 0 and not b._route.is_empty():
+            continue                     # still walking to a seat
+        b.stay = true
+        var what := ""
+        var pick := (hash(String(uid)) + int(now / 6.0)) % 3
+        if pick == 0:
+            var si := free_seat(mouth + fw * 8.0, 14.0)
+            if si >= 0:
+                var s: Dictionary = seats[si]
+                var sp: Vector3 = s["p"]
+                var app: Vector3 = sp + (s["f"] as Vector3) * 0.75
+                var r: Array = route(b.global_position, app)
+                if not r.is_empty() and Vector2((r.back() as Vector3).x - app.x, (r.back() as Vector3).z - app.z).length() < 1.0:
+                    s["by"] = b.get_instance_id()
+                    b._seat_i = si
+                    b._seat_for = randf_range(14.0, 26.0)
+                    r.append(sp)
+                    b.stay = false
+                    b._route = r
+                    what = "sit"
+        if what == "" and pick != 2 and waiting.size() > 1:
+            var mate = null
+            var md := 1e9
+            for o in waiting:
+                if o == uid:
+                    continue
+                var d := (heroes[o] as Node3D).global_position.distance_to(b.global_position)
+                if d < md:
+                    md = d
+                    mate = o
+            if mate != null and md < 6.0:
+                var mb: Node3D = heroes[mate]
+                b.rotation.y = atan2(mb.global_position.x - b.global_position.x, mb.global_position.z - b.global_position.z)
+                b.face_yaw = b.rotation.y
+                Rig.play(b._anim, "Talking_Loop")
+                what = "chat"
+        if what == "":
+            Rig.play(b._anim, "Interact")      # checking straps and gear
+            what = "gear"
+        if what != "sit":
+            _muster_act[uid] = {"until": now + randf_range(3.5, 6.0), "what": what}
+        else:
+            _muster_act[uid] = {"until": now + 8.0, "what": what}
+    # one of them says who they are waiting for
+    if not waiting.is_empty() and now >= _muster_say_t:
+        _muster_say_t = now + 14.0
+        var talker: HeroBody = heroes[waiting[randi() % waiting.size()]]
+        if on_road > 0:
+            talker.say_once("Waiting for %d more." % on_road)
+        elif delve == null:
+            talker.say_once("That's everyone - down in %d s." % maxi(1, int(MUSTER_CAP - _muster_t)))
+        else:
+            talker.say_once("The last party is still below.")
+    # the check: a hero loitering near the scar for 90 s with nothing to wait for
+    for uid in heroes.keys():
+        var hb: HeroBody = heroes[uid]
+        if not is_instance_valid(hb) or not hb.visible or hb.global_position.y < -50.0:
+            _muster_idle.erase(uid)
+            continue
+        var near_scar := Vector2(hb.global_position.x - mouth.x, hb.global_position.z - mouth.z).length() < 30.0
+        var excused := String(chat.away.get(uid, "")).contains("road") or solo_delves.has(uid) or _solo_walking.has(uid) \
+            or (_at_mouth.has(uid) and delve != null)
+        if near_scar and not excused:
+            _muster_idle[uid] = float(_muster_idle.get(uid, 0.0)) + 2.0
+            if float(_muster_idle[uid]) > 90.0 and float(_muster_idle[uid]) < 92.1:
+                muster_fails += 1
+                push_error("MUSTER-FAIL: %s has idled within 30 m of the scar for 90 s with no muster to wait for" % hb.person_name)
+                print("[MUSTER-FAIL] ", hb.person_name, " idle near the scar > 90 s")
+        else:
+            _muster_idle.erase(uid)
 
 ## brief B2: the post is somewhere men stand all night - a fire in an iron basket on each side and a bench
 var _post_spots: Array = []          # [spot, yaw] for the three who keep the door: two at the bar, one warming
@@ -7247,6 +7423,7 @@ func _process(delta: float) -> void:
     _update_crier_lines()          # S209: swap the crier's shout_lines on dawn/noon/dusk/night
     if chat:
         _viewer_muster(delta)
+        _muster_life(delta)
     _festival_pass(delta)
     # SV-205-E: wipe detector. When no hero body in the people list has hp > 0
     # during an active bits_summon raid, fire raids.on_jestiny_loss() exactly
@@ -9685,7 +9862,11 @@ func _begin_delve() -> void:
     _at_mouth = _at_mouth.slice(Roster.PARTY_CAP)
     for uid in going:
         if heroes.has(uid):
-            (heroes[uid] as Node3D).visible = false
+            var gb: HeroBody = heroes[uid]
+            gb._release_seat()
+            gb._sat = false
+            _muster_act.erase(uid)
+            gb.visible = false
     # old rule: the party draws half a set of gear each from the rack (+2 to
     # every blow), or goes without and the town notes the want
     if economy.take("gear", float(going.size()) * 0.5):

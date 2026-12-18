@@ -637,6 +637,14 @@ func _town_block(e: Economy) -> Dictionary:
     if e.town_level < Economy.UPGRADE_COSTS.size():
         ntgn = maxi(0, int(Economy.UPGRADE_COSTS[e.town_level]) - int(e.treasury))
     out["next_tier_gold_needed"] = ntgn
+    # C1: how many are at the scar mouth waiting for a party, and how many are still on the road to it
+    if town != null and town.get("_at_mouth") != null:
+        var on_rd := 0
+        for u in town.chat.away:
+            if String(town.chat.away[u]) == "on the road to the scar":
+                on_rd += 1
+        out["mustering"] = (town._at_mouth as Array).size()
+        out["muster_on_road"] = on_rd
     # D19b additions, all additive (payload v stays 1; the hub ignores what it
     # does not know): the hub only gets a number that is real.
     var rd = town.get("raids") if town else null

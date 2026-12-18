@@ -6946,6 +6946,63 @@ function chatNarrowOpen(on) {
 })();
 
 const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands"];
+// v114 (B5): one guide line under the tab bar for every tab: what it is for, and the chat command that does the same
+const TAB_GUIDE = {
+  watch: "The live view of the town: what is happening now. Chat: !hero.",
+  boards: "The leaderboards: who has gone deepest, killed most, earned most.",
+  state: "The town's numbers: level, souls, treasury, stores. Chat: !town.",
+  map: "The valley and the town, with the scar pinned. Where heroes and wild beasts are.",
+  heroes: "Every hero in Bellmire. Pick yours for the full sheet. Chat: !hero.",
+  bands: "The parties (bands) delving together, and who is down. Chat: !party.",
+  chronicle: "The town's diary: delves, falls, hunts, catches, raids, festivals, deals. Only things that visibly happened.",
+  dice: "The die: games of chance at the tavern. Chat: !dice.",
+  roll: "The Guild Roll: guild members and their standing.",
+  fallen: "Heroes lost in the dungeon, and what they were.",
+  lore: "The book of Bellmire: town life, the lords, spells and moves, familiars, the orders, tales.",
+  bestiary: "Every creature below, the twelve lords and the named ones: size, habits, where they live.",
+  shops: "What each counter sells today, at the game's own prices. Press Order, or chat: !buy.",
+  satchel: "What your hero carries and what the counter pays (two fifths of shop price). Chat: !sell.",
+  bank: "Keep gold safe from a fall. Chat: !bank.",
+  daily: "The once-a-day roll for gold. Chat: !daily.",
+  scout: "Send a scout to read the valley and report what stirs. A visible trip: they walk out and come back. Chat: !scout.",
+  craft: "Work at the smithy and counters: forge, armour, brews, oil, repairs. Chat: !forge, !armoury, !brew, !oil, !repair.",
+  rally: "The arena: the town rallies to fight a great beast. Heroes swing as a party. Chat: !rally.",
+  notices: "Notices and news from the town.",
+  train: "The Training Ground: lessons that you watch your hero drill. Chat: !train.",
+  bets: "Wagers on fights and delves.",
+  retreat: "Ask your party to turn back from the scar. Chat: !retreat.",
+  errand: "Town jobs: carry crates to a stall, run a message, help. Paid only when the work is seen. Chat: !errand.",
+  deeds: "What your hero has done, on record.",
+  bounty: "Daily bounties: quarry whose kills count once you take it. Chat: !bounty.",
+  morality: "Your hero's name in town, good to shadowed. It decides which doors open (the Shadow Hall, the Assassins).",
+  dropbag: "Things dropped and left behind.",
+  events: "Town events as they happen.",
+  guild: "Found or join a viewer guild with a shared vault. Chat: !guild.",
+  prestige: "Prestige: what a long career earns.",
+  shadow: "The Shadow Hall: for the shadowed. Duels, confiscation, jobs. Chat: !shadow.",
+  shadowextras: "Shadow Hall extras: duels, jobs and the fence.",
+  ency: "The encyclopedia: how everything in Bellmire works.",
+  viewershop: "Viewer shops and the Exchange: leave gear at your price, buyers get it at once.",
+  starter: "The guild starter kit for a new hero.",
+  reputation: "Your standing with Bellmire.",
+  goldsinks: "Where gold goes, and what it buys.",
+  fishing: "Fish at the docks (visible: the hero goes to the water). Chat: !fish.",
+  specialize: "Choose your path once, for good. Chat: !specialize.",
+  room: "My Room: rent, store, and every action for your hero: respec, party, familiar (group Familiar), orders (group Orders).",
+  season: "The season: what changes with the year.",
+  commands: "Every chat command, and what it costs. To delve, spend the channel-point reward: Send my hero delving, or Join the delve."
+};
+function showTabGuide(id) {
+  let g = $("tabGuide");
+  const nav = $("tabs");
+  if (!g && nav && nav.parentNode) {
+    g = document.createElement("div");
+    g.id = "tabGuide"; g.className = "tab-guide"; g.setAttribute("role", "note");
+    g.style.cssText = "margin:6px 0 8px;padding:6px 10px;font-size:.92em;opacity:.9;border-left:3px solid currentColor;";
+    nav.parentNode.insertBefore(g, nav.nextSibling);
+  }
+  if (g) { const s = TAB_GUIDE[id]; g.textContent = typeof s === "string" ? s : ""; g.style.display = s ? "" : "none"; }
+}
 const TAB_KEY = "bellmire.tab";
 function cleanTab(s) { return ctrlStrip(s).slice(0, 25); }
 function getStoredTab() {
@@ -6990,6 +7047,7 @@ function setActiveTab(id) {
   }
   storeTab(id);
   applyTabGroup(id);
+  showTabGuide(id);
   // H32 pass 5: keep the chosen tab inside the (horizontally scrolling) section bar
   const cur = $("tab-" + id);
   if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) {} }

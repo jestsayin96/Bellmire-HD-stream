@@ -2179,11 +2179,23 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		# C2: the class's own swing clips, in turn; the blow lands at the contact of the swing (or when the arrow
 		# arrives), not on the frame it begins - it used to be one chop clip for everyone, applied instantly
 		var cls := String(h["class"])
-		Rig.play(b._anim, Swings.clip(cls, int(m.get("swing_n", 0))))
+		var move: Dictionary = {}
+		if not caster:
+			m["act_n"] = int(m.get("act_n", 0)) + 1
+			if int(m["act_n"]) % 4 == 0 and MOVES.has(cls):
+				move = MOVES[cls]                          # B3: every fourth swing is the calling's heavy move
+		if not move.is_empty():
+			Rig.play(b._anim, String(move["clip"]))
+			_float_text(m, String(move["name"]), Color(1.0, 0.85, 0.45), 56, 3.0)
+			if _t >= float(m.get("move_say_t", -99.0)) + 8.0:
+				m["move_say_t"] = _t
+				_say("%s uses %s." % [String(h["name"]), String(move["name"])])
+		else:
+			Rig.play(b._anim, Swings.clip(cls, int(m.get("swing_n", 0))))
 		m["swing_n"] = int(m.get("swing_n", 0)) + 1
 		var lands := roll == 20 or (roll != 1 and roll + roster.attack_bonus(h) + _inspired() + (2 if has_st(m, "giant") else 0) >= ac)
 		_blow_snd(m, tgt, lands, roll == 20)          # S2
-		var delay := 0.28
+		var delay := 0.28 if move.is_empty() else 0.42
 		if cls == "ranger" and not caster:
 			delay = 0.3 + _arrow(b, tgt)               # drawn, aimed, loosed: it lands when the arrow does
 		else:
@@ -2193,11 +2205,13 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				return
 			if lands:
 				var dmg := _hero_damage(h, roll == 20) + (4.0 if has_st(m, "giant") else 0.0)
-				dmg *= _ward(tgt) * _ability_mult(ability, tgt)
+				dmg *= _ward(tgt) * _ability_mult(ability, tgt) * float(move.get("mult", 1.0))
 				_ability_hit(ability, m, tgt, dmg, foes)
 				var was_dead := tgt.state == Monster.S.DEAD
 				tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 else "")      # D61.1
-				_impact(b, tgt, roll == 20, ability.size() > 1 and dmg > 0.0 and roll == 20)
+				_impact(b, tgt, roll == 20, not move.is_empty() or (ability.size() > 1 and dmg > 0.0 and roll == 20))
+				if not move.is_empty():
+					_move_extras(m, b, tgt, move, dmg, foes)
 				# a natural 20 reaches the Chronicle when it kills, or lands on a lord
 				if roll == 20 and not was_dead:
 					if tgt.state == Monster.S.DEAD:
@@ -3484,12 +3498,15 @@ func _ability_hit_one(ability: String, m: Dictionary, tgt: Monster, dmg: float, 
 # [frost, bolt]. Each caster still has a signature majority — mages are fire-
 # leaning, sages frost-leaning, clerics smite-leaning — but viewers will now
 # see chain, smite, and fire variations across most delves.
-const BOOKS := {"mage":        ["bolt", "fire", "chain", "fire", "bolt"],
-				"sage":        ["frost", "frost", "bolt", "smite"],
-				"cleric":      ["smite", "smite", "bolt", "fire"],
-				"necromancer": ["bolt", "chain", "chain", "fire"],
-				"druid":       ["frost", "frost", "bolt", "chain"],
-				"warlock":     ["bolt", "fire", "fire", "chain"]}
+const BOOKS := {"mage":        ["bolt", "fire", "chain", "fire", "bolt", "meteor"],
+				"sage":        ["frost", "frost", "bolt", "smite", "blizzard"],
+				"cleric":      ["smite", "smite", "bolt", "fire", "sunfire"],
+				"necromancer": ["bolt", "chain", "chain", "fire", "siphon"],
+				"druid":       ["frost", "frost", "bolt", "chain", "tempest"],
+				"warlock":     ["bolt", "fire", "fire", "chain", "hex"]}
+## B3: the big spells. Each draws as the plain spell named here (so the cast, flight and scar misfire all work as before)
+## and lands with its own effect in _spell_lands. Casting times are in CAST_T below.
+const SPELL_ALIAS := {"meteor": "fire", "blizzard": "frost", "sunfire": "smite", "siphon": "bolt", "tempest": "chain", "hex": "bolt"}
 const MENDERS := {"sage": "renew", "cleric": "ward", "paladin": "heal"}
 
 ## ---------------------------------------------------------------- L52: spells that name themselves
@@ -3511,6 +3528,7 @@ const SPELL_WORDS := {
 	"bolt": "Lightning Bolt", "heal": "Heal", "ward": "Ward", "mend": "Mend",
 	"chain": "Chain Lightning", "fire": "Fireball", "frost": "Frostbite",
 	"smite": "Divine Smite", "renew": "Renew",
+	"meteor": "Meteor", "blizzard": "Blizzard", "sunfire": "Sunfire", "siphon": "Siphon Life", "tempest": "Tempest", "hex": "Hex",
 }
 const SPELL_SAY_EVERY := 2.5        # s between one caster's Chronicle lines (the float is every cast)
 var spells_cast := {}               # kind -> count, for the L52 test and a census
@@ -3611,14 +3629,53 @@ func _impact(b: Node3D, tgt: Node3D, crit: bool, heavy: bool) -> void:
 		if cam != null:
 			(cam as RtsCamera).nudge(0.12 if crit else 0.07)
 
+## what a heavy move does besides the first blow
+func _move_extras(m: Dictionary, b: Node3D, tgt: Monster, move: Dictionary, dmg: float, foes: Array) -> void:
+	if move.has("fx") and is_instance_valid(tgt):
+		Spells.fx(_fx_host(), String(move["fx"]), tgt.global_position + Vector3(0, 0.9, 0), 0.8)
+	if move.has("slow") and is_instance_valid(tgt):
+		tgt.set_meta("slow_t", _t + float(move["slow"]))
+	if move.has("all"):
+		for f in foes:
+			var o: Monster = f
+			if o != tgt and is_instance_valid(o) and o.state != Monster.S.DEAD and _flat(o.global_position, tgt.global_position) <= float(move["all"]):
+				_strike(m, o, dmg, false)
+	for i in range(1, int(move.get("volley", 1))):
+		get_tree().create_timer(0.16 * float(i)).timeout.connect(func() -> void:
+			if state == "fight" and is_instance_valid(tgt) and tgt.state != Monster.S.DEAD and is_instance_valid(b):
+				if String(m["h"]["class"]) == "ranger":
+					_arrow(b, tgt)
+				_strike(m, tgt, dmg, false))
+
+func _cam_nudge(a: float) -> void:
+	for c in town.get_children():
+		if c is RtsCamera:
+			(c as RtsCamera).nudge(a)
+			return
+
+## B3: a heavy move every fourth swing, by calling - its own name over the head, its own clip, its own effect.
+## clip: what plays; mult: damage; hits: how many foes (1 = the mark); nudge: camera shake; note: the effect
+const MOVES := {
+	"knight":    {"name": "Shield Bash",  "clip": "Block_Attack",                   "mult": 1.4, "slow": 2.5, "fx": "shield_block"},
+	"warden":    {"name": "Bulwark Slam", "clip": "Block_Attack",                   "mult": 1.3, "slow": 3.0, "fx": "shield_block"},
+	"barbarian": {"name": "Whirlwind",    "clip": "2H_Melee_Attack_Slice",          "mult": 0.8, "all": 3.2, "fx": "ground_slam"},
+	"rogue":     {"name": "Backstab",     "clip": "1H_Melee_Attack_Stab",           "mult": 2.2, "fx": "critical_hit"},
+	"duelist":   {"name": "Riposte",      "clip": "1H_Melee_Attack_Slice_Diagonal", "mult": 1.7, "fx": "parry_flash"},
+	"ranger":    {"name": "Triple Shot",  "clip": "2H_Ranged_Shoot",                "mult": 0.7, "volley": 3},
+	"monk":      {"name": "Flurry",       "clip": "Unarmed_Melee_Attack_Punch_A",   "mult": 0.5, "volley": 3, "fx": "energy_hit"},
+	"paladin":   {"name": "Judgement",    "clip": "1H_Melee_Attack_Slice_Diagonal", "mult": 1.5, "fx": "moonbeam"},
+}
+
 ## ---------------------------------------------------------------- C3: a spell takes time
 ## Mr E 17 Dec: spells fired the instant the swing timer ran out. Now a caster winds up: hands raised, a glow and a
 ## spinning rune at the feet, a cast bar overhead; the spell leaves on the last frame of the bar. Small ~1 s, medium
 ## ~2 s, a fireball ~3 s. A blow taken while casting can break it (a longer cast is easier to break); a broken or
 ## fizzled cast lands nothing and costs the mana. Longer casts hit harder by the same factor, so damage a second holds.
 const CAST_T := {"bolt": 1.0, "frost": 1.2, "smite": 1.4, "chain": 2.0, "fire": 3.2,
+				 "meteor": 3.6, "blizzard": 2.6, "sunfire": 2.4, "siphon": 1.8, "tempest": 2.6, "hex": 2.0,
 				 "heal": 1.2, "renew": 1.2, "ward": 1.6, "mend": 1.2}
-const CAST_CD := {"bolt": 0.9, "frost": 1.3, "smite": 1.4, "chain": 2.4, "fire": 3.4}
+const CAST_CD := {"bolt": 0.9, "frost": 1.3, "smite": 1.4, "chain": 2.4, "fire": 3.4,
+				  "meteor": 4.0, "blizzard": 3.0, "sunfire": 2.8, "siphon": 2.0, "tempest": 3.0, "hex": 2.2}
 const CAST_BASE := 1.5                      # the old average gap between a caster's spells, s
 var casts_begun := 0
 var casts_landed := 0
@@ -3718,7 +3775,7 @@ func _cast_tick(m: Dictionary, delta: float) -> bool:
 	var lost := float(c["hp0"]) - float(m["hp"])
 	if lost > 0.0:
 		c["hp0"] = float(m["hp"])
-		if randf() < clampf(float(c["T"]) * 0.22, 0.2, 0.7):
+		if randf() < clampf(float(c["T"]) * 0.09, 0.1, 0.3):
 			_cast_break(m, "is struck - the spell breaks")
 			return false
 	var face = (c["mend"]["body"] as Node3D) if mend else (tgt as Node3D)
@@ -3813,7 +3870,10 @@ func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
 			hit.append(nx)
 			more.append(nx)
 			at = nx.global_position
-	var actual := Spells.cast(kind, b, tgt, _scar_check(m, kind), more)
+	var drawn := String(SPELL_ALIAS.get(kind, kind))      # B3: a big spell draws as its plain cousin
+	var actual := Spells.cast(drawn, b, tgt, _scar_check(m, kind), more)
+	if actual == drawn and drawn != kind:
+		actual = kind                                          # not misfired by the scar: it is the big spell
 	Rig.play(b._anim, Spells.CAST_ANIM.get(actual, "Spellcast_Shoot"))
 	# L52: say which spell this was - the viewer could never tell them apart
 	_spell_said(m, kind, actual, String(tgt.def.get("name", "it")) if is_instance_valid(tgt) else "")
@@ -3823,7 +3883,7 @@ func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
 	# "its next spell is doubled" says. The scar decided; a fumble spends it just the same.
 	var scar_dbl := bool(m.get("scar_double", false))
 	m["scar_double"] = false
-	if not Spells.HARM.has(actual):
+	if not Spells.HARM.has(actual) and not SPELL_ALIAS.has(actual):
 		# L8: the scar turned the blow into a mending - wild magic mends the creature
 		if actual in ["heal", "renew", "mend"] and is_instance_valid(tgt) and tgt.state != Monster.S.DEAD:
 			tgt.hp = minf(tgt.max_hp, tgt.hp + roster.attack(h) * (1.0 if scar_dbl else 0.5))
@@ -3838,7 +3898,7 @@ func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
 	m["cast_k"] = 1.0
 	if scar_dbl:
 		dmg *= 2.0
-	var t := Spells.flight(actual, b, tgt)
+	var t := Spells.flight(String(SPELL_ALIAS.get(actual, actual)), b, tgt)
 	get_tree().create_timer(t).timeout.connect(_spell_lands.bind(actual, m, hit, dmg, roll == 20, ability))
 
 func _spell_lands(kind: String, m: Dictionary, hit: Array, dmg: float, crit: bool, ability) -> void:
@@ -3867,6 +3927,59 @@ func _spell_lands(kind: String, m: Dictionary, hit: Array, dmg: float, crit: boo
 			# L9: a CON save against the caster's spell DC shrugs the slow off
 			if is_instance_valid(first) and not _mon_saves(first, m, 0):
 				first.set_meta("slow_t", _t + FROST_SLOW)
+		"meteor":      # B3: a falling star - everything near the mark
+			if first == null:
+				return
+			var mp := first.global_position
+			Spells.fx(_fx_host(), "comet", mp + Vector3(0, 0.1, 0), 1.5)
+			Spells.fx(_fx_host(), "ground_slam", mp + Vector3(0, 0.1, 0), 1.6)
+			_cam_nudge(0.16)
+			for f in _foes():
+				if _flat((f as Node3D).global_position, mp) <= 4.0:
+					var sv2 := _mon_saves(f, m, 0)
+					_strike(m, f, dmg * (0.5 if sv2 else 1.0), crit, "save" if sv2 else "")
+		"blizzard":    # B3: ice over a wide patch, and a long slow
+			if first == null:
+				return
+			var bp := first.global_position
+			Spells.fx(_fx_host(), "ice_spikes", bp + Vector3(0, 0.1, 0), 1.5)
+			for f in _foes():
+				if _flat((f as Node3D).global_position, bp) <= 4.5:
+					_strike(m, f, dmg * 0.55, crit)
+					if is_instance_valid(f) and not _mon_saves(f, m, 0):
+						(f as Node).set_meta("slow_t", _t + FROST_SLOW * 1.8)
+		"tempest":     # B3: a whirlwind that flings what it catches
+			if first == null:
+				return
+			var tp := first.global_position
+			Spells.fx(_fx_host(), "tornado", tp + Vector3(0, 0.1, 0), 1.2, 1.6)
+			for f in _foes():
+				if _flat((f as Node3D).global_position, tp) <= 3.2:
+					_strike(m, f, dmg * 0.6, crit)
+					if is_instance_valid(f):
+						(f as Node).set_meta("slow_t", _t + FROST_SLOW)
+		"hex":         # B3: a curse - the mark takes less and is slowed
+			if first == null:
+				return
+			Spells.fx(_fx_host(), "black_hole", first.global_position + Vector3(0, 1.2, 0), 0.7, 1.2)
+			_strike(m, first, dmg * 0.9, crit)
+			if is_instance_valid(first):
+				first.set_meta("slow_t", _t + FROST_SLOW * 1.5)
+		"siphon":      # B3: the necromancer drinks what it deals
+			if first == null:
+				return
+			Spells.fx(_fx_host(), "pulse_impact", first.global_position + Vector3(0, 1.0, 0), 0.8)
+			_strike(m, first, dmg, crit)
+			m["hp"] = minf(float(m["max"]), float(m["hp"]) + dmg * 0.5)
+		"sunfire":     # B3: holy fire - the dead take half again
+			if first == null:
+				return
+			var sp := first.global_position
+			Spells.fx(_fx_host(), "fire_aura", sp + Vector3(0, 0.1, 0), 1.2, 1.2)
+			for f in _foes():
+				if _flat((f as Node3D).global_position, sp) <= 3.0:
+					var dd := String((f as Monster).def.get("family", "")) in ["undead", "the fallen"]
+					_strike(m, f, dmg * 0.7 * (1.5 if dd else 1.0), crit, "vuln" if dd else "")
 		"smite":
 			if first == null:
 				return

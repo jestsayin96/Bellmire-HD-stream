@@ -406,6 +406,7 @@ var bets: Node  # Spectator Bets (System 31)
 var retreat: Node  # Retreat (System 24)
 var viewer_shop: Node  # Viewer Shops (System 29)
 var shadow_hall: Node  # Shadow Hall extras (System 43)
+var orders: Node       # B2: the Witches' Coven and the Assassins' Guild (scripts/orders.gd)
 var shadow_board: Node  # Dark Guild contract board (FX-6 E), members only
 var reputation: Node  # Guild standing, Bellmire Guild / Dark Guild (FX-37)
 var gold_sinks: Node  # Per-viewer gold-spend tracker (FX-38)
@@ -824,6 +825,11 @@ func _ready() -> void:
     shadow_hall.name = "ShadowHall"
     add_child(shadow_hall)
     shadow_hall.call_deferred("setup", self)
+    orders = load("res://scripts/orders.gd").new()
+    orders.name = "Orders"
+    add_child(orders)
+    orders.call_deferred("setup", self)
+    orders.call_deferred("build_places")
     shadow_board = load("res://scripts/shadow_board.gd").new()
     shadow_board.name = "ShadowBoard"
     add_child(shadow_board)

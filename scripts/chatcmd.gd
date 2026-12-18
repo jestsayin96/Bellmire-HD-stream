@@ -732,6 +732,10 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                         out = _delve(user_id)
         "muster", "mustered":
                     out = _muster(user_id)
+        "coven", "witches":
+                    out = _needs(user_id, func(): return _order_cmd(user_id, "witches", arg))
+        "blades", "assassins":
+                    out = _needs(user_id, func(): return _order_cmd(user_id, "assassins", arg))
         "pet", "pets", "familiar":
                     out = _needs(user_id, func(): return _pet(user_id, arg, arg2))
         "party", "parties":
@@ -1242,6 +1246,13 @@ static func _bits_cut(bits: Array, budget: int) -> String:
         # not even one name fits the budget: the head already carries the true count
         return "+%d more" % bits.size()
     return ", ".join(kept) + ("" if left <= 0 else ", +%d more" % left)
+
+## B2: !coven / !blades [join|job|rank|leave]
+func _order_cmd(user_id: String, order: String, arg: String) -> String:
+    var tw = town_of.call() if town_of.is_valid() else null
+    if tw == null or tw.get("orders") == null:
+        return ""
+    return String(tw.orders.command(user_id, order, arg))
 
 ## B1: !pet shows the familiar, !pet <kind> picks one, !pet name <name> names it
 func _pet(user_id: String, arg: String, arg2: String) -> String:

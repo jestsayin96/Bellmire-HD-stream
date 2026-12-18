@@ -938,6 +938,8 @@ func handle_event(kind: String, e: Dictionary) -> void:
     match kind:
         "channel.cheer":
             var bits := int(e.get("bits", 0))
+            if town.get("supporters") != null:
+                town.supporters.add_bits("" if bool(e.get("is_anonymous", false)) else uid, who, bits)
             if bool(e.get("is_anonymous", false)) or uid == "":
                 _feed_line("A stranger tosses %d bits into Bellmire's well." % bits)
                 _cheer("", bits, "")
@@ -954,6 +956,13 @@ func handle_event(kind: String, e: Dictionary) -> void:
             var pu: Dictionary = e.get("custom_power_up", {}) if typeof(e.get("custom_power_up")) == TYPE_DICTIONARY else {}
             var pbits := int(pu.get("bits", 0))
             var ptitle := String(pu.get("title", "a Power-up"))
+            if town.get("supporters") != null:
+                town.supporters.add_bits(uid, who, pbits)
+                if uid != "" and town.supporters.powerup(ptitle, uid, who, String(e.get("user_input", ""))):
+                    _feed_line("%s spends %d bits on %s." % [who, pbits, ptitle.trim_prefix("Bellmire: ")])
+                    _spot(uid, "bits", bits_seconds(pbits), "redeemed %s" % ptitle)
+                    Sfx.play("twitch_cheer")
+                    return
             if uid == "":
                 _feed_line("A stranger spends %d bits on %s for Bellmire." % [pbits, ptitle])
                 _do_bits_tier("", pbits)
@@ -971,6 +980,8 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _feed_line("%s joins the guild of Bellmire!" % who)
             if _shows() != null:
                 _shows().on_sub(who)
+            if town.get("supporters") != null:
+                town.supporters.on_sub(uid, who, int(String(e.get("tier", "1000"))) / 1000)
             # SV-182-D: tier-aware celebration time. T1=5min, T2=8min, T3=10min.
             var sub_secs := sub_seconds(String(e.get("tier", "1000")))
             _spot(uid, "subs", sub_secs, "subscribed")
@@ -992,6 +1003,9 @@ func handle_event(kind: String, e: Dictionary) -> void:
             if _shows() != null:
                 _shows().on_sub(who)
                 _shows().on_resub(uid)
+            if town.get("supporters") != null:
+                var msg: Dictionary = e.get("message", {}) if typeof(e.get("message")) == TYPE_DICTIONARY else {}
+                town.supporters.on_resub(uid, who, months, int(String(e.get("tier", "1000"))) / 1000, String(msg.get("text", "")))
             # SV-182-D: tier-aware. Stacking onto a current hold caps at SUB_STACK_CAP (30 min).
             var resub_secs := sub_seconds(String(e.get("tier", "1000")))
             _spot(uid, "subs", resub_secs, "resubscribed - %d months" % months)
@@ -1001,6 +1015,9 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 _on_twitch_reply(login, "the town remembers you, %d months strong - a tankard on the house at the Weary Lantern." % months)
         "channel.subscription.gift":
             var n := int(e.get("total", 1))
+            if town.get("supporters") != null:
+                var anon: bool = bool(e.get("is_anonymous", false)) or uid == ""
+                town.supporters.on_gift("" if anon else uid, "" if anon else who, n)
             if bool(e.get("is_anonymous", false)) or uid == "":
                 _feed_line("A hooded stranger gifts %d guild places." % n)
                 _push_cut("inn_crowd", "inn")                             # SV-181-B
@@ -1751,6 +1768,14 @@ func _test_show(uid: String, who: String, verb: String, rest: String) -> String:
     var parts := rest.strip_edges().split(" ", false, 1)
     var what := String(parts[0]).to_lower() if parts.size() > 0 else ""
     var more := String(parts[1]) if parts.size() > 1 else ""
+    if verb == "testpower":
+        for title in town.supporters.POWERUPS:
+            var row: Array = town.supporters.POWERUPS[title]
+            if String(row[0]) == what:
+                town.supporters.add_bits(uid, who, int(row[1]))
+                town.supporters.powerup(title, uid, who, more)
+                return "test power-up: %s" % what
+        return "!testpower " + " | ".join(town.supporters.POWERUPS.values().map(func(r): return r[0]))
     if verb == "testreward":
         if not PointShows.REWARDS.has(what):
             return "!testreward " + " | ".join(PointShows.REWARDS.keys())
@@ -1759,10 +1784,15 @@ func _test_show(uid: String, who: String, verb: String, rest: String) -> String:
     match what:
         "follow": s.on_follow(uid, who)
         "sub": s.on_sub(who)
-        "resub": s.on_resub(uid)
+        "resub":
+            s.on_resub(uid)
+            if town.get("supporters") != null:
+                town.supporters.on_resub(uid, who, 6, 2, more)
+        "gift":
+            town.supporters.on_gift(uid, who, maxi(1, int(more)) if more != "" else 5)
         "raid": s.on_raid(who, 6)
         "hype": s.on_hype()
-        _: return "!testevent follow | sub | resub | raid | hype"
+        _: return "!testevent follow | sub | resub | gift | raid | hype"
     return "test event: %s" % what
 
 func _redeem_show(key: String, uid: String, who: String, login: String, input: String, redemption_id: String, reward_id: String) -> void:

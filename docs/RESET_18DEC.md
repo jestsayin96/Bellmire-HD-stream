@@ -41,3 +41,7 @@ Add `--apply` to that line to do it.
 
 The hub's saved snapshot and request queue are in Supabase and are not touched; the game republishes the snapshot
 when it next runs.
+
+## Added by Phase B
+`supporters.json` (bits, subs, gifts, plaques, drinks, titles, the bell tower) is not touched by the reset, and the
+hub claim uses no new database columns or kinds.

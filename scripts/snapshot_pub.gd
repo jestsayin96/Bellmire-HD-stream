@@ -241,6 +241,8 @@ func build_payload() -> Dictionary:
         sheets.sort_custom(func(a, b): return int(a["standing"]) > int(b["standing"]))
         out["heroes"] = sheets
         out["rank_feed"] = r.rank_feed()   # S167 System 43: by_key ladder feed for hub + HUD
+    if town.get("supporters") != null:
+        out["supporters"] = town.supporters.snapshot()
     out["quest_board"] = _quest_board_block()  # S220: quest board rotation
     out["quest_starters"] = _quest_starters_block()  # S220: quest starters
     out["errand_board"] = _errand_board_block()  # S273: errand board rotation

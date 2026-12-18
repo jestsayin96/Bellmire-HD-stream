@@ -875,8 +875,8 @@ func handle(user_id: String, display: String, msg: String, login := "") -> Strin
                         out = String(goal_test_fn.call(rest))
                     else:
                         out = "testgoal: eventsub not wired (chat has no goal_test_fn)."
-        "testreward", "testevent":
-                    # owner or local test user only: fake a redemption / a follow, sub, resub, raid or hype train
+        "testreward", "testevent", "testpower":
+                    # owner or local test user only: fake a redemption, a Power-up or a follow, sub, resub, gift, raid or hype
                     if user_id != "138821183" and not user_id.begins_with("local_"):
                         return ""
                     out = String(show_test_fn.call(user_id, display, verb, rest)) if show_test_fn.is_valid() else "no shows wired."

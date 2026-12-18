@@ -194,6 +194,9 @@ static func translate(kind: String, args: Dictionary) -> Dictionary:
             return {"exchange": "list", "x_item": xn, "x_price": xp, "x_qty": int(args.get("qty", 1))}
         if xi <= 0: return {"refuse": "Say which listing."}
         return {"exchange": "buy" if kind == "shop_buy" else "cancel", "x_id": xi}
+    # Phase B: a supporter changes a choice on something they already own ("Claiming" from My Room)
+    if kind == "achievement_claim" and args.has("supporter"):
+        return {"supporter": clean(args.get("supporter", "")), "value": clean(args.get("value", ""))}
     match kind:
         "enlist":
             var c := clean(args.get("calling", args.get("class", "")))
@@ -435,6 +438,10 @@ func decide(row: Dictionary) -> Dictionary:
     var display := clean(row.get("viewer_login", ""))
     if display == "" and r != null and not r.get_hero(uid).is_empty():
         display = String(r.get_hero(uid).get("name", ""))
+    if tr.has("supporter"):
+        var sup: Node = town.get("supporters") if town else null
+        var answer := String(sup.choose(uid, String(tr["supporter"]), String(tr["value"]))) if sup != null else ""
+        return _v("done", answer) if answer != "" else _v("refused", "There is nothing of yours to change there.")
     # S249: quest acceptance bypasses chat_line - no !quest command exists; the board is a
     # hub feature and the engine validates directly (sup-nov27-2340, action queue architecture).
     if tr.has("quest"):

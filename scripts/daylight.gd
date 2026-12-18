@@ -25,6 +25,8 @@ const WEATHERS := {
     "clear":    {"cover": 0.32, "dark": 0.0,  "fog": 1.0, "sun": 1.0,  "rain": 0.0},
     "overcast": {"cover": 0.78, "dark": 0.42, "fog": 2.3, "sun": 0.88, "rain": 0.0},   # D27: brighter overcast - a grey DAYTIME, not dusk
     "rain":     {"cover": 0.97, "dark": 0.78, "fog": 4.2, "sun": 0.66, "rain": 1.0},   # D27: rain a touch brighter too
+    "snow":     {"cover": 0.85, "dark": 0.30, "fog": 2.8, "sun": 0.85, "rain": 0.0},   # Phase B: a viewer's choice only
+    "fog":      {"cover": 0.60, "dark": 0.25, "fog": 9.0, "sun": 0.80, "rain": 0.0},
 }
 const FOG_BASE := 0.0011           # the D18 distance haze, scaled by weather
 var weather := "clear"             # the name the snapshot publishes
@@ -163,6 +165,8 @@ func set_weather(w: String, instant := false) -> void:
         var kind := "clear"
         if w == "rain":
             kind = "rain"
+        elif w == "snow":
+            kind = "snow"
         elif w == "overcast":
             # overcast gets no precipitation but a light haze state - leave as clear.
             kind = "clear"

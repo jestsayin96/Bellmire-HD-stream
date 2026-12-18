@@ -507,6 +507,7 @@ var harbinger_node = null
 var strays_node = null
 var dragon_event = null
 const PointShows := preload("res://scripts/point_shows.gd")
+var supporters: Node
 var point_shows: Node = null
 var exchange = null                 # B4: the consignment stall (scripts/exchange.gd)
 var exchange_spot := Vector3.ZERO
@@ -9224,6 +9225,10 @@ func _spawn_people() -> void:
     point_shows = PointShows.new()
     add_child(point_shows)
     point_shows.setup.call_deferred(self)
+    supporters = preload("res://scripts/supporters.gd").new()
+    supporters.name = "Supporters"
+    add_child(supporters)
+    supporters.setup.call_deferred(self)
     dragon_event = load("res://scripts/dragon_event.gd").new()
     add_child(dragon_event)
     dragon_event.call_deferred("setup", self)

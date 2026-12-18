@@ -482,6 +482,7 @@ const GREATER := ["gravewyrm", "ossuary_lord", "pale_duchess", "mourncoil", "emb
 const LORD_SCALE := 1.2
 static var _spent: Array = []
 static var pending_title := ""
+static var pending_pick := ""    # a viewer chose which lord rises next (Phase B)
 
 static func is_boss_floor(floor_no: int) -> bool:
     return floor_no > 0 and floor_no % 5 == 0
@@ -502,6 +503,9 @@ static func next_boss(floor_no: int) -> Dictionary:
         if fresh.size() > 1:
             fresh.erase(_last_lord)
     var pick_k: String = fresh[randi() % fresh.size()]
+    if pending_pick != "" and pool_k.has(pending_pick):
+        pick_k = pending_pick
+        pending_pick = ""
     _spent.append(pick_k)
     _last_lord = pick_k
     var out: Dictionary = (BOSS_DEFS[pick_k] as Dictionary).duplicate()

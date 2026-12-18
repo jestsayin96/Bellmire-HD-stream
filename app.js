@@ -4352,6 +4352,7 @@ const LORE_CHAPTERS = [
   { id: "growth",  label: "The town's growth", icon: "town",  blurb: "Every stage the town can reach", build: loreGrowth   },
   { id: "e3po",    label: "Commander E3PO", icon: "shield", blurb: "The Commander, in his own words", build: loreE3po    },
   { id: "lords",   label: "The dark lords", icon: "raid",  blurb: "Who waits at the bottom", build: loreLords   },
+  { id: "orders", label: "The orders", icon: "shield", blurb: "Witches' Coven and Assassins' Guild", build: loreOrders },
   { id: "familiars", label: "Familiars", icon: "lore", blurb: "Small companions at a hero's heel", build: loreFamiliars },
   { id: "spells",  label: "Spells & moves", icon: "raid",  blurb: "What each calling casts and does", build: loreSpells  },
   { id: "tales",   label: "Tales of the valley", icon: "lore", blurb: "Stories told about the valley", build: loreTales  },
@@ -4483,6 +4484,31 @@ const SPELLBOOK = {
     ["Monk", "Flurry", "three fast strikes"], ["Paladin", "Judgement", "a bright heavy cut"],
   ],
 };
+const ORDER_BOOK = [
+  { name: "The Witches' Coven", join: "Open to anyone. A hedge-hut with a cauldron on the edge of town.", cmd: "!coven join, then !coven job",
+    ranks: "Initiate, Hedge Witch (3 jobs), Coven Sister (8), Night Weaver (15), Archwitch (30)", pay: "Pay rises with rank, from about 1x to 2.2x.",
+    jobs: "Gather moonroot, stir the cauldron, read the omens, grind bone-meal, ward the well." },
+  { name: "The Assassins' Guild", join: "Closed to the well thought of: your standing must be below good. A dark door near the Shadow Hall.", cmd: "!blades join, then !blades job",
+    ranks: "Cutpurse, Shade (3 jobs), Knife (8), Whisper (15), Nightblade (30)", pay: "Pay rises with rank, from about 1x to 2.4x. Each contract darkens your name a little.",
+    jobs: "Shadow a mark, lift a letter, watch a door, carry a stolen ledger, settle a debt." },
+];
+function loreOrders(box) {
+  box.append(el("p", "lore-line", "A hero belongs to one order at a time. A job is worked, not rolled: your hero walks to the building and is seen working there; the gold and the rank progress are paid only when the work is done, and every job gets a line in the Chronicle. One job every four minutes. Also on the hub in My Hero > My Room, More block, group Orders."));
+  for (const o of ORDER_BOOK) {
+    box.append(loreSubhead(o.name, "shield"));
+    const list = el("div", "lore-lords");
+    for (const [k, v] of [["Who may join", o.join], ["Commands", o.cmd], ["Ranks", o.ranks], ["Pay", o.pay], ["Jobs", o.jobs]]) {
+      const row = el("div", "lore-lord");
+      const nm = el("div", "lore-lord-name");
+      nm.append(icon("shield", "lore-ic"));
+      nm.append(el("span", "lore-lord-key", k));
+      row.append(nm);
+      row.append(el("p", "lore-line", v));
+      list.append(row);
+    }
+    box.append(list);
+  }
+}
 const FAMILIAR_BOOK = [
   ["Corgi", "short legs, big opinions"], ["Pug", "snores through every fight"], ["Fox", "sly, and never far"], ["Cat", "goes where it likes, which is beside you"],
   ["Duck", "waddles loyally"], ["Hen", "a loud little guard"], ["Pig", "follows anyone who carries food"], ["Shiba", "proud, quick, a little aloof"],
@@ -7970,6 +7996,9 @@ function finderOpen(r) {
     { kind: "party_invite",group: actGroup("Party"),  label: actLabel("party_invite", "Invite to your party"), args: [["who", "Viewer name"]] },
     { kind: "party_join",  group: actGroup("Party"),  label: actLabel("party_join", "Join a party"),     args: [["who", "Leader's name"]] },
     { kind: "party_leave", group: actGroup("Party"),  label: actLabel("party_leave", "Leave your party"), args: [] },
+    { kind: "order_join",  group: actGroup("Orders"), label: "Join an order",       args: [["order", "Order", ["witches", "assassins"]]] },
+    { kind: "order_job",   group: actGroup("Orders"), label: "Work a job for your order", args: [["order", "Order", ["witches", "assassins"]]] },
+    { kind: "order_leave", group: actGroup("Orders"), label: "Leave your order",    args: [["order", "Order", ["witches", "assassins"]]] },
     { kind: "pet_pick",    group: actGroup("Familiar"), label: "Choose a familiar",   args: [["kind", "Kind", FAMILIARS]] },
     { kind: "pet_name",    group: actGroup("Familiar"), label: "Name your familiar",  args: [["name", "Name"]] },
     { kind: "enlist",      group: actGroup("Hero"),   label: actLabel("enlist", "Enlist (raise a hero)"), args: [] },

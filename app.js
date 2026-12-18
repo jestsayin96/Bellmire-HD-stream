@@ -4352,6 +4352,7 @@ const LORE_CHAPTERS = [
   { id: "growth",  label: "The town's growth", icon: "town",  blurb: "Every stage the town can reach", build: loreGrowth   },
   { id: "e3po",    label: "Commander E3PO", icon: "shield", blurb: "The Commander, in his own words", build: loreE3po    },
   { id: "lords",   label: "The dark lords", icon: "raid",  blurb: "Who waits at the bottom", build: loreLords   },
+  { id: "familiars", label: "Familiars", icon: "lore", blurb: "Small companions at a hero's heel", build: loreFamiliars },
   { id: "spells",  label: "Spells & moves", icon: "raid",  blurb: "What each calling casts and does", build: loreSpells  },
   { id: "tales",   label: "Tales of the valley", icon: "lore", blurb: "Stories told about the valley", build: loreTales  },
 ];
@@ -4482,6 +4483,25 @@ const SPELLBOOK = {
     ["Monk", "Flurry", "three fast strikes"], ["Paladin", "Judgement", "a bright heavy cut"],
   ],
 };
+const FAMILIAR_BOOK = [
+  ["Corgi", "short legs, big opinions"], ["Pug", "snores through every fight"], ["Fox", "sly, and never far"], ["Cat", "goes where it likes, which is beside you"],
+  ["Duck", "waddles loyally"], ["Hen", "a loud little guard"], ["Pig", "follows anyone who carries food"], ["Shiba", "proud, quick, a little aloof"],
+];
+function loreFamiliars(box) {
+  box.append(el("p", "lore-line", "Every hero may keep one familiar: a small animal that trots at their heel through Bellmire and waits at the scar mouth while they delve. Pick one and name it in chat with !pet <kind> and !pet name <name>, or here on the hub in My Hero > My Room, More block, group Familiar."));
+  box.append(loreSubhead("The eight kinds", "lore"));
+  const list = el("div", "lore-lords");
+  for (const f of FAMILIAR_BOOK) {
+    const row = el("div", "lore-lord");
+    const nm = el("div", "lore-lord-name");
+    nm.append(icon("lore", "lore-ic"));
+    nm.append(el("span", "lore-lord-key", f[0]));
+    row.append(nm);
+    row.append(el("p", "lore-line", f[1]));
+    list.append(row);
+  }
+  box.append(list);
+}
 function loreSpells(box) {
   box.append(el("p", "lore-line", "Spells take time. A caster raises their hands, a rune turns at their feet and a bar fills over their head; the spell leaves on the last of it. A blow taken in the middle can break the cast. Bigger spells take longer and hit harder. Every fourth swing of a fighter is their calling's heavy move."));
   box.append(loreSubhead("Casters", "raid"));
@@ -7903,6 +7923,7 @@ function finderOpen(r) {
   // Page-owned enums: a viewer PICKS these instead of typing them, so a typo can never become a refused request.
   // The engine still validates (hub_actions.gd COUNTERS / respec); these are choices, not authority.
   const COUNTERS = ["forge", "armoury", "brew", "repair", "oil"];
+  const FAMILIARS = ["corgi", "pug", "fox", "cat", "duck", "hen", "pig", "shiba"];   // v112: scripts/familiars.gd KINDS
   const CALLINGS = ["knight", "warden", "barbarian", "rogue", "duelist", "ranger", "mage", "sage", "cleric", "paladin", "necromancer", "monk", "druid", "warlock", "bard"];
   // !paths on the hub: the two roads each calling may take at SPEC_AT, mirroring Roster.SPECS (scripts/roster.gd) by
   // stem + display name. A page-owned lookup keyed by the viewer's own class; the engine still validates and may refuse.
@@ -7949,6 +7970,8 @@ function finderOpen(r) {
     { kind: "party_invite",group: actGroup("Party"),  label: actLabel("party_invite", "Invite to your party"), args: [["who", "Viewer name"]] },
     { kind: "party_join",  group: actGroup("Party"),  label: actLabel("party_join", "Join a party"),     args: [["who", "Leader's name"]] },
     { kind: "party_leave", group: actGroup("Party"),  label: actLabel("party_leave", "Leave your party"), args: [] },
+    { kind: "pet_pick",    group: actGroup("Familiar"), label: "Choose a familiar",   args: [["kind", "Kind", FAMILIARS]] },
+    { kind: "pet_name",    group: actGroup("Familiar"), label: "Name your familiar",  args: [["name", "Name"]] },
     { kind: "enlist",      group: actGroup("Hero"),   label: actLabel("enlist", "Enlist (raise a hero)"), args: [] },
     { kind: "quest_accept",group: actGroup("Quests"), label: actLabel("quest_accept", "Accept a quest from the board"), args: [["quest", "Quest name"]] },
     { kind: "bank_deposit", group: actGroup("Bank"),  label: actLabel("bank_deposit", "Deposit gold"),     args: [["amount", "Amount"]] },

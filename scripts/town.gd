@@ -4,7 +4,7 @@ extends Node3D
 ## gift bits (which land through _fest_pending -> start_festival("gift"...))
 ## can start one. Flip to true in a later cycle once viewer-facing festival
 ## content has been tuned. See _festival_pass and the hero-return branch.
-const ALLOW_AUTO_FESTIVAL := false
+const ALLOW_AUTO_FESTIVAL := true   # Mr E 17 Dec: festivals are back on (the market one on its timer, the hero-return one at 40%); heroes below the scar are never called out
 
 ## Bellmire.
 ##

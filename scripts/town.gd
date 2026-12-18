@@ -725,6 +725,7 @@ func _ready() -> void:
     # mid-game Monster.new's _ready chain is warm at every layer.
     Bestiary.preload_all(self)
     get_tree().create_timer(12.0).timeout.connect(func() -> void: FloorGen.warm(self))
+    get_tree().create_timer(20.0).timeout.connect(func() -> void: standing_spot_check())     # D1: every boot checks the NPC spots
     _settler = _TownSettler.new()           # D91c: after every walker's physics step
     _settler.t = self
     _settler.process_physics_priority = 1000
@@ -5111,7 +5112,18 @@ func free_seat(near: Vector3, r: float) -> int:
             best = i
     return best
 
+## where the crier, the bard, the priest and the beggar stand (docs/NPC_STANDING_SPOTS.md); street furniture keeps 3.2 m off
+## them, and standing_spot_check() reports it if anything solid still ends up closer than SPOT_CLEAR
+const NPC_SPOTS := [Vector2(0.0, 0.2), Vector2(52.1, -23.0), Vector2(52.1, -22.2), Vector2(-30.35, 40.25), Vector2(80.0, -42.0)]
+func _near_npc_spot(p: Vector3, r := 3.2) -> bool:
+    for s: Vector2 in NPC_SPOTS:
+        if Vector2(p.x - s.x, p.z - s.y).length() < r:
+            return true
+    return false
+
 func _planter(p: Vector3, yaw: float, wood: Material) -> void:
+    if _near_npc_spot(p):
+        return
     var g := height_at(p.x, p.z)
     # D91: the planter (and the bush in it) is a body's obstacle - a wizard
     # had been standing inside one
@@ -5672,6 +5684,33 @@ func _muster_life(delta: float) -> void:
                 print("[MUSTER-FAIL] ", hb.person_name, " idle near the scar > 90 s")
         else:
             _muster_idle.erase(uid)
+
+## ---------------------------------------------------------------- D1: the standing spots stay clear
+## Mr E 17 Dec rule (docs/NPC_STANDING_SPOTS.md): nothing solid - furniture, stalls, benches, barrels, statues - within
+## SPOT_CLEAR (1.5 m) of the place the crier, the bard, the priest or the beggar stands. A bench on the crier's spot made
+## him abandon his path (log: PATH-ABANDON role=crier). Returns the violations as [role, spot, blocker radius-adjusted gap].
+const SPOT_ROLES := ["crier", "bard", "priest", "beggar"]
+const SPOT_CLEAR := 1.5
+func standing_spot_check() -> Array:
+    var bad: Array = []
+    for pp in people:
+        if not is_instance_valid(pp) or not (pp is Townsfolk):
+            continue
+        var tf: Townsfolk = pp
+        if not SPOT_ROLES.has(tf.role):
+            continue
+        var spot: Vector3 = tf.global_position
+        if not tf.stops.is_empty():
+            spot = tf.stops[0][0]
+        for o in _objs:
+            var op: Vector3 = o[0]
+            var gap := Vector2(op.x - spot.x, op.z - spot.z).length() - float(o[1])
+            if gap < SPOT_CLEAR:
+                bad.append([tf.role, spot, snappedf(gap, 0.01), op])
+    print("[STANDING-SPOT] ", "OK - all four spots clear of ", _objs.size(), " solid objects" if bad.is_empty() else "FAIL %d" % bad.size())
+    for b in bad:
+        push_error("STANDING-SPOT: %s's spot %s has furniture %.2f m from it (needs %.1f) at %s" % [b[0], b[1], b[2], SPOT_CLEAR, b[3]])
+    return bad
 
 ## brief B2: the post is somewhere men stand all night - a fire in an iron basket on each side and a bench
 var _post_spots: Array = []          # [spot, yaw] for the three who keep the door: two at the bar, one warming

@@ -20,7 +20,7 @@ Screenshots: `renders/audit/fix13_*` and up. Nothing is pushed.
 - [x] A6 stalls: 2-minute watch, 99 walkers, 0 snags, 0 inside a stall frame (no code change beyond the earlier layout)
 - [x] A7 bot answers rewritten (delving = channel-points reward), hub tab names fixed, hub shelves gain Apothecary + Chandler (hub v108)
 - [x] A8 twelve lords in bot text; hub v109 adds the four lords; COMMANDS_DATA error gone
-- [ ] A9 floor-1 stutter: warm-up code written (floorgen.gd warm + town.gd timer), NOT yet measured or committed
+- [x] A9 floor-1 build 2.8 s -> 0.9 s cold (0.6 s warm); two single frames still ~60 ms (honest: spikes reduced, not gone)
 
 ## Part C - combat feel and waiting
 - [ ] C1 muster area at the scar entrance

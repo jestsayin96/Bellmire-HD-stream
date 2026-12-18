@@ -7529,6 +7529,7 @@ func _process(delta: float) -> void:
     if chat:
         _viewer_muster(delta)
         _muster_life(delta)
+        _porter_tick(delta)
         _familiar_tick(delta)
     _festival_pass(delta)
     # SV-205-E: wipe detector. When no hero body in the people list has hp > 0
@@ -9306,7 +9307,10 @@ func _more_folk(rng: RandomNumberGenerator) -> void:
         b.livery = a.livery
         _put_folk(b, (beat[a._stop_i] as Array)[0] + Vector3(1.3, 0, 0))
     # 8. carters hauling a wagon between the gates, the market and the mill
-    var haul: Array = [[_market_pos + Vector3(-11, 0, 3), Vector3.ZERO, 12.0]]
+    # Mr E 17 Dec: wagons do not come into the middle of the town - the carters work from the Logistics Hub outside the west gate
+    var hub_at := Vector3(-208.0, 0.0, -22.5)
+    hub_at.y = height_at(hub_at.x, hub_at.z)
+    var haul: Array = [[hub_at, Vector3.ZERO, 14.0]]
     if landmarks.has("lm_granary"):
         haul.append([(landmarks["lm_granary"][0] as Vector3) + (landmarks["lm_granary"][1] as Vector3) * 9.0, Vector3.ZERO, 12.0])
     if _wall_info.has("gates"):
@@ -9323,6 +9327,76 @@ func _more_folk(rng: RandomNumberGenerator) -> void:
         var w := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(at.x, height_at(at.x, at.z), at.z - 2.6), PI * 0.5, 0.8)
         _attach_wagon_cargo(w, "supply")
         v.cart = w
+    # C-logistics: porters carry crates by hand from the hub to the stalls - this is how goods come into the square
+    for k in range(3):
+        var pr := _folk("porter", "Barbarian.glb", Color(0.8, 0.7, 0.55), rng)
+        pr.speed = 3.0
+        var stops: Array = [[hub_at + Vector3(float(k) * 2.0 - 2.0, 0, 2.0), Vector3.ZERO, 5.0]]
+        for si in range(_stalls.size()):
+            if si % 3 == k:
+                var sp: Vector3 = (_stalls[si] as Array)[0]
+                var sy: float = float((_stalls[si] as Array)[1])
+                stops.append([sp + Vector3(sin(sy), 0, cos(sy)) * 2.2, Vector3.ZERO, 4.0])
+                if stops.size() >= 5:
+                    break
+        pr.stops = stops
+        pr._stop_i = 0
+        _put_folk(pr, (stops[0] as Array)[0])
+        _porters.append(pr)
+
+## ---------------------------------------------------------------- logistics: crates carried by hand
+var _porters: Array = []
+var _porter_t := 1.0
+## a crate held at the chest (it hides the hands - the carry pose is the crate), or put down
+func carry_crate(b: Node3D, on: bool) -> void:
+    var c := b.get_node_or_null("CarriedCrate")
+    if not on:
+        if c != null:
+            c.queue_free()
+        return
+    if c != null:
+        return
+    var m := MeshInstance3D.new()
+    m.name = "CarriedCrate"
+    var bm := BoxMesh.new()
+    bm.size = Vector3(0.5, 0.4, 0.4)
+    m.mesh = bm
+    var wood := StandardMaterial3D.new()
+    wood.albedo_color = Color(0.55, 0.38, 0.2)
+    m.material_override = wood
+    for sx in [-0.17, 0.17]:
+        var band := MeshInstance3D.new()
+        var bb := BoxMesh.new()
+        bb.size = Vector3(0.05, 0.42, 0.42)
+        band.mesh = bb
+        var dark := StandardMaterial3D.new()
+        dark.albedo_color = Color(0.3, 0.2, 0.1)
+        band.material_override = dark
+        band.position = Vector3(sx, 0, 0)
+        m.add_child(band)
+    m.position = Vector3(0, 1.05, 0.5)
+    b.add_child(m)
+
+func _porter_tick(delta: float) -> void:
+    _porter_t -= delta
+    if _porter_t > 0.0:
+        return
+    _porter_t = 1.0
+    var hub_at := Vector3(-208.0, 0.0, -22.5)
+    for pr in _porters:
+        if not is_instance_valid(pr):
+            continue
+        var d_hub := Vector2(pr.global_position.x - hub_at.x, pr.global_position.z - hub_at.z).length()
+        var near_stall := false
+        for st in _stalls:
+            var sp: Vector3 = (st as Array)[0]
+            if Vector2(pr.global_position.x - sp.x, pr.global_position.z - sp.z).length() < 4.2:
+                near_stall = true
+                break
+        if d_hub < 7.0:
+            carry_crate(pr, true)             # loaded at the hub
+        elif near_stall:
+            carry_crate(pr, false)            # set down at the stall
 
 ## D6: a pedlar's cart (the carters' wagon), standing on the ground at `at`
 func spawn_wagon(at: Vector3) -> Node3D:

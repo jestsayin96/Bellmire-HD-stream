@@ -208,7 +208,8 @@ func setup(t: Node3D) -> void:
         if def.has("kit"):
             _kit(c)
         if def.has("cart"):
-            who.cart = town.call("spawn_wagon", who.global_position)
+            # Mr E 17 Dec: no wagons in the middle of town - the pedlar carries a crate and his cart stays at the Logistics Hub
+            town.call("carry_crate", who, true)
         if String(def["key"]) == "crier":
             _crier = who
     _e3po_setup()

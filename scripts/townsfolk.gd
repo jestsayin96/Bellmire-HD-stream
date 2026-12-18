@@ -1173,8 +1173,8 @@ var _park: Array = []           # D16c: where the wagon is drawn up while stood 
 const CART_TIP := Vector3(0.0, 0.08, 0.87)     # shaft tips, mesh space (unscaled)
 const CART_AXLE := Vector3(0.0, 0.75, -2.5)    # wheel axle, mesh space; 0.75 = wheel radius
 const CART_BODY := Vector3(0.0, 0.7, -1.6)     # the bed's middle (the tests' "is it ahead of him")
-const HITCH_BACK := 0.1         # m: the shaft tips sit this far behind the hauler's centre, at his hips
-const TILT := 0.16              # rad: shafts lifted from the ground to hand height
+const HITCH_BACK := -0.25       # m: the shaft tips sit this far AHEAD of the hauler's centre (negative = in front), where the hands are
+const TILT := 0.30              # rad: shafts lifted from the ground to hand height (about 0.9 m at the tips; the wheels stay on the ground)
 const PARK_STEP := 0.5          # m: a parked cart is set down this far back, clear of his heels
 const TOW_LEVER := 2.8          # m: tips to axle, the turn-trail lever
 const TOW_LAG := 0.35           # rad (~20 deg): the most a cart trails a turn

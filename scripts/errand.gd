@@ -277,6 +277,12 @@ func _work_spot(kind: String, from: Vector3) -> Vector3:
 	if kind not in ["mine", "wood", "camp", "hunt"]:
 		# carrying, messages, helping: out and about on the square, by the stalls
 		var mp: Vector3 = town.get("_market_pos")
+		var sl: Array = town.get("_stalls")
+		if kind == "carry" and not sl.is_empty():
+			# a crate run: to the front of a stall (the same stall for the same hero)
+			var st: Array = sl[hash(from.snapped(Vector3.ONE * 8.0)) % sl.size()]
+			var sy: float = float(st[1])
+			return (st[0] as Vector3) + Vector3(sin(sy), 0, cos(sy)) * 2.2
 		return mp + Vector3(float(hash(from.snapped(Vector3.ONE * 8.0)) % 17) - 8.0, 0.0, 4.0)
 	if v == null:
 		return Vector3.ZERO
@@ -339,7 +345,10 @@ func _work_loop(user_id: String, kind: String, spot: Vector3) -> void:
 	(b as Node3D).rotation.y = atan2(to.x, to.z)
 	_loops[user_id] = Time.get_unix_time_from_system()
 	h["errand_worked"] = float(h.get("errand_worked", 0.0)) + 3.2
-	if kind not in ["mine", "wood", "camp", "hunt"]:
+	if kind == "carry":
+		town.call("carry_crate", b, true)                 # the crate is seen in their arms while they carry
+		Rig.play(b._anim, "Interact")
+	elif kind not in ["mine", "wood", "camp", "hunt"]:
 		Rig.play(b._anim, "Interact" if kind != "help" else "Working_B")
 	elif kind == "hunt":
 		Rig.play(b._anim, "1H_Melee_Attack_Chop")
@@ -393,6 +402,9 @@ func _clear(h: Dictionary, user_id: String) -> void:
 	h["errand_at"] = 0.0
 	h["errand_worked"] = 0.0
 	_loops.erase(user_id)
+	var hs2 = town.get("heroes") if town else null
+	if hs2 is Dictionary and (hs2 as Dictionary).has(user_id) and is_instance_valid((hs2 as Dictionary)[user_id]):
+		town.call("carry_crate", (hs2 as Dictionary)[user_id], false)
 	var r := _roster()
 	if r:
 		r.changed.emit(user_id)

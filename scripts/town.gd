@@ -724,6 +724,7 @@ func _ready() -> void:
     # nodes after (every throwaway is queue_free'd inside the call),
     # mid-game Monster.new's _ready chain is warm at every layer.
     Bestiary.preload_all(self)
+    get_tree().create_timer(12.0).timeout.connect(func() -> void: FloorGen.warm(self))
     _settler = _TownSettler.new()           # D91c: after every walker's physics step
     _settler.t = self
     _settler.process_physics_priority = 1000

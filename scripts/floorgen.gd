@@ -266,6 +266,47 @@ static func _note_put(what: String, asset: String, t0: int) -> void:
         _put_worst_us = d
         _put_worst_what = what + ":" + asset
 
+## Mr E 16 Dec: the FIRST floor of a session loaded every kit piece from disk and set up its materials in the middle of a
+## frame (a 4.6 s build with 50-140 ms spikes; the second build, warm, took 1.7 s with none). Shortly after boot the kit is
+## requested on background threads and the pieces of the first floors are put down once, one per frame, and thrown away.
+static var _warmed := false
+static func warm(host: Node) -> void:
+    if _warmed or host == null or not host.is_inside_tree():
+        return
+    _warmed = true
+    var paths: Array = []
+    var dir := DirAccess.open(GL)
+    if dir != null:
+        for f in dir.get_files():
+            if f.ends_with(".glb"):
+                paths.append(GL + f)
+    for p in paths:
+        ResourceLoader.load_threaded_request(p)
+    await host.get_tree().create_timer(8.0).timeout
+    var holder := Node3D.new()
+    holder.name = "FloorWarm"
+    holder.position = Vector3(0, -600, 0)
+    holder.visible = false
+    host.add_child(holder)
+    var assets: Array = ["wall", "wall_pillar", "wall_cracked", "wall_shelves", "wall_window_closed", "wall_gated"]
+    for fl in [1, 2, 3]:
+        var Tw: Dictionary = all_themes()[theme_for(fl)]
+        for key in ["floors", "accents"]:
+            for a in (Tw.get(key, []) as Array):
+                if not assets.has(String(a)):
+                    assets.append(String(a))
+    _tag = "warm"
+    for a in assets:
+        if not is_instance_valid(holder) or _tag != "warm":
+            break                                    # a real floor took over the statics (it sets its own tag): stop
+        var n := _put(holder, String(a), Vector3.ZERO)
+        if n != null:
+            n.queue_free()
+        await host.get_tree().process_frame
+    if is_instance_valid(holder):
+        holder.queue_free()
+    print("[FLOOR-WARM] ", paths.size(), " kit pieces requested, ", assets.size(), " first-floor pieces set up")
+
 static func _put(parent: Node3D, asset: String, pos: Vector3, rz := 0.0,
                  sc := 1.0, tint := Color(1, 1, 1)) -> Node3D:
     var path := ""

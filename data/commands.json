@@ -273,7 +273,7 @@
     "respec": {
       "aliases": [],
       "args": "<class>",
-      "cost": "200 gold",
+      "cost": "300 gold",
       "needs_hero": true,
       "short": "Take up another calling, keeping your hero. On the hub too, under My Room.",
       "what": "Take up another calling, keeping your hero. Respec is on the hub too, on the request form in My Room.",

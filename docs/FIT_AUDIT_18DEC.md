@@ -41,8 +41,8 @@ The float limit was raised from 35 to 40 mm. **All limits are my own choices.**
 ## Rarity on the item
 Uncommon white, rare blue, very rare purple, legendary tangerine, artifact bright red: a rim and light tint on the
 weapon, armour plates, helm or bought hat (`scripts/rarity.gd`), with a pulse and motes from very rare up. The hub and
-the icons already used these colours. The item that exists at every rarity is the **Wayfarer Cap** (shelf price 120 to
-5,000 gold). At stream distance the colour reads well on a hat; on a flat blade, uncommon and rare are subtle.
+the icons already used these colours. The item that exists at every rarity is the **Wayfarer Cap** (shelf price 120 to 520
+gold). At stream distance the colour reads well on a hat; on a flat blade, uncommon and rare are subtle.
 
 ## Cost
 The first dressing of a plate body re-cuts the clothing under it (up to 1.5 s), so it is done once at start-up

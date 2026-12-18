@@ -2071,6 +2071,9 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 	for m in alive:
 		var b: HeroBody = m["body"]
 		var h: Dictionary = m["h"]
+		# C3: a caster in the middle of a spell finishes it (or has it broken) before anything else
+		if m.has("cast") and _cast_tick(m, delta):
+			continue
 		# L12: a potion first, if one is called for (it costs the swing)
 		if _quaff(m):
 			continue
@@ -2101,22 +2104,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 					decisions += 1
 				# D2 spells: a sage lays renew, a cleric a ward, a paladin its hands
 				var mk := String(MENDERS.get(String(h["class"]), "heal"))
-				var got := Spells.cast(mk, b, low["body"], _scar_check(m, mk))
-				Rig.play(b._anim, Spells.CAST_ANIM.get(got, "Spellcasting"))
-				# L52: the menders were the quietest of all - name them too
-				_spell_said(m, mk, got, String(low["h"]["name"]))
-				# L54: the data says "its next SPELL", not "its next attack" - a mender who
-				# drinks Scarwater gets the doubling too, or loses the mending to the scar
-				if bool(m.get("scar_double", false)):
-					m["scar_double"] = false
-					hp_pow *= 2.0
-
-				if Spells.HARM.has(got):
-					# L8: the scar turned the mending into a blow - it lands on the friend
-					low["hp"] = float(low["hp"]) - hp_pow * 0.5
-					_hero_hit(low)
-				else:
-					_bless(low, got, hp_pow)
+				# C3: the mending is a cast - raised hands, a glow and a bar, and it lands when the bar is full
+				_start_cast(m, mk, null, {"mend": low, "hp_pow": hp_pow})
 				continue
 		# L47: a target chosen on sense, not just proximity (finish the nearly-dead, shut up
 		# the ranged one). The switch is announced the first time a hero changes their mind.
@@ -2182,7 +2171,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		# S64: the spell spends mana; a caster who has run dry swings like everyone else
 		if caster and roster.spend_mana(h):
 			mana_casts += 1
-			_cast_at(m, tgt, roll, ac, ability)
+			_begin_cast(m, tgt, roll, ac, ability)      # C3: the spell lands when the cast bar fills, not when the swing timer ends
 			continue
 		elif caster:
 			mana_dry_swings += 1
@@ -3548,6 +3537,183 @@ const SMITE_DEAD := 1.5     # smite on the dead and the lost
 const WARD_SOAK := 0.35     # of the warded delver's max, soaked for WARD_T s
 const WARD_T := 8.0
 
+## ---------------------------------------------------------------- C3: a spell takes time
+## Mr E 17 Dec: spells fired the instant the swing timer ran out. Now a caster winds up: hands raised, a glow and a
+## spinning rune at the feet, a cast bar overhead; the spell leaves on the last frame of the bar. Small ~1 s, medium
+## ~2 s, a fireball ~3 s. A blow taken while casting can break it (a longer cast is easier to break); a broken or
+## fizzled cast lands nothing and costs the mana. Longer casts hit harder by the same factor, so damage a second holds.
+const CAST_T := {"bolt": 1.0, "frost": 1.2, "smite": 1.4, "chain": 2.0, "fire": 3.2,
+				 "heal": 1.2, "renew": 1.2, "ward": 1.6, "mend": 1.2}
+const CAST_CD := {"bolt": 0.9, "frost": 1.3, "smite": 1.4, "chain": 2.4, "fire": 3.4}
+const CAST_BASE := 1.5                      # the old average gap between a caster's spells, s
+var casts_begun := 0
+var casts_landed := 0
+var casts_broken := 0
+static var _bar_shader: Shader = null
+
+func _begin_cast(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
+	var h: Dictionary = m["h"]
+	var book: Array = BOOKS.get(String(h["class"]), ["bolt"])
+	var kind := String(book[int(m.get("spell_i", 0)) % book.size()])
+	_start_cast(m, kind, tgt, {"roll": roll, "ac": ac, "ability": ability})
+
+func _start_cast(m: Dictionary, kind: String, tgt, extra: Dictionary) -> void:
+	var b: HeroBody = m["body"]
+	var c := {"kind": kind, "t": 0.0, "T": float(CAST_T.get(kind, 1.2)), "tgt": tgt, "hp0": float(m["hp"]), "held": false}
+	c.merge(extra)
+	m["cast"] = c
+	casts_begun += 1
+	Rig.play(b._anim, "Spellcast_Raise")
+	c["fx"] = _cast_fx(b, kind)
+	var word := String(SPELL_WORDS.get(kind, kind.capitalize()))
+	var col: Color = Spells.COL.get(kind, Color.WHITE)
+	_float_text(m, word + "...", col, 44, 3.1)
+	if _t >= float(m.get("begin_say_t", -99.0)) + 6.0:
+		m["begin_say_t"] = _t
+		m["spell_say_t"] = -99.0             # so the "casts X" line that follows is not swallowed by the pacing
+		_say("%s begins casting %s." % [String(m["h"]["name"]), word])
+
+func _cast_fx(b: Node3D, kind: String) -> Node3D:
+	var col: Color = Spells.COL.get(kind, Color.WHITE)
+	var fx := Node3D.new()
+	fx.name = "CastFx"
+	b.add_child(fx)
+	var lamp := OmniLight3D.new()
+	lamp.light_color = col
+	lamp.light_energy = 0.3
+	lamp.omni_range = 5.0
+	lamp.position = Vector3(0, 1.3, 0)
+	fx.add_child(lamp)
+	var ring := MeshInstance3D.new()
+	ring.name = "Rune"
+	var tm := TorusMesh.new()
+	tm.inner_radius = 0.55
+	tm.outer_radius = 0.66
+	ring.mesh = tm
+	ring.scale = Vector3(1, 0.06, 1)
+	ring.position = Vector3(0, 0.05, 0)
+	var rm := StandardMaterial3D.new()
+	rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rm.albedo_color = Color(col.r, col.g, col.b, 0.85)
+	rm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ring.material_override = rm
+	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.add_child(ring)
+	var bar := MeshInstance3D.new()
+	bar.name = "Bar"
+	var q := QuadMesh.new()
+	q.size = Vector2(1.0, 0.13)
+	bar.mesh = q
+	bar.position = Vector3(0, 2.55, 0)
+	if _bar_shader == null:
+		_bar_shader = Shader.new()
+		_bar_shader.code = "shader_type spatial;\nrender_mode unshaded, depth_test_disabled, depth_draw_never, cull_disabled;\nuniform float p = 0.0;\nuniform vec4 col : source_color = vec4(1.0);\nvoid vertex() { MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]); }\nvoid fragment() { float edge = step(UV.x, 0.025) + step(0.975, UV.x) + step(UV.y, 0.14) + step(0.86, UV.y); float fill = step(UV.x, p) * (1.0 - min(edge, 1.0)); vec3 c = mix(vec3(0.04, 0.04, 0.06), col.rgb, fill); c = mix(c, vec3(0.9, 0.9, 0.95), min(edge, 1.0) * 0.8); ALBEDO = c; ALPHA = 0.92; }"
+	var bm := ShaderMaterial.new()
+	bm.shader = _bar_shader
+	bm.set_shader_parameter("col", col)
+	bar.material_override = bm
+	bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	fx.add_child(bar)
+	return fx
+
+func _cast_fx_free(m: Dictionary) -> void:
+	var c: Dictionary = m.get("cast", {})
+	var fx = c.get("fx")
+	if fx != null and is_instance_valid(fx):
+		(fx as Node).queue_free()
+
+## one frame of a cast; true while the caster is still busy with it
+func _cast_tick(m: Dictionary, delta: float) -> bool:
+	var c: Dictionary = m["cast"]
+	var b: HeroBody = m["body"]
+	if not is_instance_valid(b) or float(m["hp"]) <= 0.0:
+		_cast_fx_free(m)
+		m.erase("cast")
+		return false
+	var mend := c.has("mend")
+	var tgt = c.get("tgt")
+	if mend:
+		var o: Dictionary = c["mend"]
+		if float(o["hp"]) <= 0.0:
+			_cast_break(m, "the mark is gone")
+			return false
+	elif not is_instance_valid(tgt) or (tgt as Monster).state == Monster.S.DEAD:
+		_cast_break(m, "the mark is gone")
+		return false
+	# a blow taken in the middle of it can break it - the longer the cast, the likelier
+	var lost := float(c["hp0"]) - float(m["hp"])
+	if lost > 0.0:
+		c["hp0"] = float(m["hp"])
+		if randf() < clampf(float(c["T"]) * 0.22, 0.2, 0.7):
+			_cast_break(m, "is struck - the spell breaks")
+			return false
+	var face = (c["mend"]["body"] as Node3D) if mend else (tgt as Node3D)
+	b.rotation.y = atan2(face.global_position.x - b.global_position.x, face.global_position.z - b.global_position.z)
+	c["t"] = float(c["t"]) + delta * _pace(m)
+	var prog := clampf(float(c["t"]) / float(c["T"]), 0.0, 1.0)
+	var fx: Node3D = c.get("fx")
+	if fx != null and is_instance_valid(fx):
+		var lamp := fx.get_child(0) as OmniLight3D
+		lamp.light_energy = 0.3 + 2.2 * prog
+		var ring := fx.get_node("Rune") as Node3D
+		ring.rotate_y(delta * (2.0 + 6.0 * prog))
+		ring.scale = Vector3(0.6 + 0.5 * prog, 0.06, 0.6 + 0.5 * prog)
+		((fx.get_node("Bar") as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("p", prog)
+	if prog >= 0.3 and not bool(c["held"]):
+		c["held"] = true
+		Rig.play(b._anim, "Spellcast_Long")
+	if prog < 1.0:
+		return true
+	# the bar is full: it leaves the hand
+	_cast_fx_free(m)
+	m.erase("cast")
+	casts_landed += 1
+	var kind := String(c["kind"])
+	if mend:
+		_mend_land(m, c["mend"], kind, float(c["hp_pow"]))
+	else:
+		m["cast_k"] = maxf(1.0, (float(c["T"]) + float(CAST_CD.get(kind, 1.0))) / CAST_BASE)
+		_cast_at(m, tgt, int(c["roll"]), int(c["ac"]), c["ability"])
+		m["swing"] = float(CAST_CD.get(kind, 1.0))
+	return true
+
+func _cast_break(m: Dictionary, why: String) -> void:
+	var b: HeroBody = m["body"]
+	_cast_fx_free(m)
+	m.erase("cast")
+	casts_broken += 1
+	m["swing"] = 1.0
+	if is_instance_valid(b):
+		Rig.play(b._anim, "Idle")
+	_float_text(m, "fizzles", Color(0.7, 0.7, 0.75), 44, 3.0)
+	if _t >= float(m.get("break_say_t", -99.0)) + 8.0:
+		m["break_say_t"] = _t
+		_say("%s's spell fizzles - %s." % [String(m["h"]["name"]), why])
+
+## the mending lands on whoever was lowest when it began (C3: it used to land the instant it was decided)
+func _mend_land(m: Dictionary, low: Dictionary, mk: String, hp_pow: float) -> void:
+	var b: HeroBody = m["body"]
+	var got := Spells.cast(mk, b, low["body"], _scar_check(m, mk))
+	Rig.play(b._anim, Spells.CAST_ANIM.get(got, "Spellcasting"))
+	# L52: the menders were the quietest of all - name them too
+	_spell_said(m, mk, got, String(low["h"]["name"]))
+	# L54: the data says "its next SPELL", not "its next attack" - a mender who
+	# drinks Scarwater gets the doubling too, or loses the mending to the scar
+	if bool(m.get("scar_double", false)):
+		m["scar_double"] = false
+		hp_pow *= 2.0
+	if Spells.HARM.has(got):
+		# L8: the scar turned the mending into a blow - it lands on the friend
+		low["hp"] = float(low["hp"]) - hp_pow * 0.5
+		_hero_hit(low)
+	else:
+		_bless(low, got, hp_pow)
+
+func _exit_tree() -> void:
+	for m in party:
+		if m.has("cast"):
+			_cast_fx_free(m)
+
 func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
 	var b: HeroBody = m["body"]
 	var h: Dictionary = m["h"]
@@ -3594,6 +3760,8 @@ func _cast_at(m: Dictionary, tgt: Monster, roll: int, ac: int, ability) -> void:
 		return
 	var dmg := _hero_damage(h, roll == 20)
 	dmg *= _ability_mult(ability, tgt)
+	dmg *= float(m.get("cast_k", 1.0))            # C3: a longer cast hits harder, so a caster's damage a second is unchanged
+	m["cast_k"] = 1.0
 	if scar_dbl:
 		dmg *= 2.0
 	var t := Spells.flight(actual, b, tgt)

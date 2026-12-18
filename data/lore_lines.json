@@ -1983,16 +1983,7 @@
     "They take stock on floor %d. Not much, but it is theirs.",
     "Floor %d holds its breath. So do they."
   ],
-  "lord_intros": {
-    "hollow_king": "The braziers in the hall burn blue, and then burn cold.",
-    "grubmother": "The floor is wet, and getting wetter.",
-    "rattling_host": "Somewhere ahead, something counts its own bones out loud.",
-    "nightwing": "Every torch on the floor gutters at once.",
-    "gravewyrm": "The dungeon was built around this, and it knows it.",
-    "ossuary_lord": "It has waited a very long time. A little longer is nothing.",
-    "pale_duchess": "A lady laughs somewhere ahead, very politely.",
-    "mourncoil": "Breath steams. Then the steam freezes."
-  },
+  "lord_intros": {"hollow_king": "The braziers in the hall burn blue, and then burn cold.", "grubmother": "The floor is wet, and getting wetter.", "rattling_host": "Somewhere ahead, something counts its own bones out loud.", "nightwing": "Every torch on the floor gutters at once.", "gravewyrm": "The dungeon was built around this, and it knows it.", "ossuary_lord": "It has waited a very long time. A little longer is nothing.", "pale_duchess": "A lady laughs somewhere ahead, very politely.", "mourncoil": "Breath steams. Then the steam freezes.", "emberdrake": "The stone ahead is too warm to lean on.", "bog_wyrm": "Something breathes under the standing water.", "ashwing": "Grey flakes are falling where there is no sky.", "stormwyrm": "Every hair stands up at once."},
   "unique_intros": {
     "gnawbone": "The walls squeal.",
     "mother_silk": "The threads across the doorway are new.",

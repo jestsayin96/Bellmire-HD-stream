@@ -174,6 +174,8 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
     var sk := _first(body, "Skeleton3D") as Skeleton3D
     for mi: MeshInstance3D in _meshes(body):
         var mn := String(mi.name)
+        if mn.to_lower().begins_with("superhero"):
+            _keep_head(mi, true)             # full sleeves to the wrist: no bare forearm under them to poke through the elbow
         if mn.contains("Hair") and not mn.contains("Beard"):
             mi.set_meta("part", "hair")
             mi.visible = d.has("hair") or d.has("hat") or not (d.has("helm") or keep.has("Hood"))
@@ -364,14 +366,31 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                     rm.emission_energy_multiplier = float(look.get("e", 0.15)) * 0.5
                 _cover(parts["Robe"], rm)
         else:
-            var plates: Array = ["Breast"]
+            # Mr E 17 Dec: the cuirass is sculpted with a chest and stomach; painted leather brown it read as a bare body
+            # through the clothes. It is worn only when it is metal (mail and up, or a plate calling's steel); leather
+            # is the calling's own tunic, warmed with the leather's colour
+            var plates: Array = []
+            if bool(d.get("plate", false)) or tier >= 2:
+                plates.append("Breast")
+            else:
+                for mi: MeshInstance3D in meshes:
+                    if String(mi.name).contains("Ranger_Body") and not String(mi.name).contains("Belts"):
+                        for s in mi.mesh.get_surface_count():
+                            var src := mi.get_active_material(s) as BaseMaterial3D
+                            if src:
+                                var tm := src.duplicate() as BaseMaterial3D
+                                tm.albedo_color = src.albedo_color.lerp(look["col"], 0.3)
+                                mi.set_surface_override_material(s, tm)
             if tier >= 2 or bool(d.get("plate", false)):
                 plates.append("Fauld")
             if bool(d.get("plate", false)):
                 plates.append_array(["Cuisse", "Greave", "Rerebrace", "Kneecop_l", "Kneecop_r"])
             for p: String in plates:
                 if parts.has(p) and not (d.get("skip", []) as Array).has(p):
-                    _cover(parts[p], m)
+                    var pm: Material = m
+                    if p == "Breast" and bool(d.get("plate", false)) and tier < 2:
+                        pm = steel()                 # a plate calling in its first armour: dull steel, never brown muscle
+                    _cover(parts[p], pm)
         if bool(look.get("helm", false)) and not headwear:
             HeadwearScript.wear(body, sk, "great_helm", Color(0.62, 0.65, 0.70), "eq_helm")
             var hm := sk.get_node_or_null("eq_helm")
@@ -1045,9 +1064,10 @@ static func _reskin(mi: MeshInstance3D, tex: Texture2D) -> void:
 
 ## drop the base body's triangles below the neck so muscles cannot poke through the clothes
 static var _head_cache := {}
-static func _keep_head(mi: MeshInstance3D) -> void:
+static func _keep_head(mi: MeshInstance3D, sleeved := false) -> void:
     var src := mi.mesh
-    if not _head_cache.has(src):
+    var key := [src, sleeved]
+    if not _head_cache.has(key):
         var keep := {}
         var neck := Vector3.INF      # base of the neck in mesh space: open collars show skin around it
         for i in mi.skin.get_bind_count():
@@ -1057,7 +1077,7 @@ static func _keep_head(mi: MeshInstance3D) -> void:
             if nm == "neck_01":
                 neck = mi.skin.get_bind_pose(i).affine_inverse().origin
             for k: String in KEEP_BONES:
-                if nm.begins_with(k):
+                if nm.begins_with(k) and not (sleeved and k == "lowerarm_"):
                     keep[i] = true
         var out := ArrayMesh.new()
         for s in src.get_surface_count():
@@ -1087,8 +1107,8 @@ static func _keep_head(mi: MeshInstance3D) -> void:
             var flags := Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0
             out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, flags)
             out.surface_set_material(s, src.surface_get_material(s))
-        _head_cache[src] = out
-    mi.mesh = _head_cache[src]
+        _head_cache[key] = out
+    mi.mesh = _head_cache[key]
 
 ## UAL clips on this skeleton. Rotations carry over (feet are corrected for the flatter boots); positions are kept for root and pelvis only
 ## (scaled to this body's hip height) so the mannequin's bone lengths do not stretch the villager.

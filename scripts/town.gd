@@ -5523,6 +5523,7 @@ func _build_scar() -> void:
 ## 5 m of the stairhead. Waiting heroes sit, talk and check their gear; one says who they are waiting for.
 const MUSTER_CAP := 50.0              # s, from the first arrival: the party goes down with whoever is there
 var _muster_props: Array = []         # [pos, radius, kind] - the automated check reads these
+var _muster_fire := Vector3.ZERO      # the brazier the benches face
 var _muster_act := {}                 # uid -> {"until": s, "what": kind}
 var _muster_tick_t := 0.0
 var _muster_say_t := 0.0
@@ -5531,14 +5532,19 @@ var muster_fails := 0
 
 func _muster_area(mouth: Vector3, fw: Vector3) -> void:
     var side := Vector3(-fw.z, 0.0, fw.x)
-    for sg: float in [-1.0, 1.0]:
-        var bp := mouth + fw * 8.0 + side * (6.0 * sg)
-        bp.y = height_at(bp.x, bp.z)
-        _bench(bp, side * -sg)
-        _muster_props.append([bp, 1.3, "bench"])
+    # trodden ground where people wait: no meadow up through the benches
+    _keep_grass_out([Vector3(mouth.x + fw.x * 7.0 - side.x * 5.8, mouth.z + fw.z * 7.0 - side.z * 5.8, 4.5)])
+    _refresh_grass_mask.call_deferred()
     # a brazier: an iron basket with a flame and a light, off to one side of the waiting spots
-    var fp := mouth + fw * 5.5 - side * 5.0
+    var fp := mouth + fw * 7.0 - side * 5.8
     fp.y = height_at(fp.x, fp.z)
+    _muster_fire = fp
+    # three benches round the brazier, each facing it (two seats a bench)
+    for off: Vector3 in [fw * 2.4, -fw * 2.4, -side * 2.4]:
+        var bp := fp + off
+        bp.y = height_at(bp.x, bp.z)
+        _bench(bp, -off.normalized())
+        _muster_props.append([bp, 1.3, "bench"])
     var iron := _iron()
     var flame := StandardMaterial3D.new()
     flame.albedo_color = Color(1.0, 0.55, 0.15)
@@ -5619,24 +5625,27 @@ func _muster_life(delta: float) -> void:
         if now < float(act.get("until", 0.0)):
             continue
         if bool(b._sat):
+            b._idle_t = 99999.0
             continue                     # seated: the sit routine stands them when its time is up
-        if b._seat_i < 0 and not b._route.is_empty():
-            continue                     # still walking to a seat
+        if b._seat_i >= 0 and not b._route.is_empty():
+            continue                     # still walking to a seat: leave them to it (a new act here used to cancel it)
         b.stay = true
         var what := ""
         var pick := (hash(String(uid)) + int(now / 6.0)) % 3
-        if pick == 0:
-            var si := free_seat(mouth + fw * 8.0, 14.0)
+        if true:                                   # a free seat by the fire is taken first
+            var si := free_seat(_muster_fire, 5.0)
             if si >= 0:
                 var s: Dictionary = seats[si]
                 var sp: Vector3 = s["p"]
                 var app: Vector3 = sp + (s["f"] as Vector3) * 0.75
-                var r: Array = route(b.global_position, app)
-                if not r.is_empty() and Vector2((r.back() as Vector3).x - app.x, (r.back() as Vector3).z - app.z).length() < 1.0:
+                # straight there: these few strides of open ground are not on the town's walk mesh, and route() came back with a 150-node detour
+                if b.global_position.distance_to(app) < 14.0:
+                    var r: Array = [app]
                     s["by"] = b.get_instance_id()
                     b._seat_i = si
-                    b._seat_for = randf_range(14.0, 26.0)
+                    b._seat_for = randf_range(35.0, 60.0)
                     r.append(sp)
+                    b._idle_t = 99999.0
                     b.stay = false
                     b._route = r
                     what = "sit"

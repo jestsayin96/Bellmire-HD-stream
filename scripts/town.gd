@@ -5703,7 +5703,7 @@ func _muster_life(delta: float) -> void:
                 var mb: Node3D = heroes[mate]
                 b.rotation.y = atan2(mb.global_position.x - b.global_position.x, mb.global_position.z - b.global_position.z)
                 b.face_yaw = b.rotation.y
-                Rig.play(b._anim, "Talking_Loop")
+                Rig.play(b._anim, "Idle_Talk")
                 what = "chat"
         if what == "":
             Rig.play(b._anim, "Interact")      # checking straps and gear

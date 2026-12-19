@@ -1,0 +1,995 @@
+{
+ "_about": "The one list of what every calling can do in a fight (19 Dec). delve reads actives and path levels from here; tools/_p7_abilities.gd checks the passives against roster.gd.",
+ "spec_levels": [
+  10,
+  15,
+  20
+ ],
+ "passives": {
+  "cleave": {
+   "name": "Cleave",
+   "text": "their blow carries into a second foe"
+  },
+  "bulwark": {
+   "name": "Bulwark",
+   "text": "they take less from every blow"
+  },
+  "thorns": {
+   "name": "Thorns",
+   "text": "what strikes them bleeds for it"
+  },
+  "rage": {
+   "name": "Rage",
+   "text": "they hit markedly harder"
+  },
+  "backstab": {
+   "name": "Backstab",
+   "text": "their telling blows cut deeper"
+  },
+  "flurry": {
+   "name": "Flurry",
+   "text": "they strike faster, and lighter"
+  },
+  "riposte": {
+   "name": "Riposte",
+   "text": "every blow is turned to advantage"
+  },
+  "deadeye": {
+   "name": "Deadeye",
+   "text": "their aim tells at any range"
+  },
+  "arcane_surge": {
+   "name": "Arcane Surge",
+   "text": "their spells bite harder"
+  },
+  "hex": {
+   "name": "Hex",
+   "text": "what they mark is easier for everyone to hurt"
+  },
+  "drain": {
+   "name": "Drain",
+   "text": "they drink back a share of what they deal"
+  },
+  "smite": {
+   "name": "Smite",
+   "text": "the dead and the fallen take double"
+  },
+  "resolve": {
+   "name": "Resolve",
+   "text": "they give a little more than most"
+  },
+  "keen": {
+   "name": "Keen Eye",
+   "text": "elf-sight finds the gap"
+  },
+  "stoneblood": {
+   "name": "Stoneblood",
+   "text": "dwarf-stock shrugs off a share of it"
+  },
+  "luck": {
+   "name": "Halfling Luck",
+   "text": "now and then a blow lands twice"
+  },
+  "scarborn": {
+   "name": "Scarborn",
+   "text": "the scar's own are death to the undead"
+  }
+ },
+ "classes": {
+  "knight": {
+   "passive": "",
+   "unlocks": {
+    "2": "cleave",
+    "5": "bulwark"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "shield_slam",
+     "name": "Shield Slam",
+     "level": 1,
+     "cooldown": 9,
+     "kind": "strike",
+     "power": 1.2,
+     "status": "stun",
+     "seconds": 1.6,
+     "radius": 0,
+     "effect": "shield_block",
+     "sound": "hit",
+     "text": "One blow for 120% damage; stuns for 1.6 s."
+    },
+    {
+     "id": "rallying_cry",
+     "name": "Rallying Cry",
+     "level": 4,
+     "cooldown": 22,
+     "kind": "ward",
+     "power": 0,
+     "status": "ward",
+     "seconds": 7,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "ui",
+     "text": "Wards the whole party against harm for 7 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "guardian",
+     "name": "Guardian",
+     "gifts": [
+      "thorns",
+      "riposte",
+      "resolve"
+     ]
+    },
+    {
+     "id": "crusader",
+     "name": "Crusader",
+     "gifts": [
+      "smite",
+      "rage",
+      "backstab"
+     ]
+    }
+   ]
+  },
+  "warden": {
+   "passive": "",
+   "unlocks": {
+    "2": "thorns",
+    "5": "cleave"
+   },
+   "signature": "Bulwark Slam",
+   "spells": [],
+   "actives": [
+    {
+     "id": "thorn_snare",
+     "name": "Thorn Snare",
+     "level": 1,
+     "cooldown": 10,
+     "kind": "strike",
+     "power": 1.0,
+     "status": "slow",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "One blow for 100% damage; slows for 4 s."
+    },
+    {
+     "id": "stand_fast",
+     "name": "Stand Fast",
+     "level": 4,
+     "cooldown": 20,
+     "kind": "ward",
+     "power": 0,
+     "status": "ward",
+     "seconds": 7,
+     "radius": 0,
+     "effect": "shield_block",
+     "sound": "ui",
+     "text": "Wards the whole party against harm for 7 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "bastion",
+     "name": "Bastion",
+     "gifts": [
+      "bulwark",
+      "riposte",
+      "resolve"
+     ]
+    },
+    {
+     "id": "reaver",
+     "name": "Reaver",
+     "gifts": [
+      "rage",
+      "backstab",
+      "smite"
+     ]
+    }
+   ]
+  },
+  "paladin": {
+   "passive": "smite",
+   "unlocks": {
+    "2": "smite",
+    "5": "bulwark"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "consecration",
+     "name": "Consecration",
+     "level": 1,
+     "cooldown": 15,
+     "kind": "area",
+     "power": 0.7,
+     "status": "burn",
+     "seconds": 4,
+     "radius": 3.0,
+     "effect": "moonbeam",
+     "sound": "fireball",
+     "text": "70% damage to every foe within 3.0 m; sets burning for 4 s."
+    },
+    {
+     "id": "holy_shield",
+     "name": "Holy Shield",
+     "level": 4,
+     "cooldown": 18,
+     "kind": "ward",
+     "power": 0,
+     "status": "ward",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "ui",
+     "text": "Wards the whole party against harm for 6 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "oathkeeper",
+     "name": "Oathkeeper",
+     "gifts": [
+      "thorns",
+      "resolve",
+      "riposte"
+     ]
+    },
+    {
+     "id": "avenger",
+     "name": "Avenger",
+     "gifts": [
+      "rage",
+      "backstab",
+      "cleave"
+     ]
+    }
+   ]
+  },
+  "barbarian": {
+   "passive": "",
+   "unlocks": {
+    "2": "cleave",
+    "5": "rage"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "cleaving_leap",
+     "name": "Cleaving Leap",
+     "level": 1,
+     "cooldown": 10,
+     "kind": "area",
+     "power": 1.1,
+     "status": "bleed",
+     "seconds": 4,
+     "radius": 3.0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "110% damage to every foe within 3.0 m; causes bleeding for 4 s."
+    },
+    {
+     "id": "blood_howl",
+     "name": "Blood Howl",
+     "level": 4,
+     "cooldown": 20,
+     "kind": "haste",
+     "power": 0,
+     "status": "haste",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "ui",
+     "text": "The whole party strikes faster for 6 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "berserker",
+     "name": "Berserker",
+     "gifts": [
+      "flurry",
+      "backstab",
+      "drain"
+     ]
+    },
+    {
+     "id": "chieftain",
+     "name": "Chieftain",
+     "gifts": [
+      "hex",
+      "resolve",
+      "bulwark"
+     ]
+    }
+   ]
+  },
+  "rogue": {
+   "passive": "",
+   "unlocks": {
+    "2": "backstab",
+    "5": "flurry"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "envenom",
+     "name": "Envenom",
+     "level": 1,
+     "cooldown": 8,
+     "kind": "strike",
+     "power": 1.1,
+     "status": "poison",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "critical_hit",
+     "sound": "swing",
+     "text": "One blow for 110% damage; poisons for 6 s."
+    },
+    {
+     "id": "cheap_shot",
+     "name": "Cheap Shot",
+     "level": 4,
+     "cooldown": 15,
+     "kind": "strike",
+     "power": 0.8,
+     "status": "stun",
+     "seconds": 2.2,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "One blow for 80% damage; stuns for 2.2 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "shadow",
+     "name": "Shadow",
+     "gifts": [
+      "riposte",
+      "hex",
+      "rage"
+     ]
+    },
+    {
+     "id": "tracker",
+     "name": "Tracker",
+     "gifts": [
+      "deadeye",
+      "cleave",
+      "resolve"
+     ]
+    }
+   ]
+  },
+  "duelist": {
+   "passive": "",
+   "unlocks": {
+    "2": "riposte",
+    "5": "backstab"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "lunge",
+     "name": "Lunge",
+     "level": 1,
+     "cooldown": 8,
+     "kind": "strike",
+     "power": 1.6,
+     "status": "bleed",
+     "seconds": 5,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "swing",
+     "text": "One blow for 160% damage; causes bleeding for 5 s."
+    },
+    {
+     "id": "flourish",
+     "name": "Flourish",
+     "level": 4,
+     "cooldown": 18,
+     "kind": "haste",
+     "power": 0,
+     "status": "haste",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "energy_hit",
+     "sound": "swing",
+     "text": "The whole party strikes faster for 6 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "blademaster",
+     "name": "Blademaster",
+     "gifts": [
+      "flurry",
+      "rage",
+      "cleave"
+     ]
+    },
+    {
+     "id": "swashbuckler",
+     "name": "Swashbuckler",
+     "gifts": [
+      "deadeye",
+      "resolve",
+      "thorns"
+     ]
+    }
+   ]
+  },
+  "ranger": {
+   "passive": "",
+   "unlocks": {
+    "2": "deadeye",
+    "5": "cleave"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "crippling_arrow",
+     "name": "Crippling Arrow",
+     "level": 1,
+     "cooldown": 9,
+     "kind": "strike",
+     "power": 1.0,
+     "status": "slow",
+     "seconds": 5,
+     "radius": 0,
+     "effect": "energy_hit",
+     "sound": "arrow_shot",
+     "text": "One blow for 100% damage; slows for 5 s."
+    },
+    {
+     "id": "arrow_rain",
+     "name": "Arrow Rain",
+     "level": 4,
+     "cooldown": 13,
+     "kind": "area",
+     "power": 0.8,
+     "status": "",
+     "seconds": 0,
+     "radius": 3.5,
+     "effect": "ground_slam",
+     "sound": "arrow_shot",
+     "text": "80% damage to every foe within 3.5 m."
+    }
+   ],
+   "paths": [
+    {
+     "id": "sharpshooter",
+     "name": "Sharpshooter",
+     "gifts": [
+      "backstab",
+      "rage",
+      "resolve"
+     ]
+    },
+    {
+     "id": "strider",
+     "name": "Strider",
+     "gifts": [
+      "thorns",
+      "bulwark",
+      "riposte"
+     ]
+    }
+   ]
+  },
+  "mage": {
+   "passive": "",
+   "unlocks": {
+    "2": "arcane_surge",
+    "5": "hex"
+   },
+   "signature": "",
+   "spells": [
+    "bolt",
+    "fire",
+    "chain",
+    "meteor"
+   ],
+   "actives": [
+    {
+     "id": "frost_nova",
+     "name": "Frost Nova",
+     "level": 1,
+     "cooldown": 14,
+     "kind": "area",
+     "power": 0.5,
+     "status": "slow",
+     "seconds": 5,
+     "radius": 3.5,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "50% damage to every foe within 3.5 m; slows for 5 s."
+    },
+    {
+     "id": "arcane_missiles",
+     "name": "Arcane Missiles",
+     "level": 4,
+     "cooldown": 10,
+     "kind": "volley",
+     "power": 0.6,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "energy_hit",
+     "sound": "fireball",
+     "text": "Three bolts of 60% damage each."
+    }
+   ],
+   "paths": [
+    {
+     "id": "evoker",
+     "name": "Evoker",
+     "gifts": [
+      "cleave",
+      "rage",
+      "deadeye"
+     ]
+    },
+    {
+     "id": "abjurer",
+     "name": "Abjurer",
+     "gifts": [
+      "bulwark",
+      "drain",
+      "resolve"
+     ]
+    }
+   ]
+  },
+  "sage": {
+   "passive": "",
+   "unlocks": {
+    "2": "arcane_surge",
+    "5": "drain"
+   },
+   "signature": "",
+   "spells": [
+    "frost",
+    "bolt",
+    "smite",
+    "blizzard"
+   ],
+   "actives": [
+    {
+     "id": "mind_spike",
+     "name": "Mind Spike",
+     "level": 1,
+     "cooldown": 11,
+     "kind": "strike",
+     "power": 1.3,
+     "status": "stun",
+     "seconds": 1.2,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "One blow for 130% damage; stuns for 1.2 s."
+    },
+    {
+     "id": "mending_circle",
+     "name": "Mending Circle",
+     "level": 4,
+     "cooldown": 20,
+     "kind": "healall",
+     "power": 0.18,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "moonbeam",
+     "sound": "ui",
+     "text": "Mends everyone for 18% of their life."
+    }
+   ],
+   "paths": [
+    {
+     "id": "healer",
+     "name": "Healer",
+     "gifts": [
+      "resolve",
+      "bulwark",
+      "smite"
+     ]
+    },
+    {
+     "id": "battlemage",
+     "name": "Battlemage",
+     "gifts": [
+      "cleave",
+      "hex",
+      "rage"
+     ]
+    }
+   ]
+  },
+  "cleric": {
+   "passive": "",
+   "unlocks": {
+    "2": "smite",
+    "5": "bulwark"
+   },
+   "signature": "",
+   "spells": [
+    "smite",
+    "bolt",
+    "fire",
+    "sunfire"
+   ],
+   "actives": [
+    {
+     "id": "radiance",
+     "name": "Radiance",
+     "level": 1,
+     "cooldown": 13,
+     "kind": "area",
+     "power": 0.6,
+     "status": "burn",
+     "seconds": 4,
+     "radius": 3.0,
+     "effect": "moonbeam",
+     "sound": "fireball",
+     "text": "60% damage to every foe within 3.0 m; sets burning for 4 s."
+    },
+    {
+     "id": "holy_ward",
+     "name": "Holy Ward",
+     "level": 4,
+     "cooldown": 20,
+     "kind": "ward",
+     "power": 0,
+     "status": "ward",
+     "seconds": 7,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "ui",
+     "text": "Wards the whole party against harm for 7 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "templar",
+     "name": "Templar",
+     "gifts": [
+      "cleave",
+      "rage",
+      "riposte"
+     ]
+    },
+    {
+     "id": "hospitaller",
+     "name": "Hospitaller",
+     "gifts": [
+      "resolve",
+      "thorns",
+      "drain"
+     ]
+    }
+   ]
+  },
+  "necromancer": {
+   "passive": "drain",
+   "unlocks": {
+    "2": "drain",
+    "5": "hex"
+   },
+   "signature": "",
+   "spells": [
+    "bolt",
+    "chain",
+    "fire",
+    "siphon"
+   ],
+   "actives": [
+    {
+     "id": "bone_rot",
+     "name": "Bone Rot",
+     "level": 1,
+     "cooldown": 9,
+     "kind": "strike",
+     "power": 1.0,
+     "status": "poison",
+     "seconds": 8,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "One blow for 100% damage; poisons for 8 s."
+    },
+    {
+     "id": "grave_chill",
+     "name": "Grave Chill",
+     "level": 4,
+     "cooldown": 15,
+     "kind": "area",
+     "power": 0.5,
+     "status": "slow",
+     "seconds": 5,
+     "radius": 3.5,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "50% damage to every foe within 3.5 m; slows for 5 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "deathcaller",
+     "name": "Deathcaller",
+     "gifts": [
+      "arcane_surge",
+      "cleave",
+      "rage"
+     ]
+    },
+    {
+     "id": "bonewright",
+     "name": "Bonewright",
+     "gifts": [
+      "bulwark",
+      "thorns",
+      "resolve"
+     ]
+    }
+   ]
+  },
+  "druid": {
+   "passive": "thorns",
+   "unlocks": {
+    "2": "thorns",
+    "5": "rage"
+   },
+   "signature": "",
+   "spells": [
+    "frost",
+    "bolt",
+    "chain",
+    "tempest"
+   ],
+   "actives": [
+    {
+     "id": "entangle",
+     "name": "Entangle",
+     "level": 1,
+     "cooldown": 16,
+     "kind": "area",
+     "power": 0.3,
+     "status": "stun",
+     "seconds": 1.6,
+     "radius": 3.0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "30% damage to every foe within 3.0 m; stuns for 1.6 s."
+    },
+    {
+     "id": "regrowth",
+     "name": "Regrowth",
+     "level": 4,
+     "cooldown": 13,
+     "kind": "heal",
+     "power": 0.3,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "moonbeam",
+     "sound": "ui",
+     "text": "Mends the most hurt for 30% of their life."
+    }
+   ],
+   "paths": [
+    {
+     "id": "wildheart",
+     "name": "Wildheart",
+     "gifts": [
+      "flurry",
+      "cleave",
+      "backstab"
+     ]
+    },
+    {
+     "id": "grovekeeper",
+     "name": "Grovekeeper",
+     "gifts": [
+      "bulwark",
+      "drain",
+      "resolve"
+     ]
+    }
+   ]
+  },
+  "warlock": {
+   "passive": "hex",
+   "unlocks": {
+    "2": "hex",
+    "5": "drain"
+   },
+   "signature": "",
+   "spells": [
+    "bolt",
+    "fire",
+    "chain",
+    "hex"
+   ],
+   "actives": [
+    {
+     "id": "corruption",
+     "name": "Corruption",
+     "level": 1,
+     "cooldown": 9,
+     "kind": "strike",
+     "power": 0.8,
+     "status": "poison",
+     "seconds": 8,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "One blow for 80% damage; poisons for 8 s."
+    },
+    {
+     "id": "shadow_burst",
+     "name": "Shadow Burst",
+     "level": 4,
+     "cooldown": 13,
+     "kind": "area",
+     "power": 0.9,
+     "status": "burn",
+     "seconds": 4,
+     "radius": 3.0,
+     "effect": "critical_hit",
+     "sound": "fireball",
+     "text": "90% damage to every foe within 3.0 m; sets burning for 4 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "hexblade",
+     "name": "Hexblade",
+     "gifts": [
+      "riposte",
+      "backstab",
+      "cleave"
+     ]
+    },
+    {
+     "id": "pactbinder",
+     "name": "Pactbinder",
+     "gifts": [
+      "arcane_surge",
+      "deadeye",
+      "rage"
+     ]
+    }
+   ]
+  },
+  "monk": {
+   "passive": "flurry",
+   "unlocks": {
+    "2": "flurry",
+    "5": "riposte"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "palm_strike",
+     "name": "Palm Strike",
+     "level": 1,
+     "cooldown": 9,
+     "kind": "strike",
+     "power": 1.1,
+     "status": "stun",
+     "seconds": 1.6,
+     "radius": 0,
+     "effect": "energy_hit",
+     "sound": "hit",
+     "text": "One blow for 110% damage; stuns for 1.6 s."
+    },
+    {
+     "id": "inner_calm",
+     "name": "Inner Calm",
+     "level": 4,
+     "cooldown": 18,
+     "kind": "heal",
+     "power": 0.3,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "moonbeam",
+     "sound": "ui",
+     "text": "Mends the most hurt for 30% of their life."
+    }
+   ],
+   "paths": [
+    {
+     "id": "ironfist",
+     "name": "Ironfist",
+     "gifts": [
+      "rage",
+      "backstab",
+      "cleave"
+     ]
+    },
+    {
+     "id": "stillwater",
+     "name": "Stillwater",
+     "gifts": [
+      "bulwark",
+      "resolve",
+      "thorns"
+     ]
+    }
+   ]
+  },
+  "bard": {
+   "passive": "inspire",
+   "unlocks": {
+    "2": "riposte",
+    "5": "arcane_surge"
+   },
+   "signature": "",
+   "spells": [],
+   "actives": [
+    {
+     "id": "discord",
+     "name": "Discord",
+     "level": 1,
+     "cooldown": 14,
+     "kind": "area",
+     "power": 0.4,
+     "status": "stun",
+     "seconds": 1.2,
+     "radius": 3.5,
+     "effect": "implosion",
+     "sound": "ui",
+     "text": "40% damage to every foe within 3.5 m; stuns for 1.2 s."
+    },
+    {
+     "id": "battle_song",
+     "name": "Battle Song",
+     "level": 4,
+     "cooldown": 22,
+     "kind": "haste",
+     "power": 0,
+     "status": "haste",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "ui",
+     "text": "The whole party strikes faster for 6 s."
+    }
+   ],
+   "paths": [
+    {
+     "id": "skald",
+     "name": "Skald",
+     "gifts": [
+      "rage",
+      "cleave",
+      "resolve"
+     ]
+    },
+    {
+     "id": "loremaster",
+     "name": "Loremaster",
+     "gifts": [
+      "hex",
+      "deadeye",
+      "drain"
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -18,6 +18,7 @@ const Swings := preload("res://scripts/swings.gd")
 var party: Array = []            # [{uid, h, body, hp, max, saved, swing}]
 var floor_no := 0
 var dun: DungeonHD
+var combat = preload("res://scripts/combat.gd").new(self)   # abilities, states, threat, telegraphs
 var state := "enter"
 var _t := 0.0
 var _kills := 0
@@ -160,6 +161,7 @@ func _next_floor() -> void:
 	# sets state back to "fight" at the end of this function when the
 	# floor is fully dressed, so nothing else has to clear "building".
 	state = "building"
+	combat.clear()
 	_nav_reset()
 	_back_to = ""                  # D83: whatever pulled them back into a fight was on the last floor
 	floor_no += 1
@@ -2072,6 +2074,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 	alive = _alive()
 	if alive.is_empty():
 		return
+	combat.tick(delta, alive, foes)
 	for m in alive:
 		if float(m.get("slow", 0.0)) > 0.0:
 			m["slow"] = float(m["slow"]) - delta
@@ -2106,6 +2109,9 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		# L47: then their own call - break off, fall back, keep running
 		if _think(m, foes, alive, delta):
 			continue
+		if combat.flee_slam(m, delta):
+			continue
+		combat.kite(m, foes, delta)
 		# healers mend whoever is lowest first
 		var hp_pow := roster.heal_power(h)
 		if hp_pow > 0.0:
@@ -2180,6 +2186,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		if _order_holds(m):
 			Delve.order_held_frames += 1          # S38: NOT a set piece - see order_held_frames
 			continue                                  # S36: not your name - you hold
+		if combat.try_ability(m, tgt, foes, alive, delta):
+			continue
 		m["swing"] = float(m["swing"]) - delta * _pace(m)
 		if float(m["swing"]) > 0.0:
 			continue
@@ -2234,6 +2242,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				_ability_hit(ability, m, tgt, dmg, foes)
 				var was_dead := tgt.state == Monster.S.DEAD
 				tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 else "")      # D61.1
+				combat.on_hit(m, tgt, dmg, roll == 20)
 				_impact(b, tgt, roll == 20, not move.is_empty() or (ability.size() > 1 and dmg > 0.0 and roll == 20))
 				if not move.is_empty():
 					_move_extras(m, b, tgt, move, dmg, foes)
@@ -2290,6 +2299,11 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 					_taunt_floor = floor_no
 					_say("%s steps in front of %s and takes the blow meant for the party." %
 						[String(near["h"]["name"]), String(mon.def.get("name", "it"))])
+		if not ways.has("grudge") and _taunter(mon.global_position, alive).is_empty():
+			near = combat.victim(mon, alive, near)
+			nd = _flat((near["body"] as Node3D).global_position, mon.global_position)
+		if combat.stunned(mon):
+			continue
 		var r := REACH + mon._height() * 0.2
 		var shots := float(ways.get("ranged", 0.0))
 		if shots > 0.0:
@@ -2391,8 +2405,11 @@ func _mon_blow(mon: Monster, near: Dictionary, fury: float, shots: float, ways: 
 						o["hp"] = float(o["hp"]) - _soak(o, dmg * 0.5 * _resist(o, breath_el))
 						_give(o, breath_st, 3.0)
 						_hero_hit(o)
-		elif _has_shield(near["h"]) and shots <= 0.0 and not ways.has("breath"):
-			_snd("block", (near["body"] as Node3D).global_position + Vector3(0, 1.2, 0))     # S2: a miss rings off the shield
+		elif shots <= 0.0 and not ways.has("breath"):
+			var shield := _has_shield(near["h"])
+			if shield:
+				_snd("block", (near["body"] as Node3D).global_position + Vector3(0, 1.2, 0))     # S2: a miss rings off the shield
+			combat.defend(near, mon, shield)
 
 ## ---- ways (L1). A slain ooze divides; a gravecaller calls up the dead.
 func _spawn_on_floor(d: Dictionary, at: Vector3) -> Monster:
@@ -4229,7 +4246,7 @@ func _soak(o: Dictionary, dmg: float) -> float:
 ## a frosted creature moves and swings at half pace
 func _mon_pace(mon: Monster) -> float:
 	var p := float(mon.get_meta("irons_pace", 1.0))     # S56: Lastcuff's shed irons
-	return (0.5 if float(mon.get_meta("slow_t", -1.0)) > _t else 1.0) * p
+	return (0.5 if float(mon.get_meta("slow_t", -1.0)) > _t else 1.0) * p * combat.pace(mon)
 
 ## ---- L8 (Mr. E, Nov 11): wild magic below. The dungeon is one enormous scar,
 ## so every spell cast down here is a check against it: d20 + casting ability

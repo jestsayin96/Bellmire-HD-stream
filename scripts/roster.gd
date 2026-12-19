@@ -415,7 +415,7 @@ func max_hp(h: Dictionary) -> float:
 # the fight ends. Each hero publishes h["mana"], h["mana_max"], h["mana_regen"] for the HUD.
 # Non-spellcasters publish 0 / 0 and are never gated. REVERT: set MANA_ON false - spells are
 # free again and nothing else changes.
-const MANA_ON := true
+const MANA_ON := false      # Mr. E: mana stays cancelled (19 Dec; it had been left on)
 const MANA_BASE := 30.0       # every spellcaster's well
 const MANA_PER_MOD := 6.0     # + this per point of the class's primary stat modifier
 const MANA_COST := 6.0        # one spell, any spell
@@ -1108,8 +1108,9 @@ const ABILITY_WORDS := {
 # trapsense, mend_party, death_ward, aura) ever fired in combat. Dropping
 # to 5 lets a two-floor survivor pick their road. Gift levels (SPEC_GIFTS_AT)
 # shifted down to match — first gift at 5, second at 10, third at 15.
-const SPEC_AT := 5
-const SPEC_GIFTS_AT := [5, 10, 15]
+# 19 Dec brief: paths open at 10, gifts at 10/15/20 (data/abilities.json spec_levels carries the same)
+const SPEC_AT := 10
+const SPEC_GIFTS_AT := [10, 15, 20]
 const SPECS := {
     "knight": {
         "guardian": {"name": "Guardian", "gifts": ["thorns", "riposte", "resolve"]},

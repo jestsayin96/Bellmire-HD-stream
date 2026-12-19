@@ -28,6 +28,8 @@ func _initialize() -> void:
 func _begin() -> void:
 	var floor_no: int = bands[bi]
 	var spec: Array = BANDS[floor_no]
+	if OS.get_environment("BAL_STRONG") != "":      # a party well past the floor, best gear
+		spec = [int(OS.get_environment("BAL_STRONG")), 5]
 	uids = []
 	for c in PARTY:
 		n_hero += 1

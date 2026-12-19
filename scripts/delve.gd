@@ -55,6 +55,7 @@ func _e3po(cat: String, sub := "") -> void:
 
 ## round two balance (measured with tools/_balance2.gd): how fast the dark gets harder
 const LEVEL_TOUGH := 0.22      # damage taken is divided by 1 + this per level over the first
+const OVER_FLOOR := 40        # the over-level bonus starts this deep
 const OVER_FROM := 0.8        # levels a floor before a hero counts as above it
 const OVER_DMG := 0.16        # extra damage per level past that
 const HP_PER_FLOOR := 1.2
@@ -4386,9 +4387,11 @@ func _hero_damage(h: Dictionary, crit: bool) -> float:
 	var md := roster.mod(h, prim)
 	var flat := roster.attack(h) * 0.75 + kit_bonus + roster.acc_bonus(h, "dmg") - float(n) * float(s + 1) * 0.5 - float(md)
 	var dice := _dice(n, s) + (_dice(n, s) if crit else 0)
-	# round three: somebody far above a floor cuts through it (nothing at or below 0.8 levels a floor, so an
-	# ordinary party's floors play as they did): this is how a strong party breaks the floor 50 wall
-	var over := 1.0 + OVER_DMG * maxf(0.0, float(int(h.get("level", 1))) - OVER_FROM * float(floor_no))
+	# round three: the deep wall only (floor 40 down): a hero well past it cuts through, which is how a strong
+	# party breaks floor 50. Shallower floors are untouched.
+	var over := 1.0
+	if floor_no >= OVER_FLOOR:
+		over += OVER_DMG * maxf(0.0, float(int(h.get("level", 1))) - OVER_FROM * float(floor_no))
 	return maxf(1.0, (float(dice + md) + flat) * _aura_mult() * over)     # S156: a Chieftain or Skald standing
 
 ## a creature's blow on 2d6: the same 0.6-1.0 of its base, mean 0.8, now dice;

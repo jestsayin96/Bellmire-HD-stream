@@ -7,4 +7,4 @@ mkdir -p "$BOX"
 export APPDATA="$BOX"
 export JESTS_NO_TWITCH=1
 GODOT="${GODOT:-D:/1game/Godot_v4.7.2-stable_win64_console.exe}"
-exec "$GODOT" --path "$REPO" "$@"
+exec "$GODOT" --path "$REPO" ${AUDIO_DRIVER:+--audio-driver "$AUDIO_DRIVER"} "$@"

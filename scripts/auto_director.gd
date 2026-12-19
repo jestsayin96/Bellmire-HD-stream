@@ -69,6 +69,7 @@ const REPEAT_WINDOW := 90.0
 const STORY_PRI := 90.0
 const SAME_SHOT_PENALTY := 6.0
 const DEATH_TTL := 7.0
+const MIN_CUT_S := 4.0         # 18 Dec: no shot is left sooner than this, unless its subject is gone or something is new
 const MANUAL_PAUSE := 20.0
 const CHAT_FRESH_S := 120.0     # L18: a command in the last 2 min makes a hero the director's pick
 
@@ -278,7 +279,7 @@ func _process(delta: float) -> void:
     if _cur.get("fit", false):
         _fit_tick(real)
     if _cur.has("node") and is_instance_valid(_cur["node"]):
-        _cur_pos = (_cur["node"] as Node3D).global_position
+        _cur_pos = RtsCamera.seen(_cur["node"] as Node3D)
     elif _cur.has("pos"):
         _cur_pos = _cur["pos"]
     _arc_tick(real)
@@ -311,6 +312,14 @@ func _process(delta: float) -> void:
     var cur_alive := _shot_alive(_cur)
     var cut := false
     var why := ""
+    # 18 Dec: a raid, the arena beast, a lord or a death cuts in AT ONCE only when it is new. It used to do so every
+    # time it was off screen, so each other shot was yanked back a second later, over and over.
+    for k in _announced.keys():
+        if not _cands.any(func(c): return String(c["key"]) == k):
+            _announced.erase(k)
+    var bk := String(best["key"])
+    var fresh := not _announced.has(bk)
+    var returning := not fresh or _recent(bk)
     if _cur.is_empty() or not cur_alive:
         cut = true
     elif _lane_owns(_cur) and best["key"] != _cur["key"]:
@@ -322,43 +331,43 @@ func _process(delta: float) -> void:
         if _held >= _hold_max(_cur):
             cut = true
             why = "max_hold"
-    elif String(best["key"]).begins_with("lord_") and not String(_cur["key"]).begins_with("lord_"):
+    elif fresh and String(best["key"]).begins_with("lord_") and not String(_cur["key"]).begins_with("lord_"):
         cut = true                              # a lord has risen: go now
         why = "lord_rises"
-    elif String(best["key"]) == "rally" and String(_cur.get("key", "")) != "rally":
+    elif fresh and String(best["key"]) == "rally" and String(_cur.get("key", "")) != "rally":
         cut = true                              # the rally beast has risen: pan to it at once
         why = "rally_rises"
-    elif String(best["key"]) == "raid" and String(_cur.get("key", "")) != "raid":
+    elif fresh and String(best["key"]) == "raid" and String(_cur.get("key", "")) != "raid":
         # SV-182-F: a raid starts - cut right away. Without this, a
         # follow_welcome at pri 110 (SV-182-A) would hold the camera
         # on the gate for up to 120s while the town burned, because
         # raid at pri 95 can't beat 110 under the generic elifs below.
         cut = true
         why = "raid_fires"
-    elif String(best.get("shot", "")) == "jestiny_intro" and String(_cur.get("shot", "")) != "jestiny_intro":
+    elif fresh and String(best.get("shot", "")) == "jestiny_intro" and String(_cur.get("shot", "")) != "jestiny_intro":
         # SV-190-E: Jestiny's dedicated intro beat. Cut instantly, no matter
         # what else is on screen. Pri 115 keeps it above follow_welcome (110);
         # the 5s hold min buys the push-in before the next cut can beat it.
         cut = true
         why = "jestiny_intro"
-    elif String(best.get("shot", "")) == "cheer_summon" and String(_cur.get("shot", "")) != "cheer_summon":
+    elif fresh and String(best.get("shot", "")) == "cheer_summon" and String(_cur.get("shot", "")) != "cheer_summon":
         # SV-182-F: the Host has been summoned - cut to the scar mouth
         # right away. Same reason as raid_fires: the 10-15s reveal is
         # the whole point of the 7500-bit tier; follow_welcome at 110
         # beating it would bury Mr E's biggest bit moment.
         cut = true
         why = "summon_fires"
-    elif String(best.get("shot", "")) == "hard_cut" and String(_cur.get("shot", "")) != "hard_cut":
+    elif fresh and String(best.get("shot", "")) == "hard_cut" and String(_cur.get("shot", "")) != "hard_cut":
         cut = true                              # L64.2: a death is a hard cut, at once
         why = "death"
     elif String(_cur.get("shot", "")) == "hard_cut" and _held < _hold_min(_cur):
         pass                                    # SV-182-A: hold on a death (breath removed - next-best takes over at _hold_min)
     elif _beat_open(_cur) and _held < _hold_max(_cur):
         pass                                    # L64.3: never cut inside a beat that has not resolved
-    elif float(best["pri"]) >= cur_pri + 20.0 and _held >= minf(2.0, _hold_min(_cur)):
+    elif float(best["pri"]) >= cur_pri + 20.0 and _held >= (maxf(MIN_CUT_S, _hold_min(_cur)) if returning else MIN_CUT_S):
         cut = true                              # something much hotter
         why = "hotter"
-    elif _held >= _hold_min(_cur) and float(best["pri"]) > cur_pri:
+    elif _held >= maxf(MIN_CUT_S, _hold_min(_cur)) and float(best["pri"]) > cur_pri:
         cut = true
         why = "better_after_min"
     elif _held >= _hold_max(_cur):
@@ -490,6 +499,7 @@ func _log_cut(s: Dictionary, why: String) -> void:
 ## another delver, or to the next best thing). A lord or a raid is followed by its own node,
 ## never a hero, so it is never given up for this.
 var _held_now: Array = []
+var _announced := {}           # story key -> already cut to (kept while it is still a candidate)
 
 func lane_held() -> Array:
     var out: Array = []
@@ -515,6 +525,7 @@ func _lane_owns(s: Dictionary) -> bool:
 
 func _cut(s: Dictionary, why: String = "") -> void:
     _log_cut(s, why)
+    _announced[String(s["key"])] = true
     if s.has("delve_id"):
         _delve_seen[s["delve_id"]] = true
     _mem.append({"key": String(s["key"]), "shot": String(s.get("shot", "")), "t": _clock})

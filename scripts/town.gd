@@ -7813,13 +7813,24 @@ func _lod_pass() -> void:
     var fighters: Dictionary = {}
     if raids != null and not (raids as Raids).raiders.is_empty():
         fighters = raids.get("_fighters")
+    # 18 Dec: whoever a camera is following moves every tick - a stepped walk under a following camera shakes
+    var watched := {}
+    for c in get_children():
+        if c is RtsCamera and c.get("selected") != null:
+            watched[c.get("selected")] = true
+    var sp = HudDock.spot(self)
+    if sp != null:
+        for k in Spotlight.LANES:
+            var w = sp._target(k)
+            if w != null:
+                watched[w] = true
     lod_counts = [0, 0, 0, 0]
     for p in people:
         if not is_instance_valid(p) or not (p is Townsfolk):
             continue
         var v: Townsfolk = p
         var l := 0
-        if lod_on and not cams.is_empty() and not (v is HeroBody) and not (v is Cavalry) and not fighters.has(v):
+        if lod_on and not cams.is_empty() and not (v is HeroBody) and not (v is Cavalry) and not fighters.has(v) and not watched.has(v):
             l = _lod_level(cams, v.global_position)
         v.set_lod(l)
         lod_counts[l] += 1

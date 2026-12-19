@@ -20,8 +20,11 @@ var town: Node3D
 var cam: Camera3D
 var focus := Vector3.ZERO
 var _nudge := 0.0
+const SHAKE := false          # 18 Dec: the owner saw the stream camera shaking - blows no longer jolt it
 ## C2: a short shake of the eye, for a heavy blow or a landed ability (it never stacks past 0.35 m)
 func nudge(amount: float) -> void:
+	if not SHAKE:
+		return
 	_nudge = minf(0.35, maxf(_nudge, amount))
 var yaw := deg_to_rad(35.0)
 var pitch := deg_to_rad(-48.0)
@@ -232,7 +235,7 @@ func _process(delta: float) -> void:
 		if _lift_t <= 0.0:
 			_lift_t = CLEAR_EVERY
 			var piv := focus + Vector3(0, 1.0, 0)
-			var mv := clear_shot(piv, focus + off, cam.fov, _aspect())
+			var mv := steady_shot(_clear_mem, piv, focus + off, cam.fov, _aspect(), CLEAR_EVERY)
 			# don't glide THROUGH a roof to get there: where we are is clear and halfway is not -> stay
 			var cur := Vector2(_lift, _swing)
 			if cur.distance_to(mv) > 0.05:
@@ -563,14 +566,15 @@ func _track(real: float) -> void:
 			selected = nb
 	if selected == null:
 		return
+	var there := seen(selected)
 	if _following:
-		if focus.distance_to(selected.global_position) > 60.0:
-			focus = selected.global_position        # into / out of the scar: cut, don't glide
+		if focus.distance_to(there) > 60.0:
+			focus = there                            # into / out of the scar: cut, don't glide
 			dist = minf(dist, 26.0)
 		else:
-			focus = focus.lerp(selected.global_position, clampf(real * 6.0, 0.0, 1.0))
+			focus = focus.lerp(there, clampf(real * 6.0, 0.0, 1.0))
 	if _ring:
-		_ring.global_position = selected.global_position + Vector3(0, 0.08, 0)
+		_ring.global_position = there + Vector3(0, 0.08, 0)
 		_ring.visible = selected.is_visible_in_tree() and not quiet
 	if _frame and quiet:
 		_frame.visible = false
@@ -815,6 +819,9 @@ var pull_in := true
 const PULL_MIN := 6.0           # L20: the follow pull-in stops this far from the subject (town)
 const PULL_MIN_BELOW := 4.0     # and below
 var _pull_d := 1.0e9
+var _pull_low := 1.0e9
+var _pull_t := 0.0
+const PULL_HOLD := 1.2
 var _houses: Array = []         # [centre xz, ax, az, half extents, top y, radius]
 var _near: Array = []           # this frame's houses near the line
 var _cam_delve: Delve = null
@@ -950,10 +957,22 @@ func _pull_in(real: float) -> void:
 	# L20: never closer than this - a stall beside a hero (props are solids now) made the pull-in
 	# park the camera in their face (the L20 hero render). Nearer blockers are the tilt / swing's job.
 	free_d = maxf(free_d, minf(L, PULL_MIN_BELOW if _cam_delve != null else PULL_MIN))
-	if free_d < _pull_d:
-		_pull_d = free_d                                    # snap in
+	# 18 Dec: the free distance jumps in steps as things pass between camera and hero. The shortest of the last
+	# PULL_HOLD seconds is the target, and the camera eases to it, so a walk past a stall is one move, not a flutter.
+	if _pull_d > 1.0e8:
+		_pull_low = free_d                                  # the first frame of a shot
+		_pull_d = free_d
+		_pull_t = 0.0
+	elif free_d <= _pull_low + 0.5:
+		_pull_low = minf(free_d, _pull_low)
+		_pull_t = PULL_HOLD
 	else:
-		_pull_d = minf(free_d, lerpf(_pull_d, free_d, clampf(real * 2.5, 0.0, 1.0)))   # ease out
+		_pull_t -= real
+		if _pull_t <= 0.0:
+			_pull_low = free_d
+			_pull_t = PULL_HOLD
+	var goal := minf(_pull_low, L)
+	_pull_d = lerpf(minf(_pull_d, L), goal, clampf(real * (5.0 if goal < _pull_d else 1.8), 0.0, 1.0))
 	if _pull_d < L:
 		cam.global_position = pivot + dir * _pull_d
 		# L20: below, pulled in over a wall's corner the camera could land inside the wall
@@ -1008,6 +1027,54 @@ func clear_shot(pivot: Vector3, pos: Vector3, fov_deg: float, aspect: float) -> 
 		if c.y == 0.0:
 			last = mv
 	return last
+
+## 18 Dec: clear_shot for a camera that keeps looking: it does not flip from side to side. The move it has is kept while
+## it still works; a new one is taken only after the view has been blocked twice running, on the same side if that works;
+## and it goes home only after the straight view has been clear for CALM_S.
+const CALM_S := 3.0
+var _clear_mem := {}
+
+func steady_shot(mem: Dictionary, pivot: Vector3, pos: Vector3, fov_deg: float, aspect: float, step: float) -> Vector2:
+	if town == null:
+		return Vector2.ZERO
+	var L := (pos - pivot).length()
+	if L < 2.0 or Vector2(pos.x - pivot.x, pos.z - pivot.z).length() < 0.05:
+		return Vector2.ZERO
+	if not mem.has("at") or (mem["at"] as Vector3).distance_to(pivot) > 8.0:
+		mem.clear()                                  # a cut: start afresh
+		mem["mv"] = clear_shot(pivot, pos, fov_deg, aspect)
+		mem["at"] = pivot
+		return mem["mv"]
+	mem["at"] = pivot
+	_clear_near(pivot, L)
+	var cur: Vector2 = mem["mv"]
+	if frame_clear(pivot, shifted(pivot, pos, cur), fov_deg, aspect):
+		mem["blocked"] = 0
+		if cur != Vector2.ZERO and frame_clear(pivot, pos, fov_deg, aspect):
+			mem["calm"] = float(mem.get("calm", 0.0)) + step
+			if float(mem["calm"]) >= CALM_S:
+				mem["mv"] = Vector2.ZERO
+		else:
+			mem["calm"] = 0.0
+		return mem["mv"]
+	mem["calm"] = 0.0
+	mem["blocked"] = int(mem.get("blocked", 0)) + 1
+	if int(mem["blocked"]) < 2:
+		return cur                                   # something brushed past
+	mem["blocked"] = 0
+	if absf(cur.y) > 0.01:
+		for c: Vector2 in CLEAR_CANDS:
+			var mv := Vector2(deg_to_rad(c.x), deg_to_rad(c.y))
+			if signf(mv.y) == signf(cur.y) and frame_clear(pivot, shifted(pivot, pos, mv), fov_deg, aspect):
+				mem["mv"] = mv
+				return mv
+	mem["mv"] = clear_shot(pivot, pos, fov_deg, aspect)
+	return mem["mv"]
+
+## 18 Dec: where a moving body is DRAWN. Bodies move 30 times a second and are interpolated on screen; a camera that
+## reads global_position follows the 30 Hz steps and the picture shakes.
+static func seen(n: Node3D) -> Vector3:
+	return n.get_global_transform_interpolated().origin if n.is_inside_tree() else n.global_position
 
 ## tilt only (kept for callers that cannot swing)
 func clear_lift(pivot: Vector3, pos: Vector3, fov_deg: float, aspect: float) -> float:

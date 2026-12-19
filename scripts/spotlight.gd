@@ -1580,7 +1580,8 @@ func _snap(k: String) -> void:
 	var t := _target(k)
 	var cam: Camera3D = _panes[k]["cam"]
 	if t:
-		var at := t.global_position + Vector3(0, 1.0, 0)
+		var at := RtsCamera.seen(t) + Vector3(0, 1.0, 0)
+		_panes[k]["aim"] = at
 		cam.global_position = _clear(_panes[k], at, at + _offset_lane(k, t), 999.0)
 		cam.look_at(at, Vector3.UP)
 	else:
@@ -1599,7 +1600,9 @@ func _clear(p: Dictionary, at: Vector3, want: Vector3, real: float) -> Vector3:
 	if float(p["lift_t"]) <= 0.0:
 		p["lift_t"] = 0.25
 		var sz: Vector2 = (p["box"] as Control).size
-		p["lift"] = eye.clear_shot(at, want, (p["cam"] as Camera3D).fov, sz.x / maxf(1.0, sz.y))
+		if not p.has("mem") or real > 100.0:
+			p["mem"] = {}
+		p["lift"] = eye.steady_shot(p["mem"], at, want, (p["cam"] as Camera3D).fov, sz.x / maxf(1.0, sz.y), 0.25)
 		# L22: a lane spread round a group keeps its side - clearance may tilt it, never swing it
 		# round into a neighbour's quarter (a 70 deg swing had put two lanes 24 deg apart)
 		if bool(p.get("crowd", false)):
@@ -1669,12 +1672,17 @@ func _offset_lane(l: String, t: Node3D) -> Vector3:
 		p["cut"] = true
 	if not crowd:
 		return o
-	var main := get_viewport().get_camera_3d() if get_viewport() else null
-	var base := 0.0
-	if main:
-		var d := main.global_position - tp
-		if Vector2(d.x, d.z).length() > 0.5:
-			base = atan2(d.x, d.z)
+	# 18 Dec: the side is chosen once, when the group forms - it used to follow the director's camera, so every
+	# cut or drift up there swung this pane round
+	if not was or not p.has("base"):
+		var main := get_viewport().get_camera_3d() if get_viewport() else null
+		var b0 := 0.0
+		if main:
+			var d := main.global_position - tp
+			if Vector2(d.x, d.z).length() > 0.5:
+				b0 = atan2(d.x, d.z)
+		p["base"] = b0
+	var base := float(p["base"])
 	var yaw := base + deg_to_rad(float(SPREAD[l][0]))
 	var k := float(SPREAD[l][1])
 	var h := Vector2(o.x, o.z).length() * k
@@ -1739,7 +1747,12 @@ func _follow(real: float) -> void:
 		var t := _target(l)
 		if t:
 			var cam: Camera3D = p["cam"]
-			var at := t.global_position + Vector3(0, 1.0, 0)
+			var at := RtsCamera.seen(t) + Vector3(0, 1.0, 0)
+			# 18 Dec: the aim is eased like the position - aiming at the body while the camera lagged behind it shook the picture
+			var aim: Vector3 = p.get("aim", at)
+			aim = at if aim.distance_to(at) > 8.0 or bool(p.get("cut", false)) else aim.lerp(at, clampf(real * 4.0, 0.0, 1.0))
+			p["aim"] = aim
+			at = aim
 			# L20: the eye's clearance rule, not a copy - tilt up over a roof in the pane's lower frame
 			var want := _clear(p, at, at + _offset_lane(l, t), real)
 			if cam.global_position.distance_to(want) > 40.0 or bool(p.get("cut", false)):

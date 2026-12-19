@@ -29,6 +29,11 @@ var _marks: Array = []     # nodes carrying state rings
 var _slams: Array = []     # {node, at, t, mon, dmg}
 var _boss_t := {}          # monster id -> seconds alive
 var _ui_t := 0.0
+var _shots: Array = []     # arrows and bolts in the air: {node, from, at, mon, speed, wait, done}
+var charges := 0
+var hero_charges := 0
+var guards := 0
+var rescues := 0
 
 static func data() -> Dictionary:
 	if _data.is_empty():
@@ -125,6 +130,7 @@ func _run(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array)
 			if kind == "area":
 				victims = foes.filter(func(f): return _live(f) and f.global_position.distance_to(tgt.global_position) <= float(a["radius"]) + f._height() * 0.2)
 				_decal(tgt.global_position, float(a["radius"]), STATE.get(status, ["", Color(1.0, 0.85, 0.5)])[1], 0.6)
+				scorch(tgt.global_position, float(a["radius"]) * 0.7, STATE.get(status, ["", Color(1.0, 0.85, 0.5)])[1])
 			var hits := 3 if kind == "volley" else 1
 			for v: Monster in victims:
 				for i in hits:
@@ -135,7 +141,7 @@ func _run(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array)
 					add_threat(v, m, dmg)
 					if status != "" and i == 0:
 						state_on(v, status, secs, d._hero_damage(h, false) * 0.14)
-					d._strike(m, v, dmg, false)
+					d._strike(m, v, dmg * guard_mult(v, b.global_position), false)
 				if _live(v) and status == "stun":
 					knock(v, b.global_position, 0.6)
 
@@ -303,7 +309,7 @@ func _bosses(delta: float, alive: Array, foes: Array) -> void:
 			node.create_tween().tween_property(node, "scale", Vector3.ONE, SLAM_WARN)
 			d._say("%s rears up - get out of the red!" % String(f.def.get("name", "It")))
 			_slams.append({"node": node, "at": at, "t": SLAM_WARN, "mon": f,
-				"dmg": float(f.def.get("boss_atk", (6.0 + float(d.floor_no) * 2.2) * float(f.def.get("atk", 1.0)))) * 1.2})
+				"dmg": float(f.def.get("boss_atk", (6.0 + float(d.floor_no) * d.ATK_PER_FLOOR) * float(f.def.get("atk", 1.0)))) * 1.2})
 	for s in _slams.duplicate():
 		s["t"] -= delta
 		if s["t"] > 0.0:
@@ -378,6 +384,8 @@ func _show(body: Node3D, names: Array, high: float, ring_r: float) -> void:
 # ---------------------------------------------------------------- the tick
 
 func tick(delta: float, alive: Array, foes: Array) -> void:
+	_shots_tick(delta)
+	downed_tick(delta)
 	for f in foes:
 		if not _live(f):
 			continue
@@ -425,5 +433,253 @@ func clear() -> void:
 		if is_instance_valid(s["node"]):
 			s["node"].queue_free()
 	_slams.clear()
+	for s in _shots:
+		if is_instance_valid(s["node"]):
+			s["node"].queue_free()
+	_shots.clear()
 	_threat.clear()
 	_boss_t.clear()
+
+# ---------------------------------------------------------------- shots: nothing is hurt until something arrives
+
+## `mark` is a creature (the shot follows it) or a point (aimed: whoever has stepped away is missed)
+func shot(node: Node3D, mark, speed: float, wait: float, arrived: Callable) -> void:
+	_shots.append({"node": node, "mark": mark, "speed": speed, "wait": wait, "arrived": arrived, "life": 3.0})
+
+func _shots_tick(delta: float) -> void:
+	for s in _shots.duplicate():
+		s["wait"] -= delta
+		if s["wait"] > 0.0:
+			continue
+		var n: Node3D = s["node"]
+		var mark = s["mark"]
+		s["life"] -= delta
+		var to := Vector3.ZERO
+		if mark is Vector3:
+			to = mark
+		elif is_instance_valid(mark) and _live(mark):
+			to = (mark as Monster).global_position + Vector3(0, (mark as Monster)._height() * 0.55, 0)
+		else:
+			s["life"] = 0.0
+		var gone: bool = s["life"] <= 0.0 or not is_instance_valid(n)
+		if not gone:
+			var left := n.global_position.distance_to(to)
+			var go: float = float(s["speed"]) * delta
+			if left <= go + 0.35:
+				(s["arrived"] as Callable).call()
+				gone = true
+			else:
+				n.global_position += (to - n.global_position) / left * go
+				n.look_at(to, Vector3.UP)
+				n.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+		if gone:
+			if is_instance_valid(n):
+				n.queue_free()
+			_shots.erase(s)
+
+# ---------------------------------------------------------------- marks left on the floor
+
+func scorch(at: Vector3, r: float, col: Color) -> void:
+	var mi := _decal(at, r, col.darkened(0.7), 0.0)
+	var m := mi.material_override as StandardMaterial3D
+	m.albedo_color.a = 0.55
+	var tw := mi.create_tween()
+	tw.tween_interval(5.0)
+	tw.tween_property(m, "albedo_color:a", 0.0, 3.0)
+	tw.tween_callback(mi.queue_free)
+
+# ---------------------------------------------------------------- shields, charges, big falls
+
+## a shield-bearer struck from the front takes less than half
+func guard_mult(mon: Monster, from: Vector3) -> float:
+	if not _live(mon) or not (mon.def.get("ways", {}) as Dictionary).has("shield") or stunned(mon):
+		return 1.0
+	var to := from - mon.global_position
+	to.y = 0.0
+	if mon.global_transform.basis.z.dot(to.normalized()) < 0.35:
+		return 1.0
+	guards += 1
+	Spells.fx(d.town, "shield_block", mon.global_position + Vector3(0, mon._height() * 0.55, 0), 0.6)
+	return 0.45
+
+## a charger: rears, marks its lane, rushes; a wall at the end of it stuns it. True while it is at it.
+func charge_tick(mon: Monster, near: Dictionary, alive: Array, delta: float, dist: float) -> bool:
+	var c: Dictionary = mon.get_meta("chg", {})
+	if c.is_empty():
+		var cd: float = float(mon.get_meta("chg_cd", randf_range(1.0, 4.0))) - delta
+		mon.set_meta("chg_cd", cd)
+		if cd > 0.0 or dist < 3.5 or dist > 11.0 or stunned(mon):
+			return false
+		var dir: Vector3 = (near["body"] as Node3D).global_position - mon.global_position
+		dir.y = 0.0
+		c = {"dir": dir.normalized(), "warn": 0.8, "left": dir.length() + 3.0, "hit": []}
+		mon.set_meta("chg", c)
+		var lane := _decal(mon.global_position + c["dir"] * c["left"] * 0.5, 0.5, Color(1.0, 0.2, 0.05), 0.0)
+		var box := BoxMesh.new()
+		box.size = Vector3(1.2, 0.04, c["left"])
+		lane.mesh = box
+		lane.look_at(lane.global_position + c["dir"], Vector3.UP)
+		c["lane"] = lane
+		mon.rotation.y = atan2(c["dir"].x, c["dir"].z)
+		d._say("%s lowers its head - out of its path!" % String(mon.def.get("name", "It")))
+		return true
+	if stunned(mon):
+		_end_charge(mon, c)
+		return false
+	if c["warn"] > 0.0:
+		c["warn"] -= delta
+		return true
+	var step := minf(13.0 * delta, float(c["left"]))
+	var to: Vector3 = mon.global_position + c["dir"] * step
+	if not d._standable(to):
+		# into the wall
+		state_on(mon, "stun", 2.5)
+		Sfx.at("hit_impact", mon.global_position, 4.0)
+		Spells.fx(d.town, "ground_slam", mon.global_position + c["dir"] * 0.6, 0.8)
+		_end_charge(mon, c)
+		return true
+	mon.global_position = to
+	mon._play("run")
+	c["left"] = float(c["left"]) - step
+	for m in alive:
+		var b: Node3D = m["body"]
+		if not (c["hit"] as Array).has(m["uid"]) and float(m["hp"]) > 0.0 and b.global_position.distance_to(to) < 1.1 + mon._height() * 0.15:
+			c["hit"].append(m["uid"])
+			charges += 1
+			var base := float(mon.def.get("boss_atk", (6.0 + float(d.floor_no) * d.ATK_PER_FLOOR) * float(mon.def.get("atk", 1.0))))
+			m["hp"] = float(m["hp"]) - maxf(1.0, d._soak(m, base * 1.1))
+			var side: Vector3 = (c["dir"] as Vector3).rotated(Vector3.UP, PI * 0.5 * (1.0 if randf() < 0.5 else -1.0))
+			var out: Vector3 = b.global_position + side * 1.2 + c["dir"] * 0.6
+			if d._standable(out):
+				b.create_tween().tween_property(b, "global_position", out, 0.2).set_ease(Tween.EASE_OUT)
+			d._float_text(m, "CHARGED", Color(1.0, 0.4, 0.2), 60, 2.6)
+			d._hero_hit(m)
+	if float(c["left"]) <= 0.01:
+		_end_charge(mon, c)
+	return true
+
+func _end_charge(mon: Monster, c: Dictionary) -> void:
+	if c.has("lane") and is_instance_valid(c["lane"]):
+		c["lane"].queue_free()
+	mon.remove_meta("chg")
+	mon.set_meta("chg_cd", 9.0)
+
+## the front line closes a gap with a rush and lands the first blow with its weight
+const CHARGERS := ["knight", "warden", "paladin", "barbarian"]
+func hero_charge(m: Dictionary, tgt: Monster, dist: float, delta: float, foes: Array) -> bool:
+	m["chg_cd"] = float(m.get("chg_cd", randf_range(0.0, 3.0))) - delta
+	if float(m["chg_cd"]) > 0.0 or dist < 4.0 or dist > 10.0 or not CHARGERS.has(String(m["h"]["class"])) or not _live(tgt):
+		return false
+	var b: HeroBody = m["body"]
+	var dir := tgt.global_position - b.global_position
+	dir.y = 0.0
+	var to := tgt.global_position - dir.normalized() * (1.1 + tgt._height() * 0.15)
+	if not d._standable(to) or not d._standable(b.global_position.lerp(to, 0.5)):
+		return false
+	m["chg_cd"] = 12.0
+	m["swing"] = 1.0
+	hero_charges += 1
+	b.rotation.y = atan2(dir.x, dir.z)
+	Rig.play(b._anim, "Running_A")
+	d._float_text(m, "CHARGE", Color(1.0, 0.8, 0.35), 58, 3.0)
+	var tw := b.create_tween()
+	tw.tween_property(b, "global_position", to, 0.28).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func() -> void:
+		if not _live(tgt) or float(m["hp"]) <= 0.0:
+			return
+		Rig.play(b._anim, "1H_Melee_Attack_Chop" if String(m["h"]["class"]) != "barbarian" else "2H_Melee_Attack_Chop")
+		var dmg: float = d._hero_damage(m["h"], false) * 1.3 * guard_mult(tgt, b.global_position)
+		add_threat(tgt, m, dmg)
+		knock(tgt, b.global_position, 0.9)
+		state_on(tgt, "stun", 0.8)
+		d._strike(m, tgt, dmg, false))
+	return true
+
+## a creature felled by a great blow is thrown back off its feet
+func fling(mon: Monster, from: Vector3) -> void:
+	var away := mon.global_position - from
+	away.y = 0.0
+	var to := mon.global_position + away.normalized() * 1.6
+	if not d._standable(to):
+		to = mon.global_position
+	var y := mon.global_position.y
+	var tw := mon.create_tween()
+	tw.tween_property(mon, "global_position", to.lerp(mon.global_position, 0.5) + Vector3(0, 0.7, 0), 0.14).set_ease(Tween.EASE_OUT)
+	tw.tween_property(mon, "global_position", Vector3(to.x, y, to.z), 0.18).set_ease(Tween.EASE_IN)
+
+# ---------------------------------------------------------------- the fallen: one chance to be got up
+
+const DOWN_FOR := 14.0
+const GET_UP := 2.5
+
+## true when the blow puts them down, not out: once a delve, and only with someone left to reach them
+func go_down(m: Dictionary) -> bool:
+	if m.get("was_down", false) or not d.party.any(func(o): return o != m and float(o["hp"]) > 0.0):
+		return false
+	m["was_down"] = true
+	m["down_t"] = DOWN_FOR
+	m["hp"] = 0.0
+	var b: HeroBody = m["body"]
+	Rig.play(b._anim, "Death_B")
+	b.fallen = true
+	d._float_text(m, "DOWN", Color(1.0, 0.25, 0.2), 70, 1.6)
+	d._say("%s is down! Get to them!" % String(m["h"]["name"]))
+	return true
+
+func get_up(m: Dictionary, share: float) -> void:
+	m.erase("down_t")
+	m["hp"] = maxf(1.0, float(m["max"]) * share)
+	var b: HeroBody = m["body"]
+	b.fallen = false
+	Rig.revive(b._anim)
+	rescues += 1
+	d._float_text(m, "UP", Color(0.5, 1.0, 0.6), 66, 2.4)
+
+## the fight is over or lost: the standing carry out whoever is down; with nobody standing they are gone
+func settle_downed() -> void:
+	var standing: bool = d.party.any(func(o): return float(o["hp"]) > 0.0)
+	for m in d.party:
+		if m.has("down_t"):
+			if standing:
+				get_up(m, 0.1)
+			else:
+				m.erase("down_t")
+				d._fell(m)
+	for m in d.party:
+		m.erase("rescuing")
+
+## run down the clocks and send the nearest free hand; true for a hero busy getting someone up
+func rescue_step(m: Dictionary, delta: float) -> bool:
+	var who = null
+	for o in d.party:
+		if o.has("down_t") and (o.get("rescuer", "") == "" or o.get("rescuer", "") == m["uid"] \
+				or not d.party.any(func(r): return r["uid"] == o.get("rescuer", "") and float(r["hp"]) > 0.0)):
+			who = o
+			break
+	if who == null:
+		return false
+	var b: HeroBody = m["body"]
+	var at: Vector3 = (who["body"] as Node3D).global_position
+	if b.global_position.distance_to(at) > 8.0 and who.get("rescuer", "") != m["uid"]:
+		return false
+	who["rescuer"] = m["uid"]
+	if b.global_position.distance_to(at) > 1.4:
+		d._go(b, at, d.roster.speed(m["h"]), delta)
+		Rig.play(b._anim, "Running_A")
+		return true
+	b.rotation.y = atan2(at.x - b.global_position.x, at.z - b.global_position.z)
+	Rig.play(b._anim, "Interact")
+	who["lift"] = float(who.get("lift", 0.0)) + delta
+	if float(who["lift"]) >= GET_UP:
+		get_up(who, 0.25)
+		who.erase("rescuer")
+		d._say("%s hauls %s back up." % [String(m["h"]["name"]), String(who["h"]["name"])])
+	return true
+
+func downed_tick(delta: float) -> void:
+	for m in d.party:
+		if m.has("down_t"):
+			m["down_t"] = float(m["down_t"]) - delta
+			if float(m["down_t"]) <= 0.0:
+				m.erase("down_t")
+				d._fell(m)

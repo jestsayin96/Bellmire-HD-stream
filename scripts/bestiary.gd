@@ -317,6 +317,10 @@ static func def_of(k: String) -> Dictionary:
     if TYPES.has(k):
         var d: Dictionary = (TYPES[k] as Dictionary).duplicate(true)
         d["ways"] = (WAYS.get(k, {}) as Dictionary).duplicate()
+        if k in CHARGERS:
+            d["ways"]["charge"] = true
+        if k in SHIELDED:
+            d["ways"]["shield"] = true
         d["homes"] = HOMES.get(k, [])
         return d
     return Bestiary.own_body(k, (NEW_TYPES[k] as Dictionary).duplicate(true))
@@ -636,8 +640,8 @@ static func unique_def(u: Dictionary, floor_no: int) -> Dictionary:
     if u.has("path"):
         out["path"] = u["path"]
     out["ways"] = (u["ways"] as Dictionary).duplicate(true)
-    out["boss_hp"] = (14.0 + float(floor_no) * 6.0) * float(u["hp"])
-    out["boss_atk"] = (6.0 + float(floor_no) * 2.2) * float(u["atk"])
+    out["boss_hp"] = (14.0 + float(floor_no) * Delve.HP_PER_FLOOR) * float(u["hp"])
+    out["boss_atk"] = (6.0 + float(floor_no) * Delve.ATK_PER_FLOOR) * float(u["atk"])
     return out
 
 ## which creatures live at which depth (old bands, the new creatures woven in
@@ -699,6 +703,10 @@ static func span_scale(d: Dictionary, k: float) -> float:
         return 1.0
     return k
 
+## families that fight differently (round two): these rush from a distance, these hold a shield up in front
+const CHARGERS := ["orc", "skullorc", "q_dino", "q_yeti", "centipede", "scarrat", "pitwyrm", "hewer", "q_dog"]
+const SHIELDED := ["minion", "warrior", "sentinel", "tribal"]
+
 static func make(type_key: String, strain_key := "plain") -> Dictionary:
     var out: Dictionary = def_of(type_key)
     if out.has("paths"):
@@ -739,8 +747,8 @@ static func depth_step(floor_no: int) -> int:
     return maxi(0, int(floor(float(floor_no) / 5.0)) - 1)
 
 ## the curve, kept in one place so the test and the Chronicle read the same numbers
-const LORD_HP_PER_STEP := 0.28      # +28% hp a lord-floor deeper
-const LORD_ATK_PER_STEP := 0.22     # +22% damage
+const LORD_HP_PER_STEP := 0.16      # +16% hp a lord-floor deeper (round two balance; was 28)
+const LORD_ATK_PER_STEP := 0.08     # +8% damage (was 22)
 const LORD_ADD_EVERY := 2           # one extra add per summon every 2 steps
 
 static func lord_hp_mult(floor_no: int) -> float:

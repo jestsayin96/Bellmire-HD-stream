@@ -36,7 +36,7 @@ var dark := false
 var _warned_low := false
 var haul := {"ore": 0.0, "stone": 0.0, "gear": 0.0, "potion": 0.0}
 var _rng := RandomNumberGenerator.new()
-var turn_back_at := 0.35         # mean hp fraction at which the party retreats
+var turn_back_at := 0.22         # mean hp fraction at which the party retreats
 
 var start_floor := 1
 var npc_party := false           # the town's own band: no viewer gold
@@ -52,6 +52,13 @@ func _e3po(cat: String, sub := "") -> void:
 	var n = town.get("notables") if town.get("notables") != null else null
 	if n != null and n.has_method("_e3po_say"):
 		n._e3po_say(cat, sub)
+
+## round two balance (measured with tools/_balance2.gd): how fast the dark gets harder
+const LEVEL_TOUGH := 0.14      # damage taken is divided by 1 + this per level over the first
+const HP_PER_FLOOR := 1.2
+const ATK_PER_FLOOR := 0.5
+const TO_HIT_EVERY := 4       # a creature's to-hit grows by one every this many floors
+const MON_AC_EVERY := 4       # and its armour class
 
 func start(uids: Array) -> void:
 	_rng.randomize()
@@ -161,6 +168,7 @@ func _next_floor() -> void:
 	# sets state back to "fight" at the end of this function when the
 	# floor is fully dressed, so nothing else has to clear "building".
 	state = "building"
+	combat.settle_downed()
 	combat.clear()
 	_nav_reset()
 	_back_to = ""                  # D83: whatever pulled them back into a fight was on the last floor
@@ -193,7 +201,7 @@ func _next_floor() -> void:
 	# monster numbers scale with depth (Bestiary multipliers on a floor base)
 	for mon in dun.monsters:
 		var M: Monster = mon
-		M.max_hp = (14.0 + float(floor_no) * 6.0) * float(M.def.get("hp", 1.0))
+		M.max_hp = (14.0 + float(floor_no) * HP_PER_FLOOR) * float(M.def.get("hp", 1.0))
 		M.hp = M.max_hp
 	if dun.lord:
 		dun.lord.max_hp = float(dun.lord.def.get("boss_hp", 200.0))
@@ -350,7 +358,7 @@ func _setpiece_ambush(sp: Dictionary, at: Vector3) -> void:
 		dun.add_child(m)
 		_admit(m)
 		# scale to this floor the same way _next_floor does for ordinary spawns
-		m.max_hp = (14.0 + float(floor_no) * 6.0) * float(m.def.get("hp", 1.0))
+		m.max_hp = (14.0 + float(floor_no) * HP_PER_FLOOR) * float(m.def.get("hp", 1.0))
 		m.hp = m.max_hp
 		names.append(String(d.get("name", "something")))
 		i += 1
@@ -628,7 +636,7 @@ func _setpiece_miniboss(sp: Dictionary, _at: Vector3) -> void:
 	_admit(m)
 	# scale to this floor exactly like _next_floor does for ordinary spawns, then
 	# the mini-boss multipliers on top
-	m.max_hp = (14.0 + float(floor_no) * 6.0) * float(def.get("hp", 1.0)) * MINIBOSS_HP_MULT
+	m.max_hp = (14.0 + float(floor_no) * HP_PER_FLOOR) * float(def.get("hp", 1.0)) * MINIBOSS_HP_MULT
 	m.hp = m.max_hp
 	m.set_meta("l29c_miniboss_purse", purse)
 	m.set_meta("l29c_miniboss_rallied", false)
@@ -2089,6 +2097,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 	# as a party and they run for the way up - they no longer die standing in place.
 	if not bool(_fleeing_party) and _losing(alive, foes):
 		_fleeing_party = true
+		combat.settle_downed()
 		decisions += 1
 		decided["party_retreat"] = int(decided.get("party_retreat", 0)) + 1
 		_say(p2_pick("ascent", "turn_around", "The fight is going badly - the party breaks off and runs.", {"floor": str(floor_no), "name": _names()}, _rng))
@@ -2110,6 +2119,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		if _think(m, foes, alive, delta):
 			continue
 		if combat.flee_slam(m, delta):
+			continue
+		if combat.rescue_step(m, delta):
 			continue
 		combat.kite(m, foes, delta)
 		# healers mend whoever is lowest first
@@ -2170,6 +2181,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		var ability: Array = m["abil"]
 		var ranged := caster or String(h["class"]) == "ranger"
 		var reach := 9.0 if ranged else REACH + tgt._height() * 0.15
+		if bd > reach and combat.hero_charge(m, tgt, bd, delta, foes):
+			continue
 		if bd > reach:
 			# each hero takes their own side of the target instead of one point
 			# L25: a delver pressed against a hoard or a wall on the way to its side of the target
@@ -2201,7 +2214,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		# L12: an unseen delver's first blow ends the potion
 		if has_st(m, "invisible"):
 			(m["st"] as Dictionary).erase("invisible")
-		var ac := 10 + floor_no / 2 + (3 if tgt.def.get("boss", false) else 0) + int((tgt.def.get("ways", {}) as Dictionary).get("guard", 0))
+		var ac := 10 + floor_no / MON_AC_EVERY + (3 if tgt.def.get("boss", false) else 0) + int((tgt.def.get("ways", {}) as Dictionary).get("guard", 0))
 		# S64: the spell spends mana; a caster who has run dry swings like everyone else
 		if caster and roster.spend_mana(h):
 			mana_casts += 1
@@ -2230,18 +2243,19 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		_blow_snd(m, tgt, lands, roll == 20)          # S2
 		var delay := 0.28 if move.is_empty() else 0.42
 		if cls == "ranger" and not caster:
-			delay = 0.3 + _arrow(b, tgt)               # drawn, aimed, loosed: it lands when the arrow does
+			delay = -1.0                              # drawn, loosed: it hurts when the arrow gets there
 		else:
 			_trail(b, cls)
 		var strike := func() -> void:
 			if state != "fight" or not is_instance_valid(tgt) or not is_instance_valid(b):
 				return
 			if lands:
+				var guard: float = combat.guard_mult(tgt, b.global_position)
 				var dmg := _hero_damage(h, roll == 20) + (4.0 if has_st(m, "giant") else 0.0)
-				dmg *= _ward(tgt) * _ability_mult(ability, tgt) * float(move.get("mult", 1.0))
+				dmg *= _ward(tgt) * _ability_mult(ability, tgt) * float(move.get("mult", 1.0)) * guard
 				_ability_hit(ability, m, tgt, dmg, foes)
 				var was_dead := tgt.state == Monster.S.DEAD
-				tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 else "")      # D61.1
+				tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 or guard < 1.0 else "")      # D61.1
 				combat.on_hit(m, tgt, dmg, roll == 20)
 				_impact(b, tgt, roll == 20, not move.is_empty() or (ability.size() > 1 and dmg > 0.0 and roll == 20))
 				if not move.is_empty():
@@ -2255,12 +2269,17 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				if not was_dead and tgt.state == Monster.S.DEAD:
 					_kills += 1
 					_on_kill(tgt, m)
+					if roll == 20 or not move.is_empty():
+						combat.fling(tgt, b.global_position)
 					roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 					if tgt.def.get("boss", false):
 						_say("%s falls to %s." % [tgt.def.get("name"), h["name"]])
 			elif tgt.state != Monster.S.DEAD:
 				tgt.show_result("miss")      # D61.1: a miss says so
-		get_tree().create_timer(delay).timeout.connect(strike)
+		if delay < 0.0:
+			combat.shot(_arrow(b, tgt), tgt, 26.0, 0.3, strike)
+		else:
+			get_tree().create_timer(delay).timeout.connect(strike)
 	# the creatures answer
 	for f in foes:
 		var mon: Monster = f
@@ -2303,6 +2322,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 			near = combat.victim(mon, alive, near)
 			nd = _flat((near["body"] as Node3D).global_position, mon.global_position)
 		if combat.stunned(mon):
+			continue
+		if ways.has("charge") and combat.charge_tick(mon, near, alive, delta, nd):
 			continue
 		var r := REACH + mon._height() * 0.2
 		var shots := float(ways.get("ranged", 0.0))
@@ -2347,6 +2368,18 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 			mon.shoot(chest)
 			if ways.has("volley"):
 				_volley(mon, alive, near, shots)
+			# it lands where it was aimed, when it gets there: whoever has moved is missed
+			var mark := Node3D.new()
+			_fx_host().add_child(mark)
+			mark.global_position = mon.global_position + Vector3(0, mon._height() * 0.62, 0)
+			var aimed: Vector3 = chest
+			var who: Dictionary = near
+			var was_fury := fury
+			combat.shot(mark, aimed, 26.0, 0.0, func() -> void:
+				if is_instance_valid(mon) and is_instance_valid(who["body"]) and float(who["hp"]) > 0.0 \
+						and _flat((who["body"] as Node3D).global_position, aimed) < 0.9:
+					_mon_blow(mon, who, was_fury, shots, ways, _alive()))
+			continue
 		else:
 			# L26a: a melee blow lands at the swing's contact frame, not as the swing begins
 			mon._play("attack")
@@ -2383,9 +2416,9 @@ func _mon_blow(mon: Monster, near: Dictionary, fury: float, shots: float, ways: 
 		var nb: Node3D = near["body"]
 		# L9: d20 + its to-hit vs the delver's AC; a natural 1 always misses, a natural 20 always hits and doubles the dice
 		var nat := _d20(1 if dark or has_st(near, "blinded") else 0)
-		var hit := nat + 2 + floor_no / 2
+		var hit := nat + 2 + floor_no / TO_HIT_EVERY
 		if nat != 1 and (nat == 20 or hit >= roster.armour_class(near["h"])):
-			var base := float(mon.def.get("boss_atk", (6.0 + float(floor_no) * 2.2) * float(mon.def.get("atk", 1.0))))
+			var base := float(mon.def.get("boss_atk", (6.0 + float(floor_no) * ATK_PER_FLOOR) * float(mon.def.get("atk", 1.0))))
 			var dmg := _mdice(base, nat == 20) * fury
 			near["hp"] = float(near["hp"]) - _soak(near, dmg)
 			_hero_hit(near)
@@ -2421,7 +2454,7 @@ func _spawn_on_floor(d: Dictionary, at: Vector3) -> Monster:
 	var q: Vector3 = dun._out_of_props(at - root.global_position)
 	m.position = Vector3(q.x, 0.0, q.z)
 	root.add_child(m)
-	m.max_hp = (14.0 + float(floor_no) * 6.0) * float(d.get("hp", 1.0))
+	m.max_hp = (14.0 + float(floor_no) * HP_PER_FLOOR) * float(d.get("hp", 1.0))
 	m.hp = m.max_hp
 	_admit(m)
 	return m
@@ -2933,7 +2966,7 @@ func _lord_tick(mon: Monster, ways: Dictionary, alive: Array, near: Dictionary, 
 			if not (dun.info["cells"] as Dictionary).has(_cell_of(land)):
 				land = wp
 			mon.swoop(land, true)
-			if _d20(1 if dark else 0) + 2 + floor_no / 2 >= roster.armour_class(weak["h"]):
+			if _d20(1 if dark else 0) + 2 + floor_no / TO_HIT_EVERY >= roster.armour_class(weak["h"]):
 				weak["hp"] = float(weak["hp"]) - _soak(weak, _mdice(float(mon.def.get("boss_atk", 10.0)) * float(sw.get("mult", 1.5)), false))
 				# L12: too fast to see coming - a CON save (DC 12) or blinded a moment
 				if _rng.randi_range(1, 20) + roster.save_bonus(weak["h"], "con") < 12:
@@ -2990,7 +3023,7 @@ func _volley(mon: Monster, alive: Array, near: Dictionary, reach: float) -> void
 		if _flat(ob.global_position, mon.global_position) > reach:
 			continue
 		mon.shoot(ob.global_position + Vector3(0, 1.1, 0))
-		if _d20(1 if dark else 0) + 2 + floor_no / 2 >= roster.armour_class(o["h"]):
+		if _d20(1 if dark else 0) + 2 + floor_no / TO_HIT_EVERY >= roster.armour_class(o["h"]):
 			o["hp"] = float(o["hp"]) - _soak(o, _mdice(base, false))
 			_hero_hit(o)
 
@@ -3188,6 +3221,15 @@ func _hero_hit(m: Dictionary) -> void:
 			return
 	if _death_ward(m):                # S156: a warded path gets a second one, and it holds
 		return
+	if m.has("down_t") or combat.go_down(m):
+		return
+	_fell(m)
+	# the last one standing gone: nobody is coming for the others
+	if _alive().is_empty():
+		combat.settle_downed()
+
+func _fell(m: Dictionary) -> void:
+	var b: HeroBody = m["body"]
 	Rig.play(b._anim, Rig.death_clip(b, _nearest_foe_pos(b)))
 	_vox(m, "death", 3.0)             # S2
 	b.fallen = true
@@ -3374,6 +3416,7 @@ func _teleport_pad() -> void:
 	lt.global_position = at + Vector3(0, 1.5, 0)
 
 func _finish() -> void:
+	combat.settle_downed()
 	if is_teleport_floor(floor_no) and state != "home" and not _alive().is_empty():
 		_say("%s %s the old teleporter on floor %d and %s onto it - a flash, and %s home." % [_names(), ("finds" if party.size() == 1 else "find"), floor_no, ("steps" if party.size() == 1 else "step"), ("they are" if party.size() > 1 else "they are")])
 		print("[TELEPORT] floor ", floor_no, " party ", _names())
@@ -3766,11 +3809,10 @@ func _spell_show(kind: String, at: Vector3, caster: Node3D) -> float:
 func _fx_host() -> Node:
 	return dun.info["root"] if dun and dun.info.has("root") else self
 
-## an arrow from the bow to the mark; returns its flight time, s
-func _arrow(b: Node3D, tgt: Node3D) -> float:
+## an arrow on the string; combat.shot flies it to the mark
+func _arrow(b: Node3D, tgt: Node3D) -> Node3D:
 	var from := b.global_position + Vector3(0, 1.3, 0) + b.global_transform.basis.z * 0.5
 	var to := tgt.global_position + Vector3(0, 0.9, 0)
-	var t := clampf(from.distance_to(to) / 26.0, 0.1, 0.7)
 	var a := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.012
@@ -3789,11 +3831,7 @@ func _arrow(b: Node3D, tgt: Node3D) -> float:
 	a.global_position = from
 	a.look_at_from_position(from, to, Vector3.UP)
 	a.rotate_object_local(Vector3.RIGHT, PI * 0.5)     # the cylinder lies along its own Y; point that at the mark
-	var tw := a.create_tween()
-	tw.tween_interval(0.3)                              # the draw
-	tw.tween_property(a, "global_position", to, t)
-	tw.tween_callback(a.queue_free)
-	return t
+	return a
 
 ## the slash of a weapon: a short bright arc in front of the fighter that fades in 0.25 s
 func _trail(b: Node3D, cls: String) -> void:
@@ -3837,7 +3875,7 @@ func _move_extras(m: Dictionary, b: Node3D, tgt: Monster, move: Dictionary, dmg:
 		get_tree().create_timer(0.16 * float(i)).timeout.connect(func() -> void:
 			if state == "fight" and is_instance_valid(tgt) and tgt.state != Monster.S.DEAD and is_instance_valid(b):
 				if String(m["h"]["class"]) == "ranger":
-					_arrow(b, tgt)
+					combat.shot(_arrow(b, tgt), tgt, 26.0, 0.1, func() -> void: pass)
 				_strike(m, tgt, dmg, false))
 
 func _cam_nudge(a: float) -> void:
@@ -4240,6 +4278,8 @@ func _bless(o: Dictionary, kind: String, pow: float) -> void:
 			_mend(o, pow)
 
 func _soak(o: Dictionary, dmg: float) -> float:
+	# levels toughen: a blow lands lighter on someone who has seen it all before
+	dmg /= 1.0 + LEVEL_TOUGH * float(maxi(0, int(o["h"].get("level", 1)) - 1))
 	# L48: the defensive unlocks live here, because this is already the one place a hero's
 	# incoming damage is reduced. Bulwark is trained, stoneblood is bred; they stack, but
 	# gently, and the floor keeps a blow from ever being soaked away to nothing.
@@ -4279,7 +4319,7 @@ var scar_doubles := 0           # L54: of those, the ones it doubled
 var _misfire_said := {}
 
 static func scar_dc(floor_no: int) -> int:
-	return mini(20, 10 + floor_no / 2)
+	return mini(18, 9 + floor_no / 4)
 
 func _scar_check(m: Dictionary, kind: String) -> bool:
 	var h: Dictionary = m["h"]

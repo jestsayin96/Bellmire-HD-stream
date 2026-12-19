@@ -2145,10 +2145,12 @@ func _build() -> void:
 
 ## D3: economy.check_town_level calls this; quiet at the founding
 func show_level(lv: int, quiet := false) -> void:
+    MeshMerge.unbatch()              # the town is about to change which props stand
     if growth != null:
         growth.show_level(lv, quiet)
     _show_garrison(lv, quiet)
     _tier_footprints.call_deferred()  # after the swaps below: the bigger tier models are solid too
+    _weld_town.call_deferred()        # after that: the still pieces of each building become one mesh
     _show_well_tier(lv)               # S173: quiet too, so a save loaded at level 7 shows its well
     _show_hall_tier(lv)               # S178: same rule for the Chief's Hall
     _show_inn_tier(lv)                # S179: and for the inn (the market tavern)
@@ -3041,6 +3043,24 @@ func _geom_rects(root: Node3D) -> Array:
     return out
 
 var _tier_rects: Array = []
+## every building from the kits, welded (mesh_merge.gd). JESTS_NO_WELD=1 turns it off for comparison.
+func _weld_town() -> void:
+    if OS.get_environment("JESTS_NO_WELD") != "":
+        return
+    var moving: Array = []
+    for sp in _spinners:
+        moving.append(sp[0])
+    var t0 := Time.get_ticks_msec()
+    var before: int = MeshMerge.stats["roots"]
+    for n: Node in find_children("*", "Node3D", true, false):
+        if n.scene_file_path.begins_with("res://assets/buildings/"):
+            MeshMerge.weld(n as Node3D, moving)
+    if int(MeshMerge.stats["roots"]) != before:
+        print("[WELD] ", MeshMerge.stats, " ms=", Time.get_ticks_msec() - t0)
+    t0 = Time.get_ticks_msec()
+    print("[BATCH] ", MeshMerge.batch(self, moving), " ms=", Time.get_ticks_msec() - t0)
+
+
 func _tier_footprints() -> void:
     for r in _tier_rects:
         _solid_rects.erase(r)
@@ -7726,6 +7746,7 @@ func _lay_sound_beds() -> void:
 
 var _fish_t := 0.0
 func _process(delta: float) -> void:
+    MeshMerge.tick()
     _cls_t += delta
     if _cls_t >= 1.5:
         _cls_t = 0.0

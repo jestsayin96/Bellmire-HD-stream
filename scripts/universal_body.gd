@@ -113,6 +113,7 @@ static func build(outfit := "Male_Peasant", hair := ["Hair_SimpleParted"], light
     _animate(body, skel, outfit)
     body.scale = Vector3.ONE * SCALE
     body.set_meta("universal", true)
+    MeshMerge.watch(skel)
     return body
 
 ## ---- heroes. Plate is cut from the Ranger outfit's own surface (tools/blender/make_plate.py).
@@ -1273,21 +1274,30 @@ static func _wear(skel: Skeleton3D, path: String, tint: Color) -> void:
         _tint(mi, tint)
     part.free()
 
+## one copy of each dyed material for everyone who wears it: a copy each stopped bodies sharing meshes and draws
+static var _mat_cache := {}
+static func _shared(m: BaseMaterial3D, col: Variant, tex: Texture2D) -> BaseMaterial3D:
+    var k := [m, col, tex]
+    if not _mat_cache.has(k):
+        var d := m.duplicate() as BaseMaterial3D
+        if col != null:
+            d.albedo_color = col
+        if tex != null:
+            d.albedo_texture = tex
+        _mat_cache[k] = d
+    return _mat_cache[k]
+
 static func _tint(mi: MeshInstance3D, col: Color) -> void:
     for s in mi.mesh.get_surface_count():
         var m := mi.get_active_material(s) as BaseMaterial3D
         if m:
-            var d := m.duplicate() as BaseMaterial3D
-            d.albedo_color = col
-            mi.set_surface_override_material(s, d)
+            mi.set_surface_override_material(s, _shared(m, col, null))
 
 static func _reskin(mi: MeshInstance3D, tex: Texture2D) -> void:
     for s in mi.mesh.get_surface_count():
         var m := mi.get_active_material(s) as BaseMaterial3D
         if m:
-            var d := m.duplicate() as BaseMaterial3D
-            d.albedo_texture = tex
-            mi.set_surface_override_material(s, d)
+            mi.set_surface_override_material(s, _shared(m, null, tex))
 
 ## drop the base body's triangles below the neck so muscles cannot poke through the clothes
 static var _head_cache := {}

@@ -2177,6 +2177,11 @@ func _flash() -> void:
 	if DisplayServer.get_name() == "headless":
 		_flash_t = 0.12
 		return
+	if _flash_overlay(Color(1, 1, 1), 1.6):
+		_flash_red = false
+		_flash_t = 0.12
+		_arm_flash_end(_flash_t)
+		return
 	if _flash_mats.is_empty():
 		var st: Array = [_mdl]
 		while not st.is_empty():
@@ -2227,8 +2232,30 @@ func _flash_timeout(gen: int) -> void:
 	if gen == _flash_gen and _flash_t > 0.0:
 		_end_flash()
 
+## a welded body is flashed by an overlay on its one mesh: its materials are shared with other people
+var _flash_on: Array = []
+func _flash_overlay(col: Color, energy: float) -> bool:
+	if _mdl == null:
+		return false
+	var welded: Array = _mdl.find_children("Welded*", "MeshInstance3D", true, false)
+	if welded.is_empty():
+		return false
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.albedo_color = Color(col.r, col.g, col.b, clampf(energy * 0.35, 0.0, 1.0))
+	for w: MeshInstance3D in welded:
+		w.material_overlay = m
+	_flash_on = welded
+	return true
+
 func _end_flash() -> void:
 	_flash_t = 0.0
+	for w in _flash_on:
+		if is_instance_valid(w):
+			(w as MeshInstance3D).material_overlay = null
+	_flash_on = []
 	for d in _flash_mats:
 		var mm: StandardMaterial3D = d
 		mm.emission_enabled = false
@@ -2305,6 +2332,11 @@ func _death_fx() -> void:
 	if DisplayServer.get_name() == "headless":
 		_flash_red = true
 		_flash_t = 0.5
+		return
+	if _flash_overlay(Color(1.0, 0.12, 0.08), 2.0):
+		_flash_red = true
+		_flash_t = 0.5
+		_arm_flash_end(_flash_t)
 		return
 	if _flash_mats.is_empty():
 		var st: Array = [_mdl]

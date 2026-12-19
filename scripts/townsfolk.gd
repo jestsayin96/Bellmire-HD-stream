@@ -1564,7 +1564,8 @@ func _physics_process(delta: float) -> void:
 			p = was
 	global_position = p
 	move_dir = dir
-	rotation.y = atan2(dir.x, dir.z)
+	# turn over a few frames: a heading that changes every tick no longer shakes the body
+	rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), 1.0 - exp(-12.0 * delta))
 	Rig.play(_anim, "Walking_A")
 	# D16b: on a route but the feet went under WD_MIN in WD_WINDOW s (pinned
 	# in a crowd, wedged on a prop, or the skip / re-route below going round

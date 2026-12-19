@@ -86,6 +86,10 @@ func _build() -> void:
 				_wood(Vector3(2.0 * PEN, 0.09, 0.07), c + Vector3(0, y, z))
 			for x in [-PEN, PEN]:
 				_wood(Vector3(0.07, 0.09, 2.0 * PEN), c + Vector3(x, y, 0))
+		# the pen fences are solid: nobody strolls through the Menagerie
+		for s in [-PEN, PEN]:
+			town.add_solid(global_position + c + Vector3(0, 0, s), 0.0, Vector2(PEN + 0.1, 0.15))
+			town.add_solid(global_position + c + Vector3(s, 0, 0), 0.0, Vector2(0.15, PEN + 0.1))
 		var d: Array = town.ANIMALS[Familiars.KINDS[kind]]
 		var a := Animal.new()
 		a.model = d[0]

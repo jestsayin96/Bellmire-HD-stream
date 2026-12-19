@@ -2935,6 +2935,26 @@ func _hide_stall_beam(n: Node) -> void:
 var _solid_rects: Array = []
 var _wall_solid: Array = []
 var nav: TownNav = null
+var _roads = null                # scripts/road_routes.gd: trips follow the streets
+var _nav_dirty := false
+
+## anything solid put down after the first bake registers here (centre, yaw, half extents);
+## the navmesh and the street graph are rebuilt once, at the end of the frame
+func add_solid(c: Vector3, yaw: float, he: Vector2) -> void:
+    _solid_rects.append([Vector2(c.x, c.z), Vector2(cos(yaw), -sin(yaw)), Vector2(sin(yaw), cos(yaw)), he])
+    _sgrid_key = ""
+    _sgrid_f = -100000
+    if nav != null and not _nav_dirty:
+        _nav_dirty = true
+        _rebake_nav.call_deferred()
+
+func _rebake_nav() -> void:
+    _nav_dirty = false
+    if nav != null and is_instance_valid(nav):
+        nav.queue_free()
+        nav = null
+        _bake_nav()
+        _roads = null
 
 func _solid_of(n: Node3D) -> void:
     var box := AABB()
@@ -3872,9 +3892,11 @@ func _tower(p: Vector3, gate: bool) -> void:
             var nd: Node3D = (load(gpath) as PackedScene).instantiate()
             nd.position = Vector3(p.x, g, p.z)
             add_child(nd)
+            add_solid(p, 0.0, Vector2(2.7, 2.7))
             _gate_tower_nodes.append({"pos": Vector3(p.x, g, p.z), "node": nd})
             return
     # non-gate towers (or gate with missing GLB): procedural cylinder + cone
+    add_solid(p, 0.0, Vector2(2.3, 2.3) if gate else Vector2(1.9, 1.9))
     var h := WALL_H + (5.0 if gate else 2.6)
     var t := MeshInstance3D.new()
     var cm := CylinderMesh.new()
@@ -10489,6 +10511,10 @@ func route(from: Vector3, to: Vector3) -> Array:
     if nav and nav.ready_ok:
         var pp := nav.path(from, to)
         if pp.size() > 0:
+            if _roads == null:
+                _roads = preload("res://scripts/road_routes.gd").new()
+                _roads.setup(self)
+            pp = _roads.better(from, to, pp)
             var out: Array = []
             for i in range(1, pp.size()):
                 out.append(pp[i])

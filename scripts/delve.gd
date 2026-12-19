@@ -54,7 +54,7 @@ func _e3po(cat: String, sub := "") -> void:
 		n._e3po_say(cat, sub)
 
 ## round two balance (measured with tools/_balance2.gd): how fast the dark gets harder
-const LEVEL_TOUGH := 0.14      # damage taken is divided by 1 + this per level over the first
+const LEVEL_TOUGH := 0.22      # damage taken is divided by 1 + this per level over the first
 const HP_PER_FLOOR := 1.2
 const ATK_PER_FLOOR := 0.5
 const TO_HIT_EVERY := 4       # a creature's to-hit grows by one every this many floors

@@ -48,3 +48,9 @@ __pycache__/
 assets/local_only/
 _bm_in/
 licenses/local_only/
+
+# the built game (lives outside the repo; never committed)
+builds/
+# Mixamo raw files (no redistribution)
+mixamo_in/
+assets/mixamo/

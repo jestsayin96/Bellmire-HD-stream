@@ -969,6 +969,9 @@ func _ready() -> void:
         eye.call_deferred("setup", self)
         # S44 parse-gate guard: JESTS_NO_TWITCH=1 skips both Twitch nodes AND the hub snapshot, so a bare
         # `--headless --quit-after` gate can never read or speak in Mr. E's channel
+        if OS.has_feature("template"):          # the built game: a config set down beside the exe is taken in
+            _adopt_beside("twitch.cfg")
+            _adopt_beside("supabase.json")
         if OS.get_environment("JESTS_NO_TWITCH") == "":
             # live Twitch chat, read only (user://twitch.cfg: channel, enabled, ignore)
             var tw := TwitchChat.new()
@@ -3053,6 +3056,14 @@ func _tier_footprints() -> void:
     for o in people:            # a keeper posted where a wall now stands steps out of it
         if is_instance_valid(o) and bool(o.get("stay")) and not solid_at((o as Node3D).global_position, 0.0).is_empty():
             (o as Node3D).global_position = _post_clear((o as Node3D).global_position, 0.3)
+
+## the exe holds no secrets: Mr E puts twitch.cfg (and supabase.json for the hub) beside it once,
+## and it is copied into the user data folder, where the game has always read them
+func _adopt_beside(file: String) -> void:
+    var from := OS.get_executable_path().get_base_dir().path_join(file)
+    var to := "user://" + file
+    if FileAccess.file_exists(from) and (not FileAccess.file_exists(to) or FileAccess.get_modified_time(from) > FileAccess.get_modified_time(to)):
+        DirAccess.copy_absolute(from, ProjectSettings.globalize_path(to))
 
 ## ---- D91d: NO CREVICES. A crate, barrel or bucket set down a hand's breadth off a wall leaves a
 ## sliver one body wide: room for one, never two, and nowhere to go - the last overlap frame of

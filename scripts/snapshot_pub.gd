@@ -1220,6 +1220,10 @@ func _sheet(r: Roster, h: Dictionary, id := "", delv: Dictionary = {}) -> Dictio
         var _sb: Node = town.get_node("ShadowBoard")
         row["shadow_hall_level"] = _sb.hall_level(int(h.get("shadow_rank_pts", 0)))      # FX-22: hub Shadow tab "the hall is level N"
         row["shadow_board"] = _sb.dark_rows()
+    # round two: abilities resting in a fight right now, seconds left, for the hub to count down
+    var cds := _cooldowns(String(id))
+    if not cds.is_empty():
+        row["cooldowns"] = cds
     # FX-28: every enlisted hero is a Bellmire Guild member
     if r and town:
         row["guild"] = {
@@ -1829,3 +1833,24 @@ func _note(kind: String, text: String) -> void:
         return
     _warned[kind] = true
     push_warning(text)
+
+## ability id -> seconds until ready, for a hero who is below right now; {} otherwise
+func _cooldowns(uid: String) -> Dictionary:
+    if town == null:
+        return {}
+    var all: Array = [town.get("delve")]
+    var solos = town.get("solo_delves")
+    if solos is Dictionary and (solos as Dictionary).has(uid):
+        all.append(solos[uid])
+    for d in all:
+        if d == null or not is_instance_valid(d):
+            continue
+        for m in d.party:
+            if String(m.get("uid", "")) == uid and m.has("cd"):
+                var out := {}
+                for k in m["cd"]:
+                    var left := int(ceil(float(m["cd"][k])))
+                    if left > 0:
+                        out[String(k)] = left
+                return out
+    return {}

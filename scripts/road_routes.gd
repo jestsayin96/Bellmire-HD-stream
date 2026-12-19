@@ -81,6 +81,7 @@ func _build() -> void:
 		if not cells.has(k):
 			cells[k] = []
 		(cells[k] as Array).append(id)
+	_draw_streets()
 	print("[ROADS] walking graph: ", _as.get_point_count(), " points")
 
 func _length(from: Vector3, pts: PackedVector3Array) -> float:
@@ -91,9 +92,28 @@ func _length(from: Vector3, pts: PackedVector3Array) -> float:
 		last = p
 	return d
 
+## Is this spot street? Asked every 3 m of every route, and it walked every road segment each time: 15 of a
+## route's 19 ms (the long frames when a crowd set off at once). So the streets are drawn once on a metre grid.
+var _street := {}
 func _on_road(p: Vector3) -> bool:
+	return _street.has(Vector2i(floori(p.x), floori(p.z)))
+
+func _draw_streets() -> void:
+	_street.clear()
+	for sg in town.get("_road_segs"):
+		var a := Vector2(sg[0].x, sg[0].z)
+		var b := Vector2(sg[1].x, sg[1].z)
+		var reach := float(sg[2]) + 0.4
+		for x in range(floori(minf(a.x, b.x) - reach), floori(maxf(a.x, b.x) + reach) + 1):
+			for z in range(floori(minf(a.y, b.y) - reach), floori(maxf(a.y, b.y) + reach) + 1):
+				var c := Vector2(x + 0.5, z + 0.5)
+				if c.distance_to(Geometry2D.get_closest_point_to_segment(c, a, b)) < reach:
+					_street[Vector2i(x, z)] = true
 	var sq: Rect2 = town.get("_square_rect")
-	return sq.has_point(Vector2(p.x, p.z)) or float(town.call("road_dist", p)) < 0.4
+	for x in range(floori(sq.position.x), floori(sq.end.x) + 1):
+		for z in range(floori(sq.position.y), floori(sq.end.y) + 1):
+			if sq.has_point(Vector2(x + 0.5, z + 0.5)):
+				_street[Vector2i(x, z)] = true
 
 ## share of the walk that is already on a street
 func _road_share(from: Vector3, pts: PackedVector3Array) -> float:

@@ -1,10 +1,10 @@
 extends SceneTree
-## Round two, phase C: retargets the Mixamo FBX files (C:/hd adventure/mixamo_in, never in git) and the
-## KayKit tool clips onto the Universal rig and saves one AnimationLibrary the game loads.
-## run: sh tools/test_run.sh --headless --script res://tools/_bake_moves.gd
-const OUT := "res://assets/anim_mixamo/ubc_moves.res"
+## Retargets the Mixamo FBX files you downloaded yourself, and the KayKit tool clips, onto the Universal rig and
+## saves one AnimationLibrary the game loads. Neither the FBX files nor the result go in git.
+## run: godot --headless --path . --script res://tools/bake_mixamo.gd [-- --in "D:/folder with the fbx files"]
+const OUT := "res://assets/animation/mixamo_baked/ubc_moves.res"
 const DST := "res://assets/local_only/ubc/outfits/Male_Ranger.gltf"
-const MIX := "C:/hd adventure/mixamo_in/"
+const MIX_DEFAULT := "C:/hd adventure/mixamo_in"
 const KAY := "res://assets/characters/kaykit_adv2/"
 const FPS := 30.0
 
@@ -48,8 +48,23 @@ const KAY_MAP := {"hips": "pelvis", "spine": "spine_01", "chest": "spine_03", "h
 const AIM := {"clavicle": "upperarm", "upperarm": "lowerarm", "lowerarm": "hand", "hand": "middle_01", "thigh": "calf", "calf": "foot"}
 
 var dst: Skeleton3D
+var mix_dir := ""
 
 func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	var at := args.find("--in")
+	mix_dir = (String(args[at + 1]) if at >= 0 and at + 1 < args.size() else MIX_DEFAULT).replace("\\", "/").trim_suffix("/") + "/"
+	if not DirAccess.dir_exists_absolute(mix_dir) or not ResourceLoader.exists(DST):
+		printerr("bake_mixamo: need the FBX folder (%s) and the Universal outfits (%s). Nothing written." % [mix_dir, DST])
+		quit(1)
+		return
+	var missing: Array = []
+	for nm: String in MIXAMO:
+		var f: String = mix_dir + String(MIXAMO[nm][0]) + ".fbx"
+		if not FileAccess.file_exists(f) and not missing.has(String(MIXAMO[nm][0])):
+			missing.append(String(MIXAMO[nm][0]))
+	if not missing.is_empty():
+		print("BAKE these clips are not in the folder and are skipped: ", ", ".join(missing))
 	var body := (load(DST) as PackedScene).instantiate()
 	dst = body.find_children("*", "Skeleton3D", true, false)[0]
 	var lib := AnimationLibrary.new()
@@ -57,7 +72,7 @@ func _initialize() -> void:
 		var spec: Array = MIXAMO[nm]
 		var doc := FBXDocument.new()
 		var st := FBXState.new()
-		if doc.append_from_file(MIX + spec[0] + ".fbx", st) != OK:
+		if doc.append_from_file(mix_dir + spec[0] + ".fbx", st) != OK:
 			print("BAKE missing ", spec[0])
 			continue
 		var scn := doc.generate_scene(st)

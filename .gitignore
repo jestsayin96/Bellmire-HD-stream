@@ -57,3 +57,8 @@ assets/mixamo/
 
 # Godot writes these beside the audio it imports
 assets/audio/music/*.wav.import
+
+# Baked Mixamo clips and downloaded FBX files: never in git (made by tools/bake_mixamo.gd)
+assets/animation/mixamo_baked/
+mixamo_in/
+*.fbx.bak

@@ -19,13 +19,13 @@ The game's Credits screen (M panel) and the hub's Credits tab are built from `da
 | Low-Poly Animated Winter Animals | Code-Built Props | https://itch.io | CC0 1.0 | no | no |
 | Grab3D basket | Grab3D | https://grab3d.co | CC0 1.0 | no | no |
 | SquigglyFish fishing effects | SquigglyFish | https://itch.io | CC0 1.0 | no | no |
-| Mixamo animations (retargeted into `assets/anim_mixamo/ubc_moves.res`) | Adobe | https://www.mixamo.com | Mixamo terms: free to use in a game; the raw files may not be passed on | no | the FBX files, yes (`mixamo_in/`) |
+| Mixamo animations (clip names listed in `tools/bake_mixamo.gd`) | Adobe | https://www.mixamo.com | Mixamo terms: free to use in a game; neither raw nor converted files are passed on | no | yes, raw and converted: the repo holds only the bake script |
 | Godot Engine | Juan Linietsky, Ariel Manzur and contributors | https://godotengine.org | MIT | yes | no |
 
 The source URLs above are the authors' home pages where the exact pack page is not recorded in the repo.
 
 ## Kept out of git
-`assets/local_only/` (Universal Base/Outfits/UAL, REEBOO): used on this PC and in the built game only. `mixamo_in/` when Mixamo files arrive (Mixamo forbids passing on raw files).
+`assets/local_only/` (Universal Base/Outfits/UAL, REEBOO): used on this PC and in the built game only. `mixamo_in/` and `assets/animation/mixamo_baked/` (the retargeted result): the built game includes it, the repo does not.
 
 ## Unverified, to settle
 | folder | what is known | what was done |

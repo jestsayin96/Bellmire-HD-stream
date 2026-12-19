@@ -1,7 +1,7 @@
 # Animation (19 Dec, round two)
 
-`tools/_bake_moves.gd` retargets the Mixamo FBX files (`C:\hd adventure\mixamo_in\`, never in git) and the KayKit tool
-clips onto the Universal rig and saves `assets/anim_mixamo/ubc_moves.res`, which `universal_body.gd` lays over the
+`tools/bake_mixamo.gd` retargets the Mixamo FBX files (`C:\hd adventure\mixamo_in\`, never in git) and the KayKit tool
+clips onto the Universal rig and saves `assets/animation/mixamo_baked/ubc_moves.res` (git-ignored: run the script to make it), which `universal_body.gd` lays over the
 Universal Animation Library. Re-run it after adding a file.
 
 | state | clip used now |

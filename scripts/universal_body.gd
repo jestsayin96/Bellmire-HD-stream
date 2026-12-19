@@ -1384,10 +1384,16 @@ static func _keep_head(mi: MeshInstance3D, sleeved := false) -> void:
         _head_cache[key] = out
     mi.mesh = _head_cache[key]
 
-## Round two: Mixamo and KayKit clips retargeted onto this rig (tools/_bake_moves.gd) replace the stand-ins
-const MOVES := "res://assets/anim_mixamo/ubc_moves.res"
+## Round two: Mixamo and KayKit clips retargeted onto this rig replace the stand-ins. The baked file is NOT in the
+## repo (Mixamo's clips may not be passed on): make it with tools/bake_mixamo.gd. Without it the Universal and
+## KayKit stand-ins play.
+const MOVES := "res://assets/animation/mixamo_baked/ubc_moves.res"
+static var _moves_warned := false
 static func _retargeted(lib: AnimationLibrary, skel: Skeleton3D, path: String) -> void:
     if not ResourceLoader.exists(MOVES):
+        if not _moves_warned:
+            _moves_warned = true
+            push_warning("[UBC] no baked Mixamo clips at %s - using the stand-ins (see tools/README.md)" % MOVES)
         return
     var moves := load(MOVES) as AnimationLibrary
     var hip := skel.get_bone_global_rest(skel.find_bone("pelvis")).origin.y / float(moves.get_meta("pelvis", 0.96))

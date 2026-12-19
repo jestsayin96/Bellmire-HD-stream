@@ -19,9 +19,12 @@ func sample() -> void:
 		var p: Vector3 = o.global_position
 		var s: Dictionary = _a.get(k, {})
 		if s.is_empty():
-			_a[k] = {"p": p, "dir": Vector2.ZERO, "flips": [], "at": p, "since": now}
+			_a[k] = {"p": p, "dir": Vector2.ZERO, "flips": [], "at": p, "since": now, "trail": []}
 			continue
 		var mv := Vector2(p.x - s["p"].x, p.z - s["p"].z)
+		s["trail"].append(Vector2(snappedf(p.x, 0.01), snappedf(p.z, 0.01)))
+		if s["trail"].size() > 8:
+			s["trail"].pop_front()
 		if mv.length() > 0.06 and mv.length() < 6.0:
 			var d := mv.normalized()
 			if s["dir"] != Vector2.ZERO and d.dot(s["dir"]) < -0.5:
@@ -30,6 +33,8 @@ func sample() -> void:
 		while not s["flips"].is_empty() and now - s["flips"][0] > 2000:
 			s["flips"].pop_front()
 		if s["flips"].size() > 6:
+			if not jit.has(o.person_name) and jit.size() < 12:
+				print("[JIT] ", o.person_name, " ", o.role, " at ", p.snapped(Vector3.ONE * 0.1), " route=", o._route.size(), " stay=", o.stay, " sat=", o._sat, " fest=", t.get("_fest_left"), " raid=", t.raids.raiders.size() if t.raids else 0, " trail=", s["trail"])
 			jit[o.person_name] = true
 		if o._route.is_empty() or o.stay or Vector2(p.x - s["at"].x, p.z - s["at"].z).length() > 1.0:
 			s["at"] = p
@@ -52,6 +57,7 @@ func run(h):
 		if not hero.is_empty():
 			hero["familiar"] = {"kind": kinds[i % kinds.size()], "name": "Pet%d" % i}
 			hero["gold"] = 500
+	t.economy.renown = 2000
 	t.economy.town_level = 12
 	t.show_level(12, true)
 	es = load("res://scripts/twitch_eventsub.gd").new()
@@ -73,6 +79,11 @@ func run(h):
 	while true:
 		await h.wait(0.25)
 		sample()
+		if t.economy.town_level != 12:
+			print("[SOAK] LEVEL DROPPED to ", t.economy.town_level)
+			t.economy.renown = 4000
+			t.economy.town_level = 12
+			t.show_level(12, true)
 		var el := (Time.get_ticks_msec() - t0) / 1000.0
 		if el >= next_fps:
 			next_fps += 1.0
@@ -81,7 +92,7 @@ func run(h):
 			next_wx += 240.0
 			t._weather_state(["rain", "clear", "snow", "fog"][int(el / 240.0) % 4], 0.8)
 		if el >= next_fire and not uids.is_empty():
-			next_fire += 45.0
+			next_fire += float(OS.get_environment("SOAK_EVERY")) if OS.get_environment("SOAK_EVERY") != "" else 45.0
 			n += 1
 			var u := String(uids[n % uids.size()])
 			var who := String(t.roster.get_hero(u).get("name", "Someone"))
@@ -102,7 +113,7 @@ func run(h):
 			for x in fps:
 				sum += x
 				low = minf(low, x)
-			print("[SOAK] min=%d fps_avg=%.0f fps_min=%.0f mem_mb=%.0f nodes=%d people=%d fired=%d stuck=%d jitter=%d weather_done" % [
+			print("[SOAK] lvl=12 min=%d fps_avg=%.0f fps_min=%.0f mem_mb=%.0f nodes=%d people=%d fired=%d stuck=%d jitter=%d weather_done" % [
 				last_min, sum / maxf(1.0, fps.size()), low, Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
 				Performance.get_monitor(Performance.OBJECT_NODE_COUNT), t.people.size(), n, stuck.size(), jit.size()])
 			fps.clear()

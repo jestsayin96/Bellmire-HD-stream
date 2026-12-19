@@ -1525,7 +1525,9 @@ func _physics_process(delta: float) -> void:
 	_wobble += delta * 1.7
 	dir = (dir + Vector3(sin(_wobble), 0.0, cos(_wobble * 0.8)) * sway).normalized()
 	var was := global_position
-	var p: Vector3 = global_position + dir * _step_v() * delta
+	# never past the waypoint: a far body steps seldom and long, and overshooting sent it back and
+	# forth over the same spot for ever (the fleeing crowd shaking during raids)
+	var p: Vector3 = global_position + dir * minf(_step_v() * delta, to.length())
 	# (D17c: the last step onto a seat is off the walkable ground too)
 	var seat_leg: bool = _route.size() == 1 and _seat_i >= 0
 	var ghost_leg: bool = _ghost_last != Vector3.INF and _route.has(_ghost_last)
@@ -1540,7 +1542,7 @@ func _physics_process(delta: float) -> void:
 		# (D16a: crowd_push is a velocity - separation plus a sidestep to
 		# pass whoever is in the way ahead)
 		# never shoved harder than they walk, or the step reverses tick after tick (the jitter)
-		p += ((town.call("crowd_push", self, dir) as Vector3) * delta).limit_length(_step_v() * delta * 0.9)
+		p += ((town.call("crowd_push", self, dir) as Vector3) * delta).limit_length(_step_v() * minf(delta, 0.05) * 0.9)
 		var want := p
 		p = town.call("keep_walkable", p)
 		if Vector2(p.x - want.x, p.z - want.z).length() > 0.005:

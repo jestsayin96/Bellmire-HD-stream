@@ -380,7 +380,7 @@ func _physics_process(delta: float) -> void:
     var spd := speed * (3.0 if _flee_t > 0.0 else 1.0)
     if pet_of != null and is_instance_valid(pet_of):
         spd *= clampf(global_position.distance_to(pet_of.global_position) / 2.5, 1.0, 4.5)     # B1: a pet keeps up with a running hero
-    var p := global_position + d * spd * delta
+    var p := global_position + d * minf(spd * delta, to.length())    # never past the mark
     if float_y == INF and town.has_method("crowd_push"):
         # D16a: room for folk and each other, and step round whoever is ahead
         p += ((town.call("crowd_push", self, d) as Vector3) * delta).limit_length(spd * delta * 0.9)

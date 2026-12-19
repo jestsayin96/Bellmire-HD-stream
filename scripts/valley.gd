@@ -519,7 +519,7 @@ func _forest(c: Vector3) -> void:
         var pine := _rng.randf() < 0.6
         var nm: String = ("Pine_%d" % (1 + _rng.randi() % 5)) if pine else ("CommonTree_%d" % (1 + _rng.randi() % 5))
         var nd: Node3D = town._spawn_raw(NATURE, nm, Vector3(tp.x, float(town.height_at(tp.x, tp.z)) - 0.05, tp.z),
-            _rng.randf() * TAU, _rng.randf_range(1.0, 1.7))
+            _rng.randf() * TAU, _tree_h())
         if nd == null:
             continue
         _far_cull(nd, 230.0)
@@ -1326,7 +1326,7 @@ func _grove(c0: Vector3, rad: float, count: int) -> void:
         var pine := _rng.randf() < 0.55
         var nm: String = ("Pine_%d" % (1 + _rng.randi() % 5)) if pine else ("CommonTree_%d" % (1 + _rng.randi() % 5))
         var nd: Node3D = town._spawn_raw(NATURE, nm, Vector3(tp.x, float(town.height_at(tp.x, tp.z)) - 0.05, tp.z),
-            _rng.randf() * TAU, _rng.randf_range(1.0, 1.7))
+            _rng.randf() * TAU, _tree_h())
         if nd == null:
             continue
         _far_cull(nd, 230.0)
@@ -1342,6 +1342,13 @@ func _grove(c0: Vector3, rad: float, count: int) -> void:
     if bool(town.is_clear(sp, 1.0)):
         _resident(sp, Vector3(-1, 0, -1), "lumberjack", "Barbarian.glb", Color(0.78, 0.60, 0.40))
         town._objs.append([sp, 1.0])
+
+## tree heights: mostly head-and-shoulders over a house, one in eight a giant
+func _tree_h() -> float:
+    var r := _rng.randf()
+    if r > 0.88:
+        return 2.3 + (r - 0.88) * 5.0
+    return 1.1 + r * 1.1
 
 ## keep a big wood cheap: its meshes fade out beyond `dist`
 func _far_cull(n: Node, dist: float) -> void:

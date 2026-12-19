@@ -124,6 +124,7 @@ var _decks: Array = []           # [x, half width, z0, z1, top y]
 const DECK_RAMP := 2.5           # walked up to over this much ground at each end
 var ford_x := FORD_X
 var valley = null              # D12: Valley - the country beyond the wall
+var biomes = null              # scripts/biomes.gd: the ring of places round it
 var river_pts: PackedVector3Array = PackedVector3Array()
 var _bridge_z := 0.0
 
@@ -574,6 +575,9 @@ func _build_toon_grass() -> void:
     mat.set_shader_parameter("water_y", WATER_Y)
     mat.set_shader_parameter("scar_c", _scar)
     mat.set_shader_parameter("scar_r", SCAR_R)
+    if biomes != null:
+        for z in ["snow", "rock"]:
+            mat.set_shader_parameter(z + "_zone", biomes.zones[z])
     var g: Node3D = (load(gp) as GDScript).new()
     g.name = "ToonGrass"
     g.set("material", mat)
@@ -2118,6 +2122,11 @@ func _build() -> void:
     valley = preload("res://scripts/valley.gd").new()
     add_child(valley)
     valley.setup(self)
+    biomes = preload("res://scripts/biomes.gd").new()
+    add_child(biomes)
+    biomes.build(self, valley)
+    for z in biomes.zones:
+        gsm.set_shader_parameter(z + "_zone", biomes.zones[z])
     # D25: the valley roads and the real south road are only laid now, so some
     # houses placed clear in _resolve_overlaps now stand on a road - sweep again.
     _final_road_sweep()
@@ -2297,6 +2306,7 @@ func _show_well_tier(lv: int) -> void:
     if WELL_TIER_SCALE != 1.0:
         _well_mesh.scale = Vector3.ONE * WELL_TIER_SCALE
     add_child(_well_mesh)
+    preload("res://scripts/fountain_fx.gd").dress(_well_mesh)
 
 ## S178: swap the Chief's Hall to its tier mesh for this level. tier_of() on the layout entry, then
 ## mesh_for()'s fallback (highest existing tier <= t). The tier mesh is a child of the lm_hall node
@@ -3486,7 +3496,7 @@ func _scatter_nature() -> void:
             _nature_made += int(_spawn(NATURE, nm,
                 c + Vector3(cos(a) * r, 0.0, sin(a) * r),
                 rng.randf_range(0.0, TAU),
-                rng.randf_range(0.8, 1.35) if is_tree else rng.randf_range(0.7, 1.1)))
+                rng.randf_range(0.9, 1.9) if is_tree else rng.randf_range(0.7, 1.1)))
 
 ## D27: the grass islands between the radial roads read as bare lawns from the
 ## stream camera. Fill them with tended greenery - flower beds, bushes and the
@@ -3541,7 +3551,7 @@ func _dress_greens() -> void:
                 nm = String(BUSHES[rng.randi() % BUSHES.size()])
             else:
                 nm = flowers[rng.randi() % flowers.size()]
-            var sc := rng.randf_range(0.85, 1.3) if is_tree else rng.randf_range(0.6, 1.0)
+            var sc := rng.randf_range(0.95, 1.75) if is_tree else rng.randf_range(0.6, 1.0)
             var yaw := rng.randf_range(0.0, TAU)
             if nm.begins_with("Flower_"):
                 # SV-176 e2: batched below as a MultiMesh instead of

@@ -81,6 +81,8 @@ const PLAN := [
     ["turtle", "swamp", 2], ["cat", "southwood", 1], ["cat", "greenwood", 1], ["kit", "greenwood", 2], ["kit", "southwood", 1],
     ["owl", "greenwood", 1], ["owl", "northwood", 1], ["owl", "southwood", 1],
     ["frostbear", "northwood", 1], ["reindeer", "northwood", 3], ["reindeer", "eastwood", 2], ["starhart", "greenwood", 1],
+    ["reindeer", "snowfield", 4], ["frostbear", "snowfield", 1], ["goat", "stonefell", 4], ["eagle", "stonefell", 1],
+    ["deer", "highmeadow", 3], ["fox", "highmeadow", 1],
 ]
 var town: Node3D
 var rng := RandomNumberGenerator.new()

@@ -119,6 +119,8 @@ uniform float scar_r = 30.0;
 uniform vec3 pools[64];
 uniform int pool_count = 0;
 uniform bool use_height = false;
+uniform vec4 snow_zone = vec4(0.0, -9999.0, 1.0, 1.0);
+uniform vec4 rock_zone = vec4(0.0, -9999.0, 1.0, 1.0);
 
 varying vec3 v_color;
 varying vec3 v_normal;
@@ -166,6 +168,8 @@ void vertex() {
 		for (int i = 0; i < pool_count; i++) {
 			gw *= smoothstep(pools[i].z, pools[i].z + 1.5, length(root - pools[i].xy));
 		}
+		gw *= smoothstep(snow_zone.z - 8.0, snow_zone.z + 6.0, length(root - snow_zone.xy) + (nn - 0.5) * 20.0);
+		gw *= smoothstep(rock_zone.z - 14.0, rock_zone.z, length(root - rock_zone.xy) + (nn - 0.5) * 20.0);
 		keep *= gw;
 	}
 	float dist = length(root - field_center);

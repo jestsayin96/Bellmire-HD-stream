@@ -26,6 +26,13 @@ uniform float snow_hi = 125.0;
 // the wild-magic scar: scorched glassy ground with veins of light
 uniform vec3 scar_c = vec3(0.0, -9999.0, 0.0);
 uniform float scar_r = 30.0;
+// the ring of places (scripts/biomes.gd): x, z, radius, soft edge
+uniform vec4 snow_zone = vec4(0.0, -9999.0, 1.0, 1.0);
+uniform vec4 meadow_zone = vec4(0.0, -9999.0, 1.0, 1.0);
+uniform vec4 rock_zone = vec4(0.0, -9999.0, 1.0, 1.0);
+float zone(vec4 z, vec2 p, float n) {
+    return 1.0 - smoothstep(z.z - z.w * 0.5, z.z + z.w * 0.5, length(p - z.xy) + (n - 0.5) * 22.0);
+}
 void vertex() {
     wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
     wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
@@ -64,6 +71,10 @@ void fragment() {
     gc *= mix(vec3(0.62, 0.74, 0.52), vec3(0.92, 1.06, 0.78), macro);
     gc *= mix(0.84, 1.12, patch);
     vec3 col = mix(dc, gc, g);
+    col = mix(col, col * vec3(1.22, 1.3, 0.8), zone(meadow_zone, wpos.xz, n) * g);
+    vec3 stony = vec3(dot(dc, vec3(0.33))) * vec3(0.95, 0.93, 0.9) + vec3(0.05);
+    col = mix(col, stony, zone(rock_zone, wpos.xz, n) * smoothstep(0.25, 0.75, vnoise(wpos.xz * 0.09) + 0.2));
+    col = mix(col, vec3(0.86, 0.89, 0.95) * (0.9 + 0.12 * patch), zone(snow_zone, wpos.xz, n));
     float slope = 1.0 - clamp(wnrm.y, 0.0, 1.0);
     float rk = smoothstep(rock_slope_lo, rock_slope_hi, slope + (n - 0.5) * 0.12);
     vec3 rockc = texture(dirt_tex, wpos.xz * 0.05 + wpos.y * 0.03).rgb;

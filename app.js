@@ -9173,6 +9173,44 @@ function finderOpen(r) {
   // Actions: room_rent, room_store, room_take, room_upgrade (all CHECK-constrained).
   let innNode = null, innOpen = true;
   let moreOpen = false;
+  // your own hero's abilities: what is unlocked, and how long each still rests if they are in a fight now
+  let abilityTimer = 0;
+  function myAbilities(h) {
+    const box = el("section", "my-abilities");
+    const A = window.ABILITIES, c = A && A.classes[String(h.class)];
+    if (!c) return box;
+    box.append(el("h3", "", "Your abilities"));
+    const list = el("ul", "skills");
+    const cds = h.cooldowns && typeof h.cooldowns === "object" ? h.cooldowns : {};
+    const at = Date.parse(last && last.payload && last.payload.generated_at) || Date.parse(last && last.updated_at) || Date.now();
+    const rows = [];
+    c.actives.forEach((a) => {
+      const have = (Number(h.level) || 1) >= a.level;
+      const li = el("li", "skill " + (have ? "have" : "locked"));
+      const d = el("div");
+      const state = el("span", "skill-lv", "");
+      d.append(el("strong", "", a.name), state, el("p", "", a.text + " Rests " + a.cooldown + " s."));
+      li.append(el("span", "skill-ico", have ? "✦" : "🔒"), d);
+      list.append(li);
+      rows.push({ state, have, level: a.level, left: Number(cds[a.id]) || 0 });
+    });
+    box.append(list);
+    const tick = () => {
+      const gone = (Date.now() - at) / 1000;
+      let resting = false;
+      rows.forEach((r) => {
+        const left = Math.ceil(r.left - gone);
+        if (left > 0) resting = true;
+        r.state.textContent = !r.have ? "unlocks at level " + r.level : left > 0 ? "resting " + left + " s" : "ready";
+      });
+      if (!resting || !box.isConnected) { clearInterval(abilityTimer); abilityTimer = 0; }
+    };
+    clearInterval(abilityTimer);
+    tick();
+    if (rows.some((r) => r.left > 0)) abilityTimer = setInterval(tick, 1000);
+    return box;
+  }
+
   function innSection(h) {
     // Returns a DOM node for the inn section to be appended inside paintBody().
     const wrap = el("div", "inn-wrap");
@@ -9505,6 +9543,7 @@ function finderOpen(r) {
     root.append(el("p", "note", typeof ACT_TEXT.subtitle === "string" ? cleanName(ACT_TEXT.subtitle).trim().slice(0, 120) : "Changes take effect in 15–30 seconds in-game."));
     // H102: Inn section — room tier, chest, store/take/upgrade
     if (h) root.append(innSection(h));
+    if (h) root.append(myAbilities(h));
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
     // FIX-ROOMTRIM: My Room is the room. Everything else it used to carry sits in one folded "More" block.

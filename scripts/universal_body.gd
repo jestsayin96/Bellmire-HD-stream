@@ -914,7 +914,7 @@ static func _clear(sk: Skeleton3D, prefix: String) -> void:
     for c in sk.get_children():
         if String(c.name).begins_with(prefix):
             sk.remove_child(c)
-            c.free()
+            c.queue_free()      # free() dropped its material while the renderer still held it
 
 ## the clothes on the trunk that are showing just now (cloth, or the breastplate over it)
 static func _trunk(body: Node3D) -> Array:

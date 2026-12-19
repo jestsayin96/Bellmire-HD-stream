@@ -20,6 +20,8 @@ func _ready() -> void:
 	if ps == null:
 		return
 	var m: Node3D = ps.instantiate()
+	if ps.resource_path.ends_with("Dragon.glb"):
+		preload("res://scripts/creature_paint.gd").drake(m)
 	m.scale = Vector3.ONE * scale_f
 	add_child(m)
 	var st: Array = [m]

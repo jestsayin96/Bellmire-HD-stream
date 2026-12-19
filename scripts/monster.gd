@@ -116,6 +116,7 @@ func _ready() -> void:
     # runs at _ready() so runtime-spawned raiders (not the boot sweep) catch
     # mayo materials too. Logs once per monster name.
     Monster.apply_mayo_fallback(_body, String(def.get("family", "")))
+    preload("res://scripts/creature_paint.gd").paint(_body, String(def.get("path", "")))
     if not Monster._mayo_spawn_logged.has(String(def.get("name", "?"))):
         Monster._mayo_spawn_logged[String(def.get("name", "?"))] = true
         print("[MAYO-POST-SPAWN] hook fired for ", String(def.get("name", "?")), " family=", String(def.get("family", "")))

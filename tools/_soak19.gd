@@ -6,6 +6,14 @@ var es: Node
 var _a := {}
 var stuck := {}
 var jit := {}
+var frames := PackedFloat32Array()     # every frame's length in ms
+var _last_us := 0
+
+func _frame() -> void:
+	var now := Time.get_ticks_usec()
+	if _last_us > 0:
+		frames.append((now - _last_us) / 1000.0)
+	_last_us = now
 
 func sample() -> void:
 	var now := Time.get_ticks_msec()
@@ -69,6 +77,9 @@ func run(h):
 	var keys: Array = es.REWARDS.keys()
 	var powers: Array = t.supporters.POWERUPS.keys()
 	print("[SOAK] start heroes=", t.heroes.size(), " people=", t.people.size(), " minutes=", mins)
+	var tree: SceneTree = h.get_tree()
+	tree.process_frame.connect(_frame)
+	print("[SOAK] mem_start=%.0f" % (Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0))
 	var t0 := Time.get_ticks_msec()
 	var last_min := 0
 	var next_fire := 30.0
@@ -121,5 +132,18 @@ func run(h):
 				await h.shot("soak_%02d" % last_min, 0.2)
 			if last_min >= mins:
 				break
+	var all := Array(frames)
+	all.sort()
+	var sum_ms := 0.0
+	var over := 0
+	var over100 := 0
+	for x in all:
+		sum_ms += x
+		if x > 50.0:
+			over += 1
+		if x > 100.0:
+			over100 += 1
+	print("[SOAK] frames=%d avg_fps=%.1f low1pct_fps=%.1f over50ms=%d over100ms=%d worst_ms=%.0f mem_end=%.0f" % [all.size(), 1000.0 * all.size() / sum_ms,
+		1000.0 / all[int(all.size() * 0.99)], over, over100, all[all.size() - 1], Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0])
 	print("[SOAK] done stuck=", stuck.keys(), " jitter=", jit.keys())
 	h.get_tree().quit()

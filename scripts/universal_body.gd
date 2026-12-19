@@ -341,6 +341,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
             m.emission = look["glow"]
             m.emission_energy_multiplier = float(look.get("e", 0.15)) * 0.5
         var robe := bool(look.get("robe", false))
+        preload("res://scripts/armour_style.gd").surface(m, tier, robe)
         for mi: MeshInstance3D in meshes:
             var mn := String(mi.name)
             var wear := (mn.contains("Boots") and bool(look.get("boots", false))) \
@@ -444,6 +445,10 @@ static func dress(body: Node3D, h: Dictionary) -> void:
     _waist(body, sk, d, look, tier, parts, dye)
     _rarity(body, sk, h, tier, piece, meshes)
     _tuck(sk, meshes)
+    if not look.is_empty():
+        preload("res://scripts/armour_style.gd").trim(body, sk, tier, bool(look.get("robe", false)),
+                _paint((look["col"] as Color).darkened(0.12), 0.45) if bool(look.get("robe", false)) else _trim_metal(look),
+                bool(d.get("plate", false)))
 
 ## Mr E 16 Dec: plate left black under-cloth showing from the ribs to the knees' thighs, and a robe's skirt
 ## started in mid-air. Armoured callings wear a tasset round the hips; robed ones are belted over the join.
@@ -705,11 +710,16 @@ static func _rarity(body: Node3D, sk: Skeleton3D, h: Dictionary, tier: int, piec
     for mi: MeshInstance3D in meshes:
         var p := String(mi.get_meta("part", ""))
         if p in PLATE_PARTS:
-            mi.material_overlay = R.material(worn) if R.HUE.has(worn) and tier > 0 else null
+            mi.material_overlay = R.material(worn, true) if R.HUE.has(worn) and tier > 0 else null
     var hat := String((h.get("cos", {}) as Dictionary).get("hat", ""))
     var on_head := sk.get_node_or_null("eq_helm")
     if on_head != null and on_head.has_meta("tier"):
         R.dress(on_head, worn)
+
+static func _trim_metal(look: Dictionary) -> StandardMaterial3D:
+    var m := _paint(look["col"], 0.42)
+    m.metallic = maxf(0.45, float(look["metal"]))
+    return m
 
 static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
     mi.visible = show

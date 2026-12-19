@@ -201,10 +201,13 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
             rx = f.rx
             cz = f.cz
             rz = f.rz
-            root.add_child(_turn(f, [[1.0, chin], [1.14, chin + 0.035], [1.17, brow], [1.12, top + 0.012], [0.8, top + 0.032], [0.0, top + 0.036]], steel))
+            # a rounded sallet-style dome with a ridge, not a flat-topped bucket
+            root.add_child(_turn(f, [[0.9, chin], [1.07, chin + 0.045], [1.12, brow - 0.02], [1.1, brow + 0.03], [0.98, top + 0.012],
+					[0.72, top + 0.05], [0.4, top + 0.07], [0.0, top + 0.078]], steel))
+            root.add_child(_bit(_box(0.016, 0.018, rz * 0.9), gold, Vector3(cx, top + 0.074, cz)))
             # the back of the skull and the neck sit partly on the neck bone and swing out as the head tilts: a rear
             # plate stands clear of them (fit audit: the back of a head showed through)
-            root.add_child(_turn(f, [[1.24, chin - 0.05], [1.34, chin + 0.04], [1.32, brow - 0.03], [1.13, top + 0.02]], steel, 2.1, top + 1.0))
+            root.add_child(_turn(f, [[1.2, chin - 0.04], [1.27, chin + 0.04], [1.24, brow - 0.03], [1.1, top + 0.01]], steel, 2.1, top + 1.0))
             var slit := mat(Color(0.04, 0.04, 0.05))
             root.add_child(_turn(f, [[1.183, brow - 0.028], [1.185, brow - 0.012]], slit, 0.0))
             var zf := cz + rz * 1.175

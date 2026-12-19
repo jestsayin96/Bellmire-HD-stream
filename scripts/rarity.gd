@@ -26,19 +26,20 @@ static var _shader: Shader
 static var _mats := {}
 static var _mote: SphereMesh
 
-static func material(rarity: String) -> ShaderMaterial:
-	if not _mats.has(rarity):
+static func material(rarity: String, worn := false) -> ShaderMaterial:
+	var key := rarity + ("/worn" if worn else "")
+	if not _mats.has(key):
 		if _shader == null:
 			_shader = Shader.new()
 			_shader.code = CODE
 		var m := ShaderMaterial.new()
 		m.shader = _shader
 		m.set_shader_parameter("hue", HUE[rarity])
-		m.set_shader_parameter("rim", RIM[rarity])
-		m.set_shader_parameter("fill", FILL[rarity])
+		m.set_shader_parameter("rim", RIM[rarity] * (0.6 if worn else 1.0))
+		m.set_shader_parameter("fill", FILL[rarity] * (0.1 if worn else 1.0))
 		m.set_shader_parameter("pulse", 1.0 if MOTES.has(rarity) else 0.0)
-		_mats[rarity] = m
-	return _mats[rarity]
+		_mats[key] = m
+	return _mats[key]
 
 ## put a rarity on everything drawn under `piece` (or take it off again)
 static func dress(piece: Node, rarity: String) -> void:

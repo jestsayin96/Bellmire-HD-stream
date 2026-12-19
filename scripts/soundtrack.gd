@@ -39,7 +39,8 @@ const ONCE := ["dragon_shadow_overture", "victory_theme", "town_crier_fanfare", 
 static var _i: Soundtrack = null
 
 var town: Node
-var settings := {"audio_on": true, "music": 1.0, "voice": 1.0, "ambience": 1.0}
+const Graphics := preload("res://scripts/graphics.gd")
+var settings := {"audio_on": true, "music": 1.0, "voice": 1.0, "ambience": 1.0, "gfx_high": true}
 var state := ""                  # what the music slot is playing
 var transitions: Array = []      # [state, path] (tests)
 var said: Array = []             # voice files started (tests)
@@ -137,6 +138,7 @@ func setup(t: Node) -> void:
 		_voices[n] = takes
 	_load_settings()
 	apply_settings()
+	Graphics.apply.call_deferred(town, bool(settings["gfx_high"]))
 
 func _exit_tree() -> void:
 	if _i == self:
@@ -465,8 +467,22 @@ func toggle_panel() -> void:
 	v.custom_minimum_size = Vector2(340, 0)
 	box.add_child(v)
 	var head := Label.new()
-	head.text = "Sound (M closes)"
+	head.text = "Settings (M closes)"
 	v.add_child(head)
+	var gfx := CheckButton.new()
+	gfx.text = "High graphics (soft shadows, rim light, colour)"
+	gfx.button_pressed = bool(settings["gfx_high"])
+	gfx.focus_mode = Control.FOCUS_NONE
+	gfx.toggled.connect(func(b: bool):
+		settings["gfx_high"] = b
+		Graphics.apply(town, b)
+		save_settings())
+	v.add_child(gfx)
+	var cred := Button.new()
+	cred.text = "Credits"
+	cred.focus_mode = Control.FOCUS_NONE
+	cred.pressed.connect(_show_credits.bind(v))
+	v.add_child(cred)
 	var on := CheckButton.new()
 	on.text = "All audio"
 	on.button_pressed = bool(settings["audio_on"])
@@ -491,3 +507,23 @@ func toggle_panel() -> void:
 			apply_settings()
 			save_settings())
 		v.add_child(s)
+
+## every pack and author, from data/credits.json
+func _show_credits(box: Control) -> void:
+	var old := box.get_node_or_null("credits")
+	if old != null:
+		old.queue_free()
+		return
+	var sc := ScrollContainer.new()
+	sc.name = "credits"
+	sc.custom_minimum_size = Vector2(560, 420)
+	var lb := Label.new()
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lb.custom_minimum_size = Vector2(540, 0)
+	var lines: Array = ["Bellmire HD - made by JestSayin96.", ""]
+	var j = JSON.parse_string(FileAccess.get_file_as_string("res://data/credits.json"))
+	for r in (j.get("packs", []) if j is Dictionary else []):
+		lines.append("%s\n    %s - %s\n    %s" % [r["pack"], r["author"], r["licence"], r["url"]])
+	lb.text = "\n".join(lines)
+	sc.add_child(lb)
+	box.add_child(sc)

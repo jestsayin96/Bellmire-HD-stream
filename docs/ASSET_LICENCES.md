@@ -1,0 +1,34 @@
+# Asset licences (19 Dec)
+
+Only licences that allow commercial use. Licence texts: `licenses/` (and each pack's own folder); index in `licenses/INDEX.md`.
+The game's Credits screen (M panel) and the hub's Credits tab are built from `data/credits.json`; change that file when an asset is added.
+
+| pack | author | source | licence | credit required | raw files kept out of git |
+|---|---|---|---|---|---|
+| KayKit Adventurers, Skeletons, Dungeon Remastered, hex and prop packs; KayKit animations | Kay Lousberg | https://kaylousberg.itch.io | CC0 1.0 | no | no |
+| Universal Base Characters, Modular Outfits, Universal Animation Library 1 and 2 | Quaternius | https://quaternius.com | CC0 1.0 (the site's newer licence page differs: see licenses/INDEX.md) | no | yes |
+| Monsters, farm animals, Ultimate Animated Animals, Nature, Fantasy Props MegaKit, weapons, Ultimate RPG items, Ultimate Animated Character Pack | Quaternius | https://quaternius.com | CC0 1.0 (same note) | no | no |
+| RPG Audio, Impact Sounds, UI Audio, Graveyard Kit | Kenney | https://kenney.nl | CC0 1.0 | no | no |
+| Medieval music pieces | RandomMind | https://opengameart.org | CC0 1.0 | no | no |
+| Procedural sound effects, ambience, music beds and stings | Mr E's music-studio and this project | https://github.com/jestsayin96/music-studio | CC0 1.0 | no | no |
+| Stylized Hit FX and Electric FX (BinbunVFX vol. 2) | Binbun | https://binbun3d.itch.io | CC0 1.0 | no | no |
+| Toon Grass | Francisco Cidade | https://itch.io | CC0 1.0 | no | no |
+| Screen FX and surface shaders | REEBOO Labs (AL RABIA KHALIFA HAMED AL-SHAQSI) | https://itch.io | REEBOO licence: commercial use in games allowed, no redistribution of files | no | yes |
+| Creatures pack | Daniel Gruginski | https://opengameart.org | CC0 1.0 | no | no |
+| Cute Pets and Wildlife (free sample) | Vuena | https://itch.io | CC0 1.0 | no | no |
+| Low-Poly Animated Winter Animals | Code-Built Props | https://itch.io | CC0 1.0 | no | no |
+| Grab3D basket | Grab3D | https://grab3d.co | CC0 1.0 | no | no |
+| SquigglyFish fishing effects | SquigglyFish | https://itch.io | CC0 1.0 | no | no |
+| Godot Engine | Juan Linietsky, Ariel Manzur and contributors | https://godotengine.org | MIT | yes | no |
+
+The source URLs above are the authors' home pages where the exact pack page is not recorded in the repo.
+
+## Kept out of git
+`assets/local_only/` (Universal Base/Outfits/UAL, REEBOO): used on this PC and in the built game only. `mixamo_in/` when Mixamo files arrive (Mixamo forbids passing on raw files).
+
+## Unverified, to settle
+| folder | what is known | what was done |
+|---|---|---|
+| `assets/gear/custom/` | the commit that added it calls these Mr E's own Blender weapons; no licence file | kept; Mr E to confirm they are all his own work |
+| `assets/gear/armour/` | five GLBs exported from Blender 5.2, origin of the meshes not recorded; only the old fallback bodies use them | left out of the built game; replace or delete once Mr E says where they came from |
+| `assets/characters/pantheon/jestiny.glb` | the channel's own character; see its README | kept |

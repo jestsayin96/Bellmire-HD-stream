@@ -239,6 +239,27 @@ static func _attach_body(sk: Skeleton3D, made: Array, skin: Skin, parts: Array) 
 			mi.set_meta("weld_hidden", (mi as MeshInstance3D).layers)
 			(mi as MeshInstance3D).layers = 0
 
+static var _grime_mat: ShaderMaterial
+static func _grime() -> ShaderMaterial:
+	if _grime_mat == null:
+		_grime_mat = ShaderMaterial.new()
+		_grime_mat.shader = load("res://assets/shaders/grime.gdshader")
+	return _grime_mat
+
+static var _leaf_mats := {}     # leaf material -> the same leaves in the wind
+static func _in_wind(m: Material) -> Material:
+	var b := m as BaseMaterial3D
+	if b == null or not b.resource_name.begins_with("Leaves") or b.albedo_texture == null:
+		return m
+	if not _leaf_mats.has(m):
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://assets/shaders/foliage.gdshader")
+		sm.set_shader_parameter("tex", b.albedo_texture)
+		sm.set_shader_parameter("tint", b.albedo_color)
+		sm.set_shader_parameter("cut", b.alpha_scissor_threshold if b.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR else 0.4)
+		_leaf_mats[m] = sm
+	return _leaf_mats[m]
+
 static func _attach(root: Node3D, parts: Array, made: Array) -> void:
 	if made.is_empty():
 		return
@@ -249,6 +270,7 @@ static func _attach(root: Node3D, parts: Array, made: Array) -> void:
 		out.cast_shadow = m[1]
 		root.add_child(out)
 		out.set_meta("welded_out", true)
+		out.material_overlay = _grime()
 		stats["welded"] += 1
 	for mi in parts:
 		if is_instance_valid(mi):
@@ -423,7 +445,7 @@ static func batch(town: Node3D, moving: Array = []) -> int:
 		for mi: MeshInstance3D in parts:
 			var mats: Array = []
 			for i in mi.mesh.get_surface_count():
-				mats.append(mi.get_active_material(i))
+				mats.append(_in_wind(mi.get_active_material(i)))
 			var k := [parent, mi.mesh, mats, mi.cast_shadow, floori(at.x / CELL), floori(at.z / CELL)]
 			if not groups.has(k):
 				groups[k] = []
@@ -431,7 +453,7 @@ static func batch(town: Node3D, moving: Array = []) -> int:
 	var made := 0
 	for k in groups:
 		var list: Array = groups[k]
-		if list.size() < 3:
+		if list.is_empty():
 			continue
 		var mesh: Mesh = k[1]
 		var mats: Array = k[2]

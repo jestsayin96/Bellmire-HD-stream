@@ -318,11 +318,11 @@ func set_pane_weather(kind: String, intensity: float) -> void:
 		p.emission_box_extents = Vector3(14.0, 0.2, 14.0)
 		p.direction = Vector3(0, -1, 0)
 		p.spread = 3.0
-		p.amount = int(clampf(500.0 * intensity, 250.0, 700.0))
+		p.amount = int(clampf(1400.0 * intensity, 700.0, 1600.0))
 		p.lifetime = 1.4
 		p.gravity = Vector3(0, -12.0, 0)
 		var qm := QuadMesh.new()
-		qm.size = Vector2(0.025, 0.55)
+		qm.size = Vector2(0.05, 0.9)
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
@@ -336,7 +336,8 @@ func set_pane_weather(kind: String, intensity: float) -> void:
 			p.initial_velocity_max = 1.5
 			p.gravity = Vector3(0, -1.2, 0)
 			p.lifetime = 7.0
-			p.amount = 450
+			p.amount = 800
+			qm.size = Vector2(0.17, 0.17)
 		else:
 			p.initial_velocity_min = 10.0
 			p.initial_velocity_max = 14.0

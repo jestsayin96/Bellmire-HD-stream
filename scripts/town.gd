@@ -1307,6 +1307,7 @@ func _draw_authored_roads() -> void:
         rmat = (rmat as StandardMaterial3D).duplicate()
         (rmat as StandardMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
         (rmat as StandardMaterial3D).albedo_color = Color(0.86, 0.82, 0.76)
+    _square_mat = rmat as StandardMaterial3D
     var step := 4.0
     var nx := int(ceil(_square_rect.size.x / step))
     var nz := int(ceil(_square_rect.size.y / step))
@@ -1821,7 +1822,8 @@ func _apply_roof_tier() -> void:
         d.metallic = float(def["metal"])
     if _thatch_mat != null:
         _thatch_mat.albedo_color = (def["col"] as Color) if t == 0 else Color(0.62, 0.48, 0.28)
-    print("[ROOF-TIER] level=", lvl, " tier=", def["name"], " materials=", _roof.size())
+    if _snow_now <= 0.0:
+        print("[ROOF-TIER] level=", lvl, " tier=", def["name"], " materials=", _roof.size())
 
 ## Swap the glb's textureless materials for the project's shared ones, by name.
 ## glTF keeps material names, so MI_Brick in Blender arrives as MI_Brick here.
@@ -12474,6 +12476,7 @@ func _weather_state(kind: String, intensity: float = 0.6) -> void:
     if kind == _weather_last_kind:
         return
     _weather_last_kind = kind
+    _settle(1.0 if kind == "snow" else 0.0, 1.0 if kind in ["rain", "thunder"] else 0.0)
     # Clear prior particles if any.
     if _weather_particles != null and is_instance_valid(_weather_particles):
         _weather_particles.queue_free()
@@ -12562,6 +12565,50 @@ func _weather_state(kind: String, intensity: float = 0.6) -> void:
     # Thunder flash: periodic light pulses while kind == "thunder".
     if kind == "thunder":
         _weather_schedule_flash()
+
+## what the weather leaves behind: snow lies on ground and roofs, rain darkens and shines the cobbles
+var _square_mat: StandardMaterial3D
+var _square_was: Array = []
+var _snow_now := 0.0
+var _wet_now := 0.0
+var _cobble_was: Array = []
+var _settle_tw: Tween
+func _settle(snow: float, wet: float) -> void:
+    if _settle_tw != null and _settle_tw.is_valid():
+        _settle_tw.kill()
+    var from_s := _snow_now
+    var from_w := _wet_now
+    _settle_tw = create_tween()
+    _settle_tw.tween_method(func(k: float) -> void:
+        _lay(lerpf(from_s, snow, k), lerpf(from_w, wet, k)), 0.0, 1.0, 6.0)
+
+func _lay(snow: float, wet: float) -> void:
+    _snow_now = snow
+    _wet_now = wet
+    if _ground_mat != null:
+        _ground_mat.set_shader_parameter("snow_cover", snow)
+        _ground_mat.set_shader_parameter("rain_wet", wet)
+    var cob = _mat.get("MI_Cobble")
+    if cob is StandardMaterial3D:
+        if _cobble_was.is_empty():
+            _cobble_was = [(cob as StandardMaterial3D).albedo_color, (cob as StandardMaterial3D).roughness]
+        var base: Color = _cobble_was[0]
+        (cob as StandardMaterial3D).albedo_color = base.darkened(0.38 * wet).lerp(Color(1.55, 1.58, 1.66), snow * 0.8)
+        (cob as StandardMaterial3D).roughness = lerpf(float(_cobble_was[1]), 0.18, wet)
+    if _square_mat != null:       # the paved square has its own copy of the cobble
+        if _square_was.is_empty():
+            _square_was = [_square_mat.albedo_color, _square_mat.roughness]
+        _square_mat.albedo_color = (_square_was[0] as Color).darkened(0.38 * wet).lerp(Color(1.55, 1.58, 1.66), snow * 0.8)
+        _square_mat.roughness = lerpf(float(_square_was[1]), 0.18, wet)
+    # the roofs: from their own tier colour toward white
+    _roof_tier_applied = -1
+    _apply_roof_tier()
+    for r in _roof.values():
+        var m := r as StandardMaterial3D
+        if m != null:
+            m.albedo_color = m.albedo_color.lerp(Color(1.35, 1.38, 1.45), snow * 0.85)
+    if _thatch_mat != null:
+        _thatch_mat.albedo_color = _thatch_mat.albedo_color.lerp(Color(1.35, 1.38, 1.45), snow * 0.85)
 
 func _weather_schedule_flash() -> void:
     if _weather_last_kind != "thunder":

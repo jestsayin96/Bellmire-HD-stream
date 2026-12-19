@@ -33,6 +33,7 @@ var weather := "clear"             # the name the snapshot publishes
 var _wx := {"cover": 0.32, "dark": 0.0, "fog": 1.0, "sun": 1.0, "rain": 0.0}
 var _wx_t := randf_range(70.0, 160.0)
 var rain: GPUParticles3D
+var splash: GPUParticles3D
 
 func setup(t: Node3D) -> void:
     town = t
@@ -128,7 +129,7 @@ func _ambient(dt: float) -> void:
 func _build_rain() -> void:
     rain = GPUParticles3D.new()
     rain.name = "Rain"
-    rain.amount = 900
+    rain.amount = 2600
     rain.lifetime = 1.1
     rain.emitting = false
     rain.visibility_aabb = AABB(Vector3(-60, -30, -60), Vector3(120, 60, 120))
@@ -142,15 +143,52 @@ func _build_rain() -> void:
     pm.emission_box_extents = Vector3(24, 1.0, 24)
     rain.process_material = pm
     var qm := QuadMesh.new()
-    qm.size = Vector2(0.028, 0.5)
+    qm.size = Vector2(0.05, 0.9)
     var mm := StandardMaterial3D.new()
     mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    mm.albedo_color = Color(0.72, 0.78, 0.88, 0.34)
+    mm.albedo_color = Color(0.80, 0.86, 0.96, 0.45)
     mm.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
     qm.material = mm
     rain.draw_pass_1 = qm
     town.add_child(rain)
+    # where it lands: little rings that open and fade on the ground round the camera's look
+    splash = GPUParticles3D.new()
+    splash.name = "Splash"
+    splash.amount = 500
+    splash.lifetime = 0.45
+    splash.emitting = false
+    splash.visibility_aabb = AABB(Vector3(-40, -5, -40), Vector3(80, 10, 80))
+    var sm := ParticleProcessMaterial.new()
+    sm.gravity = Vector3.ZERO
+    sm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+    sm.emission_box_extents = Vector3(22, 0.01, 22)
+    var grow := Curve.new()
+    grow.add_point(Vector2(0.0, 0.15))
+    grow.add_point(Vector2(1.0, 1.0))
+    var gt := CurveTexture.new()
+    gt.curve = grow
+    sm.scale_curve = gt
+    var fade := Gradient.new()
+    fade.set_color(0, Color(1, 1, 1, 0.85))
+    fade.set_color(1, Color(1, 1, 1, 0))
+    var ft := GradientTexture1D.new()
+    ft.gradient = fade
+    sm.color_ramp = ft
+    splash.process_material = sm
+    var ring := TorusMesh.new()
+    ring.inner_radius = 0.13
+    ring.outer_radius = 0.17
+    ring.rings = 10
+    ring.ring_segments = 3
+    var rm := StandardMaterial3D.new()
+    rm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    rm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    rm.vertex_color_use_as_albedo = true
+    rm.albedo_color = Color(0.82, 0.88, 0.96)
+    ring.material = rm
+    splash.draw_pass_1 = ring
+    town.add_child(splash)
 
 ## test hook and the machine's switch; instant also snaps the blend
 func set_weather(w: String, instant := false) -> void:
@@ -310,3 +348,10 @@ func _process(_dt: float) -> void:
         var rcam: Camera3D = get_viewport().get_camera_3d() if get_viewport() else null
         if rcam:
             rain.global_position = rcam.global_position + Vector3(0, 13, 0)
+        if splash:
+            splash.emitting = rain.emitting
+            if rcam:
+                # where the look meets the ground
+                var fwd := -rcam.global_transform.basis.z
+                var reach := clampf(rcam.global_position.y / maxf(0.2, -fwd.y), 0.0, 40.0)
+                splash.global_position = Vector3(rcam.global_position.x + fwd.x * reach, 0.12, rcam.global_position.z + fwd.z * reach)

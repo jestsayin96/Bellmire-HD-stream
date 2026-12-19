@@ -27,6 +27,8 @@ uniform float snow_hi = 125.0;
 uniform vec3 scar_c = vec3(0.0, -9999.0, 0.0);
 uniform float scar_r = 30.0;
 // the ring of places (scripts/biomes.gd): x, z, radius, soft edge
+uniform float snow_cover = 0.0;      // fallen snow
+uniform float rain_wet = 0.0;        // after rain
 uniform vec4 snow_zone = vec4(0.0, -9999.0, 1.0, 1.0);
 uniform vec4 meadow_zone = vec4(0.0, -9999.0, 1.0, 1.0);
 uniform vec4 rock_zone = vec4(0.0, -9999.0, 1.0, 1.0);
@@ -100,7 +102,10 @@ void fragment() {
     float flick = 0.55 + 0.45 * sin(TIME * 1.7 + vnoise(wpos.xz * 0.05) * 9.0);
     EMISSION = vc * max(vein, vein2 * 0.7) * smk * 1.3 * flick;
     col = mix(col, vc * 0.35, max(vein, vein2 * 0.7) * smk * 0.6);
+    // lying snow gathers in patches first; rain darkens and shines the ground
+    float lie = clamp(snow_cover * 1.6 - vnoise(wpos.xz * 0.35) * 0.6, 0.0, 0.93);
+    col = mix(col * (1.0 - 0.35 * rain_wet), vec3(0.86, 0.89, 0.95), lie);
     ALBEDO = col;
     NORMAL_MAP = mix(texture(dirt_nrm, uvd).rgb, texture(grass_nrm, uvg).rgb, g);
-    ROUGHNESS = rough;
+    ROUGHNESS = mix(rough, 0.25, rain_wet);
 }

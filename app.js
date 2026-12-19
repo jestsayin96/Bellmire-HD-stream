@@ -34,6 +34,85 @@ const OVERLAY = params.has("overlay");  // ?overlay=1 : the thin on-stream (OBS)
 if (OVERLAY) document.documentElement.classList.add("overlay");
 
 const $ = (id) => document.getElementById(id);
+let hubSupport = null;        // set by the order desk: files a supporter's own choice
+let supPainted = "";
+// Phase B: the bell tower, the friends of Bellmire, the plaques and the tavern's named drinks
+function supportersOf(p) { return p && typeof p === "object" && p.supporters && typeof p.supporters === "object" ? p.supporters : null; }
+function supFrame(p, name) {
+  const sp = supportersOf(p); if (!sp) return "";
+  const row = arr(sp.people).find((r) => r && String(r.name).toLowerCase() === String(name || "").toLowerCase());
+  return row && /^(bronze|silver|gold)$/.test(row.frame) ? row.frame : "";
+}
+function paintSupporters(p) {
+  const box = $("supporters"); if (!box) return;
+  const sp = supportersOf(p), sig = JSON.stringify(sp || {});
+  if (sig === supPainted) return;          // never wipe what somebody is typing
+  supPainted = sig;
+  box.replaceChildren();
+  if (!sp) return;
+  const txt = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u001f<>]/g, "").slice(0, n || 40);
+  const g = sp.goal || {}, want = Math.max(1, Number(g.want) || 1), have = Math.min(want, Number(g.have) || 0);
+  box.append(el("h3", "room-h", "The bell tower"));
+  const bar = el("div", "sup-bar"), fill = el("div", "sup-fill"); fill.style.width = Math.round(100 * have / want) + "%"; bar.append(fill);
+  box.append(bar, el("p", "note", have + " of " + want + " bits" + (have >= want ? " - the tower stands." : "")));
+  const people = arr(sp.people).slice(0, 15);
+  if (people.length) {
+    box.append(el("h3", "room-h", "Friends of Bellmire this season"));
+    const ol = el("ol", "sup-list");
+    people.forEach((r) => {
+      const li = el("li", "sup-" + (/^(bronze|silver|gold)$/.test(r.frame) ? r.frame : "none"));
+      const bits = [];
+      if (r.bits) bits.push(Number(r.bits) + " bits");
+      if (r.months) bits.push(Number(r.months) + " months");
+      if (r.gifts) bits.push("Patron, " + Number(r.gifts) + " gifted");
+      li.append(el("b", "", txt(r.name)), el("span", "sup-what", bits.join(" · ")));
+      ol.append(li);
+    });
+    box.append(ol);
+  }
+  if (arr(sp.plaques).length) box.append(el("p", "note", "Plaques in the hall: " + arr(sp.plaques).slice(-24).map((n) => txt(n)).join(", ")));
+  if (arr(sp.drinks).length) box.append(el("p", "note", "Today's pours: " + arr(sp.drinks).slice(0, 8).map((d) => txt(d.drink) + " (" + txt(d.by) + ")").join(", ")));
+  if (arr(sp.merchant).length) box.append(el("p", "note", "Travelling merchant: " + arr(sp.merchant).slice(0, 3).map((n, i) => (i + 1) + ". " + txt(n)).join(", ")));
+  if (sp.candles) box.append(el("p", "note", "Candles lit at the shrine: " + Number(sp.candles)));
+  const men = sp.menagerie || {};
+  if (arr(men.kinds).length) {
+    box.append(el("h3", "room-h", "The Menagerie"));
+    const ul = el("ul", "sup-list");
+    arr(men.kinds).forEach((k) => {
+      const owners = arr(men.pets).filter((x) => x.kind === k.kind);
+      const li = el("li", "");
+      li.append(el("b", "", txt(k.title)), el("span", "sup-what", txt(k.tier) + (owners.length ? " · " + owners.map((x) => txt(x.name, 14) + " (#" + Number(x.no) + ", " + txt(x.by, 25) + ")").join(", ") : " · waiting for a home")));
+      ul.append(li);
+    });
+    box.append(ul, el("p", "note", "Penguins and lambs are channel-point rewards. Husky pups, fawns, polar cubs and baby dragons need an adoption voucher (a Power-up)."));
+    const pf = el("form", "room-form sup-claim");
+    const act = el("select", "suggest-input suggest-select"); [["adopt", "Use my voucher on"], ["active", "Walk with my"]].forEach(([v, n]) => { const o = el("option", "", n); o.value = v; act.append(o); });
+    const kind = el("select", "suggest-input suggest-select"); arr(men.kinds).forEach((k) => { const o = el("option", "", txt(k.title)); o.value = String(k.kind); kind.append(o); });
+    const nm = el("input", "suggest-input"); nm.type = "text"; nm.maxLength = 14; nm.placeholder = "pet name (when adopting)";
+    const go2 = el("button", "roller", "Send"); go2.type = "submit";
+    const said2 = el("p", "note", ""); said2.setAttribute("role", "status");
+    pf.append(act, kind, nm, go2, said2);
+    pf.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!hubSupport) { said2.textContent = "Sign in first."; return; }
+      hubSupport(act.value, act.value === "adopt" ? kind.value + " " + nm.value : kind.value).then((ok) => { said2.textContent = ok ? "Sent. The town takes it up when the game is running." : "Not sent. Sign in, and check the desk is open."; });
+    });
+    box.append(pf);
+  }
+  const form = el("form", "room-form sup-claim");
+  form.append(el("p", "note", "Own a coloured nameplate or a hero title? Change it here."));
+  const what = el("select", "suggest-input suggest-select"); [["nameplate", "Nameplate colour"], ["hero_title", "Hero title"]].forEach(([v, n]) => { const o = el("option", "", n); o.value = v; what.append(o); });
+  const val = el("input", "suggest-input"); val.type = "text"; val.maxLength = 24; val.placeholder = "gold, red, blue… or your title";
+  const go = el("button", "roller", "Send"); go.type = "submit";
+  const said = el("p", "note", ""); said.setAttribute("role", "status");
+  form.append(what, val, go, said);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!hubSupport) { said.textContent = "Sign in first."; return; }
+    hubSupport(what.value, val.value).then((ok) => { said.textContent = ok ? "Sent. The town takes it up when the game is running." : "Not sent. Sign in, and check the desk is open."; });
+  });
+  box.append(form);
+}
 let last = null;               // {payload, updated_at} of the last good read
 let lastError = "";
 let heroFilter = "";
@@ -437,6 +516,7 @@ async function load() {
     if (payload) {
       last = row;
       render(MOCK ? withMock(payload) : payload);
+      paintSupporters(payload);
     } else if (MOCK) {
       // local check only: the town has not reported, but a ?mock= was asked for.
       // Render the mock over an empty town so the checks run without live data.
@@ -1817,7 +1897,8 @@ function carryChip(iconId, text) {
 }
 
 function heroCard(h, isOpen, isMine) {
-  const det = el("details", "hero" + (isMine ? " mine" : ""));
+  const fr = supFrame(last && last.payload, h && h.name);
+  const det = el("details", "hero" + (isMine ? " mine" : "") + (fr ? " frame-" + fr : ""));
   const sum = el("summary");
   // the crest: the hero's initials in a class-tinted ring, with the calling's icon
   const sg = el("span", "hsigil cls-" + classIcon(h.class), initials(h.name));
@@ -6117,6 +6198,7 @@ function actBtn(label, cls, kind, vals, after) {
 let hubRallyLeave = null;
 // B4: the Exchange sends its own argument names on the stall kinds ("at": "exchange"); set by the order desk.
 let hubExchange = null;
+let exSaid = "";              // the last answer from the order desk, shown on the counter itself
 let exFilter = "", exText = "";      // the counter's filter survives a repaint
 // SV-176: set by the My Room module. Files a `buy` REQUEST in the hub queue with the chosen counter + item.
 // Returns false at once (no network) when the viewer has no hub session or the desk is not open.
@@ -8011,7 +8093,7 @@ function finderOpen(r) {
   const CALLINGS = ["knight", "warden", "barbarian", "rogue", "duelist", "ranger", "mage", "sage", "cleric", "paladin", "necromancer", "monk", "druid", "warlock", "bard"];
   // !paths on the hub: the two roads each calling may take at SPEC_AT, mirroring Roster.SPECS (scripts/roster.gd) by
   // stem + display name. A page-owned lookup keyed by the viewer's own class; the engine still validates and may refuse.
-  const SPEC_AT = 10;
+  const SPEC_AT = 5;          // scripts/roster.gd SPEC_AT
   const PATHS = Object.assign(Object.create(null), {
     knight: [["guardian", "Guardian"], ["crusader", "Crusader"]], warden: [["bastion", "Bastion"], ["reaver", "Reaver"]],
     barbarian: [["berserker", "Berserker"], ["chieftain", "Chieftain"]], rogue: [["shadow", "Shadow"], ["tracker", "Tracker"]],
@@ -8303,10 +8385,19 @@ function finderOpen(r) {
     const a = ACTIONS.find((x) => x.kind === kind); if (!a) return Promise.resolve(false);
     return send(a, vals || {}).then((ok) => !!ok);
   };
+  hubSupport = (what, value) => {
+    if (!session || desk !== "open") return Promise.resolve(false);
+    return send({ kind: "achievement_claim", args: [["supporter"], ["value"]] }, { supporter: what, value: value }).then((ok) => !!ok);
+  };
   hubExchange = (kind, vals) => {
     if (!session || desk !== "open") { say("The order desk is not open yet.", true); return Promise.resolve(false); }
     const full = Object.assign({ at: "exchange" }, vals);
-    return send({ kind: kind, args: Object.keys(full).map((k) => [k]) }, full).then((ok) => !!ok);
+    return send({ kind: kind, args: Object.keys(full).map((k) => [k]) }, full).then((ok) => {
+      const st = document.getElementById("roomStatus");
+      exSaid = ok ? "Sent to the counter. The town takes it up when the game is running." : ((st && st.textContent) || "Not sent. Try again.");
+      const here = document.getElementById("exStatus"); if (here) here.textContent = exSaid;
+      return !!ok;
+    });
   };
   // H142: rally join / leave from the Rally panel. Arg-less fire-and-forget.
   hubRallyJoin = () => {
@@ -8328,6 +8419,19 @@ function finderOpen(r) {
 
   // ---- painting. Everything below builds nodes with el(); nothing is markup.
   const arguments_opts = (a, k) => { const d = a.args.find((x) => x[0] === k); return d && Array.isArray(d[2]) ? d[2] : null; };
+  // 18 Dec: the game wants its own ids for these, which a viewer cannot know. Offer today's board instead; an empty
+  // board (no snapshot yet) leaves the text box.
+  const boardChoices = (kind, k) => {
+    const t = (last && last.payload) || {}, h = myHeroRow() || {};
+    const rows = (list, val, lab) => (Array.isArray(list) ? list : []).filter((r) => r && r[val]).map((r) => [clean(r[val], 60), clean(r[lab] || r[val], 60)]);
+    if (kind === "bounty" && k === "bounty") return rows(t.bounty_board, "id", "name");
+    if (kind === "errand_accept" && k === "errand") return rows(((t.errand_board || {}).posted || []).filter((r) => r && r.status !== "taken"), "id", "title");
+    if (kind === "quest_accept" && k === "quest") return rows((t.quest_board || {}).posted, "title", "title");
+    if (kind === "craft" && k === "recipe") return rows(h.craft_recipes, "id", "output");
+    if (kind === "train_lesson" && k === "lesson") return ["move", "strike", "guard", "potion", "gear", "party"].map((x) => [x, x]);
+    if (kind === "room_rent" && k === "tier") return ["bunk", "room", "suite", "loft"].map((x) => [x, x]);
+    return [];
+  };
   function actionForm() {
     const f = el("form", "room-form"); f.setAttribute("aria-label", typeof ACT_TEXT.title === "string" ? cleanName(ACT_TEXT.title).trim().slice(0, 40) : "File a request with the inn");
     const sel = el("select", "suggest-input suggest-select"); sel.id = "roomKind"; sel.setAttribute("aria-label", "What do you want done");
@@ -8351,6 +8455,7 @@ function finderOpen(r) {
           const h = myHeroRow(), lv = h ? pickNum(h.level) : 0;
           slot.append(el("p", "note", "Roads open at level " + SPEC_AT + (lv && lv < SPEC_AT ? " (you are level " + lv + ")" : "") + ", and the choice is for good."));
         } else if (opts) { i = el("select", "suggest-input suggest-select"); opts.forEach((o) => { const op = el("option", "", o); op.value = o; i.append(op); }); }
+        else if (boardChoices(a.kind, k).length) { i = el("select", "suggest-input suggest-select"); boardChoices(a.kind, k).forEach(([v, n]) => { const op = el("option", "", n); op.value = v; i.append(op); }); }
         else { i = el("input", "suggest-input"); i.type = "text"; i.maxLength = 60; i.autocomplete = "off"; }
         i.setAttribute("aria-label", lab);
         inputs[k] = i; l.append(i); slot.append(l);
@@ -8631,8 +8736,12 @@ function finderOpen(r) {
           const a = r.args && typeof r.args === "object" ? Object.keys(r.args).map((k) => clean(r.args[k], 40)).join(" · ") : "";
           const li = el("li", "room-row room-" + st);
           const top = el("div", "pr-top");
-          top.append(el("b", "", typeof PP_LINES[r.kind] === "string" ? cleanName(PP_LINES[r.kind]).trim().slice(0, 60) : ((partyAction(r.kind) || {}).label || "Party request")));
-          if (a) top.append(el("span", "pr-who", a));
+          // the words may hold "{name}": it is filled from the request's own arguments, and then not shown a second time
+          let words = typeof PP_LINES[r.kind] === "string" ? cleanName(PP_LINES[r.kind]).trim().slice(0, 60) : ((partyAction(r.kind) || {}).label || "Party request");
+          const named = words.indexOf("{name}") >= 0;
+          if (named) words = words.replace("{name}", a || "a friend");
+          top.append(el("b", "", words));
+          if (a && !named) top.append(el("span", "pr-who", a));
           const badge = el("span", "pst-badge " + (STATUS_BADGE[st] || "pst-unknown"));
           badge.textContent = typeof PP_STATUS[st] === "string" ? cleanName(PP_STATUS[st]).trim().slice(0, 20) : (STATUS_TXT[st] || "Unknown");
           top.append(badge);
@@ -9017,6 +9126,12 @@ function finderOpen(r) {
     pw.replaceChildren();
     if (authOn === false && !session) return;       // provider not enabled - no tease
     if (authOn === null && !session) return;         // still probing
+    const head = $("signinBtn");
+    if (head) {
+      const chatOn = typeof twToken !== "undefined" && !!(twToken && twLogin);
+      head.hidden = !!session && chatOn;
+      head.textContent = session ? "Signed in - tap once to turn guild chat on" : "Sign in with Twitch (one step: your hero + guild chat)";
+    }
     if (!session) {
       const b = el("button", "pw-signin");
       b.append(twitchGlyph(), document.createTextNode("Sign In"));
@@ -11954,6 +12069,7 @@ function finderOpen(r) {
       return { item: item.value, price: price.value, qty: qty.value || "1" };
     }));
     box.append(form);
+    const said = el("p", "note", exSaid); said.id = "exStatus"; said.setAttribute("role", "status"); box.append(said);
     return box;
   }
   function paintViewershop() {

@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=73">
+<link rel="stylesheet" href="style.css?v=74">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -445,6 +445,23 @@
 
     <section class="plain" id="commands" role="tabpanel" aria-labelledby="tab-commands" tabindex="0">
       <h2 class="title light">Chat commands <small>type them in Twitch chat</small></h2>
+      <div id="supporters"></div>
+      <details class="cmd-intro">
+        <summary><b>Channel-point rewards and cheers</b></summary>
+        <p>Every one is something you see on stream. None gives gold or experience. If your hero is busy, it waits; if it cannot happen, your points come back. New rewards appear in the channel's reward list once the streamer turns them on.</p>
+        <ul>
+          <li>Fetch my familiar, 200</li><li>Tavern round, 300</li><li>Rename my familiar, 300</li><li>Battle cry, 400</li>
+          <li>Serenade me, 500</li><li>Dye my cloak (type a colour), 1,000</li>
+          <li>Wizard's flourish, 2,000</li><li>Arena bout, 2,500</li><li>Open the coven (once), 3,000</li><li>Feast in my name, 5,000</li>
+          <li>Name a street, 10,000</li>
+          <li>Court fool's joke, 300</li><li>Reroll my bounty, 400</li><li>Skip the queue, 800</li><li>Request a tune, 1,000</li><li>Hero title (a week), 1,500</li>
+          <li>Adopt a penguin or a lamb, 2,000</li><li>Design my banner, 2,500</li><li>Mystery trunk, 1,500</li><li>Gift a cosmetic, 2,000</li><li>Merchant's ware, 2,500</li>
+        </ul>
+        <p>Cheers: 1+ bits Fireworks, 50+ Lanterns, 150+ Bard's Song, 500+ Grand Festival, 1,000+ Dragon's Shadow, 5,000+ Summon the Host.</p>
+        <p>Power-ups (bits): Bless a hero, Name a tavern drink, Coloured nameplate 100. Plaque in the hall, Town crier, Hero crown 200. Choose the weather, Phoenix feather, Name the arena beast, Hero frame 300. Choose the next lord, Festival theme 500. Lord of the manor 5,000. Season keepsake 750, Statue in the square 2,000. Adoption vouchers: uncommon 500, rare 1,500, legendary 5,000. All bits raise the bell tower.</p>
+        <p>Subscribers: a banner, a parade when you renew, a new piece of the story each month, a seat at the monthly feast, a tabard with a star for each month. Gifting earns the Patron title.</p>
+        <p>Follow: a welcome at the gate and a familiar for a hero without one. Subscribe: your name on a banner. Resubscribe: a hat for your familiar. A raid arrives as visitors.</p>
+      </details>
       <div id="cmdIntro" class="cmd-intro"></div>
       <div class="cmd-bar">
         <input type="text" id="cmdSearch" class="cmd-search" autocomplete="off">
@@ -865,6 +882,6 @@
   </div>
 </div>
 
-<script src="app.js?v=114" defer></script>
+<script src="app.js?v=119" defer></script>
 </body>
 </html>

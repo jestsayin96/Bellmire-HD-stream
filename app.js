@@ -7027,7 +7027,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands","skills"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands","skills","credits"];
 // v114 (B5): one guide line under the tab bar for every tab: what it is for, and the chat command that does the same
 const TAB_GUIDE = {
   watch: "The live view of the town: what is happening now. Chat: !hero.",
@@ -7041,6 +7041,7 @@ const TAB_GUIDE = {
   roll: "The Guild Roll: guild members and their standing.",
   fallen: "Heroes lost in the dungeon, and what they were.",
   skills: "Every calling's abilities, unlock levels and paths. Chat: ask \"what does a knight get\".",
+  credits: "Every free pack and author the game is built from.",
   lore: "The book of Bellmire: town life, the lords, spells and moves, familiars, the orders, tales.",
   bestiary: "Every creature below, the twelve lords and the named ones: size, habits, where they live.",
   shops: "What each counter sells today, at the game's own prices. Press Order, or chat: !buy.",
@@ -7104,7 +7105,7 @@ const TAB_GROUPS = [
   ["Work", ["bounty","errand","scout","craft"]],
   ["Delve", ["rally","retreat","bands","fallen"]],
   ["Guild", ["guild","roll","shadow","shadowextras"]],
-  ["World", ["lore","bestiary","ency"]],
+  ["World", ["lore","bestiary","ency","credits"]],
   ["Commands", ["commands"]]
 ];
 function groupOfTab(id) {

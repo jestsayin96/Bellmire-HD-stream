@@ -70,6 +70,14 @@
     body.append(wrap);
   }
 
+  const cl = document.getElementById("creditsBody");
+  (window.CREDITS || []).forEach((r) => {
+    const li = el("li", "skill"), d = el("div");
+    d.append(el("strong", "", r.pack), el("p", "", r.author + " · " + r.licence + " · " + r.url));
+    li.append(d);
+    if (cl) cl.append(li);
+  });
+
   draw();
   document.getElementById("tab-skills").addEventListener("click", () => { picked = ""; draw(); });
 })();

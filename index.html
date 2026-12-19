@@ -220,6 +220,7 @@
     <button type="button" role="tab" id="tab-roll"      data-tab="roll"      aria-controls="roll"      aria-selected="false" tabindex="-1">Guild Roll<span class="n" id="nRoll"></span></button>
     <button type="button" role="tab" id="tab-fallen"    data-tab="fallen"    aria-controls="fallen"    aria-selected="false" tabindex="-1">The Fallen<span class="n" id="nFallen"></span></button>
     <button type="button" role="tab" id="tab-skills"    data-tab="skills"    aria-controls="skills"    aria-selected="false" tabindex="-1">Skills</button>
+    <button type="button" role="tab" id="tab-credits"   data-tab="credits"   aria-controls="credits"   aria-selected="false" tabindex="-1">Credits</button>
     <button type="button" role="tab" id="tab-lore"      data-tab="lore"      aria-controls="lore"      aria-selected="false" tabindex="-1">Lore</button>
     <button type="button" role="tab" id="tab-bestiary"  data-tab="bestiary"  aria-controls="bestiary"  aria-selected="false" tabindex="-1">Bestiary</button>
     <button type="button" role="tab" id="tab-shops"     data-tab="shops"     aria-controls="shops"     aria-selected="false" tabindex="-1">Shops<span class="n" id="nShops"></span></button>
@@ -489,6 +490,12 @@
       <p class="eyebrow">What every calling can do, and when it learns it</p>
       <div class="chips" id="skillsChips" role="group" aria-label="Pick a calling"></div>
       <div id="skillsBody"></div>
+    </section>
+
+    <section class="panel" id="credits" role="tabpanel" aria-labelledby="tab-credits" tabindex="0">
+      <h2 class="title">Credits</h2>
+      <p class="eyebrow">The free work Bellmire HD is built from</p>
+      <ul class="skills" id="creditsBody"></ul>
     </section>
 
     <section class="panel" id="lore" role="tabpanel" aria-labelledby="tab-lore" tabindex="0">
@@ -892,6 +899,7 @@
 
 <script src="app.js?v=120" defer></script>
 <script src="data/abilities.js?v=120" defer></script>
+<script src="data/credits.js?v=120" defer></script>
 <script src="skills.js?v=120" defer></script>
 </body>
 </html>

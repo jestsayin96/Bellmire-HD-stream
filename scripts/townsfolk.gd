@@ -1925,11 +1925,28 @@ func _posted(delta: float) -> void:
 	if JOB_ANIMS.has(role):
 		# D17c: a keeper at the job works it - mostly the trade's own motions,
 		# now and then a look along the street; seldom a pace
-		_post_t = randf_range(1.2, 3.5)
-		roll = 0.8 if roll < 0.75 else 0.5
-	if roll < 0.35:
+		# round three: the next motion follows the last - they stood still two thirds of the time
+		_post_t = randf_range(0.15, 0.7)
+		roll = 0.8 if roll < 0.85 else 0.5
+		# whoever keeps a stall or a counter talks to the one in front of it
+		if role in KEEPERS and randf() < 0.35:
+			var near := _neighbour(3.2)
+			if near != null:
+				var d := near.global_position - global_position
+				_look = atan2(d.x, d.z)
+				Rig.play(_anim, "Idle_Talk")
+				_gest_t = randf_range(3.0, 6.0)
+				acts["chat"] = int(acts.get("chat", 0)) + 1
+				return
+	var reach := 1.6
+	var pace_p := 0.35
+	if role == "guard":          # a watchman walks his beat
+		reach = 4.5
+		pace_p = 0.75
+		_post_t = randf_range(1.0, 3.5)
+	if roll < pace_p:
 		# a step or two along the post and back
-		var side := Vector3(cos(face_yaw), 0.0, -sin(face_yaw)) * randf_range(-1.6, 1.6)
+		var side := Vector3(cos(face_yaw), 0.0, -sin(face_yaw)) * randf_range(-reach, reach)
 		var tgt := _post_at + side
 		var nv = town.get("nav")
 		if nv == null or (nv.closest(tgt) as Vector3).distance_to(Vector3(tgt.x, 0, tgt.z)) < 0.25:
@@ -1944,7 +1961,7 @@ func _posted(delta: float) -> void:
 	var g: String = gl[randi() % gl.size()]
 	if _anim and _anim.has_animation(g):
 		Rig.play(_anim, g)
-		_gest_t = minf(_anim.get_animation(g).length, 3.5)
+		_gest_t = randf_range(3.5, 7.0) if Rig.loops(g) else minf(_anim.get_animation(g).length, 3.5)
 		if gl != POST_GESTURES:
 			acts["job"] = int(acts.get("job", 0)) + 1
 
@@ -1993,6 +2010,7 @@ const JOB_ANIMS := {
 	"baker": ["Working_A", "Working_C", "Use_Item", "Interact"],
 	"washer": ["Work_B", "PickUp", "Working_B", "PickUp"],
 }
+const KEEPERS := ["merchant", "trader", "store", "apothecary", "tavern", "innkeeper", "baker", "fletcher"]
 const NO_SIT := ["caravan", "carter", "bandit", "guard", "watch", "crier", "priest"]
 static var job_out := 0.5
 static var market_off := false     # D20a: tools/_d20a_test.gd --old turns the errands off

@@ -107,61 +107,35 @@ static func _spike(r: float, h: float) -> CylinderMesh:
 	c.radial_segments = 6
 	return c
 
-## the pieces that change the outline, tier by tier. `body` is the dressed UniversalBody.
-static func trim(body: Node3D, sk: Skeleton3D, tier: int, robe: bool, base: Material, plate_caller: bool) -> void:
+## the small pieces that finish a tier: a gorget, a chest jewel, a plume, horns. `body` is the dressed UniversalBody.
+static func trim(body: Node3D, sk: Skeleton3D, tier: int, robe: bool, metal: Material) -> void:
 	if tier < 2 or sk.find_bone("neck_01") < 0:
 		return
-	var metal := _mat(Color(0.62, 0.65, 0.70) if tier < 4 else Color(0.78, 0.80, 0.88), 0.75)
-	var gold := _mat(Color(0.95, 0.72, 0.25), 0.8, 0.15)
-	var accent := _mat(Color(0.45, 0.70, 1.0) if tier == 4 else Color(1.0, 0.30, 0.20), 0.2, 2.2)
+	var gold := _mat(Color(0.86, 0.66, 0.28), 0.8)
+	var accent := _mat(Color(0.30, 0.52, 0.85) if tier == 4 else Color(0.72, 0.12, 0.08), 0.2, 0.35)
 	var neck := sk.get_bone_global_rest(sk.find_bone("neck_01")).origin
 	var chest := sk.get_bone_global_rest(sk.find_bone("spine_03")).origin
 	var at: Node3D = UniversalBody._on_bone(sk, "eq_ov_gorget", "neck_01", neck + Vector3(0, -0.015, 0.0))
-	_bit(at, _ring(0.085, 0.028), metal if tier < 3 else gold, Vector3.ZERO, Vector3(0.22, 0, 0), Vector3(1.05, 1.0, 1.0))
-	if tier >= 3:
-		for s in ["l", "r"]:
-			var sh := sk.get_bone_global_rest(sk.find_bone("upperarm_" + s)).origin
-			var out := signf(sh.x)
-			var p: Node3D = UniversalBody._on_bone(sk, "eq_ov_shoulder_" + s, "upperarm_" + s, sh + Vector3(out * 0.035, 0.035, 0))
-			var tilt := Vector3(0, 0, -out * 0.55)
-			var grow := 1.0 + 0.14 * (tier - 3)
-			_bit(p, _dome(0.1 * grow), base, Vector3.ZERO, tilt, Vector3(1.0, 0.62, 1.12))
-			_bit(p, _ring(0.102 * grow, 0.012), gold, Vector3(out * 0.002, -0.002, 0), tilt, Vector3(1.0, 1.0, 1.15))
-			_bit(p, _dome(0.078 * grow), base, Vector3(out * 0.05, -0.04, 0), Vector3(0, 0, -out * 1.0), Vector3(1.0, 0.55, 1.12))
-			if tier >= 4:
-				for k in (1 if tier == 4 else 3):
-					var h := 0.13 if tier == 4 else 0.17 - 0.035 * k
-					_bit(p, _spike(0.028, h), gold if tier == 4 else accent,
-						Vector3(out * (0.03 + 0.04 * k), 0.1 * grow - 0.025 * k, -0.02), Vector3(-0.15, 0, -out * (0.45 + 0.3 * k)))
-	if tier >= 4:
-		var y := chest.y + 0.07
-		var z := UniversalBody.surface_z(body, y, true)
-		if z < 0.02:
-			z = chest.z + 0.13
-		var g: Node3D = UniversalBody._on_bone(sk, "eq_ov_gem", "spine_03", Vector3(0, y, z + 0.008))
-		_bit(g, _ring(0.042, 0.011), gold, Vector3.ZERO, Vector3(PI * 0.5, 0, 0))
-		var gem := SphereMesh.new()
-		gem.radius = 0.03
-		gem.height = 0.06
-		gem.radial_segments = 6
-		gem.rings = 3
-		_bit(g, gem, accent, Vector3.ZERO, Vector3.ZERO, Vector3(1, 1, 0.5))
-		var helm := sk.get_node_or_null("eq_helm")
-		if helm != null and helm.visible and not robe:
-			var head := sk.get_bone_global_rest(sk.find_bone("Head")).origin
-			var c: Node3D = UniversalBody._on_bone(sk, "eq_ov_plume", "Head", head + Vector3(0, 0.27, -0.01))
-			for k in 7:
-				var a := lerpf(0.5, -1.7, k / 6.0)
-				_bit(c, _spike(0.032, 0.14 if tier == 4 else 0.2), accent,
-					Vector3(0, cos(a) * 0.045, sin(a) * 0.12), Vector3(a, 0, 0), Vector3(0.55, 1, 1))
-	if tier >= 5 and not robe:
-		var z2 := UniversalBody.surface_z(body, chest.y + 0.1, false)
-		if z2 > -0.02:
-			z2 = chest.z - 0.14
-		var w: Node3D = UniversalBody._on_bone(sk, "eq_ov_wings", "spine_03", Vector3(0, chest.y + 0.12, z2 - 0.03))
-		for s in [-1.0, 1.0]:
-			for k in 4:
-				var ang: float = s * (0.55 + 0.32 * k)
-				var reach := 0.36 - 0.055 * k
-				_bit(w, _spike(0.036, reach), accent if k % 2 == 0 else gold,
-					Vector3(sin(ang) * reach * 0.55, cos(ang) * reach * 0.55, -0.02 * k), Vector3(0, 0, -ang), Vector3(1.0, 1.0, 0.25))
+	_bit(at, _ring(0.085, 0.028), gold if tier >= 4 else metal, Vector3.ZERO, Vector3(0.22, 0, 0), Vector3(1.05, 1.0, 1.0))
+	if tier < 4:
+		return
+	var y := chest.y + 0.07
+	var z := UniversalBody.surface_z(body, y, true)
+	if z < 0.02:
+		z = chest.z + 0.13
+	var g: Node3D = UniversalBody._on_bone(sk, "eq_ov_gem", "spine_03", Vector3(0, y, z + 0.008))
+	_bit(g, _ring(0.040, 0.010), gold, Vector3.ZERO, Vector3(PI * 0.5, 0, 0))
+	var gem := SphereMesh.new()
+	gem.radius = 0.028
+	gem.height = 0.056
+	gem.radial_segments = 6
+	gem.rings = 3
+	_bit(g, gem, accent, Vector3.ZERO, Vector3.ZERO, Vector3(1, 1, 0.5))
+	var helm := sk.get_node_or_null("eq_helm")
+	if helm != null and helm.visible and not robe:
+		var head := sk.get_bone_global_rest(sk.find_bone("Head")).origin
+		var c: Node3D = UniversalBody._on_bone(sk, "eq_ov_plume", "Head", head + Vector3(0, 0.27, -0.01))
+		for k in 9:
+			var a := lerpf(0.35, -1.9, k / 8.0)
+			_bit(c, _spike(0.03, 0.13 if tier == 4 else 0.17), accent,
+				Vector3(0, cos(a) * 0.045, sin(a) * 0.12), Vector3(a - 0.3, 0, 0), Vector3(0.45, 1, 1))

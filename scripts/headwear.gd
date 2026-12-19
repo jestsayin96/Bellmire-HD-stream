@@ -196,7 +196,8 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
             var chin: float = f.chin
             f = f.duplicate()
             f.cz = (float(f.face) + float(f.nape)) * 0.5
-            f.rz = (float(f.face) - float(f.nape)) * 0.5 + 0.008
+            # the head sits forward of its measure as it tilts: room behind, or the back of the skull shows
+            f.rz = (float(f.face) - float(f.nape)) * 0.5 + 0.026
             f.rx = f.wide
             rx = f.rx
             cz = f.cz

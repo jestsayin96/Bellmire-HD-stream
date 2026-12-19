@@ -215,6 +215,8 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
             mat = _paint(d["hat"])
         elif FULL.has(piece) and d.get("plate", false) and not (d.get("skip", []) as Array).has(piece):
             mat = metal
+        if piece == "Robe":
+            continue            # round two: the skirt is made below, skinned to the legs (it was a rigid cone)
         _move(mi, sk)
         if piece == "Breast":
             _stiffen(mi)        # a cuirass does not bend with the shoulders (fit audit: it stretched 3.5 times)
@@ -225,6 +227,10 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         for s in mi.mesh.get_surface_count():
             mi.set_surface_override_material(s, mat)
     part.free()
+    if d.has("robe"):
+        var skirt := ArmourKit.skirt(sk, 0.07, 0.31, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55))
+        skirt.name = "Skirt"
+        skirt.set_meta("part", "Robe")
     body.set_meta("female", female)
     _cloak(body, sk, d.get("cape", d["cloth"]), d.has("cape"))
     if d.get("plate", false) and not (d.get("skip", []) as Array).has("Cuisse"):
@@ -330,82 +336,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
     var look: Dictionary = Gear.ARMOUR_LOOK[clampi(tier, 0, Gear.ARMOUR_LOOK.size() - 1)]
     if piece != "" and tier > 0:
         look = Gear.armour_piece_look(piece, tier)
-    if not look.is_empty():
-        var m := StandardMaterial3D.new()
-        # darker than the chibi's: on a shaped breastplate a pale copper read as a bare chest
-        m.albedo_color = (look["col"] as Color).darkened(0.30)
-        m.metallic = float(look["metal"])
-        m.roughness = 0.4 if float(look["metal"]) > 0.0 else 0.85
-        m.cull_mode = BaseMaterial3D.CULL_DISABLED
-        if look.has("glow"):
-            m.emission_enabled = true
-            m.emission = look["glow"]
-            m.emission_energy_multiplier = float(look.get("e", 0.15)) * 0.5
-        var robe := bool(look.get("robe", false))
-        preload("res://scripts/armour_style.gd").surface(m, tier, robe)
-        for mi: MeshInstance3D in meshes:
-            var mn := String(mi.name)
-            var wear := (mn.contains("Boots") and bool(look.get("boots", false))) \
-                    or (mn.contains("Pauldron") and bool(look.get("pauldrons", false))) \
-                    or ((mn.contains("Bracer") or mn.to_lower().contains("kneepads")) and not robe and tier >= 2)
-            if wear:
-                _cover(mi, m)
-        if robe:
-            if not d.has("robe"):
-                # a soft armour on a calling that wears no robe: it colours the tunic, no skirt
-                for mi: MeshInstance3D in meshes:
-                    if String(mi.name).contains("Ranger_Body"):
-                        for s in mi.mesh.get_surface_count():
-                            var src := mi.get_active_material(s) as BaseMaterial3D
-                            if src:
-                                var tm := src.duplicate() as BaseMaterial3D
-                                tm.albedo_color = src.albedo_color.lerp(look["col"], 0.5)
-                                mi.set_surface_override_material(s, tm)
-            elif parts.has("Robe"):
-                # the calling keeps its colour; the armour's stuff only tints it
-                var rm := _paint((d.get("robe", d["cloth"]) as Color).lerp(look["col"], 0.25).darkened(0.28))
-                if look.has("glow"):
-                    rm.emission_enabled = true
-                    rm.emission = look["glow"]
-                    rm.emission_energy_multiplier = float(look.get("e", 0.15)) * 0.5
-                _cover(parts["Robe"], rm)
-        else:
-            # Mr E 17 Dec: the cuirass is sculpted with a chest and stomach; painted leather brown it read as a bare body
-            # through the clothes. It is worn only when it is metal (mail and up, or a plate calling's steel); leather
-            # is the calling's own tunic, warmed with the leather's colour
-            var plates: Array = []
-            if bool(d.get("plate", false)) or tier >= 2:
-                plates.append("Breast")
-            else:
-                for mi: MeshInstance3D in meshes:
-                    if String(mi.name).contains("Ranger_Body") and not String(mi.name).contains("Belts"):
-                        for s in mi.mesh.get_surface_count():
-                            var src := mi.get_active_material(s) as BaseMaterial3D
-                            if src:
-                                var tm := src.duplicate() as BaseMaterial3D
-                                tm.albedo_color = src.albedo_color.lerp(look["col"], 0.3)
-                                mi.set_surface_override_material(s, tm)
-            if tier >= 2 or bool(d.get("plate", false)):
-                plates.append("Fauld")
-            if bool(d.get("plate", false)):
-                plates.append_array(["Cuisse", "Greave", "Rerebrace", "Kneecop_l", "Kneecop_r"])
-            for p: String in plates:
-                if parts.has(p) and not (d.get("skip", []) as Array).has(p):
-                    var pm: Material = m
-                    if p == "Breast" and bool(d.get("plate", false)) and tier < 2:
-                        pm = steel()                 # a plate calling in its first armour: dull steel, never brown muscle
-                    _cover(parts[p], pm)
-        if bool(look.get("helm", false)) and not headwear:
-            HeadwearScript.wear(body, sk, "great_helm", Color(0.62, 0.65, 0.70), "eq_helm")
-            var hm := sk.get_node_or_null("eq_helm")
-            if hm:
-                hm.set_meta("tier", true)
-                for mi: MeshInstance3D in hm.find_children("*", "MeshInstance3D", true, false):
-                    mi.material_override = m
-                for mi: MeshInstance3D in meshes:
-                    var mn := String(mi.name)
-                    if mn.contains("Beard") or (mn.contains("Hair") and not mn.contains("brow")):
-                        mi.visible = false
+    _wear_tier(body, sk, d, look, tier, piece, meshes, parts, headwear)
     # ---- cloak and dye: the cape is the cloth everyone can see
     var cloth := Color(0, 0, 0, 0)
     if acc.has("cloak") and not Gear.acc_ctx(String(acc["cloak"])).is_empty():
@@ -442,14 +373,124 @@ static func dress(body: Node3D, h: Dictionary) -> void:
                 mi.visible = false
             elif String(mi.get_meta("part", "")) == "hair":
                 mi.visible = true
-    _skirted(meshes, parts)
     _waist(body, sk, d, look, tier, parts, dye)
     _rarity(body, sk, h, tier, piece, meshes)
     _tuck(sk, meshes)
     if not look.is_empty():
-        preload("res://scripts/armour_style.gd").trim(body, sk, tier, bool(look.get("robe", false)),
-                _paint((look["col"] as Color).darkened(0.12), 0.45) if bool(look.get("robe", false)) else _trim_metal(look),
-                bool(d.get("plate", false)))
+        preload("res://scripts/armour_style.gd").trim(body, sk, tier, bool(look.get("robe", false)), _metal_for(tier, look, piece))
+
+## ---- armour by tier: cloth, leather, mail, plate, engraved plate and tabard, dark scale. The calling keeps its
+## own colour on its cloth; a tier is what is worn over it, never a tint over the whole body.
+const STEEL_TIERS := [Color(0.50, 0.52, 0.56), Color(0.50, 0.52, 0.56), Color(0.48, 0.50, 0.55), Color(0.60, 0.63, 0.68), Color(0.74, 0.76, 0.82), Color(0.23, 0.25, 0.30)]
+
+static func _metal_for(tier: int, look: Dictionary, piece: String) -> StandardMaterial3D:
+    var col: Color = STEEL_TIERS[clampi(tier, 0, 5)]
+    if piece != "" and not look.is_empty():
+        col = col.lerp(look["col"], 0.3)       # a named piece shows its own colour in the metal
+    var m := _paint(col, 0.42)
+    m.metallic = 0.75
+    m.cull_mode = BaseMaterial3D.CULL_DISABLED
+    preload("res://scripts/armour_style.gd").surface(m, tier, false)
+    return m
+
+static func _wear_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictionary, tier: int, piece: String,
+        meshes: Array, parts: Dictionary, headwear: bool) -> void:
+    var plate := bool(d.get("plate", false))
+    var robed := d.has("robe")
+    var cut := String(look.get("cut", "robe" if robed else ("heavy" if plate else "light")))
+    if look.is_empty():
+        tier = 0
+    var steel_m := _metal_for(tier, look, piece)
+    var leather := _paint(Color(0.34, 0.20, 0.10), 0.8)
+    preload("res://scripts/armour_style.gd").surface(leather, 1, false)
+    var mail := _paint(Color(0.52, 0.55, 0.60), 0.5)
+    mail.metallic = 0.65
+    preload("res://scripts/armour_style.gd").surface(mail, 2, false)
+    var trim := leather
+    if tier == 4:
+        trim = _paint(Color(0.86, 0.66, 0.28), 0.35)
+        trim.metallic = 0.8
+    elif tier >= 5:
+        trim = _paint((d.get("cape", d["cloth"]) as Color).lightened(0.15), 0.4)
+        trim.metallic = 0.5
+    elif tier == 3:
+        trim = _paint(Color(0.32, 0.34, 0.38), 0.4)
+        trim.metallic = 0.7
+    # which plates show. A plate calling starts in a padded coat and earns its steel a piece at a time.
+    var show: Array = []
+    if plate:
+        if tier >= 1: show.append("Breast")
+        if tier >= 1: show.append("Greave")
+        if tier >= 2: show.append("Fauld")
+        if tier >= 3: show.append_array(["Cuisse", "Rerebrace", "Kneecop_l", "Kneecop_r"])
+    elif not robed:
+        if tier >= 3: show.append_array(["Breast", "Fauld"])
+    for p: String in FULL.keys() + ["Kneecop_l", "Kneecop_r"]:
+        if parts.has(p):
+            var on := show.has(p) and not (d.get("skip", []) as Array).has(p)
+            _cover(parts[p], steel_m, on and p != "Breast")
+    if show.has("Breast"):
+        # our own smooth plate: the cut one was sculpted with a chest and stomach and read as bare muscle
+        var cur := ArmourKit.cuirass(sk, meshes, bool(body.get_meta("female", false)), steel_m, trim)
+        cur.name = "eq_ov_cuirass"
+    for mi: MeshInstance3D in meshes:
+        var mn := String(mi.name)
+        if not mn.contains("Ranger") or mi.skin == null:
+            continue
+        if mn.contains("Pauldron"):
+            _cover(mi, leather, mi.visible and tier < 2)  # leather to begin with; the layered plates take over
+        elif mn.contains("Boots") and tier >= 3 and not robed:
+            _cover(mi, steel_m)
+        elif mn.contains("Boots") and tier < 3:
+            _cover(mi, leather, mi.visible)
+        elif (mn.contains("Bracer") or mn.to_lower().contains("kneepads")) and not robed:
+            _cover(mi, steel_m if tier >= 3 else leather, mi.visible)
+        elif not robed and cut != "robe" and (mn.contains("Arms") or mn.contains("Legs")) and tier >= (2 if plate else 3):
+            _cover(mi, mail, mi.visible)                  # mail under the plate
+        elif not robed and cut != "robe" and mn.contains("Body") and not mn.contains("Belts") and tier == 2:
+            _cover(mi, mail, mi.visible)
+    # shoulders: overlapping lames, more of them and bigger with each tier
+    if robed and tier >= 2:
+        var mc := _paint((d["robe"] as Color).darkened(0.45), 0.9)
+        mc.cull_mode = BaseMaterial3D.CULL_DISABLED
+        var m := ArmourKit.mantle(sk, mc, trim, 0.05 if tier < 4 else 0.10)
+        m.name = "eq_ov_mantle"
+    if tier >= 2 and not robed:
+        var cloth_shoulder := not plate and tier < 3
+        var size := 0.86 + 0.09 * (tier - 2)
+        var lames := clampi(tier - 1, 1, 3)
+        for side: String in ["l", "r"]:
+            var at_bone := sk.find_bone("upperarm_" + side)
+            var origin := sk.get_bone_global_rest(at_bone).origin
+            var out := signf(origin.x)
+            var at := _on_bone(sk, "eq_ov_shoulder_" + side, "upperarm_" + side, origin + Vector3(out * 0.028, 0.022, 0.0))
+            ArmourKit.pauldron(at, out, size, lames, leather if cloth_shoulder else steel_m, trim)
+    # knees from tier three
+    if tier >= 3 and not robed:
+        for side: String in ["l", "r"]:
+            var origin := sk.get_bone_global_rest(sk.find_bone("calf_" + side)).origin
+            var at := _on_bone(sk, "eq_ov_knee_" + side, "calf_" + side, origin + Vector3(0, 0.0, 0.045))
+            ArmourKit.kneecop(at, 1.0, steel_m, trim)
+    # a tabard in the calling's colour for the best plate; a robe's hem takes the tier's trim
+    if tier >= 4 and not robed:
+        var tab := ArmourKit.skirt(sk, 0.56 if tier == 4 else 0.48, 0.23, 0.15, (d.get("cape", d["cloth"]) as Color).darkened(0.15), trim.albedo_color, 0.04)
+        tab.name = "eq_ov_tabard"
+    if robed and parts.has("Robe") and tier >= 1:
+        var col := (d["robe"] as Color).darkened(0.28 if tier < 4 else 0.38)
+        var fresh := ArmourKit.skirt(sk, 0.07, 0.31 if tier < 3 else 0.33, 0.6, col, trim.albedo_color)
+        fresh.name = "eq_ov_skirt"
+        (parts["Robe"] as MeshInstance3D).visible = false
+    if tier >= 3 and not headwear and cut == "heavy":
+        HeadwearScript.wear(body, sk, "great_helm" if tier < 5 else "horned_helm", Color(0.62, 0.65, 0.70), "eq_helm")
+        var hm := sk.get_node_or_null("eq_helm")
+        if hm:
+            hm.set_meta("tier", true)
+            for mi: MeshInstance3D in hm.find_children("*", "MeshInstance3D", true, false):
+                mi.material_override = steel_m
+            for mi: MeshInstance3D in meshes:
+                var mn := String(mi.name)
+                if mn.contains("Beard") or (mn.contains("Hair") and not mn.contains("brow")):
+                    mi.visible = false
 
 ## Mr E 16 Dec: plate left black under-cloth showing from the ribs to the knees' thighs, and a robe's skirt
 ## started in mid-air. Armoured callings wear a tasset round the hips; robed ones are belted over the join.
@@ -465,11 +506,10 @@ static func _waist(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictionary
     var half := 0.04 if robed else 0.13
     var col := Color(0.20, 0.13, 0.08)
     var metal := 0.0
-    if not robed:
-        col = (d["metal"] as Color) if d.has("metal") else Color(0.55, 0.57, 0.62)
-        if not look.is_empty() and tier > 0:
-            col = (look["col"] as Color).darkened(0.30)
+    if not robed and tier >= 2 and not look.is_empty():
+        col = (STEEL_TIERS[clampi(tier, 0, 5)] as Color).darkened(0.15)
         metal = 0.7
+    if not robed:
         if dye.a > 0.0:
             col = dye.lerp(col, 0.25)          # as the rest of the armour takes a dye
     var mat := _band_mat(col, half, metal)
@@ -482,6 +522,8 @@ static func _waist(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictionary
     if robed or (d.get("skip", []) as Array).has("Cuisse"):
         return
     # and over the knees, where thigh plate and greave did not meet
+    if tier < 3:
+        return
     var knee := sk.get_bone_global_rest(sk.find_bone("calf_l")).origin.y + 0.02
     var kmat := _band_mat(col, 0.09, metal)
     for src: MeshInstance3D in _meshes(body):
@@ -530,11 +572,6 @@ static func _tuck(sk: Skeleton3D, meshes: Array) -> void:
         var mesh: Mesh = whole
         var over: Array = plates.duplicate()
         var over_key := key
-        if String(mi.name).contains("Boots"):       # a robe's hem goes over the boot too
-            for r: MeshInstance3D in meshes:
-                if r.visible and r.skin != null and String(r.get_meta("part", "")) == "Robe":
-                    over.append(r)
-                    over_key += "Robe"
         if not over.is_empty() and mi.visible:
             var ck := "%d_%s" % [whole.get_instance_id(), over_key]
             if not _tuck_cache.has(ck):
@@ -742,8 +779,8 @@ static func _cloak(body: Node3D, sk: Skeleton3D, col: Color, show: bool) -> void
     if _cape_mesh == null:
         var st := SurfaceTool.new()
         st.begin(Mesh.PRIMITIVE_TRIANGLES)
-        var cols := 12
-        var rows := 22
+        var cols := 33
+        var rows := 24
         for r in rows:
             for c in cols:
                 st.set_normal(Vector3.BACK)

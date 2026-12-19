@@ -30,6 +30,6 @@ The source URLs above are the authors' home pages where the exact pack page is n
 ## Unverified, to settle
 | folder | what is known | what was done |
 |---|---|---|
-| `assets/gear/custom/` | the commit that added it calls these Mr E's own Blender weapons; no licence file | kept; Mr E to confirm they are all his own work |
-| `assets/gear/armour/` | five GLBs exported from Blender 5.2, origin of the meshes not recorded; only the old fallback bodies use them | left out of the built game; replace or delete once Mr E says where they came from |
+| `assets/gear/custom/` | added by commit 79c0f364 as Mr E's Blender weapons; the matching `.blend` sources, with their work-in-progress copies dated April to May 2025, are on this PC in `Downloads\BlenderModels.zip` | kept, taken as his own work |
+| `assets/gear/armour/` | commit 161ee70d records them as five Quaternius armour shells, taken from a pack whose `License.txt` read CC0 1.0, fitted in Blender | kept in the repo; still left out of the exe because only the old fallback bodies use them |
 | `assets/characters/pantheon/jestiny.glb` | the channel's own character; see its README | kept |

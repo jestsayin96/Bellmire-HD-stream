@@ -2930,6 +2930,9 @@ func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
     Rig.fix_vcol(n)
     if name == "Stall_Empty":
         _hide_stall_beam(n)
+    if name in ["Stall_Empty", "Stall_Cart_Empty"]:
+        var R := preload("res://scripts/stall_roof.gd")
+        R.fit(n, R.COLOURS[absi(hash(Vector2i(int(pos.x), int(pos.z)))) % R.COLOURS.size()])
     if name.begins_with("Banner"):
         _rest_on_ground(n)
     _solid_of(n)
@@ -3303,6 +3306,7 @@ func _dress_exchange_stall(stall: Node3D, sp: Vector3, face: float) -> void:
             var m := mi.get_active_material(i)
             if m != null and m.resource_name == "MI_Banner":
                 mi.set_surface_override_material(i, blue)
+    preload("res://scripts/stall_roof.gd").recolour(stall, preload("res://scripts/stall_roof.gd").EXCHANGE)
     var wood := StandardMaterial3D.new()
     wood.albedo_color = Color(0.30, 0.19, 0.10)
     var gold := StandardMaterial3D.new()

@@ -191,12 +191,12 @@ def _leanto(P, x, y, w, depth, cloth, rng, jitter):
               loc=(x + s * (w / 2.0 - 0.04), y + depth / 2.0 - 0.10, 0.0))
     pitch = math.atan2(2.35 - 1.70, depth - 0.20)
     P.add(L.box(w + 0.16, (depth - 0.20) / math.cos(pitch), 0.028), cloth,
-          loc=(x, y, (1.70 + 2.35) / 2.0), rot=(-pitch, 0.0, 0.0))
+          loc=(x, y, (1.70 + 2.35) / 2.0), rot=(pitch, 0.0, 0.0))
     # the cloth SAGS between the posts - two shallow swags, the tell of cloth
     for s in (-1, 1):
         P.add(L.box(0.05, depth - 0.24, 0.032), 'rope',
               loc=(x + s * (w / 2.0 - 0.04), y, (1.70 + 2.35) / 2.0 + 0.022),
-              rot=(-pitch, 0.0, 0.0))
+              rot=(pitch, 0.0, 0.0))
 
 
 def _stallroof(P, x, y, w, depth, cloth, rng):
@@ -211,7 +211,7 @@ def _stallroof(P, x, y, w, depth, cloth, rng):
     pitch = math.atan2(0.65, half)
     for d in (-1, 1):
         P.add(L.box(w + 0.20, half / math.cos(pitch), 0.030), cloth,
-              loc=(x, y + d * half / 2.0, 2.95 - 0.325), rot=(d * pitch, 0.0, 0.0))
+              loc=(x, y + d * half / 2.0, 2.95 - 0.325), rot=(-d * pitch, 0.0, 0.0))
     # cross-braces: the frame is CARPENTRY now, not two sticks and hope
     for s in (-1, 1):
         P.add(aim(L.cone(0.030, 0.030, 0.62, 6),
@@ -470,7 +470,7 @@ def market_t4():
     pitch = math.atan2(1.30, hd / 2.0)
     for s in (-1, 1):
         P.add(L.box(hw + 0.40, (hd / 2.0) / math.cos(pitch), 0.09), 'trim',
-              loc=(hx, hy + s * hd / 4.0, 4.30 - 0.65), rot=(s * pitch, 0.0, 0.0))
+              loc=(hx, hy + s * hd / 4.0, 4.30 - 0.65), rot=(-s * pitch, 0.0, 0.0))
         P.add(L.box(hw + 0.44, 0.10, 0.17), 'wood',
               loc=(hx, hy + s * (hd / 2.0 + 0.05), 3.00))
     for i in range(8):                       # 8 of the 28, under the hall
@@ -498,7 +498,7 @@ def market_t4():
         pitch2 = math.atan2(0.70, 1.15)
         for s in (-1, 1):
             P.add(L.box(2.74, 1.15 / math.cos(pitch2), 0.08), 'trim',
-                  loc=(x, y + s * 0.575, 3.08 - 0.35), rot=(s * pitch2, 0.0, 0.0))
+                  loc=(x, y + s * 0.575, 3.08 - 0.35), rot=(-s * pitch2, 0.0, 0.0))
 
     # --- stalls in rows: 16 of the 28
     for r, y in ((0, 0.10), (1, -3.05)):

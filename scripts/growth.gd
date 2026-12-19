@@ -342,6 +342,9 @@ func _prop(parent: Node3D, dir_path: String, nm: String, pos: Vector3, yaw: floa
     nd.scale = Vector3.ONE * sc
     parent.add_child(nd)
     Rig.fix_vcol(nd)
+    if nm in ["Stall_Empty", "Stall_Cart_Empty"]:      # the sagging cloth read as an upside-down roof
+        var roofs := preload("res://scripts/stall_roof.gd")
+        roofs.fit(nd, roofs.COLOURS[absi(hash(Vector2i(int(pos.x * 3.0), int(pos.z * 3.0)))) % roofs.COLOURS.size()])
     if dir_path == MKPROPS:
         town._dress(nd, "red")
     return nd

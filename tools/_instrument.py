@@ -3,7 +3,7 @@ import re,sys
 PLAN={"town.gd":["_process","show_level","_begin_delve","chat_line","_viewer_muster","_lod_pass","crowd_push","route"],
  "raids.gd":["raid","_process"],"delve.gd":["_next_floor","start","_process","_loot","_finish_now"],
  "universal_body.gd":["build","hero","person","dress","_animate"],"townsfolk.gd":["wear_universal"],
- "monster.gd":["_ready"],"dungeon_hd.gd":["build"],"mesh_merge.gd":["tick","weld_body","_attach_body"],
+ "monster.gd":["_ready"],"mesh_merge.gd":["tick","weld_body","_attach_body"],
  "twitch_eventsub.gd":["handle_event"],"snapshot_pub.gd":["build","snapshot","_publish"],"sfx.gd":["play","at"],
  "spells.gd":["fx","fx_bb","cast"],"gear.gd":["equip","dress_hero"],"spotlight.gd":["_process"],"wildlife.gd":["_process"],
  "hero_body.gd":["refresh"],"daylight.gd":["_process"],"feed_hud.gd":["_process"]}

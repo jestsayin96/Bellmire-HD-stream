@@ -1,5 +1,5 @@
 extends RefCounted
-## The look, and the switch that turns it down (19 Dec). High: soft two-split sun shadows at 2048,
+## The look, and the switch that turns it down (19 Dec). High: soft sun shadows at 2048,
 ## a cool rim light from the far side so people and monsters stand off the ground, and a light
 ## colour grade. Low: the plain look the game had. Chosen in the M panel.
 
@@ -12,10 +12,9 @@ static func apply(town: Node, high: bool) -> void:
 		elif c is WorldEnvironment:
 			env = (c as WorldEnvironment).environment
 	if sun != null:
-		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if high else DirectionalLight3D.SHADOW_ORTHOGONAL
-		sun.directional_shadow_max_distance = 110.0 if high else 80.0
-		sun.directional_shadow_split_1 = 0.22
-		sun.directional_shadow_blend_splits = high
+		sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL      # a second split cost 5-7 fps (each pane
+		# draws the shadows again) and could not be told apart at stream size
+		sun.directional_shadow_max_distance = 80.0
 		sun.shadow_blur = 1.3 if high else 0.6
 		sun.shadow_opacity = 0.92 if high else 1.0
 	RenderingServer.directional_shadow_atlas_set_size(2048 if high else 1024, true)

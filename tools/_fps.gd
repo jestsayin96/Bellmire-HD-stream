@@ -34,6 +34,15 @@ func run(h):
 	t.economy.town_level = 12
 	t.show_level(12, true)
 	await h.wait(45.0)
+	var gfx := OS.get_environment("GFX")
+	if gfx != "":
+		var G = load("res://scripts/graphics.gd")
+		G.apply(t, gfx != "low")
+		if gfx == "noblend":      # High's look with one shadow layer
+			for sun: DirectionalLight3D in t.find_children("*", "DirectionalLight3D", false, false):
+				sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+				sun.directional_shadow_max_distance = 80.0
+		await h.wait(6.0)
 	await meas(h, "A")
 	await meas(h, "B")
 	await h.shot("fps_now", 0.2)

@@ -313,6 +313,14 @@ static func dress(body: Node3D, h: Dictionary) -> void:
     var sk := _first(body, "Skeleton3D") as Skeleton3D
     var d: Dictionary = HEROES.get(String(body.get_meta("class")), {})
     _clear(sk, "eq_ov_")       # before the meshes are listed: the old overlays are among them
+    # the helms first: the list of pieces below must not hold one that is about to go
+    var old := sk.get_node_or_null("eq_helm")
+    if old and old.has_meta("tier"):
+        old.free()
+    var own_helm := sk.get_node_or_null("eq_helm_base") as Node3D
+    if own_helm:                     # the calling's own helm, set aside by a tier: back on
+        own_helm.name = "eq_helm"
+        own_helm.visible = true
     var parts := {}
     var meshes := _meshes(body)
     for mi: MeshInstance3D in meshes:
@@ -324,9 +332,6 @@ static func dress(body: Node3D, h: Dictionary) -> void:
         mi.visible = bool(mi.get_meta("base_vis"))
         if mi.has_meta("part"):
             parts[String(mi.get_meta("part"))] = mi
-    var old := sk.get_node_or_null("eq_helm")
-    if old and old.has_meta("tier"):
-        old.free()
     var cos: Dictionary = h.get("cos", {})
     var acc: Dictionary = h.get("acc", {})
     var headwear: bool = d.has("helm") or d.has("hat") or d.has("straw") or (d.get("keep", []) as Array).has("Hood")
@@ -451,7 +456,7 @@ static func _wear_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictio
             _cover(mi, mail, mi.visible)
     # shoulders: overlapping lames, more of them and bigger with each tier
     if robed and tier >= 2:
-        var mc := _paint((d["robe"] as Color).darkened(0.45), 0.9)
+        var mc := _paint((d["robe"] as Color).darkened(0.22), 0.9)
         mc.cull_mode = BaseMaterial3D.CULL_DISABLED
         var m := ArmourKit.mantle(sk, mc, trim, 0.05 if tier < 4 else 0.10)
         m.name = "eq_ov_mantle"
@@ -480,6 +485,24 @@ static func _wear_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictio
         var fresh := ArmourKit.skirt(sk, 0.07, 0.31 if tier < 3 else 0.33, 0.6, col, trim.albedo_color)
         fresh.name = "eq_ov_skirt"
         (parts["Robe"] as MeshInstance3D).visible = false
+    # a calling that wears the closed helm earns it: an open one to tier two, the great helm, then horns
+    var base_helm := sk.get_node_or_null("eq_helm") as Node3D
+    if base_helm != null and d.get("helm", "") == HELM:
+        var shape := "guard_helm" if tier < 3 else ("horned_helm" if tier >= 5 else "")
+        if shape != "":
+            base_helm.name = "eq_helm_base"
+            base_helm.visible = false
+            HeadwearScript.wear(body, sk, shape, Color(0.62, 0.65, 0.70), "eq_helm")
+            var nh := sk.get_node_or_null("eq_helm")
+            if nh:
+                nh.set_meta("tier", true)
+                if tier >= 1:
+                    for mi: MeshInstance3D in nh.find_children("*", "MeshInstance3D", true, false):
+                        mi.material_override = steel_m
+                for mi: MeshInstance3D in meshes:        # a face again: hair and beard show
+                    var mn := String(mi.name)
+                    if mn.contains("Beard") or (mn.contains("Hair") and not mn.contains("brow")):
+                        mi.visible = true
     if tier >= 3 and not headwear and cut == "heavy":
         HeadwearScript.wear(body, sk, "great_helm" if tier < 5 else "horned_helm", Color(0.62, 0.65, 0.70), "eq_helm")
         var hm := sk.get_node_or_null("eq_helm")

@@ -197,24 +197,25 @@ static func wear(body: Node3D, sk: Skeleton3D, shape: String, col: Color, node_n
             f = f.duplicate()
             f.cz = (float(f.face) + float(f.nape)) * 0.5
             # the head sits forward of its measure as it tilts: room behind, or the back of the skull shows
-            f.rz = (float(f.face) - float(f.nape)) * 0.5 + 0.026
+            f.rz = (float(f.face) - float(f.nape)) * 0.5 + 0.014
+            f.wide = float(f.wide) * 0.94
             f.rx = f.wide
             rx = f.rx
             cz = f.cz
             rz = f.rz
             # a rounded sallet-style dome with a ridge, not a flat-topped bucket
-            root.add_child(_turn(f, [[0.9, chin], [1.07, chin + 0.045], [1.12, brow - 0.02], [1.1, brow + 0.03], [0.98, top + 0.012],
-					[0.72, top + 0.05], [0.4, top + 0.07], [0.0, top + 0.078]], steel))
-            root.add_child(_bit(_box(0.016, 0.018, rz * 0.9), gold, Vector3(cx, top + 0.074, cz)))
+            root.add_child(_turn(f, [[0.88, chin], [1.02, chin + 0.045], [1.07, brow - 0.02], [1.05, brow + 0.03], [0.95, top + 0.008],
+					[0.70, top + 0.032], [0.4, top + 0.046], [0.0, top + 0.052]], steel))
+            root.add_child(_bit(_box(0.016, 0.018, rz * 0.9), gold, Vector3(cx, top + 0.048, cz)))
             # the back of the skull and the neck sit partly on the neck bone and swing out as the head tilts: a rear
             # plate stands clear of them (fit audit: the back of a head showed through)
-            root.add_child(_turn(f, [[1.2, chin - 0.04], [1.27, chin + 0.04], [1.24, brow - 0.03], [1.1, top + 0.01]], steel, 2.1, top + 1.0))
+            root.add_child(_turn(f, [[1.10, chin - 0.03], [1.17, chin + 0.04], [1.14, brow - 0.03], [1.04, top + 0.006]], steel, 2.1, top + 1.0))
             var slit := mat(Color(0.04, 0.04, 0.05))
-            root.add_child(_turn(f, [[1.183, brow - 0.028], [1.185, brow - 0.012]], slit, 0.0))
-            var zf := cz + rz * 1.175
+            root.add_child(_turn(f, [[1.13, brow - 0.028], [1.132, brow - 0.012]], slit, 0.0))
+            var zf := cz + rz * 1.125
             root.add_child(_bit(_box(0.014, top - chin, 0.01), gold, Vector3(cx, (top + chin) * 0.5, zf)))
-            root.add_child(_turn(f, [[1.19, brow - 0.006], [1.19, brow + 0.01]], gold))
-            root.add_child(_turn(f, [[1.05, chin + 0.006], [1.13, chin + 0.028]], gold))
+            root.add_child(_turn(f, [[1.14, brow - 0.006], [1.14, brow + 0.01]], gold))
+            root.add_child(_turn(f, [[1.00, chin + 0.006], [1.08, chin + 0.028]], gold))
             for i in 3:
                 for s in [-1.0, 1.0]:
                     root.add_child(_bit(_box(0.008, 0.008, 0.01), slit, Vector3(cx + s * (0.022 + 0.014 * i), brow - 0.07, zf - 0.004 - 0.004 * i)))

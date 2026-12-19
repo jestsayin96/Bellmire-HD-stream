@@ -152,7 +152,7 @@ static func kneecop(at: Node3D, size: float, metal: Material, rim: Material) -> 
 
 ## ---- torso pieces: rings lofted round the body, so they are smooth whatever is under them ------
 ## `rings` = [[height, half width, front depth, back depth, arm share]], waist upward
-static func loft(sk: Skeleton3D, key: String, rings: Array, ridge: float, mat: Material, trim: Material, rim_top: bool) -> MeshInstance3D:
+static func loft(sk: Skeleton3D, key: String, rings: Array, ridge: float, mat: Material, trim: Material, rim_top: bool, open_front := 0) -> MeshInstance3D:
 	var names := ["spine_01", "spine_02", "spine_03", "upperarm_l", "upperarm_r"]
 	var rest: Array = []
 	var skin := Skin.new()
@@ -190,8 +190,12 @@ static func loft(sk: Skeleton3D, key: String, rings: Array, ridge: float, mat: M
 					var b: Array = a.duplicate()
 					b[0] = float(a[0]) + (0.022 if i == 0 else -0.022)
 					bands.append([a, b, 1.035] if i == 0 else [b, a, 1.035])
-			for band in bands:
+			for bi in bands.size():
+				var band: Array = bands[bi]
 				for c in segs:
+					# a cape parts down the front, wider toward its hem
+					if open_front > 0 and (part == 1 or bi < rings.size() - 2) and (c < open_front - (bi if part == 0 else 0) or c >= segs - open_front + (bi if part == 0 else 0)):
+						continue
 					for q in [[0, c], [0, c + 1], [1, c], [0, c + 1], [1, c + 1], [1, c]]:
 						var ring: Array = band[q[0]]
 						var p: Vector3 = point.call(ring, q[1], band[2])
@@ -261,8 +265,8 @@ static func mantle(sk: Skeleton3D, cloth: Material, trim: Material, drop: float)
 	var neck := sk.get_bone_global_rest(sk.find_bone("neck_01")).origin.y
 	var shoulder := sk.get_bone_global_rest(sk.find_bone("upperarm_l")).origin
 	var rings := [
-		[shoulder.y - drop, shoulder.x + 0.13, 0.205, 0.235, 0.85],
-		[shoulder.y + 0.015, shoulder.x + 0.085, 0.175, 0.20, 0.65],
-		[shoulder.y + 0.065, 0.15, 0.13, 0.15, 0.0],
-		[neck + 0.012, 0.085, 0.085, 0.095, 0.0]]
-	return loft(sk, "mantle %.2f %.3f" % [drop, shoulder.y], rings, 0.0, cloth, trim, false)
+		[shoulder.y - drop - 0.05, shoulder.x + 0.17, 0.22, 0.28, 0.9],
+		[shoulder.y + 0.015, shoulder.x + 0.12, 0.19, 0.26, 0.7],
+		[shoulder.y + 0.09, 0.19, 0.14, 0.215, 0.2],
+		[neck + 0.012, 0.09, 0.09, 0.125, 0.0]]
+	return loft(sk, "mantle %.2f %.3f" % [drop, shoulder.y], rings, 0.0, cloth, trim, false, 4)

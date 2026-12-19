@@ -1347,6 +1347,25 @@ static func _keep_head(mi: MeshInstance3D, sleeved := false) -> void:
         _head_cache[key] = out
     mi.mesh = _head_cache[key]
 
+## Round two: Mixamo and KayKit clips retargeted onto this rig (tools/_bake_moves.gd) replace the stand-ins
+const MOVES := "res://assets/anim_mixamo/ubc_moves.res"
+static func _retargeted(lib: AnimationLibrary, skel: Skeleton3D, path: String) -> void:
+    if not ResourceLoader.exists(MOVES):
+        return
+    var moves := load(MOVES) as AnimationLibrary
+    var hip := skel.get_bone_global_rest(skel.find_bone("pelvis")).origin.y / float(moves.get_meta("pelvis", 0.96))
+    for nm: StringName in moves.get_animation_list():
+        var an := moves.get_animation(nm).duplicate(true) as Animation
+        for t in an.get_track_count():
+            var bone := String(an.track_get_path(t).get_concatenated_subnames())
+            an.track_set_path(t, NodePath(path + ":" + bone))
+            if an.track_get_type(t) == Animation.TYPE_POSITION_3D:
+                for k in an.track_get_key_count(t):
+                    an.track_set_key_value(t, k, (an.track_get_key_value(t, k) as Vector3) * hip)
+        if lib.has_animation(nm):
+            lib.remove_animation(nm)
+        lib.add_animation(nm, an)
+
 ## UAL clips on this skeleton. Rotations carry over (feet are corrected for the flatter boots); positions are kept for root and pelvis only
 ## (scaled to this body's hip height) so the mannequin's bone lengths do not stretch the villager.
 static var _lib_cache := {}      # outfit -> library: each outfit has its own proportions
@@ -1389,6 +1408,7 @@ static func _animate(body: Node3D, skel: Skeleton3D, outfit: String) -> void:
                 an.loop_mode = Animation.LOOP_LINEAR
                 lib.add_animation(ours, an)
             src.free()
+        _retargeted(lib, skel, path)
         for ours: String in CLIPS:
             if not lib.has_animation(ours):
                 push_warning("[UBC] no clip " + String(CLIPS[ours]))

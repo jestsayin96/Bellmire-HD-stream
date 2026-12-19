@@ -500,7 +500,11 @@ func wear_universal() -> Node3D:
 	_anim = Rig.find(_mdl)
 	Rig.prep(_anim)
 	_anim.callback_mode_process = POSE_MODE
-	Rig.play(_anim, "Idle")
+	# not everyone stands the same way
+	var stand: String = ["Idle", "Idle_B", "Idle_C"][absi(hash(person_name)) % 3]
+	if _anim.has_animation(stand):
+		_anim.set_meta("rig_idle", stand)
+	Rig.play(_anim, stand)
 	_anim.seek(randf() * 2.0, true)
 	if size_k != 1.0:
 		_mdl.scale *= size_k
@@ -2109,6 +2113,13 @@ func _seated(delta: float) -> bool:
 
 ## lingering out of doors: the job's motions, haggling at the market, a mug
 ## or a bite at the tavern of an evening
+func _neighbour(reach: float) -> Node3D:
+	for o in town.people:
+		if o != self and is_instance_valid(o) and o.visible and not o.inside and o._route.is_empty() \
+				and global_position.distance_squared_to(o.global_position) < reach * reach:
+			return o
+	return null
+
 func _idle_acts(delta: float) -> void:
 	if _sat or _seat_i >= 0 or rank >= 0 or leader != null or not shout_lines.is_empty() \
 			or _anim == null or _wait < 1.0:
@@ -2157,6 +2168,15 @@ func _idle_acts(delta: float) -> void:
 			kind = "idle"
 			_act_t = randf_range(5.0, 11.0)
 	var g: String = list[randi() % list.size()]
+	# round two: somebody standing by is someone to talk (or argue) with
+	if kind == "idle" and town != null and randf() < 0.45:
+		var near := _neighbour(2.6)
+		if near != null:
+			var d := near.global_position - global_position
+			rotation.y = atan2(d.x, d.z)
+			g = "Arguing" if randf() < 0.25 else "Idle_Talk"
+			kind = "chat"
+			_act_t = randf_range(3.0, 7.0)
 	Rig.play(_anim, g)
 	acts[kind] = int(acts.get(kind, 0)) + 1
 

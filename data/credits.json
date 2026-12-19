@@ -119,6 +119,14 @@
    "licence": "MIT",
    "credit_required": true,
    "raw_not_in_git": false
+  },
+  {
+   "pack": "Mixamo animations",
+   "author": "Adobe",
+   "url": "https://www.mixamo.com",
+   "licence": "Mixamo terms (use in a game; raw files not redistributed)",
+   "credit_required": false,
+   "raw_not_in_git": true
   }
  ]
 }

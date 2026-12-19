@@ -3143,6 +3143,18 @@ func _haul_line() -> String:
 		bits.append("%d potion%s" % [int(haul["potion"]), "" if int(haul["potion"]) == 1 else "s"])
 	return ", ".join(bits.slice(0, bits.size() - 1)) + (" and " if bits.size() > 1 else "") + String(bits[-1])
 
+## where the blow that felled them most likely came from
+func _nearest_foe_pos(b: Node3D) -> Vector3:
+	var best := b.global_position + b.global_transform.basis.z
+	var far := 36.0
+	for c in b.get_parent().get_children():
+		if c is Monster and (c as Node3D).visible:
+			var d := b.global_position.distance_squared_to((c as Node3D).global_position)
+			if d < far:
+				far = d
+				best = (c as Node3D).global_position
+	return best
+
 func _hero_hit(m: Dictionary) -> void:
 	# L19: a delver badly hurt says so, once a floor
 	if float(m["hp"]) > 0.0 and float(m["hp"]) < float(m["max"]) * 0.25 and int(m.get("hurt_bark", -1)) != floor_no:
@@ -3152,7 +3164,10 @@ func _hero_hit(m: Dictionary) -> void:
 		_mend_party()                 # S156: a Healer's path answers once a floor
 	var b: HeroBody = m["body"]
 	if is_instance_valid(b) and b.is_inside_tree():
-		Rig.play(b._anim, "Hit_A")
+		# a blow that takes a fifth of them is felt to the knees
+		var heavy: bool = float(m.get("was_hp", m["hp"])) - float(m["hp"]) > float(m["max"]) * 0.2
+		m["was_hp"] = m["hp"]
+		Rig.play(b._anim, ("Hit_Heavy_L" if randf() < 0.5 else "Hit_Heavy_R") if heavy and float(m["hp"]) > 0.0 else "Hit_A")
 		Sfx.at("hit_impact", b.global_position)
 		_hurt_snd(m)                  # S2: a cry, now and then
 	if float(m["hp"]) > 0.0:
@@ -3173,7 +3188,7 @@ func _hero_hit(m: Dictionary) -> void:
 			return
 	if _death_ward(m):                # S156: a warded path gets a second one, and it holds
 		return
-	Rig.play(b._anim, "Death_A")
+	Rig.play(b._anim, Rig.death_clip(b, _nearest_foe_pos(b)))
 	_vox(m, "death", 3.0)             # S2
 	b.fallen = true
 	var line := roster.kill(String(m["uid"]), "the dark below", floor_no, 0)

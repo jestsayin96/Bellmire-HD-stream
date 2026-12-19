@@ -215,7 +215,7 @@ func _process(delta: float) -> void:
         S.IDLE:
             _bobber.visible = false
             if _t >= _dur:
-                _play("Throw")
+                _play("Fishing_Cast")
                 _go(S.CAST, 0.7)
         S.CAST:
             _bobber.visible = true
@@ -224,7 +224,7 @@ func _process(delta: float) -> void:
             p.y = lerpf(tip.y, water_y, k) + sin(k * PI) * 2.2
             _bobber.global_position = p
             if k >= 1.0:
-                _play("Idle")
+                _play("Fishing_Idle")
                 _splash(0.6)
                 var w := Fishing.bite_wait(_rng, lure)
                 if demo:
@@ -252,7 +252,7 @@ func _process(delta: float) -> void:
                         _item = forced
                     forced = {}
                     _spawn_catch()
-                    _play("Interact")
+                    _play("Fishing_Reeling")
                     _go(S.REEL, 0.9)
                 else:
                     _show_text("The line snaps!" if int(hk["d"]) == 1 else "It got away...", Color(0.75, 0.75, 0.75))

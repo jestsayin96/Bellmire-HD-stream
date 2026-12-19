@@ -1,24 +1,25 @@
-# Animation audit (19 Dec)
+# Animation (19 Dec, round two)
 
-Checked in the running game: every clip name the game asks for, against what each body really has.
+`tools/_bake_moves.gd` retargets the Mixamo FBX files (`C:\hd adventure\mixamo_in\`, never in git) and the KayKit tool
+clips onto the Universal rig and saves `assets/anim_mixamo/ubc_moves.res`, which `universal_body.gd` lays over the
+Universal Animation Library. Re-run it after adding a file.
 
-| state | heroes and townsfolk (realistic bodies) | status |
-|---|---|---|
-| idle, walk, jog, sprint | own clips | ok |
-| sit down, sit, stand up | own clips | ok |
-| talk, gesture, cheer | own clips (`Talking_Loop` was a wrong name, now `Idle_Talk`) | fixed |
-| sword attacks (1H, combos, dash) | own clips | ok |
-| 2H axe and hammer | sword heavy combo | stand-in |
-| bow, crossbow | pistol aim and shoot | stand-in, worst gap |
-| cast (shoot, raise, hold) | spell clips | ok |
-| block, shield, hit | own clips | ok |
-| death | one clip | thin |
-| mine, chop, hammer | tree chopping | stand-in |
-| farm, water, fix, carry | own clips | ok |
-| fish | lantern idle | stand-in |
+| state | clip used now |
+|---|---|
+| bow and crossbow | Standing Draw Arrow, Aim Overdraw, Aim Recoil |
+| two-handed | Great Sword Attack, Slash, Idle |
+| sword and shield | Sword And Shield Slash, Attack, Block, Idle; Stable Sword Inward Slash |
+| daggers (rogue, duelist) | Dual Weapon Combo |
+| magic | Standing 1H Magic Attack 01, 2H Cast Spell 01, 2H Magic Area Attack 02 |
+| mining | Great Sword Attack, looped (KayKit's pickaxe clip reads as a tap on a full-size body) |
+| chopping | Universal tree chopping (kept: it is better than the KayKit one retargeted) |
+| hammering, sawing, reeling | KayKit tool clips |
+| digging, carrying, fishing cast and idle | Mixamo |
+| deaths | Falling Back (struck from the front), Falling Forward (from behind), Dying (1 in 5) |
+| heavy hits | Hit Reaction and its mirror; light flinches stay the Universal chest and head clips (the Mixamo one drops to a crouch) |
+| social and rest | Victory, Standing Arguing, Waving, Sitting Idle, Sit To Stand, Stand To Sit, Standing Idle 02 and 03 |
+| seated talk | Talking (the file is a seated clip; standing talk stays Universal) |
+| walk and run | Universal kept: its stride is tuned to the town's walking speed |
 
-Monsters: of 82 bestiary bodies none sits in a T-pose by the graft log. The 12 purpose-built creatures, Jestiny and
-the Leech have no skeleton: they move with a procedural step, lunge and fall (by design, but they do not bend).
-
-Not done: the 5-state recorded loops on every body type that the brief asked for were not recorded. The Mixamo
-files would close the stand-ins: see `MIXAMO_SHOPPING_LIST.md`.
+**Stand-ins still in use:** none for bows, two-handers, mining, fishing or deaths. Unarmed punches, jumping and farm work
+use the Universal library as before. The 12 purpose-built creatures, Jestiny and the Leech still have no skeleton.

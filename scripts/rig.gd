@@ -1,6 +1,6 @@
 class_name Rig
 
-const LOOPING := ["Idle", "Idle_B", "Idle_Combat", "Running_A", "Running_B", "Running_C",
+const LOOPING := ["Idle", "Idle_C", "Arguing", "Carrying", "Digging", "Dig", "Chopping", "Chop", "Hammering", "Hammer", "Pickaxing", "Pickaxe", "Sawing", "Fishing_Reeling", "Fishing_Tug", "Fishing_Struggling", "Idle_B", "Idle_Combat", "Running_A", "Running_B", "Running_C",
     "Walking_A", "Walking_B", "Walking_C", "Walking_D_Skeletons", "2H_Melee_Idle",
     "Spellcasting", "Blocking", "Unarmed_Idle", "Lie_Idle", "Sit_Floor_Idle", "Sit_Chair_Idle", "Fishing_Idle",
     "Chopping", "Digging", "Hammering", "Pickaxing", "Sawing", "Lockpicking", "Working_A", "Working_B", "Working_C",
@@ -275,9 +275,20 @@ static func fix_vcol(root: Node) -> void:
 ## Barbarian, ...) don't ship. Falls to the rig's idle only if none exist.
 const SUBSTITUTES := {
     "Interact": ["Use_Item", "PickUp", "Cheer"],
+    "Dual_Attack": ["1H_Melee_Attack_Slice_Diagonal"],
+    "Death_C": ["Death_A"],
+    "Idle_C": ["Idle"], "Arguing": ["Idle"], "Carrying": ["Walking_C", "Idle"], "Fishing_Idle": ["Idle"], "Fishing_Cast": ["Throw", "Interact"],
+    "Fishing_Reeling": ["Interact"], "Hit_Heavy_L": ["Hit_A"], "Hit_Heavy_R": ["Hit_B", "Hit_A"],
     "Idle_B": ["Idle", "Unarmed_Idle"],
     "2H_Melee_Attack_Chop": ["2H_Melee_Attack_Slice", "1H_Melee_Attack_Chop", "1H_Melee_Attack_Slice_Horizontal", "Use_Item", "PickUp"],
 }
+
+## which way a body goes down: struck from the front it falls back, from behind forward, and now and then it just crumples
+static func death_clip(body: Node3D, from: Vector3) -> String:
+    if randf() < 0.2:
+        return "Death_C"
+    var to := from - body.global_position
+    return "Death_A" if body.global_transform.basis.z.dot(to) >= 0.0 else "Death_B"
 
 static func play(ap: AnimationPlayer, nm: String, blend := 0.15) -> void:
     if ap == null:

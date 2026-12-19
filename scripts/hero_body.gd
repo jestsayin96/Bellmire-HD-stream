@@ -238,6 +238,9 @@ func _physics_process(delta: float) -> void:
     if had and _route.is_empty() and (not npc or errand != ""):
         stay = true
         errand = ""
+        # an errand parks the idle clock for a day; arrived, it runs again (heroes sat indoors 14 minutes)
+        if _idle_t > 600.0:
+            _idle_t = randf_range(25.0, 60.0)
         if _route_done.is_valid():
             var cb := _route_done
             _route_done = Callable()
@@ -246,6 +249,9 @@ func _physics_process(delta: float) -> void:
     if stay and errand == "" and _route.is_empty() and town != null:
         _idle_t -= delta
         if _idle_t <= 0.0:
+            if inside:          # out of the door first, or the stroll is walked unseen
+                inside = false
+                visible = true
             _idle_wander()
     # D63.4: a hero in town during a festival is IN it - joins the crowd (via the
     # idle wander, centred on the square) and toasts, cheers and dances there

@@ -54,3 +54,6 @@ builds/
 # Mixamo raw files (no redistribution)
 mixamo_in/
 assets/mixamo/
+
+# Godot writes these beside the audio it imports
+assets/audio/music/*.wav.import

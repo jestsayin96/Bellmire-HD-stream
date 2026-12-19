@@ -99,7 +99,8 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         return null
     var old := sk.get_node_or_null(NodePath("eq_" + slot))
     if old:
-        old.free()
+        old.name = "gone"          # out of the way of the new one; freed at the end of the frame
+        old.queue_free()      # freeing it at once left the renderer holding its material (errors in the log)
     # the realistic bodies have no handslot bones: a socket on the hand stands in for one
     var side := ""
     if sk.find_bone(bone) < 0 and sk.find_bone("hand_r") >= 0:

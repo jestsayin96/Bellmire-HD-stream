@@ -59,7 +59,7 @@
     ?welcome=1 (force the H22 welcome open, ignoring a past dismissal)
     ?mock=crowd also carries a Satchel (sell prices) with the hostile-name canary (H11)
 -->
-<link rel="stylesheet" href="style.css?v=74">
+<link rel="stylesheet" href="style.css?v=75">
 </head>
 <body>
 <a class="skip-link" href="#stageScroll">Skip to the stage</a>
@@ -219,6 +219,7 @@
     <button type="button" role="tab" id="tab-dice"      data-tab="dice"      aria-controls="dice"      aria-selected="false" tabindex="-1">The die</button>
     <button type="button" role="tab" id="tab-roll"      data-tab="roll"      aria-controls="roll"      aria-selected="false" tabindex="-1">Guild Roll<span class="n" id="nRoll"></span></button>
     <button type="button" role="tab" id="tab-fallen"    data-tab="fallen"    aria-controls="fallen"    aria-selected="false" tabindex="-1">The Fallen<span class="n" id="nFallen"></span></button>
+    <button type="button" role="tab" id="tab-skills"    data-tab="skills"    aria-controls="skills"    aria-selected="false" tabindex="-1">Skills</button>
     <button type="button" role="tab" id="tab-lore"      data-tab="lore"      aria-controls="lore"      aria-selected="false" tabindex="-1">Lore</button>
     <button type="button" role="tab" id="tab-bestiary"  data-tab="bestiary"  aria-controls="bestiary"  aria-selected="false" tabindex="-1">Bestiary</button>
     <button type="button" role="tab" id="tab-shops"     data-tab="shops"     aria-controls="shops"     aria-selected="false" tabindex="-1">Shops<span class="n" id="nShops"></span></button>
@@ -483,6 +484,13 @@
       check: ?mock=lore (injects a hostile name into the lore stream; must render
       as literal text).
     -->
+    <section class="panel" id="skills" role="tabpanel" aria-labelledby="tab-skills" tabindex="0">
+      <h2 class="title">Skills</h2>
+      <p class="eyebrow">What every calling can do, and when it learns it</p>
+      <div class="chips" id="skillsChips" role="group" aria-label="Pick a calling"></div>
+      <div id="skillsBody"></div>
+    </section>
+
     <section class="panel" id="lore" role="tabpanel" aria-labelledby="tab-lore" tabindex="0">
       <h2 class="title"><span id="loreTitle">Lore of the valley</span> <small id="loreStamp"></small></h2>
       <p class="eyebrow" id="loreEyebrow">What the town itself says</p>
@@ -882,6 +890,8 @@
   </div>
 </div>
 
-<script src="app.js?v=119" defer></script>
+<script src="app.js?v=120" defer></script>
+<script src="data/abilities.js?v=120" defer></script>
+<script src="skills.js?v=120" defer></script>
 </body>
 </html>

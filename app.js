@@ -7027,7 +7027,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands","skills"];
 // v114 (B5): one guide line under the tab bar for every tab: what it is for, and the chat command that does the same
 const TAB_GUIDE = {
   watch: "The live view of the town: what is happening now. Chat: !hero.",
@@ -7040,6 +7040,7 @@ const TAB_GUIDE = {
   dice: "The die: games of chance at the tavern. Chat: !dice.",
   roll: "The Guild Roll: guild members and their standing.",
   fallen: "Heroes lost in the dungeon, and what they were.",
+  skills: "Every calling's abilities, unlock levels and paths. Chat: ask \"what does a knight get\".",
   lore: "The book of Bellmire: town life, the lords, spells and moves, familiars, the orders, tales.",
   bestiary: "Every creature below, the twelve lords and the named ones: size, habits, where they live.",
   shops: "What each counter sells today, at the game's own prices. Press Order, or chat: !buy.",
@@ -7099,7 +7100,7 @@ function storeTab(id) {
 const TAB_GROUPS = [
   ["Live", ["watch","boards","chronicle","map","notices","events","season"]],
   ["Town", ["state","dice","shops","viewershop","fishing"]],
-  ["My Hero", ["heroes","satchel","room","starter","bank","reputation","goldsinks","specialize","train","deeds","dropbag","morality","prestige","daily"]],
+  ["My Hero", ["heroes","skills","satchel","room","starter","bank","reputation","goldsinks","specialize","train","deeds","dropbag","morality","prestige","daily"]],
   ["Work", ["bounty","errand","scout","craft"]],
   ["Delve", ["rally","retreat","bands","fallen"]],
   ["Guild", ["guild","roll","shadow","shadowextras"]],
@@ -8274,6 +8275,7 @@ function finderOpen(r) {
     const u = session && session.user, m = (u && u.user_metadata) || {};
     return clean(m.preferred_username || m.user_name || m.name || m.full_name || "viewer", 40);
   }
+  window.hubHero = () => myHeroRow();
   const myHeroRow = () => {
     const w = who().toLowerCase(), hs = arr(last && last.payload && last.payload.heroes);
     return hs.find((h) => h && nameOf(h).toLowerCase() === w) || null;

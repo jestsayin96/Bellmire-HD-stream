@@ -3742,3 +3742,14 @@ html.watch .sp-badge-chosen { color: var(--night, #130d08); }
 .hero.frame-bronze { box-shadow: 0 0 0 2px #b87333; }
 .hero.frame-silver { box-shadow: 0 0 0 2px #b9c2cc; }
 .hero.frame-gold { box-shadow: 0 0 0 3px #e6b422; }
+
+/* v120 Skills */
+.skills{list-style:none;padding:0;margin:0 0 1em}
+.skill{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid rgba(127,127,127,.25)}
+.skill-ico{font-size:1.5em;min-width:1.6em;text-align:center}
+.skill p{margin:2px 0 0}
+.skill-lv{margin-left:8px;opacity:.75;font-size:.85em}
+.skill.locked{opacity:.5}
+.skill.have .skill-ico{color:#e0b64a}
+.paths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#skillsChips .chip.on{outline:2px solid #e0b64a}

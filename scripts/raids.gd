@@ -926,6 +926,12 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> void:
 	var d := Vector3(goal.x - n.global_position.x, 0, goal.z - n.global_position.z)
 	if d.length() < 0.05:
 		return
+	# one mover at a time: whatever walk or pacing they had of their own is dropped, or the two
+	# pull them back and forth (the chief and the watch jittering)
+	if n is Townsfolk:
+		if not (n as Townsfolk)._route.is_empty():
+			(n as Townsfolk)._route = []
+		(n as Townsfolk)._pace = []
 	var p := n.global_position + d.normalized() * minf(spd * delta, d.length())
 	n.global_position = town.call("keep_walkable", p)
 	n.rotation.y = atan2(d.x, d.z)

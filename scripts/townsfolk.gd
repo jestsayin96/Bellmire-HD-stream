@@ -1539,7 +1539,8 @@ func _physics_process(delta: float) -> void:
 		# room for each other, and never a foot inside anything solid
 		# (D16a: crowd_push is a velocity - separation plus a sidestep to
 		# pass whoever is in the way ahead)
-		p += (town.call("crowd_push", self, dir) as Vector3) * delta
+		# never shoved harder than they walk, or the step reverses tick after tick (the jitter)
+		p += ((town.call("crowd_push", self, dir) as Vector3) * delta).limit_length(_step_v() * delta * 0.9)
 		var want := p
 		p = town.call("keep_walkable", p)
 		if Vector2(p.x - want.x, p.z - want.z).length() > 0.005:

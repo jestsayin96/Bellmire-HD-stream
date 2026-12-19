@@ -2145,6 +2145,7 @@ func show_level(lv: int, quiet := false) -> void:
     if growth != null:
         growth.show_level(lv, quiet)
     _show_garrison(lv, quiet)
+    _tier_footprints.call_deferred()  # after the swaps below: the bigger tier models are solid too
     _show_well_tier(lv)               # S173: quiet too, so a save loaded at level 7 shows its well
     _show_hall_tier(lv)               # S178: same rule for the Chief's Hall
     _show_inn_tier(lv)                # S179: and for the inn (the market tavern)
@@ -2884,23 +2885,23 @@ func _show_market_tier(lv: int) -> void:
 ## S185: the stage is a district people walk AROUND, not through. Swap its footprint in _solid_rects
 ## (the settle sees it at once) and, once the town's nav exists, rebake it so routes go round too.
 func _market_carve() -> void:
-    if not _market_rect.is_empty():
-        _solid_rects.erase(_market_rect)
-        _market_rect = []
+    for r in _market_rect:
+        _solid_rects.erase(r)
+    _market_rect = []
     if _market_mesh == null:
         return
-    var n0 := _solid_rects.size()
-    _solid_of(_market_mesh)
-    if _solid_rects.size() > n0:
-        _market_rect = _solid_rects.back()
+    var parts := _geom_rects(_market_mesh)      # what stands there, not one box round the whole district
+    _solid_rects.append_array(parts)
+    _market_rect = parts
     _sgrid_key = ""
     _sgrid_f = -100000
     if nav != null and is_instance_valid(nav):
         nav.queue_free()
         nav = null
         _bake_nav()
+        _roads = null
         market_rebakes += 1
-    print("S185_MARKET carve=%s rebakes=%d" % [str(_market_rect.slice(3, 4)), market_rebakes])
+    print("S185_MARKET carve=%d rects rebakes=%d" % [_market_rect.size(), market_rebakes])
 
 ## ---------------------------------------------------------------- dressing
 func _spawn(dir_path: String, name: String, pos: Vector3, yaw: float,
@@ -2999,6 +3000,59 @@ func _solid_of(n: Node3D) -> void:
         if fnm.begins_with(gp):
             _crevice_goods.append([_solid_rects.back(), n])
             break
+
+## ---- the tier models are bigger than the houses they replace (and the market is a district):
+## their footprints are read off the triangles that stand at body height, in 0.5 m cells
+func _geom_rects(root: Node3D) -> Array:
+    const C := 0.5
+    var cells := {}
+    for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+        if mi.mesh == null or not mi.is_visible_in_tree():
+            continue
+        var x := mi.global_transform
+        var f := mi.mesh.get_faces()
+        for i in range(0, f.size(), 3):
+            var a := x * f[i]
+            var b := x * f[i + 1]
+            var d := x * f[i + 2]
+            var g := height_at(a.x, a.z)
+            if maxf(a.y, maxf(b.y, d.y)) < g + 0.4 or minf(a.y, minf(b.y, d.y)) > g + 1.6:
+                continue
+            var n := maxi(1, int(ceil(maxf(a.distance_to(b), maxf(a.distance_to(d), b.distance_to(d))) / 0.35)))
+            for u in n + 1:
+                for v in n + 1 - u:
+                    var p := a + (b - a) * (float(u) / n) + (d - a) * (float(v) / n)
+                    if p.y >= g + 0.4 and p.y <= g + 1.6:
+                        cells[Vector2i(floori(p.x / C), floori(p.z / C))] = true
+    var keys := cells.keys()
+    keys.sort_custom(func(p, q): return p.y < q.y or (p.y == q.y and p.x < q.x))
+    var out: Array = []
+    var i := 0
+    while i < keys.size():
+        var j := i
+        while j + 1 < keys.size() and keys[j + 1].y == keys[i].y and keys[j + 1].x == keys[j].x + 1:
+            j += 1
+        var wide: float = (keys[j].x - keys[i].x + 1) * C
+        out.append([Vector2(keys[i].x * C + wide * 0.5, (keys[i].y + 0.5) * C), Vector2(1, 0), Vector2(0, 1), Vector2(wide * 0.5, C * 0.5)])
+        i = j + 1
+    return out
+
+var _tier_rects: Array = []
+func _tier_footprints() -> void:
+    for r in _tier_rects:
+        _solid_rects.erase(r)
+    _tier_rects = []
+    for m in [_inn_mesh, _hall_mesh, _barracks_mesh, _granary_mesh, _chapel_mesh, _sawmill_mesh, _workshop_mesh]:
+        if m != null and is_instance_valid(m) and (m as Node3D).is_visible_in_tree():
+            _tier_rects.append_array(_geom_rects(m))
+    _solid_rects.append_array(_tier_rects)
+    _sgrid_key = ""
+    _sgrid_f = -100000
+    if nav != null:
+        _rebake_nav()
+    for o in people:            # a keeper posted where a wall now stands steps out of it
+        if is_instance_valid(o) and bool(o.get("stay")) and not solid_at((o as Node3D).global_position, 0.0).is_empty():
+            (o as Node3D).global_position = _post_clear((o as Node3D).global_position, 0.3)
 
 ## ---- D91d: NO CREVICES. A crate, barrel or bucket set down a hand's breadth off a wall leaves a
 ## sliver one body wide: room for one, never two, and nowhere to go - the last overlap frame of

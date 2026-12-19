@@ -232,7 +232,7 @@ func _sample(o) -> void:
 			print("P1_TRACE ", o.person_name, " ", " | ".join(tr))
 		_ex_jit.append("%s %s (%.1f,%.1f) route=%d" % [o.person_name, o.role, p.x, p.z, o._route.size()])
 	# stuck: has somewhere to go and has not left a 1 m circle for 10 s
-	if o._route.is_empty() or Vector2(p.x - (s["at"] as Vector3).x, p.z - (s["at"] as Vector3).z).length() > 1.0:
+	if o._route.is_empty() or o.stay or Vector2(p.x - (s["at"] as Vector3).x, p.z - (s["at"] as Vector3).z).length() > 1.0:
 		s["at"] = p
 		s["at_f"] = _f
 	elif _f - int(s["at_f"]) > 600 and not _stuck.has(k):

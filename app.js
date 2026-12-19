@@ -4392,6 +4392,8 @@ function highlightMyHero(login) {
   if (typeof ensureMyTwitchAvatar === "function") { ensureMyTwitchAvatar().catch(() => {}); }
 
   const p = last ? (MOCK ? withMock(last.payload) : last.payload) : null;
+  // the sign-in can finish before the town's first snapshot: wait for it rather than claim there is no hero
+  if (!p) { setTimeout(() => highlightMyHero(login), 2000); return; }
   const heroes = p ? arr(p.heroes) : [];
   const mine = heroes.find((h) => String(h.name || "").toLowerCase() === login);
   if (!mine) {
@@ -7027,7 +7029,7 @@ function chatNarrowOpen(on) {
   if (NARROW.addEventListener) NARROW.addEventListener("change", () => chatNarrowOpen(false));
 })();
 
-const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands"];
+const TABS = ["watch","boards","state","map","heroes","bands","chronicle","dice","roll","fallen","lore","bestiary","shops","satchel","bank","daily","scout","craft","rally","notices","train","bets","retreat","errand","deeds","bounty","morality","dropbag","events","guild","prestige","shadow","shadowextras","ency","viewershop","starter","reputation","goldsinks","fishing","specialize","room","season","commands","skills","credits"];
 // v114 (B5): one guide line under the tab bar for every tab: what it is for, and the chat command that does the same
 const TAB_GUIDE = {
   watch: "The live view of the town: what is happening now. Chat: !hero.",
@@ -7040,6 +7042,8 @@ const TAB_GUIDE = {
   dice: "The die: games of chance at the tavern. Chat: !dice.",
   roll: "The Guild Roll: guild members and their standing.",
   fallen: "Heroes lost in the dungeon, and what they were.",
+  skills: "Every calling's abilities, unlock levels and paths. Chat: ask \"what does a knight get\".",
+  credits: "Every free pack and author the game is built from.",
   lore: "The book of Bellmire: town life, the lords, spells and moves, familiars, the orders, tales.",
   bestiary: "Every creature below, the twelve lords and the named ones: size, habits, where they live.",
   shops: "What each counter sells today, at the game's own prices. Press Order, or chat: !buy.",
@@ -7099,11 +7103,11 @@ function storeTab(id) {
 const TAB_GROUPS = [
   ["Live", ["watch","boards","chronicle","map","notices","events","season"]],
   ["Town", ["state","dice","shops","viewershop","fishing"]],
-  ["My Hero", ["heroes","satchel","room","starter","bank","reputation","goldsinks","specialize","train","deeds","dropbag","morality","prestige","daily"]],
+  ["My Hero", ["heroes","skills","satchel","room","starter","bank","reputation","goldsinks","specialize","train","deeds","dropbag","morality","prestige","daily"]],
   ["Work", ["bounty","errand","scout","craft"]],
   ["Delve", ["rally","retreat","bands","fallen"]],
   ["Guild", ["guild","roll","shadow","shadowextras"]],
-  ["World", ["lore","bestiary","ency"]],
+  ["World", ["lore","bestiary","ency","credits"]],
   ["Commands", ["commands"]]
 ];
 function groupOfTab(id) {
@@ -8274,6 +8278,7 @@ function finderOpen(r) {
     const u = session && session.user, m = (u && u.user_metadata) || {};
     return clean(m.preferred_username || m.user_name || m.name || m.full_name || "viewer", 40);
   }
+  window.hubHero = () => myHeroRow();
   const myHeroRow = () => {
     const w = who().toLowerCase(), hs = arr(last && last.payload && last.payload.heroes);
     return hs.find((h) => h && nameOf(h).toLowerCase() === w) || null;
@@ -9168,6 +9173,44 @@ function finderOpen(r) {
   // Actions: room_rent, room_store, room_take, room_upgrade (all CHECK-constrained).
   let innNode = null, innOpen = true;
   let moreOpen = false;
+  // your own hero's abilities: what is unlocked, and how long each still rests if they are in a fight now
+  let abilityTimer = 0;
+  function myAbilities(h) {
+    const box = el("section", "my-abilities");
+    const A = window.ABILITIES, c = A && A.classes[String(h.class)];
+    if (!c) return box;
+    box.append(el("h3", "", "Your abilities"));
+    const list = el("ul", "skills");
+    const cds = h.cooldowns && typeof h.cooldowns === "object" ? h.cooldowns : {};
+    const at = Date.parse(last && last.payload && last.payload.generated_at) || Date.parse(last && last.updated_at) || Date.now();
+    const rows = [];
+    c.actives.forEach((a) => {
+      const have = (Number(h.level) || 1) >= a.level;
+      const li = el("li", "skill " + (have ? "have" : "locked"));
+      const d = el("div");
+      const state = el("span", "skill-lv", "");
+      d.append(el("strong", "", a.name), state, el("p", "", a.text + " Rests " + a.cooldown + " s."));
+      li.append(el("span", "skill-ico", have ? "✦" : "🔒"), d);
+      list.append(li);
+      rows.push({ state, have, level: a.level, left: Number(cds[a.id]) || 0 });
+    });
+    box.append(list);
+    const tick = () => {
+      const gone = (Date.now() - at) / 1000;
+      let resting = false;
+      rows.forEach((r) => {
+        const left = Math.ceil(r.left - gone);
+        if (left > 0) resting = true;
+        r.state.textContent = !r.have ? "unlocks at level " + r.level : left > 0 ? "resting " + left + " s" : "ready";
+      });
+      if (!resting || !box.isConnected) { clearInterval(abilityTimer); abilityTimer = 0; }
+    };
+    clearInterval(abilityTimer);
+    tick();
+    if (rows.some((r) => r.left > 0)) abilityTimer = setInterval(tick, 1000);
+    return box;
+  }
+
   function innSection(h) {
     // Returns a DOM node for the inn section to be appended inside paintBody().
     const wrap = el("div", "inn-wrap");
@@ -9500,6 +9543,7 @@ function finderOpen(r) {
     root.append(el("p", "note", typeof ACT_TEXT.subtitle === "string" ? cleanName(ACT_TEXT.subtitle).trim().slice(0, 120) : "Changes take effect in 15–30 seconds in-game."));
     // H102: Inn section — room tier, chest, store/take/upgrade
     if (h) root.append(innSection(h));
+    if (h) root.append(myAbilities(h));
     // H37: the request form sits straight under the hero card, ABOVE the tall sheet, so it is never pushed off-screen;
     // the sheet starts collapsed (the viewer's own toggle still wins afterwards).
     // FIX-ROOMTRIM: My Room is the room. Everything else it used to carry sits in one folded "More" block.

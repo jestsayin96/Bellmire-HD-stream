@@ -609,6 +609,21 @@
     "gap_s": 45.0,
     "max_len": 140,
     "order": [
+      "skills_bard",
+      "skills_monk",
+      "skills_warlock",
+      "skills_druid",
+      "skills_necromancer",
+      "skills_cleric",
+      "skills_sage",
+      "skills_mage",
+      "skills_ranger",
+      "skills_duelist",
+      "skills_rogue",
+      "skills_barbarian",
+      "skills_paladin",
+      "skills_warden",
+      "skills_knight",
       "missed",
       "myhero",
       "join",
@@ -899,6 +914,156 @@
           "thx bot",
           "thanks+bellmirebro",
           "good+bellmirebro"
+        ]
+      },
+      "skills_knight": {
+        "reply": "Knight: Shield Slam, Rallying Cry. Paths at 10: Guardian/Crusader. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "knight+abilities",
+          "knight+skills",
+          "knight+spells",
+          "what does a knight get",
+          "what can a knight do"
+        ]
+      },
+      "skills_warden": {
+        "reply": "Warden: Thorn Snare, Stand Fast. Paths at 10: Bastion/Reaver. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "warden+abilities",
+          "warden+skills",
+          "warden+spells",
+          "what does a warden get",
+          "what can a warden do"
+        ]
+      },
+      "skills_paladin": {
+        "reply": "Paladin: Consecration, Holy Shield. Paths at 10: Oathkeeper/Avenger. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "paladin+abilities",
+          "paladin+skills",
+          "paladin+spells",
+          "what does a paladin get",
+          "what can a paladin do"
+        ]
+      },
+      "skills_barbarian": {
+        "reply": "Barbarian: Cleaving Leap, Blood Howl. Paths at 10: Berserker/Chieftain. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "barbarian+abilities",
+          "barbarian+skills",
+          "barbarian+spells",
+          "what does a barbarian get",
+          "what can a barbarian do"
+        ]
+      },
+      "skills_rogue": {
+        "reply": "Rogue: Envenom, Cheap Shot. Paths at 10: Shadow/Tracker. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "rogue+abilities",
+          "rogue+skills",
+          "rogue+spells",
+          "what does a rogue get",
+          "what can a rogue do"
+        ]
+      },
+      "skills_duelist": {
+        "reply": "Duelist: Lunge, Flourish. Paths at 10: Blademaster/Swashbuckler. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "duelist+abilities",
+          "duelist+skills",
+          "duelist+spells",
+          "what does a duelist get",
+          "what can a duelist do"
+        ]
+      },
+      "skills_ranger": {
+        "reply": "Ranger: Crippling Arrow, Arrow Rain. Paths at 10: Sharpshooter/Strider. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "ranger+abilities",
+          "ranger+skills",
+          "ranger+spells",
+          "what does a ranger get",
+          "what can a ranger do"
+        ]
+      },
+      "skills_mage": {
+        "reply": "Mage: Frost Nova, Arcane Missiles. Paths at 10: Evoker/Abjurer. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "mage+abilities",
+          "mage+skills",
+          "mage+spells",
+          "what does a mage get",
+          "what can a mage do"
+        ]
+      },
+      "skills_sage": {
+        "reply": "Sage: Mind Spike, Mending Circle. Paths at 10: Healer/Battlemage. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "sage+abilities",
+          "sage+skills",
+          "sage+spells",
+          "what does a sage get",
+          "what can a sage do"
+        ]
+      },
+      "skills_cleric": {
+        "reply": "Cleric: Radiance, Holy Ward. Paths at 10: Templar/Hospitaller. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "cleric+abilities",
+          "cleric+skills",
+          "cleric+spells",
+          "what does a cleric get",
+          "what can a cleric do"
+        ]
+      },
+      "skills_necromancer": {
+        "reply": "Necromancer: Bone Rot, Grave Chill. Paths at 10: Deathcaller/Bonewright. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "necromancer+abilities",
+          "necromancer+skills",
+          "necromancer+spells",
+          "what does a necromancer get",
+          "what can a necromancer do"
+        ]
+      },
+      "skills_druid": {
+        "reply": "Druid: Entangle, Regrowth. Paths at 10: Wildheart/Grovekeeper. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "druid+abilities",
+          "druid+skills",
+          "druid+spells",
+          "what does a druid get",
+          "what can a druid do"
+        ]
+      },
+      "skills_warlock": {
+        "reply": "Warlock: Corruption, Shadow Burst. Paths at 10: Hexblade/Pactbinder. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "warlock+abilities",
+          "warlock+skills",
+          "warlock+spells",
+          "what does a warlock get",
+          "what can a warlock do"
+        ]
+      },
+      "skills_monk": {
+        "reply": "Monk: Palm Strike, Inner Calm. Paths at 10: Ironfist/Stillwater. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "monk+abilities",
+          "monk+skills",
+          "monk+spells",
+          "what does a monk get",
+          "what can a monk do"
+        ]
+      },
+      "skills_bard": {
+        "reply": "Bard: Discord, Battle Song. Paths at 10: Skald/Loremaster. All of it on the hub: My Hero > Skills.",
+        "phrases": [
+          "bard+abilities",
+          "bard+skills",
+          "bard+spells",
+          "what does a bard get",
+          "what can a bard do"
         ]
       }
     }

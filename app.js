@@ -4392,6 +4392,8 @@ function highlightMyHero(login) {
   if (typeof ensureMyTwitchAvatar === "function") { ensureMyTwitchAvatar().catch(() => {}); }
 
   const p = last ? (MOCK ? withMock(last.payload) : last.payload) : null;
+  // the sign-in can finish before the town's first snapshot: wait for it rather than claim there is no hero
+  if (!p) { setTimeout(() => highlightMyHero(login), 2000); return; }
   const heroes = p ? arr(p.heroes) : [];
   const mine = heroes.find((h) => String(h.name || "").toLowerCase() === login);
   if (!mine) {

@@ -817,6 +817,18 @@ func _flee_ok() -> bool:
 ## D20b: while a raid is live an ordinary body drops what it is doing and runs
 ## for the nearest cover (its home, else any house), then cowers indoors until
 ## the all-clear. Returns true when it fully owns this frame (held indoors).
+## a budget for path searches that many bodies want at once
+static var _slot_at := -1
+static var _slot_n := 0
+static func route_slot() -> bool:
+	var f := Engine.get_physics_frames()
+	if f != _slot_at:
+		_slot_at = f
+		_slot_n = 0
+	_slot_n += 1
+	return _slot_n <= 2
+
+
 func _civic_flee() -> bool:
 	if town == null or not town.has_method("is_raid_on"):
 		return false
@@ -856,6 +868,9 @@ func _civic_flee() -> bool:
 		return true
 	if _fleeing and not _route.is_empty():
 		return false                         # already running for cover
+	# a raid sent seventy people looking for a way out in the same instant (a half-second freeze): two a tick
+	if not route_slot():
+		return true
 	var dest := home
 	var inpt := home_in
 	if dest == Vector3.ZERO:
@@ -1362,7 +1377,7 @@ func _physics_process(delta: float) -> void:
 		if _r != null and bool(_r.get("_bits_summon_active")) and role != "guard" \
 				and role != "chief" and role != "bandit" and notable_title != "Commander of the Guards":
 			var _mp: Vector3 = town.get("_market_pos")
-			if _mp != Vector3.ZERO and global_position.distance_to(_mp) > 20.0:
+			if _mp != Vector3.ZERO and global_position.distance_to(_mp) > 20.0 and route_slot():
 				var _route_try: Array = town.call("route", global_position, _mp) if town.has_method("route") else []
 				if not _route_try.is_empty():
 					_route = _route_try

@@ -86,6 +86,8 @@ static func tick() -> void:
 				_attach(w[0], w[1], made)
 		_waiting.erase(_busy)
 	if _queue.is_empty():
+		if _read_cache.size() > 2000:
+			_read_cache.clear()
 		return
 	var j: Array = _queue.pop_front()
 	_busy = j[0]

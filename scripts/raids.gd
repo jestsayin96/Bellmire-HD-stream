@@ -901,6 +901,16 @@ func _flat(a: Vector3, b: Vector3) -> float:
 ## raiders come in by the gates.
 var _paths := {}
 
+var _slot_at := -1
+var _slot_n := 0
+func _path_slot() -> bool:
+	if Engine.get_process_frames() != _slot_at:
+		_slot_at = Engine.get_process_frames()
+		_slot_n = 0
+	_slot_n += 1
+	return _slot_n <= 2
+
+
 func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> void:
 	var th = n.get("tow_hold")
 	if th != null and float(th) > 0.0:
@@ -914,11 +924,17 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> void:
 		# a route costs ~1.5 ms: a moving mark far off needs a new one only when it has moved
 		# far for that distance, and never more than twice a second
 		var moved := 0.0 if c.is_empty() else _flat(c["to"], to)
-		if c.is_empty() or (moved > maxf(1.0, _flat(n.global_position, to) * 0.2) and now - int(c["t"]) > 500) \
-				or now - int(c["t"]) > (1500 if moved <= 1.0 else 700):
-			c = {"to": to, "t": now, "pts": town.call("route", n.global_position, to)}
+		# Round two: fighters take the plain walkable path (the street-keeping route is for strollers, and
+		# asking it for every fighter at once froze the game for half a second), and two new paths a frame
+		if (c.is_empty() or (moved > maxf(1.0, _flat(n.global_position, to) * 0.2) and now - int(c["t"]) > 800) \
+				or now - int(c["t"]) > (4000 if moved <= 1.0 else 1500)) and _path_slot():
+			var way: PackedVector3Array = nv.path(n.global_position, to)
+			var list: Array = []
+			for i in range(1, way.size()):
+				list.append(way[i])
+			c = {"to": to, "t": now, "pts": list}
 			_paths[k] = c
-		var pts: Array = c["pts"]
+		var pts: Array = c.get("pts", [])
 		while pts.size() > 1 and _flat(pts[0], n.global_position) < 0.45:
 			pts.remove_at(0)
 		if not pts.is_empty():

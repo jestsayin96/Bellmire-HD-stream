@@ -90,9 +90,23 @@ night windows and dungeon light shafts were not done.
 | 2. rewards and Power-ups | partial | all 31 rewards and 18 Power-ups and follow, sub, resub, gift, raid, hype fed through the event handler; no script errors; surviving a reset and duplicates not tested |
 | 3. hub | partial | Skills and Credits added and looked at; a full audit of every panel was not done |
 | 4. dungeon | partial | floors 1, 10, 31, 50, 100 built with stairs and traps; fights on 1, 10, 25, 50; 30, 70 and 90 not run |
-| 5. one-hour soak | SOAK_VERDICT | SOAK_NUMBERS |
-| 6. fix and re-run | done for what failed | stuck heroes and footprints re-run |
+| 5. one-hour soak | pass on the bar; some jitter; frame rate low | level 12 held all hour: no crash, 0 script errors, 0 stuck, 19 people jittered at some point; see below |
+| 6. fix and re-run | done for what failed | stuck heroes, footprints and fleeing-walker jitter re-run (the full hour was not repeated after the last fix) |
 | exported exe | partial | start, town, quit, no script errors; the other lines were not run against the exe (it cannot be driven by the test scripts) |
+
+### The one-hour soak
+14 new test heroes plus those in the test folder, pets out, weather turning every 4 minutes, a reward or Power-up every
+45 seconds (80 fired), windowed, town held at level 12 for all 60 minutes.
+- No crash, 0 script errors, 0 stuck people.
+- Frame rate: about 38 on average, falling from the low 40s early to low 30s late; worst single seconds 2.
+- Memory 992 MB to 1101 MB, rising slowly as the town went from 80 to 97 people. Not proven to level off.
+- 28 "material is null" lines and 97 "path abandoned" lines in the log.
+- Jitter: 19 people shook about 1 m back and forth at some point, mostly fleeing during raids. Cause for those: a
+  waypoint against a wall, where the step round the obstacle threw them past it. Fixed afterwards. On a raid-heavy
+  5-6 minute run, jitterers went from 5 to 1 and stuck from 2 to 0; a 4 minute level 12 movement run then gave
+  0 stuck, 0 wall crossings, 124 of 182,900 samples inside objects (was 235), 4 jitterers (was 2).
+- **Still open:** a guard or the chief can shake during a raid fight; a far walker can briefly rock against a wall.
+- A first hour run earlier only held level 12 for 19 minutes (the town was demoted at day change), so it is not counted.
 
 Rewards in detail: most showed a Chronicle line or a reply. "Skip the queue", "Hero title", "Gift a cosmetic" and
 "Merchant's ware" refunded, having been given no queue, title, name or merchant. Rename, coven, tavern, fetch, duel and
@@ -110,6 +124,7 @@ Also fixed: a signed-in viewer was told they had no hero when sign-in finished b
 - Anything against live Twitch.
 - Whether the floor 25 and 50 wipes happen on the old code too.
 - World reset keeping purchases (not run).
+- A full hour after the last walking fix.
 - Licences: `assets/gear/armour` origin unknown (left out of the exe); `assets/gear/custom` assumed your own.
 
 ## Gaps against the bar, worst first

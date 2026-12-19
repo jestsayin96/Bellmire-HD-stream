@@ -1548,7 +1548,12 @@ func _physics_process(delta: float) -> void:
 		if Vector2(p.x - want.x, p.z - want.z).length() > 0.005:
 			# D14: pressed against a prop (a crate, a bench, a fence end) the
 			# push-out only hands the foot back - step round it instead
-			p = _slide_round(was, dir, _step_v() * delta, p)
+			if to.length() <= maxf(_step_v() * delta, 0.6) + 0.3:
+				# the waypoint itself is against the wall and within this step: this is as near as feet
+				# get. A slide here threw them past it and back, over and over (the fleeing crowd shaking)
+				_route[0] = p
+			else:
+				p = _slide_round(was, dir, _step_v() * delta, p)
 	# D44b: never COMMIT a foot the walk audit (_solid_footprints: props +
 	# houses) would read as inside one. keep_walkable + _slide_round can fail to
 	# clear the dense south-market overlap, and a ghost brush or crowd nudge can

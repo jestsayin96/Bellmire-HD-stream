@@ -1446,7 +1446,9 @@ static func _animate(body: Node3D, skel: Skeleton3D, outfit: String) -> void:
                         for k in an.track_get_key_count(t):
                             an.track_set_key_value(t, k, (an.track_get_key_value(t, k) as Vector3) * hip)
                 if ours == "Walking_A" or ours == "Walking_B":
-                    _lengthen_stride(an)
+                    _lengthen_stride(an, STRIDE_SWING)
+                elif ours == "Running_B":
+                    _lengthen_stride(an, JOG_SWING)
                 _level_feet(an, skel, sskel)
                 an.loop_mode = Animation.LOOP_LINEAR
                 lib.add_animation(ours, an)
@@ -1458,6 +1460,7 @@ static func _animate(body: Node3D, skel: Skeleton3D, outfit: String) -> void:
         _lib_cache[outfit] = lib
     ap.add_animation_library("", _lib_cache[outfit])
     ap.set_meta("rig_walk_gain", STRIDE_GAIN)
+    ap.set_meta("rig_run_mps", RUN_MPS)
     if ap.has_animation("Idle"):
         ap.play("Idle")
 
@@ -1465,7 +1468,12 @@ static func _animate(body: Node3D, skel: Skeleton3D, outfit: String) -> void:
 ## running rhythm. A longer stride (the thighs swing further about their own middle) covers the ground in fewer.
 const STRIDE_SWING := 1.32
 const STRIDE_GAIN := 1.40       # ground covered by the lengthened walk, against the clip as made
-static func _lengthen_stride(an: Animation) -> void:
+## Round three (foot sliding, measured with tools/_stride.gd): the jog as made covers 7.8 m/s, far past a hero's
+## run, so its stride is shortened; and the gait code is told what each run really covers, per unit of the body's
+## stride scale. It had the chibi's figures, and every running body's feet raced under it.
+const JOG_SWING := 0.72
+const RUN_MPS := {"Running_B": 3.6, "Running_A": 7.2}
+static func _lengthen_stride(an: Animation, swing: float) -> void:
     for t in an.get_track_count():
         if an.track_get_type(t) != Animation.TYPE_ROTATION_3D:
             continue
@@ -1483,7 +1491,7 @@ static func _lengthen_stride(an: Animation) -> void:
         var mid := Quaternion(sum.x, sum.y, sum.z, sum.w)
         for k in n:
             var q: Quaternion = an.track_get_key_value(t, k)
-            an.track_set_key_value(t, k, mid.slerp(q, STRIDE_SWING))
+            an.track_set_key_value(t, k, mid.slerp(q, swing))
 
 ## Limbs can copy the mannequin's rotations outright; the ankle cannot, because the rest slope from
 ## ankle to toe differs between the two bodies and copying it points the toes into the ground.

@@ -172,6 +172,12 @@ const GAIT_BLEND := 0.3
 static func is_gait(nm: String) -> bool:
     return GAIT_MPS.has(nm)
 
+## the speed (per model scale) past which a jog breaks into a sprint
+static func _sprint_at(ap: AnimationPlayer) -> float:
+    if ap != null and ap.has_meta("rig_run_mps"):
+        return float((ap.get_meta("rig_run_mps") as Dictionary)["Running_A"]) * 0.8
+    return 2.9
+
 ## the body moves at `v` m/s (measured), its model is scaled `k`
 static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void:
     if ap == null or not gait:
@@ -197,10 +203,10 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
     elif g == "Running_B":
         if vn < GAIT_MPS["Walking_A"] * WALK_MAX - 0.12:
             want = "Walking_A"
-        elif vn > 2.9:
+        elif vn > _sprint_at(ap):
             want = "Running_A"
     elif g == "Running_A":
-        if vn < 2.6:
+        if vn < _sprint_at(ap) - 0.3:
             want = "Running_B"
     else:
         want = "Walking_A"
@@ -242,7 +248,9 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
         var mps := float(GAIT_MPS[want])
         if want == "Running_B":
             mps = float(ap.get_meta("rig_jog_mps", mps))
-        sc = clampf(vn / mps, 0.6, 2.6 if want == "Running_A" else 2.0)
+        if ap.has_meta("rig_run_mps"):
+            mps = float((ap.get_meta("rig_run_mps") as Dictionary).get(want, mps))
+        sc = clampf(vn / mps, 0.55, 2.6 if want == "Running_A" else 2.0)
     ap.speed_scale = lerpf(ap.speed_scale, sc, minf(delta * 8.0, 1.0))
 
 ## Mr E 14 Dec: crate vegetables (carrot tops, apples...) came out pale lavender, no colour.

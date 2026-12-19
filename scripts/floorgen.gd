@@ -1180,7 +1180,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     sdm.albedo_color = Color(0.055, 0.050, 0.058)
     sdm.roughness = 1.0
     slab.material_override = sdm
-    slab.position = Vector3(0, -0.52, 0)
+    slab.position = Vector3(0, -STAIR_RISE - 0.7, 0)      # below the stairwell of the way down
     root.add_child(slab)
 
     var plan := _layout(shape, w, h, rng)
@@ -1243,6 +1243,11 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     var main := String(bag[0])
     var second := String(bag[bag.size() - 1])
     var layout := rng.randi() % 3
+    # the stair cells are chosen before the floor: the way DOWN is a hole in it
+    var occupied := cells.keys()
+    occupied.sort_custom(func(x, y): return (x as Vector2i).y > (y as Vector2i).y)
+    var near: Vector2i = occupied[0]
+    var far: Vector2i = occupied[occupied.size() - 1]
     for c: Vector2i in cells:
         if parent.is_inside_tree() and Time.get_ticks_usec() - _bt0 > 10000:
             var _sl := Time.get_ticks_usec() - _bt0    # FX-19 D: slice length at the yield (budget 10 ms + one iteration)
@@ -1253,7 +1258,7 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
             _bt0 = Time.get_ticks_usec()
             if not is_instance_valid(parent):
                 return {}
-        if pool_cells.has(c):
+        if pool_cells.has(c) or c == far:
             continue                    # this one is a hole
         var pos: Vector3 = cell_pos.call(c.x, c.y)
         var tile := main
@@ -1302,10 +1307,6 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     # L25: the stair cells are chosen FIRST, so the walls behind and beside a flight are plain
     # walls (a wall pillar reaches 0.75 m into the cell, a plain wall 0.5) and no column stands
     # in one. The entry is the most southerly cell, the exit the most northerly.
-    var occupied := cells.keys()
-    occupied.sort_custom(func(x, y): return (x as Vector2i).y > (y as Vector2i).y)
-    var near: Vector2i = occupied[0]
-    var far: Vector2i = occupied[occupied.size() - 1]
     var n_wall := 0
     _tag = "wall"
     for c: Vector2i in cells:
@@ -1605,7 +1606,9 @@ static func build(parent: Node3D, floor_no: int, origin: Vector3,
     _tag = "stairs"
     var wall_face := G * 0.5 - WALL_IN
     _put(root, STAIRS, entry + Vector3(0, 0, wall_face), 180.0, STAIRS_K)
-    _put(root, STAIRS, exit_p - Vector3(0, 0, wall_face), 0.0, STAIRS_K)
+    # the way DOWN: the same flight sunk into a stairwell, its top step at the floor on the room side
+    _put(root, STAIRS, exit_p + Vector3(0, -STAIR_RISE, wall_face), 180.0, STAIRS_K)
+    _stairwell(root, exit_p, floor_tint)
 
     # ---- dressing. Clusters go in occupied cells near a wall, keeping the
     # middle clear to fight in.
@@ -1845,6 +1848,46 @@ static func _is_corridor(cells: Dictionary, c: Vector2i) -> bool:
     if n == 2:
         return (cells.has(c + Vector2i(1, 0)) and cells.has(c + Vector2i(-1, 0))) or (cells.has(c + Vector2i(0, 1)) and cells.has(c + Vector2i(0, -1)))
     return false
+
+const STAIR_RISE := 3.8
+
+## the shaft under the way down: dark stone sides, a lip of floor round the opening, a cold light below
+static func _stairwell(root: Node3D, at: Vector3, tint: Color) -> void:
+    var stone := StandardMaterial3D.new()
+    stone.albedo_color = Color(0.11, 0.10, 0.10) * tint
+    stone.roughness = 1.0
+    var lip := StandardMaterial3D.new()
+    lip.albedo_color = Color(0.36, 0.34, 0.32) * tint
+    lip.roughness = 0.95
+    var d := STAIR_RISE + 0.4
+    var parts := [[Vector3(0.12, d, 3.1), Vector3(-1.56, -d * 0.5, 0), stone],
+        [Vector3(0.12, d, 3.1), Vector3(1.56, -d * 0.5, 0), stone],
+        [Vector3(3.2, d, 0.12), Vector3(0, -d * 0.5, -1.56), stone],
+        [Vector3(3.2, 0.12, 3.2), Vector3(0, -d, 0), stone],
+        [Vector3(0.5, 0.16, 4.0), Vector3(-1.75, -0.07, 0), lip],
+        [Vector3(0.5, 0.16, 4.0), Vector3(1.75, -0.07, 0), lip],
+        [Vector3(3.0, 0.16, 0.5), Vector3(0, -0.07, 1.75), lip],
+        [Vector3(3.0, 0.16, 0.5), Vector3(0, -0.07, -1.75), lip]]
+    for row in parts:
+        var mi := MeshInstance3D.new()
+        var bm := BoxMesh.new()
+        bm.size = row[0]
+        mi.mesh = bm
+        mi.material_override = row[2]
+        mi.position = at + (row[1] as Vector3)
+        root.add_child(mi)
+    var l := OmniLight3D.new()
+    l.light_color = Color(0.45, 0.65, 1.0)
+    l.light_energy = 2.2
+    l.omni_range = 5.0
+    l.position = at + Vector3(0, -2.6, -0.6)
+    var top := OmniLight3D.new()             # light on the treads, so they read as steps going down
+    top.light_color = Color(1.0, 0.86, 0.66)
+    top.light_energy = 1.6
+    top.omni_range = 3.6
+    top.position = at + Vector3(0.9, -0.5, 0.2)
+    root.add_child(top)
+    root.add_child(l)
 
 ## ---- L25 (Mr. E: "looks like shit - stairs, objects clipping, people get stuck"). Every piece
 ## the floor places has a real footprint - an oriented box from its own meshes (cached per

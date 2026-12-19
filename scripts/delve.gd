@@ -126,6 +126,31 @@ func _nav_reset() -> void:
 	_paths.clear()
 	_prog.clear()
 
+## the party is at the head of the way down: each walks down the flight, then the next floor builds
+func _walk_down(ex: Vector3) -> void:
+	state = "down"
+	var i := 0
+	var last: Tween = null
+	for m in _alive():
+		var b: HeroBody = m["body"]
+		var tw := b.create_tween()
+		var side := 0.45 * float((i % 3) - 1)
+		var top := ex + Vector3(side, 0.0, 1.3)
+		tw.tween_interval(0.22 * i)
+		tw.tween_callback(func() -> void:
+			b.rotation.y = PI
+			Rig.play(b._anim, "Walking_A"))
+		tw.tween_property(b, "global_position", top, 0.45)
+		tw.tween_property(b, "global_position", ex + Vector3(side, -3.0, -1.2), 1.5)
+		last = tw
+		i += 1
+	if last == null:
+		_next_floor()
+		return
+	last.finished.connect(func() -> void:
+		if state == "down":
+			_next_floor())
+
 func _next_floor() -> void:
 	# SV-176 e3: hold the state machine out while dun.build is yielding
 	# across frames (dungeon_hd.gd:187 spreads a 1500-2200ms node spawn
@@ -1441,7 +1466,7 @@ func _process(delta: float) -> void:
 			if all_there or stopped or _t > 90.0:          # D91: floors grew - the walk is longer
 				if not all_there:
 					forced += 1
-				_next_floor()
+				_walk_down(ex)
 		"flee":
 			# L47: the party broke off a losing fight. They RUN for the way up, visibly, and
 			# the delve ends when they are there (or when they plainly cannot get there).
@@ -4430,6 +4455,8 @@ const TRAPS := {
 	"PitTrap":       {"noun": "rotten boards", "what": "the floor drops away!", "dice": [2, 6], "sfx": "hit", "name": "a pit"},
 	"PoisonDart":    {"noun": "a loose flagstone", "what": "green darts!", "dice": [1, 4], "sfx": "arrow_shot", "name": "a poison-dart trap"},
 	"Portcullis":    {"noun": "a portcullis", "what": "the portcullis crashes down!", "dice": [2, 8], "sfx": "hit", "name": "a portcullis"},
+	"PoisonVent":    {"noun": "a floor vent", "what": "a cloud of poison!", "dice": [1, 6], "sfx": "fireball", "name": "a poison vent"},
+	"CollapseFloor": {"noun": "a cracked slab", "what": "the floor gives way!", "dice": [3, 6], "sfx": "hit", "name": "a collapsing floor"},
 	"SwarmTrap":     {"noun": "a grated floor", "what": "the bars drop open - something is coming up through them!", "dice": [1, 1], "sfx": "spider_skitter", "name": "a swarm grate"},
 }
 ## ---- S156: SYSTEM 40's REMAINDER - the paths' bespoke ways (Roster.SPEC_WAYS). Each is a
@@ -4523,6 +4550,16 @@ func _traps_tick() -> void:
 		var tp: Vector3 = (tr["node"] as Node3D).global_position
 		var gate := tr.has("cells")
 		for m in _alive():
+			if not gate and not tr.has("warned") and _flat((m["body"] as Node3D).global_position, tp) < 3.2:
+				# the warning: a click and the ring flares, a beat before anyone is on it
+				tr["warned"] = true
+				var wn: Node3D = tr["node"]
+				Sfx.at("ui", tp, 0.0)
+				var ring := wn.get_node_or_null("tell")
+				if ring != null and ring.is_inside_tree():
+					var tw := ring.create_tween()
+					tw.tween_property(ring, "scale", Vector3(1.35, 0.15, 1.35), 0.15)
+					tw.tween_property(ring, "scale", Vector3(1.0, 0.15, 1.0), 0.35)
 			if gate:
 				# D88: a portcullis is met on its LINE, anywhere across the passage's width
 				var l := _gate_l(tr, (m["body"] as Node3D).global_position)
@@ -4579,6 +4616,8 @@ func _spring(m: Dictionary, tr: Dictionary, spec: Dictionary, dc: int) -> void:
 		(node.get_meta("fire") as Callable).call()
 	node.set_meta("fired", int(node.get_meta("fired", 0)) + 1)
 	if node.is_inside_tree():
+		DungeonParts.burst(node)
+		_float_text(m, "TRAP!", Color(1.0, 0.85, 0.2), 110, 3.2)
 		Sfx.at(String(spec["sfx"]), node.global_position, 2.0)
 	var what := String(spec["what"])
 	var dice: Array = spec["dice"]
@@ -4609,7 +4648,7 @@ func _spring(m: Dictionary, tr: Dictionary, spec: Dictionary, dc: int) -> void:
 	# dart itself only grazes (1d4) but the venom carries the hit over the next
 	# few seconds, same mechanic a snake or spider bite uses, so the fight-loop
 	# venom tick reads it for free.
-	if String(tr.get("kind", "")) == "PoisonDart" and not saved:
+	if String(tr.get("kind", "")) in ["PoisonDart", "PoisonVent"] and not saved:
 		m["venom"] = maxf(float(m.get("venom", 0.0)), 6.0)
 		m["venom_dps"] = maxf(float(m.get("venom_dps", 0.0)), 1.0 + float(floor_no) / 4.0)
 		trap_log["venomed"] = int(trap_log.get("venomed", 0)) + 1

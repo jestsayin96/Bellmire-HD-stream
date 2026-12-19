@@ -840,7 +840,7 @@ func _dress() -> void:
             (info["traps"] as Array).append(gate)
     var traps := [DungeonParts.spike_trap, DungeonParts.pressure_plate, DungeonParts.fire_trap,
                   DungeonParts.dart_trap, DungeonParts.blade_trap, DungeonParts.pit_trap,
-                  DungeonParts.poison_dart, DungeonParts.swarm_trap]
+                  DungeonParts.poison_dart, DungeonParts.swarm_trap, DungeonParts.poison_vent, DungeonParts.collapse_floor]
     # Mr E 15 Dec: "traps used to be all over the dungeon and are gone" - more of them, still on the way through
     for i in range(3 + mini(floor_no / 2, 5)):
         var c: Vector2i = take_route.call()
@@ -848,11 +848,13 @@ func _dress() -> void:
             c = take.call()
         if c.x > -999:
             var tn: Node3D = (traps[_rng.randi() % traps.size()] as Callable).call()
+            var kind := String(tn.name)      # before add_child can rename a twin "@Node3D@.."
+            DungeonParts.tell(tn)
             _place(tn, c)
             # L9: Delve rolls Perception / DEX saves against these
             if not info.has("traps"):
                 info["traps"] = []
-            (info["traps"] as Array).append({"node": tn, "kind": String(tn.name)})
+            (info["traps"] as Array).append({"node": tn, "kind": kind})
     # L49: CHESTS. Something physical to walk to and search - the loot roll already existed but
     # happened invisibly at floor's end, so a viewer never saw anyone find anything. These go on
     # open floor rather than keep_clear: a chest should be a place you go TO, not something you

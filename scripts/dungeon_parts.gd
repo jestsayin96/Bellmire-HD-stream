@@ -600,6 +600,131 @@ static func swarm_trap() -> Node3D:
     return n
 
 ## PIT TRAP: two boards over a dark shaft; they drop open and close again
+## ---- the tell every trap wears: a pulsing ring and glyph on the floor in the trap's colour, so it
+## reads from the stream camera before it fires. TELLS is by node name (delve.gd TRAPS).
+const TELLS := {"SpikeTrap": Color(1.0, 0.25, 0.2), "PressurePlate": Color(1.0, 0.45, 0.25),
+    "FireTrap": Color(1.0, 0.55, 0.05), "DartTrap": Color(1.0, 0.85, 0.2), "BladeTrap": Color(0.75, 0.85, 1.0),
+    "PitTrap": Color(0.75, 0.6, 0.45), "PoisonDart": Color(0.45, 1.0, 0.3), "SwarmTrap": Color(0.8, 0.35, 1.0),
+    "PoisonVent": Color(0.35, 0.95, 0.25), "CollapseFloor": Color(0.9, 0.7, 0.4)}
+
+static func tell(n: Node3D) -> void:
+    var col: Color = TELLS.get(String(n.name), Color(1.0, 0.3, 0.2))
+    var m := StandardMaterial3D.new()
+    m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    m.albedo_color = Color(col.r, col.g, col.b, 0.75)
+    var ring := MeshInstance3D.new()
+    var tm := TorusMesh.new()
+    tm.inner_radius = 1.08
+    tm.outer_radius = 1.22
+    tm.rings = 24
+    tm.ring_segments = 4
+    ring.mesh = tm
+    ring.material_override = m
+    ring.scale = Vector3(1.0, 0.15, 1.0)
+    ring.position.y = 0.12
+    ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    ring.name = "tell"
+    n.add_child(ring)
+    ring.tree_entered.connect(func() -> void:
+        var t := ring.create_tween().set_loops()
+        t.tween_property(m, "albedo_color:a", 0.25, 0.7)
+        t.tween_property(m, "albedo_color:a", 0.8, 0.7))
+    n.set_meta("tell_col", col)
+
+## a burst when it goes off: flash of light and a shower in the trap's colour
+static func burst(n: Node3D) -> void:
+    var col: Color = n.get_meta("tell_col", Color(1.0, 0.4, 0.2))
+    var l := OmniLight3D.new()
+    l.light_color = col
+    l.light_energy = 5.0
+    l.omni_range = 7.0
+    l.position.y = 1.2
+    n.add_child(l)
+    var t := l.create_tween()
+    t.tween_property(l, "light_energy", 0.0, 0.8)
+    t.tween_callback(l.queue_free)
+    var p := CPUParticles3D.new()
+    var q := BoxMesh.new()
+    q.size = Vector3.ONE * 0.12
+    var m := StandardMaterial3D.new()
+    m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    m.albedo_color = col
+    q.material = m
+    p.mesh = q
+    p.one_shot = true
+    p.explosiveness = 0.95
+    p.amount = 40
+    p.lifetime = 0.8
+    p.direction = Vector3.UP
+    p.spread = 55.0
+    p.initial_velocity_min = 2.5
+    p.initial_velocity_max = 6.0
+    p.position.y = 0.2
+    p.finished.connect(p.queue_free)
+    n.add_child(p)
+
+## a vent in the floor that belches a green cloud
+static func poison_vent() -> Node3D:
+    var n := Node3D.new()
+    n.name = "PoisonVent"
+    _cyl(n, 0.75, 0.1, Vector3(0, 0.05, 0), _m(Color(0.16, 0.2, 0.14), 0.5, 0.6))
+    for i in range(5):
+        _box(n, Vector3(1.2, 0.03, 0.08), Vector3(0, 0.11, -0.44 + 0.22 * i), _m(Color(0.03, 0.05, 0.02)))
+    var cloud := CPUParticles3D.new()
+    var q := SphereMesh.new()
+    q.radius = 0.35
+    q.height = 0.7
+    q.radial_segments = 8
+    q.rings = 4
+    var m := StandardMaterial3D.new()
+    m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    m.albedo_color = Color(0.4, 0.85, 0.2, 0.28)
+    q.material = m
+    cloud.mesh = q
+    cloud.emitting = false
+    cloud.one_shot = true
+    cloud.amount = 36
+    cloud.lifetime = 2.2
+    cloud.explosiveness = 0.6
+    cloud.direction = Vector3.UP
+    cloud.spread = 65.0
+    cloud.gravity = Vector3(0, 0.1, 0)
+    cloud.initial_velocity_min = 0.5
+    cloud.initial_velocity_max = 1.6
+    cloud.scale_amount_min = 0.7
+    cloud.scale_amount_max = 2.0
+    cloud.position.y = 0.3
+    n.add_child(cloud)
+    n.set_meta("fire", func() -> void: cloud.restart())
+    return n
+
+## a cracked slab that gives way: its pieces drop, then settle back
+static func collapse_floor() -> Node3D:
+    var n := Node3D.new()
+    n.name = "CollapseFloor"
+    var stone := _m(Color(0.34, 0.30, 0.26), 0.0, 1.0)
+    var under := _box(n, Vector3(2.0, 0.02, 2.0), Vector3(0, 0.015, 0), _m(Color(0.02, 0.015, 0.01)))
+    var bits: Array = []
+    for i in range(3):
+        for j in range(3):
+            var b := _box(n, Vector3(0.62, 0.09, 0.62), Vector3(-0.65 + 0.65 * i, 0.07, -0.65 + 0.65 * j), stone)
+            b.rotation.y = 0.12 * float((i * 3 + j) % 5 - 2)
+            bits.append(b)
+    n.set_meta("fire", func() -> void:
+        for k in bits.size():
+            var b: MeshInstance3D = bits[k]
+            var t := b.create_tween()
+            t.tween_interval(0.03 * k)
+            t.tween_property(b, "position:y", -1.2, 0.25).set_ease(Tween.EASE_IN)
+            t.parallel().tween_property(b, "rotation:x", 0.9 * (1.0 if k % 2 else -1.0), 0.25)
+            t.tween_interval(1.8)
+            t.tween_property(b, "position:y", 0.07, 0.5)
+            t.parallel().tween_property(b, "rotation:x", 0.0, 0.5))
+    under.name = "hole"
+    return n
+
 static func pit_trap() -> Node3D:
     var n := Node3D.new()
     n.name = "PitTrap"

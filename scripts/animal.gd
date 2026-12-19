@@ -60,6 +60,7 @@ var _voice_t := -1.0
 ## D20c: herds drift and cluster, dogs follow, the sheepdog works its flock.
 var herd: HerdMind = null         # cow/sheep/pig/horse: graze near the herd's drifting centre
 var follow := false               # a town dog: trots after whoever is nearest
+var _heel := preload("res://scripts/heel.gd").new()
 var pet_of: Node3D = null         # B1: a hero's familiar - follows that one body, keeps close, hides when they do
 var orbit := false                # the sheepdog: circles its flock's centre
 const COHERE := 3.2               # how far a herd beast strays from the herd centre
@@ -382,8 +383,8 @@ func _physics_process(delta: float) -> void:
     var p := global_position + d * spd * delta
     if float_y == INF and town.has_method("crowd_push"):
         # D16a: room for folk and each other, and step round whoever is ahead
-        p += (town.call("crowd_push", self, d) as Vector3) * delta
-    if float_y == INF and _blocked(p) and not _blocked(global_position):
+        p += ((town.call("crowd_push", self, d) as Vector3) * delta).limit_length(spd * delta * 0.9)
+    if float_y == INF and _blocked(p) and not _blocked(global_position) and pet_of == null:
         _target = Vector3.ZERO                  # a stall or a wall in the way: stop, pick again
         _wait = _rng.randf_range(0.5, 2.0)
         _play(_idle)
@@ -481,18 +482,22 @@ func _follow_scan(delta: float) -> void:
         visible = pet_of.visible and pet_of.global_position.y > -50.0
         _follow = pet_of
         var fp0: Vector3 = pet_of.global_position
-        var gap := global_position.distance_to(fp0)
-        if gap > 30.0:
-            global_position = Vector3(fp0.x - 1.0, global_position.y, fp0.z - 1.0)      # left far behind (a flight, a gate): catches up
         # at heel: beside the hero's right leg, a little forward - not wherever it happened to stop
         var by: float = pet_of.rotation.y
         var heel := fp0 + Vector3(-cos(by), 0.0, sin(by)) * 1.35 + Vector3(sin(by), 0.0, cos(by)) * 0.25
+        var want: Vector3 = _heel.aim(town, global_position, fp0, heel, delta) if float_y == INF else heel
+        if want == Vector3.INF or global_position.distance_to(fp0) > 25.0:
+            global_position = Vector3(fp0.x, fp0.y if float_y == INF else global_position.y, fp0.z)   # left behind: catch up
+            _target = Vector3.ZERO
+            return
         var off := Vector2(global_position.x - heel.x, global_position.z - heel.z).length()
-        if off > 0.55 and (_target == Vector3.ZERO or Vector2(_target.x - heel.x, _target.z - heel.z).length() > 0.5):
-            _target = heel
+        var resting: bool = bool(pet_of.get("_sat")) and global_position.distance_to(fp0) < 3.0
+        if off > 0.55 and not resting:
+            _target = want
             _wait = 0.0
-        elif off <= 0.55 and _target == Vector3.ZERO:
-            rotation.y = by + yaw_off          # stood at heel, facing the way the hero faces
+        else:
+            _target = Vector3.ZERO
+            rotation.y = by + yaw_off          # stood at heel (or lying up while the hero sits)
             _wait = 1.0
         return
     _follow_t -= delta

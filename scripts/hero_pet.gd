@@ -12,6 +12,7 @@ var _ap: AnimationPlayer
 var _walk := ""
 var _idle := ""
 var _side := 1.0
+var _heel := preload("res://scripts/heel.gd").new()
 
 func _ready() -> void:
 	top_level = true
@@ -57,13 +58,19 @@ func _process(delta: float) -> void:
 		return
 	visible = owner_body.is_visible_in_tree()
 	var want := _spot()
-	var to := want - global_position
+	if global_position.distance_to(owner_body.global_position) > 25.0 or owner_body.global_position.y < -50.0 != (global_position.y < -50.0):
+		global_position = want          # left behind (a new floor): catch up at once
+		_heel.crumbs.clear()
+		return
+	var town: Node = owner_body.get("town")
+	var go: Vector3 = _heel.aim(town, global_position, owner_body.global_position, want, delta) if global_position.y > -50.0 else want
+	if go == Vector3.INF:
+		global_position = owner_body.global_position
+		return
+	var to := go - global_position
 	to.y = 0.0
 	var d := to.length()
-	if d > 12.0:
-		global_position = want          # left behind (a new floor): catch up at once
-		return
-	if d > 0.25:
+	if d > 0.25 and not (bool(owner_body.get("_sat")) and global_position.distance_to(owner_body.global_position) < 3.0):
 		var step := minf(d, (2.5 + d * 1.5) * delta)
 		global_position += to.normalized() * step
 		global_position.y = owner_body.global_position.y

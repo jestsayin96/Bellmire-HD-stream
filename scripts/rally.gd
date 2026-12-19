@@ -455,6 +455,7 @@ func _end_rally(result: String) -> void:
 		_release(String(_u))
 	match result:
 		"won":
+			Soundtrack.piece("victory")
 			var line := _rl_pick("fallen", {"name": boss_name})
 			if line == "":
 				line = "%s has fallen. The town holds." % boss_name

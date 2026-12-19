@@ -509,6 +509,7 @@ var dragon_event = null
 const PointShows := preload("res://scripts/point_shows.gd")
 var supporters: Node
 var menagerie: Node3D
+var soundtrack: Node          # 18 Dec: the music slot, voices, weather sound (scripts/soundtrack.gd)
 var point_shows: Node = null
 var exchange = null                 # B4: the consignment stall (scripts/exchange.gd)
 var exchange_spot := Vector3.ZERO
@@ -900,6 +901,10 @@ func _ready() -> void:
         sfx.name = "Sfx"
         add_child(sfx)
         sfx.setup(self)
+        soundtrack = load("res://scripts/soundtrack.gd").new()
+        soundtrack.name = "Soundtrack"
+        add_child(soundtrack)
+        soundtrack.setup(self)
     call_deferred("_prewarm_fit")
     if OS.get_environment("JESTS_SELFTEST").contains("delve"):
         call_deferred("_selftest_delve")
@@ -9941,6 +9946,8 @@ func _compass(at: Vector3) -> String:
     return ("south" if d.y > 0.0 else "north") + ("east" if d.x > 0.0 else "west")
 
 func raid_warning(kind: String, at: Vector3) -> void:
+    if kind == "scar":
+        Soundtrack.say("scout_warning")
     var dir := _compass(at)
     var cry := ""
     var line := ""
@@ -12266,6 +12273,8 @@ var _music_bed_current_path := ""
 var _music_bed_tween: Tween = null
 
 func _music_bed(path: String, fade: float = 2.0) -> void:
+    if soundtrack != null:
+        return                  # the one music slot is soundtrack.gd's
     if path == _music_bed_current_path:
         return
     if not ResourceLoader.exists(path):

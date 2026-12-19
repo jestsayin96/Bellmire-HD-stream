@@ -261,6 +261,7 @@ func _start(e: Dictionary, b: HeroBody) -> bool:
 				return false
 			var ring: Vector3 = (v.get("arena") as Dictionary).get("pos", Vector3.ZERO)
 			_walk(e, b, ring + Vector3(1.0, 0, 0), func() -> void:
+				Soundtrack.want("arena", 40.0)
 				_duel(e, b, name))
 		"coven":
 			var door: Dictionary = town.orders.get("door")
@@ -285,6 +286,7 @@ func _start(e: Dictionary, b: HeroBody) -> bool:
 				e["state"] = "wait"
 				return false
 			town._set_twitch_banner("%s holds a feast for Bellmire!" % name, "follow", 8.0)
+			Soundtrack.say("innkeeper_feast_toast", 1.0)
 			_done(e, "%s holds a feast in the square." % name)
 		"street":
 			var slot := _free_street_slot()
@@ -297,6 +299,7 @@ func _start(e: Dictionary, b: HeroBody) -> bool:
 			var at := _put_street(s)
 			_fx("energy_hit", at + Vector3(0, 2.2, 0), 1.2)
 			town._set_twitch_banner("A new signpost: %s's Street" % s["name"], "follow", 8.0)
+			Soundtrack.say("chief_statue_unveil", 0.5)
 			_done(e, "The town names a way %s's Street." % s["name"])
 		_:
 			return false
@@ -516,6 +519,7 @@ func lanterns(n := 30) -> void:
 
 ## a wyrm passes over the town and settles to look, then leaves. It attacks nothing.
 func dragon_shadow() -> void:
+	Soundtrack.want("dragon", 40.0)
 	var kinds: Array = ["ashwing", "mossback", "skerrik"]
 	var defs: Dictionary = Bestiary.BOSS_DEFS
 	var k := ""

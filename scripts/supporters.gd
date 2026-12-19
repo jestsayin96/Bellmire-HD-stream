@@ -317,6 +317,7 @@ func perk(key: String, uid: String, who: String, input: String) -> bool:
 			else:
 				data["boss_name"] = boss
 			_say("%s names the next beast of the arena: %s." % [nm, boss], "cheer")
+			Soundtrack.say("rally_boss_name_taunt", 0.5)
 		"lord":
 			var want := input.strip_edges().to_lower()
 			var pick := ""
@@ -354,6 +355,8 @@ func perk(key: String, uid: String, who: String, input: String) -> bool:
 			data["statues"] = list
 			_statues()
 			_say("A statue of %s's hero is raised in the square. It will stand." % nm, "cheer", 10.0)
+			Soundtrack.say("chief_statue_unveil", 0.5)
+			Soundtrack.cue("statue_unveil")
 		"season":
 			if uid == "" or town.roster.get_hero(uid).is_empty():
 				return false
@@ -398,6 +401,8 @@ func _phoenix(uid: String, nm: String) -> bool:
 	if b != null:
 		town.point_shows._fx("fire_aura", b.global_position, 1.6)
 	_say("A phoenix feather burns for %s: what was lost comes back." % nm, "cheer")
+	Soundtrack.say("healer_phoenix", 0.5)
+	Soundtrack.cue("phoenix_revive")
 	return true
 
 func _aura(b: Node3D) -> void:
@@ -608,6 +613,8 @@ func on_sub(uid: String, who: String, tier: int) -> void:
 
 ## the crier reads their months and message, and a little parade follows him round the square
 func on_resub(uid: String, who: String, months: int, tier: int, message: String) -> void:
+	Soundtrack.piece("resub")
+	Soundtrack.say("crier_resub_intro", 1.0)
 	var p := person(uid, who)
 	p["tier"] = tier
 	p["months"] = maxi(months, int(p["months"]))
@@ -792,6 +799,7 @@ func merchant_wares() -> Array:
 	return out
 
 func _gift(uid: String, nm: String, input: String) -> String:
+	Soundtrack.cue("gift_courier_fanfare")
 	var parts := input.strip_edges().split(" ", false, 1)
 	if parts.size() == 0:
 		return ""
@@ -931,6 +939,8 @@ func points(key: String, uid: String, who: String, input: String) -> String:
 			var j := _npc("bard", town._market_pos + Vector3(3.5, 0, 4.0), 20.0)
 			_label(j, "the Jester, for %s" % nm, 2.5, Color(1.0, 0.7, 0.9), 30)
 			_speak(j, JOKES[_rng.randi() % JOKES.size()], 1.5)
+			Soundtrack.say("jester_joke_%d" % (1 + randi() % 2), 1.5)
+			Soundtrack.cue("jester_joke_sting")
 			return "%s asks the Jester for a joke." % nm
 		"tune":
 			var w := input.strip_edges().to_lower()
@@ -941,6 +951,7 @@ func points(key: String, uid: String, who: String, input: String) -> String:
 			var at: Vector3 = town._market_pos + Vector3(2.5, 0, 3.0)
 			town.point_shows._bard(town.keep_walkable(at), town._market_pos, 40.0)
 			town.point_shows._cheer_near(town._market_pos, 14.0, ["%s!" % tune.capitalize(), "Again!"])
+			Soundtrack.piece("tune")
 			return "The bard plays %s for %s." % [tune, nm]
 		"reroll_bounty":
 			var bk: Node = town.get_node_or_null("Bounty")
@@ -990,6 +1001,8 @@ func _process(delta: float) -> void:
 	if _crier_t <= 0.0 and not (data["crier"] as Array).is_empty():
 		var m: Dictionary = (data["crier"] as Array).pop_front()
 		var line := String(m["text"]) if String(m["by"]) == "" else "%s says: %s" % [m["by"], m["text"]]
+		if String(m["by"]) != "":
+			Soundtrack.announce()
 		var c := _npc("trader", town._market_pos + Vector3(0.5, 0, 6.0), 18.0)
 		_label(c, "TOWN CRIER", 2.5, Color(1.0, 0.85, 0.4), 34)
 		_speak(c, "Hear ye! " + line, 0.6)

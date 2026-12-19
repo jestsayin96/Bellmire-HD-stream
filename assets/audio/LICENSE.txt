@@ -47,3 +47,5 @@ seeds - original audio, not a sample of anyone's track. Converted WAV -> OGG (li
   music/sting_victory.ogg    the 2-5 s sting maker, preset riser, 3.2 s, seed 7
   music/sting_defeat.ogg     the 2-5 s sting maker, preset hit, 3.8 s, seed 9
 Each one's listen report (mood.pass, speechRoom, seam) is in docs/PROGRESS.md (D-cycle D22b/D38).
+
+18 Dec: music/, voice/ and ambience/ files listed in AUDIO_MANIFEST.md were made with the owner's Music Studio.

@@ -615,6 +615,9 @@ func _switch(w: String) -> void:
     mood = w
     _want = w
     _want_t = 0.0
+    if town.get("soundtrack") != null:
+        transitions.append({"from": from, "to": w, "fade": 0.0, "at": Time.get_ticks_msec(), "resumed": 0.0})
+        return                  # the music is soundtrack.gd's; the mood still drives the horn, the beds and the wind
     var path := String(list[randi() % list.size()])
     var s := _load(path, true)
     if s == null:
@@ -643,6 +646,10 @@ func _switch(w: String) -> void:
 
 ## ------------------------------------------------------------ D22b stings
 func play_sting(which: String) -> void:
+    if which == "victory" and town != null and town.get("soundtrack") != null:
+        stings[which] = int(stings.get(which, 0)) + 1
+        Soundtrack.piece("victory")
+        return
     var now := Time.get_ticks_msec()
     if now - _last_sting < int(STING_GAP * 1000.0):
         stings_skipped += 1

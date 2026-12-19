@@ -151,6 +151,8 @@ func adopt(uid: String, who: String, kind: String, pet_name: String) -> String:
 	_follow(uid)
 	var line := "%s adopts %s the %s - #%d of the Menagerie." % [p["name"], nm, String(ADOPT[kind]["title"]).to_lower(), int(sup.data["adoptions"])]
 	town._set_twitch_banner(line, "cheer", 8.0)
+	Soundtrack.piece("adopt")
+	Soundtrack.say("zookeeper_adopt", 1.5)
 	town.chronicle_line(line, "town", [String(p["name"])])
 	print("[ADOPT] ", uid, " ", kind, " ", nm)
 	return line

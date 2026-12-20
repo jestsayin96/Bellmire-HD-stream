@@ -579,7 +579,12 @@ func raid(source := "") -> void:
 	var _sv204_mult := 1.0
 	if source == "bits_summon":
 		_sv204_mult = clampf(0.5 + 0.17 * float(_level()), 0.5, 1.3)
+	# round four: eight bodies built in one frame was a 110-130 ms hitch - one a frame on screen.
+	# (headless keeps the old all-at-once: the raid tests count them straight away)
+	var stagger := source != "bits_summon" and DisplayServer.get_name() != "headless"
 	for i in range(n):
+		if stagger and i > 0:
+			await get_tree().process_frame
 		var at := spawn + Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
 		at.y = float(town.call("height_at", at.x, at.z))
 		var node: Node3D

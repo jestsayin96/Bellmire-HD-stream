@@ -134,7 +134,7 @@ const HELM_V := GEAR + "grab3d/viking-helmet.glb"
 const HEROES := {
     "knight": {"cloth": Color(0.22, 0.21, 0.22), "plate": true, "cape": Color(0.62, 0.05, 0.06), "helm": HELM, "keep": ["Pauldron"]},
     "warden": {"cloth": Color(0.25, 0.30, 0.24), "plate": true, "skip": ["Cuisse"], "cape": Color(0.16, 0.26, 0.20), "helm": HELM_V, "keep": ["Pauldron"]},
-    "paladin": {"cloth": Color(0.90, 0.86, 0.70), "plate": true, "metal": Color(1.0, 0.86, 0.52), "cape": Color(0.96, 0.93, 0.80), "keep": ["Pauldron"], "hair": 2},
+    "paladin": {"cloth": Color(0.90, 0.86, 0.70), "plate": true, "metal": Color(1.0, 0.86, 0.52), "cape": Color(0.96, 0.93, 0.80), "helm": HELM, "keep": ["Pauldron"], "hair": 2},
     "barbarian": {"cloth": Color(0.44, 0.26, 0.14), "mantle": Color(0.34, 0.24, 0.15), "helm": HELM_V, "keep": ["Pauldron"], "beard": true},
     # Mr E 16 Dec: near-black read as a hole at the game camera - slate with a crimson shoulder wrap
     "rogue": {"cloth": Color(0.42, 0.47, 0.60), "mantle": Color(0.66, 0.11, 0.13), "keep": ["Hood"], "ring": Color(0.62, 0.66, 0.78)},

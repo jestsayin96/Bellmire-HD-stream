@@ -38,6 +38,8 @@ func run(h):
 	counts("start")
 	var mins := float(OS.get_environment("HITCH_MIN")) if OS.get_environment("HITCH_MIN") != "" else 6.0
 	var tree: SceneTree = h.get_tree()
+	var vp: RID = t.get_viewport().get_viewport_rid()
+	RenderingServer.viewport_set_measure_render_time(vp, true)
 	var frames := PackedFloat32Array()
 	var t0 := Time.get_ticks_msec()
 	var last := Time.get_ticks_usec()
@@ -76,6 +78,9 @@ func run(h):
 			for p in parts.slice(0, 5):
 				top += "%s=%.0f " % [p[1], p[0]]
 			var feed: Array = t.get("feed")
+			print("[TIMES] t=%.1f ms=%.0f process=%.0f physics=%.0f rcpu=%.0f rgpu=%.0f setup=%.0f" % [el, ms,
+				Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
+				RenderingServer.viewport_get_measured_render_time_cpu(vp), RenderingServer.viewport_get_measured_render_time_gpu(vp), RenderingServer.get_frame_setup_time_cpu()])
 			print("[HITCH] t=%.1f ms=%.0f pipelines=%d nodes=%+d res=%+d raid=%d delve=%s phys=%.0f %s| %s | %s" % [el, ms, pn - pc, nn - nodes, rn - res,
 				t.raids.raiders.size(), "-" if t.delve == null or not is_instance_valid(t.delve) else String(t.delve.state), Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0,
 				top, note if Time.get_ticks_msec() - note_at < 1500 else "", String(feed.back()).left(60) if not feed.is_empty() else ""])

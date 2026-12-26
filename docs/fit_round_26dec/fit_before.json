@@ -1,0 +1,5910 @@
+{
+  "amulet/form0|female": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0393412262201309,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "amulet/form0|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0398579724133015,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "amulet/form1|female": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0393412262201309,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "amulet/form1|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0398579724133015,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "amulet/form2|female": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0393412262201309,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "amulet/form2|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0398579724133015,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/barbarian|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/barbarian|male": {
+    "at": {
+      "gap": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/bard|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/bard|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/cleric|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/cleric|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/druid|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/druid|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/duelist|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/duelist|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/knight|female": {
+    "at": {
+      "gap": "sprint",
+      "poke": "swing"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0036234431900084,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/knight|male": {
+    "at": {
+      "gap": "carry"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0240534599870443,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/mage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/mage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/monk|female": {
+    "at": {
+      "gap": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/monk|male": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/necromancer|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/necromancer|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/paladin|female": {
+    "at": {
+      "gap": "sprint",
+      "poke": "swing"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0036234431900084,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/paladin|male": {
+    "at": {
+      "gap": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00428755907341838,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/ranger|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/ranger|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/rogue|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/rogue|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/sage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/sage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/warden|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/warden|male": {
+    "at": {
+      "gap": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/warlock|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t0/warlock|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/barbarian|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/barbarian|male": {
+    "at": {
+      "gap": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/bard|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/bard|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/cleric|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/cleric|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/druid|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/druid|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/duelist|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/duelist|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/knight|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "cast"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.18053591854106
+    }
+  },
+  "armour/t1/knight|male": {
+    "at": {
+      "gap": "carry",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0240534599870443,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.47200012781284
+    }
+  },
+  "armour/t1/mage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/mage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/monk|female": {
+    "at": {
+      "gap": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/monk|male": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/necromancer|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/necromancer|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/paladin|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "cast"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.18053591854106
+    }
+  },
+  "armour/t1/paladin|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.47200012781284
+    }
+  },
+  "armour/t1/ranger|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/ranger|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/rogue|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/rogue|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/sage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/sage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/warden|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "cast"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.18053591854106
+    }
+  },
+  "armour/t1/warden|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.47200012781284
+    }
+  },
+  "armour/t1/warlock|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t1/warlock|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/barbarian|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/barbarian|male": {
+    "at": {
+      "gap": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/bard|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/bard|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/cleric|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t2/cleric|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t2/druid|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/druid|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/duelist|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/duelist|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/knight|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "cast"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.18053591854106
+    }
+  },
+  "armour/t2/knight|male": {
+    "at": {
+      "gap": "carry",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0240534599870443,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.47200012781284
+    }
+  },
+  "armour/t2/mage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/mage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/monk|female": {
+    "at": {
+      "gap": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/monk|male": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/necromancer|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/necromancer|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/paladin|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "cast"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.18053591854106
+    }
+  },
+  "armour/t2/paladin|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.47200012781284
+    }
+  },
+  "armour/t2/ranger|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/ranger|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/rogue|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/rogue|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/sage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/sage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/warden|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "cast"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.18053591854106
+    }
+  },
+  "armour/t2/warden|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.47200012781284
+    }
+  },
+  "armour/t2/warlock|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t2/warlock|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/barbarian|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/barbarian|male": {
+    "at": {
+      "gap": "fish",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/bard|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/bard|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/cleric|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/cleric|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/druid|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/druid|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/duelist|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/duelist|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/knight|female": {
+    "at": {
+      "gap": "run",
+      "poke": "sit",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 235,
+    "why": "poke 0.040 in sit (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.019860103726387,
+      "grip": 0.0,
+      "poke": 0.0395156443119049,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t3/knight|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t3/mage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/mage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/monk|female": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/monk|male": {
+    "at": {
+      "gap": "swing",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/necromancer|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/necromancer|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/paladin|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 2,
+    "why": "poke 0.029 in swing (Female_Ranger_Body through Rerebrace at upperarm_l)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0243090819567442,
+      "grip": 0.0,
+      "poke": 0.0294200256466866,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t3/paladin|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t3/ranger|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/ranger|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/rogue|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t3/rogue|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t3/sage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/sage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/warden|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 223,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t3/warden|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t3/warlock|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t3/warlock|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/barbarian|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/barbarian|male": {
+    "at": {
+      "gap": "fish",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/bard|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/bard|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/cleric|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/cleric|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/druid|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/druid|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/duelist|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/duelist|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/knight|female": {
+    "at": {
+      "gap": "run",
+      "poke": "sit",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 235,
+    "why": "poke 0.040 in sit (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.019860103726387,
+      "grip": 0.0,
+      "poke": 0.0395156443119049,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t4/knight|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t4/mage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/mage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/monk|female": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/monk|male": {
+    "at": {
+      "gap": "swing",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/necromancer|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/necromancer|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/paladin|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 2,
+    "why": "poke 0.029 in swing (Female_Ranger_Body through Rerebrace at upperarm_l)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0243090819567442,
+      "grip": 0.0,
+      "poke": 0.0294200256466866,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t4/paladin|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t4/ranger|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/ranger|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/rogue|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t4/rogue|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t4/sage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/sage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/warden|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 223,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t4/warden|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t4/warlock|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t4/warlock|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/barbarian|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/barbarian|male": {
+    "at": {
+      "gap": "fish",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/bard|female": {
+    "at": {
+      "gap": "sprint",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0187246557325125,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/bard|male": {
+    "at": {
+      "gap": "sprint",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0306471716612577,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/cleric|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/cleric|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/druid|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/druid|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/duelist|female": {
+    "at": {
+      "gap": "sprint",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0187246557325125,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/duelist|male": {
+    "at": {
+      "gap": "sprint",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0306471716612577,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/knight|female": {
+    "at": {
+      "gap": "run",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 223,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.019860103726387,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t5/knight|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t5/mage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/mage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/monk|female": {
+    "at": {
+      "gap": "run",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/monk|male": {
+    "at": {
+      "gap": "swing",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/necromancer|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/necromancer|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/paladin|female": {
+    "at": {
+      "gap": "run",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 223,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.019860103726387,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t5/paladin|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t5/ranger|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/ranger|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/rogue|female": {
+    "at": {
+      "gap": "fish",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00347003829665482,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.12253940048191
+    }
+  },
+  "armour/t5/rogue|male": {
+    "at": {
+      "gap": "run",
+      "stretch": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.004694196395576,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.34979599007577
+    }
+  },
+  "armour/t5/sage|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/sage|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/warden|female": {
+    "at": {
+      "gap": "walk",
+      "poke": "swing",
+      "stretch": "mine"
+    },
+    "pass": false,
+    "verts": 223,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0112110832706094,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.94158688161091
+    }
+  },
+  "armour/t5/warden|male": {
+    "at": {
+      "gap": "run",
+      "poke": "block",
+      "stretch": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0213570818305016,
+      "grip": 0.0,
+      "poke": 0.00023578479886055,
+      "stretch": 1.81604884749961
+    }
+  },
+  "armour/t5/warlock|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "armour/t5/warlock|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "banner/std|female": {
+    "at": {
+      "gap": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0331709608435631,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "banner/std|male": {
+    "at": {
+      "gap": "block"
+    },
+    "pass": false,
+    "verts": 0,
+    "why": "gap 0.044 in block (eq_banner)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0442262291908264,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "boots/form0|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "boots/form0|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "boots/form1|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "boots/form1|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/barbarian|female": {
+    "at": {
+      "gap": "fish",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0131311351433396,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.00000266729987
+    }
+  },
+  "calling/barbarian|male": {
+    "at": {
+      "gap": "fish",
+      "stretch": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.00000299536229
+    }
+  },
+  "calling/bard|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/bard|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/cleric|female": {
+    "at": {
+      "gap": "carry",
+      "poke": "carry",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 371,
+    "why": "poke 0.059 in carry (Female_Ranger_Feet_Boots through Robe at calf_l), stretch 5.424 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0106960171833634,
+      "grip": 0.0,
+      "poke": 0.0594626069068909,
+      "stretch": 5.42367777824231
+    }
+  },
+  "calling/cleric|male": {
+    "at": {
+      "gap": "block",
+      "poke": "cast",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 821,
+    "why": "poke 0.060 in cast (Male_Ranger_Feet_Boots through Robe at calf_r), stretch 5.328 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0159623920917511,
+      "grip": 0.0,
+      "poke": 0.0595546960830688,
+      "stretch": 5.3282953895725
+    }
+  },
+  "calling/druid|female": {
+    "at": {
+      "gap": "fish",
+      "poke": "carry",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 371,
+    "why": "poke 0.059 in carry (Female_Ranger_Feet_Boots through Robe at calf_l), stretch 5.424 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0131311351433396,
+      "grip": 0.0,
+      "poke": 0.0594626069068909,
+      "stretch": 5.42367777824231
+    }
+  },
+  "calling/druid|male": {
+    "at": {
+      "gap": "block",
+      "poke": "cast",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 821,
+    "why": "poke 0.060 in cast (Male_Ranger_Feet_Boots through Robe at calf_r), stretch 5.328 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0159623920917511,
+      "grip": 0.0,
+      "poke": 0.0595546960830688,
+      "stretch": 5.3282953895725
+    }
+  },
+  "calling/duelist|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/duelist|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/knight|female": {
+    "at": {
+      "gap": "fish",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00373814906924963,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.99084405991853
+    }
+  },
+  "calling/knight|male": {
+    "at": {
+      "gap": "carry",
+      "stretch": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0240534599870443,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 2.36449224540802
+    }
+  },
+  "calling/mage|female": {
+    "at": {
+      "gap": "carry",
+      "poke": "carry",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 371,
+    "why": "poke 0.059 in carry (Female_Ranger_Feet_Boots through Robe at calf_l), stretch 5.424 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0106960171833634,
+      "grip": 0.0,
+      "poke": 0.0594626069068909,
+      "stretch": 5.42367777824231
+    }
+  },
+  "calling/mage|male": {
+    "at": {
+      "gap": "mine",
+      "poke": "cast",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 821,
+    "why": "poke 0.060 in cast (Male_Ranger_Feet_Boots through Robe at calf_r), stretch 5.328 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0221082512289286,
+      "grip": 0.0,
+      "poke": 0.0595546960830688,
+      "stretch": 5.3282953895725
+    }
+  },
+  "calling/monk|female": {
+    "at": {
+      "gap": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/monk|male": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/necromancer|female": {
+    "at": {
+      "gap": "hit",
+      "poke": "carry",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 371,
+    "why": "poke 0.059 in carry (Female_Ranger_Feet_Boots through Robe at calf_l), stretch 5.424 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0136398915201426,
+      "grip": 0.0,
+      "poke": 0.0594626069068909,
+      "stretch": 5.42367777824231
+    }
+  },
+  "calling/necromancer|male": {
+    "at": {
+      "gap": "block",
+      "poke": "cast",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 821,
+    "why": "poke 0.060 in cast (Male_Ranger_Feet_Boots through Robe at calf_r), stretch 5.328 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0159623920917511,
+      "grip": 0.0,
+      "poke": 0.0595546960830688,
+      "stretch": 5.3282953895725
+    }
+  },
+  "calling/paladin|female": {
+    "at": {
+      "gap": "fish",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 372,
+    "why": "poke 0.060 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00373814906924963,
+      "grip": 0.0,
+      "poke": 0.0599557235836983,
+      "stretch": 1.99084405991853
+    }
+  },
+  "calling/paladin|male": {
+    "at": {
+      "gap": "block",
+      "stretch": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00428755907341838,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 2.36449224540802
+    }
+  },
+  "calling/ranger|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/ranger|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "calling/rogue|female": {
+    "at": {
+      "gap": "hit",
+      "stretch": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0136398915201426,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.00000266729987
+    }
+  },
+  "calling/rogue|male": {
+    "at": {
+      "gap": "block",
+      "stretch": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00851985160261393,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.00000299536229
+    }
+  },
+  "calling/sage|female": {
+    "at": {
+      "gap": "carry",
+      "poke": "carry",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 371,
+    "why": "poke 0.059 in carry (Female_Ranger_Feet_Boots through Robe at calf_l), stretch 5.424 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0106960171833634,
+      "grip": 0.0,
+      "poke": 0.0594626069068909,
+      "stretch": 5.42367777824231
+    }
+  },
+  "calling/sage|male": {
+    "at": {
+      "gap": "block",
+      "poke": "cast",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 821,
+    "why": "poke 0.060 in cast (Male_Ranger_Feet_Boots through Robe at calf_r), stretch 5.328 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0159623920917511,
+      "grip": 0.0,
+      "poke": 0.0595546960830688,
+      "stretch": 5.3282953895725
+    }
+  },
+  "calling/warden|female": {
+    "at": {
+      "gap": "swing",
+      "poke": "swing",
+      "stretch": "sit"
+    },
+    "pass": false,
+    "verts": 221,
+    "why": "poke 0.054 in swing (Superhero_Female through helm at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390619086101651,
+      "grip": 0.0,
+      "poke": 0.0543220043182373,
+      "stretch": 1.99084405991853
+    }
+  },
+  "calling/warden|male": {
+    "at": {
+      "gap": "fish",
+      "stretch": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00986867491155863,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 2.36449224540802
+    }
+  },
+  "calling/warlock|female": {
+    "at": {
+      "gap": "carry",
+      "poke": "carry",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 371,
+    "why": "poke 0.059 in carry (Female_Ranger_Feet_Boots through Robe at calf_l), stretch 5.424 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0106960171833634,
+      "grip": 0.0,
+      "poke": 0.0594626069068909,
+      "stretch": 5.42367777824231
+    }
+  },
+  "calling/warlock|male": {
+    "at": {
+      "gap": "mine",
+      "poke": "cast",
+      "stretch": "block"
+    },
+    "pass": false,
+    "verts": 821,
+    "why": "poke 0.060 in cast (Male_Ranger_Feet_Boots through Robe at calf_r), stretch 5.328 in block (Robe)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0221082512289286,
+      "grip": 0.0,
+      "poke": 0.0595546960830688,
+      "stretch": 5.3282953895725
+    }
+  },
+  "cloak/form0|female": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0222130082547665,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form0|male": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0218060780316591,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form1|female": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0222130082547665,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form1|male": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0218060780316591,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form2|female": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0222130082547665,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form2|male": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0218060780316591,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form3|female": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0222130082547665,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "cloak/form3|male": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0218060780316591,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "gloves/form0|female": {
+    "at": {
+      "gap": "cast",
+      "stretch": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390339433215559,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.74511320151559
+    }
+  },
+  "gloves/form0|male": {
+    "at": {
+      "gap": "swing",
+      "stretch": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0042138728313148,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.51274375444305
+    }
+  },
+  "gloves/form1|female": {
+    "at": {
+      "gap": "cast",
+      "stretch": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00390339433215559,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.74511320151559
+    }
+  },
+  "gloves/form1|male": {
+    "at": {
+      "gap": "swing",
+      "stretch": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0042138728313148,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.51274375444305
+    }
+  },
+  "hat/bell_coif|female": {
+    "at": {
+      "gap": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0203563738614321,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/bell_coif|male": {
+    "at": {
+      "gap": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0182959642261267,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/crown_of_ash|female": {
+    "at": {
+      "gap": "idle"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00736273778602481,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/crown_of_ash|male": {
+    "at": {
+      "gap": "walk"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0211696848273277,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/feather_cap|female": {
+    "at": {
+      "gap": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00376894837245345,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/feather_cap|male": {
+    "at": {
+      "gap": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0110803078860044,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/ford_circlet|female": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00559008587151766,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/ford_circlet|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.018806267529726,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/guard_helm|female": {
+    "at": {
+      "gap": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00757360551506281,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/guard_helm|male": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0224660895764828,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/guild_hood|female": {
+    "at": {
+      "gap": "block",
+      "poke": "idle"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0132876746356487,
+      "grip": 0.0,
+      "poke": 0.00473658740520477,
+      "stretch": 1.0
+    }
+  },
+  "hat/guild_hood|male": {
+    "at": {
+      "gap": "idle"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0364308133721352,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/mask|female": {
+    "at": {
+      "gap": "walk"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00452767452225089,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/mask|male": {
+    "at": {
+      "gap": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0174089428037405,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/miller_cap|female": {
+    "at": {
+      "gap": "block",
+      "poke": "block"
+    },
+    "pass": false,
+    "verts": 4,
+    "why": "poke 0.015 in block (Welded through eq_hat at Head)",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00504747731611133,
+      "grip": 0.0,
+      "poke": 0.0150364339351654,
+      "stretch": 1.0
+    }
+  },
+  "hat/miller_cap|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.019958620890975,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/mire_hood|female": {
+    "at": {
+      "gap": "block",
+      "poke": "idle"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0132876746356487,
+      "grip": 0.0,
+      "poke": 0.00473658740520477,
+      "stretch": 1.0
+    }
+  },
+  "hat/mire_hood|male": {
+    "at": {
+      "gap": "idle"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0364308133721352,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/plumed_helm|female": {
+    "at": {
+      "gap": "walk"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00365002336911857,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/plumed_helm|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0193430185317993,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/straw_hat|female": {
+    "at": {
+      "gap": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00970295257866383,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/straw_hat|male": {
+    "at": {
+      "gap": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0204602852463722,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/watch_helm|female": {
+    "at": {
+      "gap": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00522073963657022,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/watch_helm|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0208159871399403,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/wide_hat|female": {
+    "at": {
+      "gap": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00504747731611133,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "hat/wide_hat|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.019958620890975,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "heraldry/knight|female": {
+    "at": {
+      "gap": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0109146516770124,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "heraldry/knight|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0314231552183628,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "heraldry/mage|female": {
+    "at": {
+      "gap": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0109146516770124,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "heraldry/mage|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0314231552183628,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "heraldry/ranger|female": {
+    "at": {
+      "gap": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0109146516770124,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "heraldry/ranger|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0314231552183628,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "ring/form0|female": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00201257294975221,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "ring/form0|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00121715199202299,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "ring/form1|female": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00201257294975221,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "ring/form1|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00121715199202299,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "ring/form2|female": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00201257294975221,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "ring/form2|male": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.00121715199202299,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_celtic_golden|female": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.045955725312233,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_celtic_golden|male": {
+    "at": {
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0459558296203613,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_heater_2|female": {
+    "at": {
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0479550141096115,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_heater_2|male": {
+    "at": {
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0479551258683205,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_heater|female": {
+    "at": {
+      "grip": "walk"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0421415793895721,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_heater|male": {
+    "at": {
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0421416166424751,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_round_2|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_round_2|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_round|female": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0067495036125183,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "shield/shield_round|male": {
+    "at": {
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.00674957066774368,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "tabard/knight|female": {
+    "at": {
+      "gap": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0131968529894948,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "tabard/knight|male": {
+    "at": {
+      "gap": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0157735794782639,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "tabard/mage|female": {
+    "at": {
+      "gap": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0183553919196129,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "tabard/mage|male": {
+    "at": {
+      "gap": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0232872869819403,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "tabard/ranger|female": {
+    "at": {
+      "gap": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0131968529894948,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "tabard/ranger|male": {
+    "at": {
+      "gap": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0157735794782639,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/BlackAndGoldAxe|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 12.5467620996318,
+      "gap": 0.0,
+      "grip": 0.0370163097977638,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/BlackAndGoldAxe|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 12.5467441703852,
+      "gap": 0.0,
+      "grip": 0.0370163321495056,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_common|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 13.9033367065393,
+      "gap": 0.0,
+      "grip": 0.0297605395317078,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_common|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 13.9033486593704,
+      "gap": 0.0,
+      "grip": 0.0297605246305466,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_rare|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.3702162452506,
+      "gap": 0.0,
+      "grip": 0.0374820791184902,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_rare|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.370229905629,
+      "gap": 0.0,
+      "grip": 0.037481926381588,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_small_golden|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 31.7720319432833,
+      "gap": 0.0,
+      "grip": 0.0378940068185329,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_small_golden|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 31.7720046225267,
+      "gap": 0.0,
+      "grip": 0.0378938466310501,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_uncommon|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.3702162452506,
+      "gap": 0.0,
+      "grip": 0.0313059315085411,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/axe/axe_uncommon|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.370229905629,
+      "gap": 0.0,
+      "grip": 0.0313057750463486,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/bow/bow_A_withString|female": {
+    "at": {
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0237018372863531,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/bow/bow_A_withString|male": {
+    "at": {
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.023702010512352,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/bow/bow_golden|female": {
+    "at": {
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0356271453201771,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/bow/bow_golden|male": {
+    "at": {
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0356271602213383,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/Skeleton_Crossbow|female": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.00578652881085873,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/Skeleton_Crossbow|male": {
+    "at": {
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0057865297421813,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_2handed|female": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.00661304499953985,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_2handed|male": {
+    "at": {
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.00661305710673332,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_common|female": {
+    "at": {
+      "grip": "carry"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0231238920241594,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_common|male": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0231238510459661,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_rare|female": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.018735121935606,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_rare|male": {
+    "at": {
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0187351554632187,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_uncommon|female": {
+    "at": {
+      "grip": "carry"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0231238920241594,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/crossbow/crossbow_uncommon|male": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0231238510459661,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/PushDagger|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 14.8652733421728,
+      "gap": 0.0,
+      "grip": 0.00471598701551557,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/PushDagger|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 14.8653143233078,
+      "gap": 0.0,
+      "grip": 0.00471596419811249,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_common|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 3.67592926412541,
+      "gap": 0.0,
+      "grip": 0.0292110424488783,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_common|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 3.67594890091927,
+      "gap": 0.0,
+      "grip": 0.0292108859866858,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_golden|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": false,
+    "verts": 0,
+    "why": "axis 86.545 in swing ()",
+    "worst": {
+      "axis": 86.54487117179,
+      "gap": 0.0,
+      "grip": 0.0340885184705257,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_golden|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": false,
+    "verts": 0,
+    "why": "axis 86.545 in swing ()",
+    "worst": {
+      "axis": 86.5448575114117,
+      "gap": 0.0,
+      "grip": 0.0340886488556862,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_rare|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000250684909623161,
+      "gap": 0.0,
+      "grip": 0.0243987385183573,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_rare|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000265177852754822,
+      "gap": 0.0,
+      "grip": 0.0243986286222935,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_uncommon|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000267322708912031,
+      "gap": 0.0,
+      "grip": 0.0242866203188896,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/dagger/dagger_uncommon|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000280929986950205,
+      "gap": 0.0,
+      "grip": 0.0242865048348904,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/AxeModel|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 10.5478201541157,
+      "gap": 0.0,
+      "grip": 0.0199426226317883,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/AxeModel|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 10.5478064937373,
+      "gap": 0.0,
+      "grip": 0.0199427977204323,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axeDouble_common|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 13.7004066636564,
+      "gap": 0.0,
+      "grip": 0.0300673898309469,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axeDouble_common|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 13.7004280079975,
+      "gap": 0.0,
+      "grip": 0.0300673507153988,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axeDouble_rare|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.0780190450102,
+      "gap": 0.0,
+      "grip": 0.0370719134807587,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axeDouble_rare|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.0779900167062,
+      "gap": 0.0,
+      "grip": 0.037071842700243,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axeDouble_uncommon|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.0770201298441,
+      "gap": 0.0,
+      "grip": 0.0317024104297161,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axeDouble_uncommon|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 23.0770389128643,
+      "gap": 0.0,
+      "grip": 0.0317022353410721,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axe_double_golden|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 4.12249471602366,
+      "gap": 0.0,
+      "grip": 0.0257919076830149,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greataxe/axe_double_golden|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 4.12247977498485,
+      "gap": 0.0,
+      "grip": 0.0257918816059828,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/GreatSword|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0504627049083104,
+      "gap": 0.0,
+      "grip": 0.0180837661027908,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/GreatSword|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0504576889881386,
+      "gap": 0.0,
+      "grip": 0.0180837288498878,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/sword_2handed_color|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00625587089604818,
+      "gap": 0.0,
+      "grip": 0.0361318290233612,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/sword_2handed_color|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00624121500429641,
+      "gap": 0.0,
+      "grip": 0.0361318662762642,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/sword_2handed|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00625587089604818,
+      "gap": 0.0,
+      "grip": 0.0361318290233612,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/sword_2handed|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00624121500429641,
+      "gap": 0.0,
+      "grip": 0.0361318662762642,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/sword_big_golden|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "carry"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0053214123051725,
+      "gap": 0.0,
+      "grip": 0.024100486189127,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/greatsword/sword_big_golden|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00532515006616483,
+      "gap": 0.0,
+      "grip": 0.0241005942225456,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/Jeweled_Warhammer|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 17.8984748615253,
+      "gap": 0.0,
+      "grip": 0.0191657636314631,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/Jeweled_Warhammer|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "carry"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 17.8984833992617,
+      "gap": 0.0,
+      "grip": 0.0191657170653343,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_common|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000784460764407977,
+      "gap": 0.0,
+      "grip": 0.0291328765451908,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_common|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "idle"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000804062279661015,
+      "gap": 0.0,
+      "grip": 0.0291328262537718,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_double_golden|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 20.2744876454557,
+      "gap": 0.0,
+      "grip": 0.0392027273774147,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_double_golden|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 20.2744739850774,
+      "gap": 0.0,
+      "grip": 0.0392027571797371,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_rare|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 31.2064991101954,
+      "gap": 0.0,
+      "grip": 0.0307732317596674,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_rare|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 31.2065161856684,
+      "gap": 0.0,
+      "grip": 0.0307730603963137,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_uncommon|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 31.7070051272902,
+      "gap": 0.0,
+      "grip": 0.030464731156826,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/mace/hammer_uncommon|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 31.707015372574,
+      "gap": 0.0,
+      "grip": 0.0304645728319883,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/quarterstaff/OrbStaff|female": {
+    "at": {
+      "grip": "walk"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0480347983539104,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/quarterstaff/OrbStaff|male": {
+    "at": {
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0480347685515881,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/quarterstaff/SunStaff|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/quarterstaff/SunStaff|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/quarterstaff/staff|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0414680689573288,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/quarterstaff/staff|male": {
+    "at": {
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0414679236710072,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sceptre/sceptre_golden|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0155001701787114,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sceptre/sceptre_golden|male": {
+    "at": {
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0155001636594534,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/GlaiveWIP|female": {
+    "at": {
+      "grip": "swing"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0306229088455439,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/GlaiveWIP|male": {
+    "at": {
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0306228455156088,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/halberd|female": {
+    "at": {
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0354567132890224,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/halberd|male": {
+    "at": {
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0354568213224411,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/spear_A|female": {
+    "at": {
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0354567132890224,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/spear_A|male": {
+    "at": {
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0354568213224411,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/spear_golden|female": {
+    "at": {
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.00347523298114538,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/spear/spear_golden|male": {
+    "at": {
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.00347511353902519,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/GoldenStaff|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0341769643127918,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/GoldenStaff|male": {
+    "at": {
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0341768711805344,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/MoonStaff|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/MoonStaff|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/staff_common|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0234775580465794,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/staff_common|male": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0234774313867092,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/staff_rare|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0194945577532053,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/staff_rare|male": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0194944068789482,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/staff_uncommon|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0307247694581747,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/staff/staff_uncommon|male": {
+    "at": {
+      "grip": "cast"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0307246800512075,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/LongSwordModel|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.444892135592876,
+      "gap": 0.0,
+      "grip": 0.00535045191645622,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/LongSwordModel|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.444899259266737,
+      "gap": 0.0,
+      "grip": 0.00535058462992311,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_common|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0000685197319104821,
+      "gap": 0.0,
+      "grip": 0.0374386571347713,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_common|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000085520368063192,
+      "gap": 0.0,
+      "grip": 0.0374384745955467,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_golden|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00626609992141833,
+      "gap": 0.0,
+      "grip": 0.0337193608283997,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_golden|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.00627007447119536,
+      "gap": 0.0,
+      "grip": 0.0337191931903362,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_rare|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0000466992532708239,
+      "gap": 0.0,
+      "grip": 0.0378493964672089,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_rare|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0000550168762151656,
+      "gap": 0.0,
+      "grip": 0.0378492549061775,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_uncommon|female": {
+    "at": {
+      "axis": "swing",
+      "grip": "hit"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.000061526887240282,
+      "gap": 0.0,
+      "grip": 0.0419784486293793,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/sword/sword_uncommon|male": {
+    "at": {
+      "axis": "swing",
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0000713210268703974,
+      "gap": 0.0,
+      "grip": 0.04197833314538,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/OrbStaff|female": {
+    "at": {
+      "grip": "walk"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0480347983539104,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/OrbStaff|male": {
+    "at": {
+      "grip": "fish"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0480347685515881,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/SunStaff|female": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/SunStaff|male": {
+    "at": {},
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/wand_A|female": {
+    "at": {
+      "grip": "run"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0327710956335068,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/wand_A|male": {
+    "at": {
+      "grip": "mine"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0327711813151836,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/wand|female": {
+    "at": {
+      "grip": "block"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0375272445380688,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  },
+  "weapon/wand/wand|male": {
+    "at": {
+      "grip": "sprint"
+    },
+    "pass": true,
+    "verts": 0,
+    "why": "",
+    "worst": {
+      "axis": 0.0,
+      "gap": 0.0,
+      "grip": 0.0375272482633591,
+      "poke": 0.0,
+      "stretch": 1.0
+    }
+  }
+}

@@ -14,7 +14,7 @@ const LIMIT := {"poke": 0.015, "gap": 0.04, "grip": 0.05, "axis": 35.0, "stretch
 const COVERS := {"Breast": ["spine_01", "spine_02", "spine_03"], "Fauld": ["pelvis"], "Cuisse": ["thigh_l", "thigh_r"],
 		"Greave": ["calf_l", "calf_r"], "Rerebrace": ["upperarm_l", "upperarm_r"]}
 const POSES := {"idle": "Idle", "walk": "Walking_A", "run": "Running_B", "swing": "1H_Melee_Attack_Chop",
-		"cast": "Spellcast_Shoot", "sit": "Sit_Chair_Idle", "fish": "Holding_A", "mine": "Pickaxing", "carry": "Walking_C"}
+		"cast": "Spellcast_Shoot", "sit": "Sit_Chair_Idle", "fish": "Holding_A", "mine": "Pickaxing", "carry": "Walking_C", "sprint": "Running_A", "block": "Block", "hit": "Hit_A"}
 
 var t: Node
 var out := {}
@@ -33,10 +33,13 @@ func run(h) -> void:
 	f.store_string(JSON.stringify(out, "  "))
 	f.close()
 	var fails := 0
+	var verts := 0
 	for k in out:
+		verts += int(out[k].get("verts", 0))
 		if not bool(out[k]["pass"]):
 			fails += 1
-	print("[FIT] done cases=", out.size(), " fail=", fails)
+	print("[FIT] done cases=", out.size(), " fail=", fails, " poking_points=", verts)
+	h.get_tree().quit()
 
 ## a plain grey room of its own: the town's four stream panes and HUD cover anything drawn in the main view
 var _vp: SubViewport
@@ -72,8 +75,8 @@ func _cases() -> Array:
 	var items: Dictionary = Roster.items()
 	for cls: String in UniversalBody.HEROES:
 		list.append({"name": "calling/%s" % cls, "class": cls, "hero": {}})
-	for tier in range(1, Gear.ARMOUR_LOOK.size()):
-		for cls in ["knight", "bard", "mage"]:            # plate calling, bare-headed soft calling, robed calling
+	for tier in range(0, Gear.ARMOUR_LOOK.size()):
+		for cls: String in UniversalBody.HEROES:
 			list.append({"name": "armour/t%d/%s" % [tier, cls], "class": cls, "hero": {"armour": tier},
 					"only": "Breast,Fauld,Cuisse,Greave,Rerebrace,helm"})
 	for kind: String in Gear.KINDS:
@@ -158,6 +161,7 @@ func _measure(h, stage: Node3D, c: Dictionary, female: bool) -> void:
 	var worst := {"poke": 0.0, "gap": 0.0, "grip": 0.0, "axis": 0.0, "stretch": 1.0}
 	var at := {}
 	var who := {}
+	var total_poke := 0
 	for pose: String in POSES:
 		if ap != null:
 			var clip := _clip(ap, String(POSES[pose]))
@@ -170,6 +174,8 @@ func _measure(h, stage: Node3D, c: Dictionary, female: bool) -> void:
 		var m := _pose_numbers(body, sk, c)
 		if pose != "swing":
 			m["axis"] = 0.0
+		total_poke += int(m.get("count", 0))
+		m.erase("count")
 		var w: Dictionary = m["who"]
 		m.erase("who")
 		for k: String in m:
@@ -181,7 +187,7 @@ func _measure(h, stage: Node3D, c: Dictionary, female: bool) -> void:
 	for k: String in LIMIT:
 		if float(worst[k]) > float(LIMIT[k]):
 			why.append("%s %.3f in %s (%s)" % [k, worst[k], at.get(k, "?"), who.get(k, "")])
-	out[id] = {"pass": why.is_empty(), "why": ", ".join(why), "worst": worst, "at": at}
+	out[id] = {"pass": why.is_empty(), "why": ", ".join(why), "worst": worst, "at": at, "verts": total_poke}
 	print("[FIT] ", "PASS " if why.is_empty() else "FAIL ", id, "  ", ", ".join(why))
 	if OS.get_environment("JESTS_FIT_SHOT") != "":
 		var pose := String(at.get("poke", "idle"))
@@ -384,6 +390,8 @@ func _pose_numbers(body: Node3D, sk: Skeleton3D, c: Dictionary) -> Dictionary:
 					var q = Geometry3D.ray_intersects_triangle(axis, dir, gv[gi[f]], gv[gi[f + 1]], gv[gi[f + 2]])
 					if q != null:
 						hit = maxf(hit, axis.distance_to(q))       # the outermost layer of the piece
+				if hit >= 0.0 and r - hit > float(LIMIT["poke"]) and r - hit < 0.06:
+					res["count"] = int(res.get("count", 0)) + 1
 				if hit >= 0.0 and r - hit < 0.06 and r - hit > float(res["poke"]):
 					res["poke"] = r - hit
 					res["who"]["poke"] = "%s through %s at %s" % [bp["name"], tag, sk.get_bone_name(bb[k])]

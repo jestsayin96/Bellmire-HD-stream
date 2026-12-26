@@ -42,8 +42,11 @@ static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Co
 					if t > slit:
 						gap = (t - slit) / (1.0 - slit) * 0.11 * (1.0 if c < segs / 2 else -1.0) * pow(absf(cos(a * 0.5)), 6.0)
 					var wob := 1.0 + pleat * sin(a * 11.0) * t
-					var rx := lerpf(0.175, flare, pow(t, 0.8)) * wob
-					var rz := lerpf(0.150, flare * 0.86, pow(t, 0.8)) * wob
+					var rx := lerpf(0.192, flare, pow(t, 0.7)) * wob
+					var rz := lerpf(0.170, flare * 0.86, pow(t, 0.7)) * wob
+					var nip := maxf(0.0, 1.0 - t * 5.0)        # taken in at the waist, no shelf under the belt
+					rx -= 0.020 * nip
+					rz -= 0.016 * nip
 					var p := Vector3(sin(a + gap) * rx, y, hips.z + 0.01 + cos(a + gap) * rz)
 					pts[Vector2i(c, r)] = p
 			for r in range(first, last):
@@ -53,8 +56,8 @@ static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Co
 						var p: Vector3 = pts[q]
 						var t := float(q.y) / rows
 						var leg := clampf((t - 0.06) * 1.5, 0.0, 0.92)
-						var left := smoothstep(-0.11, 0.11, p.x)      # left is +x
-						var low := clampf((knee + 0.06 - p.y) / 0.16, 0.0, 0.85)
+						var left := smoothstep(-0.06, 0.06, p.x)      # left is +x
+						var low := clampf((knee + 0.08 - p.y) / 0.14, 0.0, 0.97)
 						var side := 1 if p.x >= 0.0 else 2
 						var other := 3 - side
 						var main := left if side == 1 else 1.0 - left

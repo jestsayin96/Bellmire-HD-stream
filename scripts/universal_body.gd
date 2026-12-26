@@ -228,7 +228,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
             mi.set_surface_override_material(s, mat)
     part.free()
     if d.has("robe"):
-        var skirt := ArmourKit.skirt(sk, 0.07, 0.31, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55))
+        var skirt := ArmourKit.skirt(sk, 0.07, 0.40, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55))
         skirt.name = "Skirt"
         skirt.set_meta("part", "Robe")
     body.set_meta("female", female)

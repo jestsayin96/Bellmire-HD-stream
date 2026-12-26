@@ -75,6 +75,10 @@ func try_ability(m: Dictionary, tgt: Monster, foes: Array, alive: Array, delta: 
 	_run(pick, m, tgt, foes, alive)
 	return true
 
+## playable mode: a person picks the ability (their own cooldowns), this only carries it out
+func use(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array) -> void:
+	_run(a, m, tgt, foes, alive)
+
 func _useful(a: Dictionary, m: Dictionary, tgt: Monster, alive: Array) -> bool:
 	var kind := String(a["kind"])
 	if kind in ["heal", "healall"]:

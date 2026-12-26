@@ -5,6 +5,7 @@ extends Node3D
 ##   drag either mouse button   look round       wheel   zoom
 ##   right button turns your character with the camera; both buttons run forward
 ##   H   hide / show the key help
+##   Tab or left click: target    right click a creature: attack    1-4: hotbar    Esc: clear target
 
 const RUN := 5.6
 const WALK := 2.2
@@ -29,6 +30,10 @@ var _moving := false
 var _solids: RtsCamera        # never added to the tree: only its list of houses, towers, wall and props
 var _help: Label
 var test_move := Vector2.ZERO # tests steer with this (x right, y forward)
+var arena: Node               # the training ground: targeting, hotbar, creatures
+var frozen := false           # knocked out
+var _press := Vector2.ZERO
+var _dragged := 0.0
 
 func setup(t: Node3D) -> void:
 	town = t
@@ -51,7 +56,7 @@ func setup(t: Node3D) -> void:
 	layer.layer = 40
 	add_child(layer)
 	_help = Label.new()
-	_help.text = "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nPractice copy: nothing here is saved and Twitch is off"
+	_help.text = "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-4: abilities\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
 	_help.position = Vector2(16, 12)
 	_help.add_theme_font_size_override("font_size", 18)
 	_help.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -59,6 +64,9 @@ func setup(t: Node3D) -> void:
 	layer.add_child(_help)
 	yaw = body.rotation.y + PI
 	_place_camera(1.0)
+	arena = load("res://scripts/player/arena.gd").new()
+	add_child(arena)
+	arena.setup(self)
 	print("[PLAY] driving ", body.person_name, " level ", town.economy.town_level, " at ", body.global_position)
 
 ## the stream camera wants huge name plates and rings; at eye level they fill the screen
@@ -94,14 +102,31 @@ func _take_hero() -> void:
 	body = town.heroes[uid]
 	body.driven = true
 	town.people.erase(body)   # the crowd never shoves the player or thins them out with distance
+	go_to_square()
+	for c in body.get_children():
+		if c is Label3D or c.name == "SelectRing":
+			c.visible = false
+
+func go_to_square() -> void:
 	var start: Vector3 = town._post_clear(town._market_pos + Vector3(4.0, 0.0, 9.0), 0.6)
 	start.y = town.height_at(start.x, start.z)
 	body.global_position = start
 	body.rotation.y = PI
 	body.reset_physics_interpolation()
-	for c in body.get_children():
-		if c is Label3D or c.name == "SelectRing":
-			c.visible = false
+
+func still() -> bool:
+	return not _moving
+
+func _click(button: int, down: bool, at: Vector2) -> void:
+	if down:
+		_press = at
+		_dragged = 0.0
+	elif _dragged < 8.0 and arena != null:
+		var m: Monster = arena.pick(_press)
+		if m != null:
+			arena.set_target(m)
+			if button == MOUSE_BUTTON_RIGHT:
+				arena.start_attack()
 
 func _exit_tree() -> void:
 	if _solids != null:
@@ -113,8 +138,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 		match ev.button_index:
 			MOUSE_BUTTON_LEFT:
 				_lmb = ev.pressed
+				_click(MOUSE_BUTTON_LEFT, ev.pressed, ev.position)
 			MOUSE_BUTTON_RIGHT:
 				_rmb = ev.pressed
+				_click(MOUSE_BUTTON_RIGHT, ev.pressed, ev.position)
 			MOUSE_BUTTON_WHEEL_UP:
 				if ev.pressed:
 					dist = maxf(NEAR_D * 2.0, dist - 0.8)
@@ -123,10 +150,22 @@ func _unhandled_input(ev: InputEvent) -> void:
 					dist = minf(FAR_D, dist + 0.8)
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _lmb or _rmb else Input.MOUSE_MODE_VISIBLE
 	elif ev is InputEventMouseMotion and (_lmb or _rmb):
+		_dragged += ev.screen_relative.length()
 		yaw -= ev.screen_relative.x * 0.004
 		pitch = clampf(pitch - ev.screen_relative.y * 0.004, deg_to_rad(-70.0), deg_to_rad(35.0))
-	elif ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_H:
-		_help.visible = not _help.visible
+	elif ev is InputEventKey and ev.pressed and not ev.echo:
+		match ev.physical_keycode:
+			KEY_H:
+				_help.visible = not _help.visible
+			KEY_TAB:
+				if arena != null:
+					arena.tab_target()
+			KEY_ESCAPE:
+				if arena != null:
+					arena.set_target(null)
+			KEY_1, KEY_2, KEY_3, KEY_4:
+				if arena != null:
+					arena.use_slot(ev.physical_keycode - KEY_1)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -149,12 +188,16 @@ func _wish() -> Vector2:
 	return v
 
 func _physics_process(delta: float) -> void:
-	if body == null or not is_instance_valid(body):
+	if body == null or not is_instance_valid(body) or frozen:
+		_moving = false
 		return
 	var w := _wish()
 	_moving = w != Vector2.ZERO
 	if _rmb and not _moving:
 		body.rotation.y = yaw + PI
+	var ap: AnimationPlayer = body._anim
+	if ap != null and not ap.is_playing() and not body.fallen:   # a swing ended: back to the run or the stand
+		Rig.play(ap, "Running_A" if _moving else Rig.idle_of(ap))
 	if not _moving:
 		return
 	w = w.normalized()
@@ -162,7 +205,10 @@ func _physics_process(delta: float) -> void:
 	var right := Vector3(-fwd.z, 0.0, fwd.x)
 	var dir := fwd * w.y + right * w.x
 	body.rotation.y = atan2(dir.x, dir.z)      # no strafe or backpedal clips yet: face the way you go
-	var left := (WALK if Input.is_physical_key_pressed(KEY_SHIFT) else RUN) * minf(delta, 0.05)
+	var pace := WALK if Input.is_physical_key_pressed(KEY_SHIFT) else RUN
+	if arena != null and arena.sprint_t > 0.0:
+		pace *= 1.5
+	var left := pace * minf(delta, 0.05)
 	while left > 0.0:
 		var s := minf(left, STEP)
 		left -= s

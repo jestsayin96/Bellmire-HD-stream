@@ -32,7 +32,9 @@ Your decisions so far: third-person WoW style, no first person; every building g
 
 ## Progress
 
-26 Dec: Stage 1 steps 1 to 3 are in (play-mode switch, WASD walking with walls, fences and water, orbit camera). Start with `PLAY.bat`. It runs on a copy of the live saves with Twitch and the hub off, and saves nothing. Not yet: targeting, combat, talking, shops, doors.
+26 Dec: Stage 1 steps 1 to 3 are in (play-mode switch, WASD walking with walls, fences and water, orbit camera). Start with `PLAY.bat`. It runs on a copy of the live saves with Twitch and the hub off, and saves nothing. Not yet: talking, shops, doors.
+
+26 Dec, later: steps 4 and 5 are in, and the fighting part of step 6. Four training creatures wait south of town. Tab or click to target, right click to auto-attack, keys 1 to 4 for the two class abilities, Second Wind and Sprint. Knocked out means waking by the square. Player-only numbers live in `scripts/player/arena.gd`; the stream game is unchanged. No XP, gold or loot yet. Checks: `tools/_play_fight_test.gd` and `tools/_play_test.gd`.
 
 ## The eight questions
 

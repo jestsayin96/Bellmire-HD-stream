@@ -165,9 +165,32 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         g.name = "staff_grip"
         g.set("held", m)
         att.add_child(g)
+    if held_file.begins_with("spellbook"):
+        _leather_bound(m)
     if glow > 0.0:
         ignite(m, glow)
     return m
+
+## The pack's spellbooks are bright pink: the same painting in greys, bound in dark leather.
+static var _grey_tex := {}
+static func _leather_bound(n: Node) -> void:
+    for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+        for i in range(mi.mesh.get_surface_count()):
+            var src := mi.get_active_material(i) as BaseMaterial3D
+            if src == null or src.albedo_texture == null:
+                continue
+            var key := src.albedo_texture.get_rid()
+            if not _grey_tex.has(key):
+                var img := src.albedo_texture.get_image()
+                if img.is_compressed():
+                    img.decompress()
+                img.convert(Image.FORMAT_L8)
+                img.convert(Image.FORMAT_RGBA8)
+                _grey_tex[key] = ImageTexture.create_from_image(img)
+            var d := src.duplicate() as BaseMaterial3D
+            d.albedo_texture = _grey_tex[key]
+            d.albedo_color = Color(0.78, 0.56, 0.36)
+            mi.set_surface_override_material(i, d)
 
 ## Mr E 15 Dec: "holding a lantern like a piece of bread", "drinking but not from the handle". Turned with
 ## the hand slot, both lay sideways as soon as the arm swung (and the left slot is mirrored, so a lantern

@@ -255,13 +255,14 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         HeadwearScript.wear(body, sk, "wizard_hat", d["hat"], "eq_wizard")
     # the pack's hood lets the crown of the head through: stand it out a finger
     for mi: MeshInstance3D in _meshes(body):
-        if String(mi.name).contains("Hood"):
+        var out_by := 0.014 if String(mi.name).contains("Hood") else (MANTLE_OUT if String(mi.get_meta("part", "")) == "Mantle" else 0.0)
+        if out_by > 0.0:
             for s in mi.mesh.get_surface_count():
                 var src := mi.get_active_material(s) as BaseMaterial3D
                 if src:
                     var gm := src.duplicate() as BaseMaterial3D
                     gm.grow = true
-                    gm.grow_amount = 0.014
+                    gm.grow_amount = out_by
                     gm.cull_mode = BaseMaterial3D.CULL_DISABLED
                     mi.set_surface_override_material(s, gm)
     body.set_meta("universal", true)
@@ -789,6 +790,7 @@ static func _cover(mi: MeshInstance3D, mat: Material, show := true) -> void:
 
 ## ---- the cloak: a sheet of our own that hangs and clears the legs (cape.gdshader, cape.gd)
 const CAPE_SHADER := "res://assets/shaders/cape.gdshader"
+const MANTLE_OUT := 0.026
 static var _cape_mesh: ArrayMesh
 
 static func _cloth_mat(col: Color) -> ShaderMaterial:
@@ -834,6 +836,9 @@ static func _cloak(body: Node3D, sk: Skeleton3D, col: Color, show: bool) -> void
     drive.deep = Vector3((bone.call("neck_01") as Vector3).z - surface_z(body, y - 0.08, false),
             (bone.call("spine_02") as Vector3).z - surface_z(body, (bone.call("spine_02") as Vector3).y, false),
             (bone.call("pelvis") as Vector3).z - surface_z(body, (bone.call("pelvis") as Vector3).y, false)) + Vector3(0.082, 0.072, 0.052)
+    for c in sk.get_children():
+        if c is MeshInstance3D and String(c.get_meta("part", "")) == "Mantle" and (c as MeshInstance3D).visible:
+            drive.deep += Vector3(MANTLE_OUT + 0.03, MANTLE_OUT + 0.02, 0.0)
     mi.add_child(drive)
 
 ## a dome over each knee, where the thigh and shin plates stop
@@ -1237,7 +1242,7 @@ static func on_back(body: Node3D, att: BoneAttachment3D, m: Node3D) -> void:
 const HAND_K := 0.62
 ## pieces still too big for a realistic fist after HAND_K
 const HELD_K := {"WarhammerModel.glb": 0.7, "Skeleton_Crossbow.gltf": 0.7, "crossbow_2handed.gltf": 0.8, "AxeModel.glb": 0.85,
-        "shield_square.gltf": 0.8}
+        "shield_square.gltf": 0.8, "spellbook_closed.gltf": 0.6, "spellbook_open.gltf": 0.6}
 
 ## one townsperson of a trade; `seed_i` picks hair and hair colour
 static func person(role: String, seed_i: int, female: bool) -> Node3D:

@@ -1,5 +1,6 @@
 extends Node
 class_name Raids
+const Bank := preload("res://scripts/audio_bank.gd")   # not the autoload name: bare test scripts have no autoloads
 
 ## SV-208-B: detect laptop GPU at startup. jestai (Mr E's live rig) is an
 ## RTX 2060; anything in the 2060 / 1660 / GTX / RTX 20 / RTX 30 bands is
@@ -442,7 +443,7 @@ func _say(line: String) -> void:
 	# FX-25 followup: ring the Chronicle entry chime like chronicle_line does,
 	# so raid narration sounds as weighty as town growth / E3PO lines. SFX is
 	# throttled 1s inside AudioBank so burst raid lines won't spam.
-	AudioBank.play_chronicle_entry()
+	Bank.play_chronicle_entry()
 	(town.get("feed") as Array).append(line)
 	if town.has_method("tag_feed"):
 		town.call("tag_feed", "raid")       # D60
@@ -1664,7 +1665,7 @@ func _track_jestiny_damage(uid: String, dmg: float, killed: bool) -> void:
 	if killed:
 		_bits_summon_killing_blow_uid = uid
 		# SV-199-A: killing-blow victory laugh (town wins)
-		AudioBank.play_jestiny_victory_laugh()
+		Bank.play_jestiny_victory_laugh()
 
 ## SV-191-P: resolve a viewer's display name from the roster. Falls back to the
 ## uid if the hero dict is missing a name field.
@@ -2365,7 +2366,7 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 				_jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
 				# SV-199-A: fool's step teleport sfx
 				if town != null:
-					AudioBank.play_3d(town, AudioBank.pick_variant(AudioBank.JESTINY_FOOLSTEP), -4.0, pos)
+					Bank.play_3d(town, Bank.pick_variant(Bank.JESTINY_FOOLSTEP), -4.0, pos)
 				continue
 		# 3. Bomb on the nearest defender within 40m.
 		if float(js["bomb_cd"]) <= 0.0:
@@ -2380,7 +2381,7 @@ func _tick_jestiny(delta: float, _defs: Array) -> void:
 				_jestiny_play_sound(JESTINY_LAUGH_AUDIO, pos, JESTINY_LAUGH_DB)
 				# SV-199-A: bomb burst sfx at impact
 				if town != null:
-					AudioBank.play_3d(town, AudioBank.pick_variant(AudioBank.JESTINY_BOMB_BURST), -4.0, (tgt as Node3D).global_position)
+					Bank.play_3d(town, Bank.pick_variant(Bank.JESTINY_BOMB_BURST), -4.0, (tgt as Node3D).global_position)
 				continue
 		# 4. Card fan - up to 3 defenders within 40m.
 		if float(js["card_cd"]) <= 0.0:
@@ -2406,12 +2407,12 @@ func _jestiny_check_phase_gates(hp_frac: float, r: Dictionary, _js: Dictionary) 
 		_jestiny_phase = 2
 		_jestiny_announce(JESTINY_TAUNT_ON_PHASE2[randi() % JESTINY_TAUNT_ON_PHASE2.size()])
 		# SV-199-A: phase 2 stinger (UI, non-positional)
-		AudioBank.play_2d(AudioBank.pick_variant(AudioBank.JESTINY_PHASE2_STINGER), -2.0)
+		Bank.play_2d(Bank.pick_variant(Bank.JESTINY_PHASE2_STINGER), -2.0)
 	if _jestiny_phase <= 2 and hp_frac <= JESTINY_PHASE3_HP_FRAC:
 		_jestiny_phase = 3
 		_jestiny_announce(JESTINY_TAUNT_ON_PHASE3[randi() % JESTINY_TAUNT_ON_PHASE3.size()])
 		# SV-199-A: phase 3 stinger
-		AudioBank.play_2d(AudioBank.pick_variant(AudioBank.JESTINY_PHASE3_STINGER), -2.0)
+		Bank.play_2d(Bank.pick_variant(Bank.JESTINY_PHASE3_STINGER), -2.0)
 		# SV-191-S: teleport to town-square center with a Fool's-Step puff.
 		var n: Node3D = r.get("node")
 		if is_instance_valid(n) and town != null and town.has_method("_town_center"):

@@ -1,5 +1,6 @@
 class_name Monster
 extends Node3D
+const Bank := preload("res://scripts/audio_bank.gd")   # not the autoload name: bare test scripts have no autoloads
 ## A creature of the dungeon, built from a Bestiary def. Loads the body,
 ## normalises its size, maps its animations, arms it (Gear), tints it for its
 ## strain (with a glow when the strain has one), and - for the eight lords -
@@ -41,7 +42,7 @@ func _ready() -> void:
     var _spawn_fam := String(def.get("family", ""))
     var _spawn_name := String(def.get("name", ""))
     var _spawn_boss := bool(def.get("boss", false))
-    AudioBank.play_enemy_spawn_for(_spawn_fam, _spawn_name, _spawn_boss, self, global_position)
+    Bank.play_enemy_spawn_for(_spawn_fam, _spawn_name, _spawn_boss, self, global_position)
     # L29a: a lord's phase count is DATA, not decoration, so it is set before anything that can
     # bail out. _ready returns early when the body model will not load, and a lord that lost its
     # mesh should still fight in phases - the fight is not the model.
@@ -1561,7 +1562,7 @@ func die() -> void:
     # SV-199-D: death sfx by family / boss flag
     var _fam := String(def.get("family", ""))
     var _boss := bool(def.get("boss", false))
-    AudioBank.play_death_for(_fam, _boss, self, global_position)
+    Bank.play_death_for(_fam, _boss, self, global_position)
     _play("die")
     if _ap == null and _body:
         # SYSTEM 10: no death clip - the unrigged body keels over onto its side before it sinks

@@ -25,7 +25,8 @@ const WELCOME_GAP_S := 300.0
 const FALLBACK := {"dungeon_abyss_loop": "dungeon_deep_loop", "shadow_hall_loop": "shrine_ambient_loop",
 		"coven_loop": "shrine_ambient_loop", "season_spring_loop": "town_night_loop", "season_summer_loop": "menagerie_day_loop",
 		"season_autumn_loop": "town_night_loop", "season_winter_loop": "town_night_loop", "sub_feast_loop": "festival_grand_loop",
-		"tavern_tune_2": "tavern_tune_1", "tavern_tune_3": "tavern_tune_1"}
+		"tavern_tune_2": "tavern_tune_1", "tavern_tune_3": "tavern_tune_1",
+		"season_start_fanfare": "town_crier_fanfare"}
 ## state -> track; the order of ORDER is the priority, highest first
 const TRACKS := {"dragon": "dragon_shadow_overture", "boss": "combat_loop_boss", "fight": "combat_loop_standard",
 		"arena": "combat_rally_arena_loop", "festival": "festival_grand_loop", "dungeon_shallow": "dungeon_shallow_loop",
@@ -91,7 +92,10 @@ static func want(st: String, secs: float) -> void:
 static func cue(name: String) -> void:
 	if _i == null or not is_instance_valid(_i):
 		return
-	var s := _i._load("music/%s.ogg" % name)
+	var path := _i.track_path(name)
+	if path == "":
+		return
+	var s := _i._load(path)
 	if s != null:
 		var one := AudioStreamPlayer.new()
 		one.bus = "Music"

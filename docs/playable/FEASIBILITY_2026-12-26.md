@@ -6,7 +6,7 @@ Audit only. No game code, asset or save was changed. Line numbers are as of comm
 
 | stage | answer | rough size (Claude Code sessions) | confidence |
 |---|---|---|---|
-| 1. You walk, talk, shop and fight in the town | **Yes** | 8 to 11 | fairly good |
+| 1. You walk, talk, shop and fight in the town | **Yes** | 17 to 24, every building walk-in (your choice, 26 Dec) | walking: fairly good; interiors: low until the first one is built |
 | 2. A few viewers join you | **Maybe** | 14 to 22 more | low until a spike is done |
 | 3. Rented dedicated server | **Maybe, later** | 6 to 10 more | low |
 | Playing in a web browser | **No** | | the game is far too big for it |
@@ -22,6 +22,8 @@ Audit only. No game code, asset or save was changed. Line numbers are as of comm
 3. **Combat is dice, not timing.** Blocking, dodging and aiming have to be built new.
 4. **The world code is not split into "run the world" and "draw the world".** That split is most of the work for co-op.
 5. **Video memory.** About 6 GB at full quality, on your PC and on every viewer's.
+
+**Your decision (26 Dec): every building gets an inside.** See "Every building walk-in" below. It roughly doubles stage 1.
 
 **Recommended order**
 1. Stage 1, third person, fighting only in the town and meadow (not the dungeon).
@@ -185,7 +187,35 @@ The `user://` files are not packed into the exe, and `export_presets.cfg` exclud
 | 6 | hand combat and a meadow training ground | new `player_combat.gd`, `training.gd`; small additions to `monster.gd` | 2 to 3 |
 | 7 | tests, stutter check, your feedback | `tools/` | 1 |
 
-Optional: **one real tavern interior** to walk into (tavern pack), 1 to 2 more sessions. I would do this: it is what makes it feel like a world.
+### Every building walk-in
+
+**What there is.** A level 12 test town has 128 house plots with a door (76 of one shape, 47 of another, 5 landmarks), plus the named buildings. Nobody can hand-make 128 rooms, so interiors are built from a few layouts and reused.
+
+**How.** Press E at a door, short fade, you are in a room; press E to come out. The room is built away from the town and loaded only when you go in. The outside models stay as they are (their doors are part of the wall). You cannot see in through windows, and viewers' panes will not show you indoors unless that is added.
+
+**Layouts.** About 20 kinds of building:
+
+| group | buildings | how many layouts |
+|---|---|---|
+| homes | four house shapes | 4 layouts, 3 furnishing variants each |
+| public | inn, chief's hall, bank, smithy, apothecary, chapel, barracks, guild, bathhouse, mage tower | 1 each |
+| work | granary, windmill, watermill, workshop, sawmill, stables, market hall | 1 each, simple |
+
+Stalls, the well, bridges, walls, docks, farms, the mine and the range stay as they are.
+
+**Extra work, on top of the table above**
+
+| step | what | sessions |
+|---|---|---|
+| A | doors, fade, room builder, walls you cannot walk through | 1 to 2 |
+| B | **one tavern as the sample. You look at it before the rest** | 1 |
+| C | home layouts | 2 |
+| D | public buildings, with shopkeepers and the shop panels inside | 3 to 5 |
+| E | work buildings | 1 to 2 |
+| F | tests, frame rate and memory check | 1 |
+| | **total** | **9 to 13** |
+
+**Art.** The tavern pack and the props in the project cover tables, chairs, hearths, rugs, barrels, chests, beds and a bookcase. Chapel, bathhouse, mage tower and mills have little of their own; expect plainer rooms or new free art. The tavern pack is marked no-redistribution, so it needs the licence check before viewers get a build.
 
 ## Stage 2: co-op with a few viewers
 
@@ -228,7 +258,7 @@ Cost: perhaps $20 to $60 a month for a machine with 4 to 8 processor cores and 8
 ## Your decisions
 
 1. Third person only for now, with first person later?
-2. Do you want to walk inside buildings? None, one tavern, or many?
+2. ~~Do you want to walk inside buildings?~~ Decided 26 Dec: all of them.
 3. Is the dungeon out of stage 1?
 4. While you play, do the viewer panes keep running on screen, or is it your view only?
 5. Should your hand-fighting earn gold and experience like other heroes?

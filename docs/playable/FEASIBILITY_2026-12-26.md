@@ -2,7 +2,7 @@
 
 Audit only. No game code, asset or save was changed. Line numbers are as of commit `c65e9ad2` on `laptop`. This replaces the earlier first-person / Elder Scrolls version (still in git history).
 
-Your decisions so far: third-person WoW style, no first person; every building gets a walk-in inside.
+Your decisions so far: third-person WoW style, no first person; every building gets a walk-in inside; cooldowns only, no rage or mana bar.
 
 ## One page
 
@@ -235,7 +235,7 @@ Only one machine may ever hold the live save. The laptop's memory and processor 
 
 ## Your decisions
 
-1. Cooldowns only, no rage or mana bar? (I recommend yes.)
+1. ~~Rage or mana bar?~~ Decided 26 Dec: cooldowns only.
 2. Shall I propose two new abilities for your class, or do you have ideas?
 3. Hold the right mouse button to turn the camera, as in WoW?
 4. Dungeon right after the town, before the other interiors?

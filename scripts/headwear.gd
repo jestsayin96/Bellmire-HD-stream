@@ -23,9 +23,19 @@ static func fit(body: Node3D, sk: Skeleton3D) -> Dictionary:
         return _fit_cache[key]
     var top := neck
     var pts := PackedVector3Array()
+    var head := sk.find_bone("Head")
     for mi: MeshInstance3D in use:
+        # where the skin really puts the head: the stored mesh sits off its skeleton (5 cm on the women, 26 Dec)
+        var to_body := Transform3D.IDENTITY
+        if mi.skin != null:
+            for b in mi.skin.get_bind_count():
+                var bn := mi.skin.get_bind_bone(b)
+                if bn == head or (bn < 0 and sk.find_bone(mi.skin.get_bind_name(b)) == head):
+                    to_body = sk.get_bone_global_rest(head) * mi.skin.get_bind_pose(b)
+                    break
         for s in mi.mesh.get_surface_count():
-            for v: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+            for raw: Vector3 in mi.mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
+                var v: Vector3 = to_body * raw
                 if v.y > neck + 0.02:
                     pts.append(v)
                     top = maxf(top, v.y)

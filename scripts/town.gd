@@ -5864,7 +5864,7 @@ func _muster_life(delta: float) -> void:
             talker.say_once("The last party is still below.")
     # the check: a hero loitering near the scar for 90 s with nothing to wait for
     for uid in heroes.keys():
-        var hb: HeroBody = heroes[uid]
+        var hb = heroes[uid]
         if not is_instance_valid(hb) or not hb.visible or hb.global_position.y < -50.0:
             _muster_idle.erase(uid)
             continue
@@ -6716,9 +6716,8 @@ func go_fish(hero_name: String, luck := 0, lure := 0, hook_bonus := Fishing.DOCK
     rng.randomize()
     var res := Fishing.cast_result(rng, luck, lure, hook_bonus)
     if bool(res.get("caught", false)):
-        for a in anglers:
-            var an: Angler = a
-            if an.state == Angler.S.WAIT and an.forced.is_empty():
+        for an in anglers:
+            if is_instance_valid(an) and an.state == Angler.S.WAIT and an.forced.is_empty():
                 an.forced = res["item"]
                 an.who = hero_name
                 break

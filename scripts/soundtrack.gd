@@ -343,7 +343,7 @@ func _heroes_near(at: Vector3, r: float) -> Array:
 	var out: Array = []
 	var hs: Dictionary = town.get("heroes")
 	for u in hs:
-		var b: Node3D = hs[u]
+		var b = hs[u]                 # untyped: a hero freed this frame must not error
 		if is_instance_valid(b) and b.visible and Vector2(b.global_position.x - at.x, b.global_position.z - at.z).length() <= r:
 			out.append(u)
 	return out

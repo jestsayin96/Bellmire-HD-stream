@@ -3908,6 +3908,8 @@ func _move_extras(m: Dictionary, b: Node3D, tgt: Monster, move: Dictionary, dmg:
 				_strike(m, tgt, dmg, false))
 
 func _cam_nudge(a: float) -> void:
+	if town == null:
+		return
 	for c in town.get_children():
 		if c is RtsCamera:
 			(c as RtsCamera).nudge(a)

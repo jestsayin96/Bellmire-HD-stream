@@ -1,5 +1,6 @@
 class_name TwitchEventSub
 extends Node
+const Bank := preload("res://scripts/audio_bank.gd")   # not the autoload name: bare test scripts have no autoloads
 ## Twitch phase 2 (T1): follows, subs, bits and channel points, and replies in chat.
 ##  - EventSub WebSocket as the broadcaster (bits:read, channel:read:subscriptions,
 ##    moderator:read:followers, channel:read:redemptions).
@@ -950,7 +951,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _cheer(uid, bits, who)
             _push_cut(_cheer_cut_key(bits), _cheer_cut_pos(bits))         # SV-181-B
             Sfx.play("twitch_cheer")        # D-SV165
-            AudioBank.play_twitch_cheer(bits)  # SV-199-K: tiered cheer sfx
+            Bank.play_twitch_cheer(bits)  # SV-199-K: tiered cheer sfx
         "channel.custom_power_up_redemption.add":
             # a bought Power-up: its bit cost drives the same town-wide tier as a cheer
             var pu: Dictionary = e.get("custom_power_up", {}) if typeof(e.get("custom_power_up")) == TYPE_DICTIONARY else {}
@@ -987,7 +988,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             _spot(uid, "subs", sub_secs, "subscribed")
             _push_cut("guild_roll", "guild_hall")                         # SV-181-B
             Sfx.play("twitch_sub")          # D-SV165
-            AudioBank.play_twitch_sub()  # SV-199-K: sub alert sfx
+            Bank.play_twitch_sub()  # SV-199-K: sub alert sfx
             # SV-212-C: on-screen banner so the sub is visible, not just in chat.
             if town and town.has_method("_set_twitch_banner"):
                 var _tier_n := 1
@@ -1042,7 +1043,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
                 _shows().on_follow(uid, who)
             _push_cut("follow_welcome", "gate")                           # SV-181-B
             Sfx.play("twitch_follow")       # D-SV165
-            AudioBank.play_twitch_follow()  # SV-199-K: follow alert (2s throttle)
+            Bank.play_twitch_follow()  # SV-199-K: follow alert (2s throttle)
             # SV-212-C: on-screen banner. Short duration so a follow burst
             # doesn't hold the slot against subsequent events.
             if town and town.has_method("_set_twitch_banner"):
@@ -1102,7 +1103,7 @@ func handle_event(kind: String, e: Dictionary) -> void:
             Sfx.play("twitch_redeem")       # D-SV165: sparkle on channel-point reward granted
             _settle_receipt(rc, String(e.get("id", "")), rid)
         "channel.raid":
-            AudioBank.play_twitch_raid_incoming()  # SV-199-K: raid incoming sfx
+            Bank.play_twitch_raid_incoming()  # SV-199-K: raid incoming sfx
             # SV-178-B3: viewer-event ACK. Inbound raid only (sub condition is to_broadcaster_user_id).
             var from_login := String(e.get("from_broadcaster_user_login", ""))
             var from_name := String(e.get("from_broadcaster_user_name", from_login))

@@ -128,6 +128,8 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         return null
     m.scale = Vector3.ONE * scale
     m.rotation_degrees = held_rot(path)
+    if side != "" and path.begins_with(ART + "dagger_"):
+        m.rotation_degrees = Vector3.ZERO      # that turn was for the old small-headed rig: on these hands it lay the blade flat
     m.position = held_pos(path, scale)
     var held_file := path.get_file()
     if held_file == "lantern.gltf" or held_file.begins_with("mug_"):

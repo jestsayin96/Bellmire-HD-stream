@@ -32,6 +32,8 @@ var _help: Label
 var test_move := Vector2.ZERO # tests steer with this (x right, y forward)
 var arena: Node               # the training ground: targeting, hotbar, creatures
 var frozen := false           # knocked out
+var room: Node3D              # the interior you are in, or null out in the town
+var _door_out := Vector3.ZERO # the doorstep to come back out to
 var _press := Vector2.ZERO
 var _dragged := 0.0
 
@@ -109,6 +111,7 @@ func _take_hero() -> void:
 			c.visible = false
 
 func go_to_square() -> void:
+	leave()
 	var start: Vector3 = town._post_clear(town._market_pos + Vector3(4.0, 0.0, 9.0), 0.6)
 	start.y = town.height_at(start.x, start.z)
 	body.global_position = start
@@ -225,8 +228,37 @@ func _physics_process(delta: float) -> void:
 		left -= s
 		body.global_position = move_from(body.global_position, dir * s)
 
+## through a door: the room is built as you go in and freed as you leave
+func enter(step_at: Vector3) -> void:
+	if room != null:
+		return
+	_door_out = step_at
+	room = load("res://scripts/player/interiors.gd").new()
+	room.setup(self)
+	cam.environment = room.environment()
+	_warp(room.entry(), PI)
+	yaw = 0.0
+	dist = minf(dist, 4.5)
+	arena.set_target(null)
+
+func leave() -> void:
+	if room == null:
+		return
+	cam.environment = null
+	room.queue_free()
+	room = null
+	_warp(_door_out, body.rotation.y)
+
+func _warp(at: Vector3, face: float) -> void:
+	body.global_position = at
+	body.rotation.y = face
+	body.reset_physics_interpolation()
+	_shown_d = 0.0
+
 ## one short step from p: walls push sideways (so you slide along them), water and cliffs stop you
 func move_from(p: Vector3, step: Vector3) -> Vector3:
+	if room != null and p.y < room.AT.y + 10.0:
+		return room.move(p, step, BODY_R)
 	var q := p + step
 	for i in range(3):
 		var r: Array = town.solid_at(q, BODY_R)
@@ -275,6 +307,8 @@ func _back(p: float) -> Vector3:
 
 ## how far back the camera can go before a house, wall, tower, big prop or the ground is in the way
 func _clear_length(head: Vector3, back: Vector3, want: float) -> float:
+	if room != null:
+		return room.clear_length(head, back, want)
 	var rects: Array = _solids._house_rects()
 	var near: Array = []
 	for r in rects:

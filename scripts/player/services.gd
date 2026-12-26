@@ -4,6 +4,7 @@ extends Node
 ## and rules are the stream's. Play mode runs on a copy of the saves and writes nothing.
 
 const REACH := 4.0
+const DOOR_REACH := 3.0
 const TALK := 2.8
 const TITLES := {"blacksmith": "the smithy", "armorer": "the armourer", "apothecary": "the apothecary",
 	"store": "the store", "tavern": "the inn", "bank": "the bank", "jobs": "the job board"}
@@ -35,6 +36,9 @@ func setup(a: Node) -> void:
 	uid = player.body.user_id
 	for sh in town.shops:
 		places.append([String(sh[0]), _ground((sh[1] as Vector3) + (sh[2] as Vector3) * 2.2)])
+	for plot in town.plots:
+		if String(plot.get("shop", "")) == "tavern" and plot.has("door"):
+			places.append(["door", _ground(plot["door"])])
 	var market: Vector3 = town._market_pos
 	_post("bank", _ground(town._post_clear(market + Vector3(-9.0, 0.0, 5.0), 0.8)), "BANK")
 	_post("jobs", _ground(town._post_clear(market + Vector3(10.0, 0.0, 5.0), 0.8)), "JOB BOARD")
@@ -106,12 +110,20 @@ func _flat(a: Vector3, b: Vector3) -> float:
 func near() -> Array:
 	var me: Vector3 = player.body.global_position
 	var best: Array = []
+	if player.room != null:       # indoors: only the way out and the bar
+		if _flat(me, player.room.door_spot()) < 1.8:
+			return ["exit", player.room.door_spot(), null]
+		if _flat(me, player.room.bar_spot()) < 2.6:
+			return ["tavern", player.room.bar_spot(), null]
+		return []
 	var bd := REACH
 	for p in places:
 		var d := _flat(me, p[1])
-		if d < bd:
+		if d < bd and (p[0] != "door" or d < DOOR_REACH):
 			bd = d
 			best = [p[0], p[1], null]
+	if not best.is_empty() and best[0] == "door":
+		return best                # a door beats whoever is loitering by it
 	var td := minf(TALK, bd)
 	for v in town.people:
 		if not is_instance_valid(v) or v == player.body or not (v as Node3D).is_visible_in_tree():
@@ -128,6 +140,13 @@ func interact() -> void:
 		return
 	var n := near()
 	if n.is_empty():
+		return
+	if n[0] == "door":
+		# out again to a spot clear of the wall
+		player.enter(_ground(town._post_clear(n[1], 0.4)))
+		return
+	if n[0] == "exit":
+		player.leave()
 		return
 	open = String(n[0])
 	_at = n[1]
@@ -245,7 +264,13 @@ func _process(delta: float) -> void:
 	if open != "" and _flat(player.body.global_position, _at) > REACH + 1.5:
 		close()
 	var n := near() if open == "" else []
-	_prompt.text = "" if n.is_empty() else ("E   Talk to %s" % n[2].person_name if n[0] == "talk" else "E   Use %s" % TITLES.get(n[0], n[0]))
+	_prompt.text = ""
+	if not n.is_empty():
+		match String(n[0]):
+			"talk": _prompt.text = "E   Talk to %s" % n[2].person_name
+			"door": _prompt.text = "E   Go into the inn"
+			"exit": _prompt.text = "E   Step outside"
+			_: _prompt.text = "E   Use %s" % TITLES.get(n[0], n[0])
 	_work(delta)
 
 func _work(delta: float) -> void:

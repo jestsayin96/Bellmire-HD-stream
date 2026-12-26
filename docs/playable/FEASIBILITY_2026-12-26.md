@@ -34,7 +34,9 @@ Your decisions so far: third-person WoW style, no first person; every building g
 
 26 Dec: Stage 1 steps 1 to 3 are in (play-mode switch, WASD walking with walls, fences and water, orbit camera). Start with `PLAY.bat`. It runs on a copy of the live saves with Twitch and the hub off, and saves nothing. Not yet at that point: talking, shops, doors.
 
-26 Dec, afternoon: step 7 is in (`scripts/player/services.gd`). E talks to townsfolk or uses the shop yards, the inn, a bank post and a job board post by the square; prices and rules are the town's own. Jobs are done by standing at the WORK HERE sign (about 25 seconds). Key 5 drinks a potion, kills pay first-floor gold and XP. The town automation now leaves the played hero alone. Nothing is kept after closing. Not yet: doors and interiors, dungeon. Check: `tools/_play_town_test.gd`.
+26 Dec, afternoon: step 7 is in (`scripts/player/services.gd`). E talks to townsfolk or uses the shop yards, the inn, a bank post and a job board post by the square; prices and rules are the town's own. Jobs are done by standing at the WORK HERE sign (about 25 seconds). Key 5 drinks a potion, kills pay first-floor gold and XP. The town automation now leaves the played hero alone. Nothing is kept after closing. Not yet at that point: doors and interiors, dungeon.
+
+26 Dec, step 8: E at either tavern door goes into one furnished common room (`scripts/player/interiors.gd`, picture in `tavern_view.png`), waiting for your approval of the look before the other buildings. Check: `tools/_play_tavern_test.gd`. Check: `tools/_play_town_test.gd`.
 
 26 Dec, later: steps 4 and 5 are in, and the fighting part of step 6. Four training creatures wait south of town. Tab or click to target, right click to auto-attack, keys 1 to 4 for the two class abilities, Second Wind and Sprint. Knocked out means waking by the square. Player-only numbers live in `scripts/player/arena.gd`; the stream game is unchanged. No XP, gold or loot yet. Checks: `tools/_play_fight_test.gd` and `tools/_play_test.gd`.
 

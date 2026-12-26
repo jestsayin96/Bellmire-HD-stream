@@ -20,6 +20,8 @@ func run(h):
 	me["gold"] = 2000
 	print("[TOWN] places=", s.places.map(func(p): return p[0]), " town_tier=", t.roster.town_tier)
 	for p in s.places:
+		if p[0] == "door":
+			continue              # the tavern test goes through those
 		s.close()
 		_go(pl, p[1] + Vector3(0, 0, 1.2))
 		await h.wait(0.3)

@@ -283,6 +283,11 @@ static func fix_vcol(root: Node) -> void:
 ## FX-2: per-request substitutes, tried in order, for clips some rigs (Worker_Male,
 ## Barbarian, ...) don't ship. Falls to the rig's idle only if none exist.
 const SUBSTITUTES := {
+    # round five: no body carries these four, so each fell back to standing idle
+    "Throw": ["1H_Ranged_Shoot", "Spellcast_Shoot"],
+    "Spellcast_Summon": ["Spellcast_Raise", "Spellcasting"],
+    "Sit_Floor_Down": ["Sit_Floor_Idle", "Sit_Chair_Down"],
+    "Jump_Start": ["Jump_Full_Short"],
     "Interact": ["Use_Item", "PickUp", "Cheer"],
     "Dual_Attack": ["1H_Melee_Attack_Slice_Diagonal"],
     "Death_C": ["Death_A"],

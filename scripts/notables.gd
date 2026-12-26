@@ -255,7 +255,7 @@ func _unique_names() -> void:
         if is_instance_valid(c["who"]):
             names[(c["who"] as Townsfolk).person_name] = true
     for p in town.get("people"):
-        if not (p is Townsfolk) or p is HeroBody or (p as Townsfolk).notable_title != "":
+        if not is_instance_valid(p) or not (p is Townsfolk) or p is HeroBody or (p as Townsfolk).notable_title != "":
             continue
         var f: Townsfolk = p
         var tries := 0

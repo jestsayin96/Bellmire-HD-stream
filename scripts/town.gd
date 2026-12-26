@@ -5897,7 +5897,7 @@ func _familiar_tick(delta: float) -> void:
                 pa.queue_free()
             _pets.erase(uid)
     for uid in heroes.keys():
-        var hb: HeroBody = heroes[uid]
+        var hb = heroes[uid]                       # untyped: it may have been freed this frame
         var hd: Dictionary = roster.get_hero(String(uid))
         var fam: Dictionary = hd.get("familiar", {})
         if fam.is_empty() or not is_instance_valid(hb):

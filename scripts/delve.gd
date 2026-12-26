@@ -3878,7 +3878,7 @@ func _impact(b: Node3D, tgt: Node3D, crit: bool, heavy: bool) -> void:
 				an.speed_scale = 1.0)
 	if crit or heavy:
 		var cam = null
-		for c in town.get_children():
+		for c in (town.get_children() if town != null else []):
 			if c is RtsCamera:
 				cam = c
 				break

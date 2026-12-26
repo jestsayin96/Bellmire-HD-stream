@@ -34,6 +34,9 @@ const SETS := {
     "coin": ["sfx/handleCoins.ogg", "sfx/handleCoins2.ogg"],
     "bell": ["sfx/impactBell_heavy_000.ogg", "sfx/impactBell_heavy_001.ogg"],
     "splash": ["sfx/splash.ogg"],
+    # round five: what "holy" and "arrow_hit" fall back to where their pack files are missing
+    "holy": ["sfx/impactBell_heavy_000.ogg", "sfx/impactBell_heavy_001.ogg"],
+    "arrow_hit": ["sfx/impactPunch_medium_000.ogg", "sfx/impactPunch_medium_001.ogg"],
     "horn": ["sfx/raid_horn.ogg"],
     "death": ["sfx/death_sting.ogg"],
     "ui": ["sfx/click1.ogg", "sfx/switch2.ogg"],

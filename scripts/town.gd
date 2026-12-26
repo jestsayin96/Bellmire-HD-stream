@@ -963,7 +963,9 @@ func _ready() -> void:
         for _st in [25.0, 50.0, 80.0, 200.0, 400.0, 700.0]:
             get_tree().create_timer(_st, true, false, true).timeout.connect(_save_shot.bind(_shot_dir, int(_st)))
     # the player's own eye (only when the game is played, not under a test tool)
-    if not OS.get_cmdline_args().has("--script"):
+    # playable mode (JESTS_PLAY) takes none of this: no stream camera or panes, no Twitch, no hub
+    var play := OS.get_environment("JESTS_PLAY") != ""
+    if not OS.get_cmdline_args().has("--script") and not play:
         var eye := RtsCamera.new()
         add_child(eye)
         eye.call_deferred("setup", self)
@@ -1016,6 +1018,7 @@ func _ready() -> void:
     var hud := FeedHUD.new()
     hud.source = feed
     add_child(hud)
+    hud.visible = OS.get_environment("JESTS_PLAY") == ""
     _init_noise()
     _init_river()
     _find_scar()
@@ -1063,6 +1066,11 @@ func _ready() -> void:
     _apply_l1_population()
     _start_guild()
     _link_rep_sinks()      # FX-37/38: roster hook + load saved standings (after persist is decided)
+    if OS.get_environment("JESTS_PLAY") != "":
+        var player: Node3D = load("res://scripts/player/player.gd").new()
+        player.name = "Player"
+        add_child(player)
+        player.call_deferred("setup", self)
     # SV-206-D: after everything is spawned, sweep buildings for pure-white
     # untextured materials and apply the mayo fallback. Characters get their
     # own fallback at construction time (monster.gd / townsfolk.gd).
@@ -9956,7 +9964,7 @@ func _start_guild() -> void:
     add_child(roster)
     # heroes persist between streams (old rule: user://roster.json, saved every
     # 30 s). Test harnesses run with --script and must never touch the real save.
-    persist = not OS.get_cmdline_args().has("--script") and OS.get_environment("JESTS_NO_PERSIST") != "1"   # FX-18 K: self-driven runs never touch the real save
+    persist = not OS.get_cmdline_args().has("--script") and OS.get_environment("JESTS_NO_PERSIST") != "1" and OS.get_environment("JESTS_PLAY") == ""   # FX-18 K: self-driven runs never touch the real save
     if not persist:
         roster._save_blocked = true      # Mr E 17 Dec: !pet and the orders call save_all() themselves; a no-save run wrote test heroes over the real roster
     if persist:

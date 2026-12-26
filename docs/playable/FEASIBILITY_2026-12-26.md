@@ -30,6 +30,10 @@ Your decisions so far: third-person WoW style, no first person; every building g
 3. Two-PC walking test for co-op.
 4. Remaining interiors, then co-op, then the laptop server.
 
+## Progress
+
+26 Dec: Stage 1 steps 1 to 3 are in (play-mode switch, WASD walking with walls, fences and water, orbit camera). Start with `PLAY.bat`. It runs on a copy of the live saves with Twitch and the hub off, and saves nothing. Not yet: targeting, combat, talking, shops, doors.
+
 ## The eight questions
 
 ### 1. Player character

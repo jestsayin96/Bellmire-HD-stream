@@ -1,0 +1,237 @@
+extends Node3D
+## Playable mode, Stage 1 (docs/playable/FEASIBILITY_2026-12-26.md). Only added when JESTS_PLAY is set.
+## Drives one hero body by hand with a WoW-style orbit camera. It never saves and never talks to Twitch or the hub.
+##   W A S D   move (relative to the camera)     Shift   walk
+##   drag either mouse button   look round       wheel   zoom
+##   right button turns your character with the camera; both buttons run forward
+##   H   hide / show the key help
+
+const RUN := 5.6
+const WALK := 2.2
+const BODY_R := 0.3           # clearance from walls and fences
+const STEP := 0.15            # longest single move, so a thin fence is never jumped over
+const MAX_RISE := 0.45        # per step: steeper ground is a wall
+const EYE := 1.6
+const NEAR_D := 0.15
+const TIGHT_D := 1.6
+const FAR_D := 14.0
+
+var town: Node3D
+var body: HeroBody
+var cam: Camera3D
+var yaw := 0.0                # where the camera looks; 0 = towards -Z
+var pitch := deg_to_rad(-16.0)
+var dist := 6.0
+var _shown_d := 6.0
+var _lmb := false
+var _rmb := false
+var _moving := false
+var _solids: RtsCamera        # never added to the tree: only its list of houses, towers, wall and props
+var _help: Label
+var test_move := Vector2.ZERO # tests steer with this (x right, y forward)
+
+func setup(t: Node3D) -> void:
+	town = t
+	var level := int(OS.get_environment("JESTS_PLAY_LEVEL")) if OS.get_environment("JESTS_PLAY_LEVEL") != "" else 12
+	town.economy.renown = maxi(int(town.economy.renown), 4000)
+	town.economy.town_level = level
+	town.show_level(level, true)
+	_take_hero()
+	_quiet_world()
+	_solids = RtsCamera.new()
+	_solids.town = town
+	cam = Camera3D.new()
+	cam.fov = 70.0
+	cam.near = 0.08
+	cam.far = 2000.0
+	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	add_child(cam)
+	cam.make_current()
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	add_child(layer)
+	_help = Label.new()
+	_help.text = "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nPractice copy: nothing here is saved and Twitch is off"
+	_help.position = Vector2(16, 12)
+	_help.add_theme_font_size_override("font_size", 18)
+	_help.add_theme_color_override("font_outline_color", Color.BLACK)
+	_help.add_theme_constant_override("outline_size", 6)
+	layer.add_child(_help)
+	yaw = body.rotation.y + PI
+	_place_camera(1.0)
+	print("[PLAY] driving ", body.person_name, " level ", town.economy.town_level, " at ", body.global_position)
+
+## the stream camera wants huge name plates and rings; at eye level they fill the screen
+func _quiet_world() -> void:
+	Townsfolk.rings_visible = false
+	for r in town.find_children("SelectRing", "MeshInstance3D", true, false):
+		(r as MeshInstance3D).visible = false
+	for n in town.find_children("*", "Label3D", true, false):
+		var lb := n as Label3D
+		if lb.billboard != BaseMaterial3D.BILLBOARD_ENABLED or lb.pixel_size * lb.font_size < 0.18:
+			continue          # painted signs and small print stay as they are
+		lb.pixel_size = 0.18 / float(lb.font_size)
+		lb.visibility_range_end = 18.0
+
+## the named hero from the copied save; a practice knight when there is none
+func _take_hero() -> void:
+	var roster: Roster = town.roster
+	roster.load_all()         # read only: the town has already blocked every write
+	var want := OS.get_environment("JESTS_PLAY_NAME")
+	if want == "":
+		want = "JestSayin96"
+	var uid := ""
+	for k in roster.heroes:
+		if String((roster.heroes[k] as Dictionary).get("name", "")).to_lower() == want.to_lower():
+			uid = String(k)
+			break
+	if uid == "":
+		uid = "play"
+		town.chat_line(uid, want, "!enlist knight")
+		print("[PLAY] no hero called ", want, " in this save: using a practice knight")
+	if not town.heroes.has(uid):
+		town._raise(uid)
+	body = town.heroes[uid]
+	body.driven = true
+	town.people.erase(body)   # the crowd never shoves the player or thins them out with distance
+	var start: Vector3 = town._post_clear(town._market_pos + Vector3(4.0, 0.0, 9.0), 0.6)
+	start.y = town.height_at(start.x, start.z)
+	body.global_position = start
+	body.rotation.y = PI
+	body.reset_physics_interpolation()
+	for c in body.get_children():
+		if c is Label3D or c.name == "SelectRing":
+			c.visible = false
+
+func _exit_tree() -> void:
+	if _solids != null:
+		_solids.free()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton:
+		match ev.button_index:
+			MOUSE_BUTTON_LEFT:
+				_lmb = ev.pressed
+			MOUSE_BUTTON_RIGHT:
+				_rmb = ev.pressed
+			MOUSE_BUTTON_WHEEL_UP:
+				if ev.pressed:
+					dist = maxf(NEAR_D * 2.0, dist - 0.8)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				if ev.pressed:
+					dist = minf(FAR_D, dist + 0.8)
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _lmb or _rmb else Input.MOUSE_MODE_VISIBLE
+	elif ev is InputEventMouseMotion and (_lmb or _rmb):
+		yaw -= ev.screen_relative.x * 0.004
+		pitch = clampf(pitch - ev.screen_relative.y * 0.004, deg_to_rad(-70.0), deg_to_rad(35.0))
+	elif ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_H:
+		_help.visible = not _help.visible
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_lmb = false
+		_rmb = false
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _wish() -> Vector2:
+	if test_move != Vector2.ZERO:
+		return test_move
+	var v := Vector2.ZERO
+	if Input.is_physical_key_pressed(KEY_W) or (_lmb and _rmb):
+		v.y += 1.0
+	if Input.is_physical_key_pressed(KEY_S):
+		v.y -= 1.0
+	if Input.is_physical_key_pressed(KEY_A):
+		v.x -= 1.0
+	if Input.is_physical_key_pressed(KEY_D):
+		v.x += 1.0
+	return v
+
+func _physics_process(delta: float) -> void:
+	if body == null or not is_instance_valid(body):
+		return
+	var w := _wish()
+	_moving = w != Vector2.ZERO
+	if _rmb and not _moving:
+		body.rotation.y = yaw + PI
+	if not _moving:
+		return
+	w = w.normalized()
+	var fwd := Vector3(-sin(yaw), 0.0, -cos(yaw))
+	var right := Vector3(-fwd.z, 0.0, fwd.x)
+	var dir := fwd * w.y + right * w.x
+	body.rotation.y = atan2(dir.x, dir.z)      # no strafe or backpedal clips yet: face the way you go
+	var left := (WALK if Input.is_physical_key_pressed(KEY_SHIFT) else RUN) * minf(delta, 0.05)
+	while left > 0.0:
+		var s := minf(left, STEP)
+		left -= s
+		body.global_position = move_from(body.global_position, dir * s)
+
+## one short step from p: walls push sideways (so you slide along them), water and cliffs stop you
+func move_from(p: Vector3, step: Vector3) -> Vector3:
+	var q := p + step
+	for i in range(3):
+		var r: Array = town.solid_at(q, BODY_R)
+		if r.is_empty():
+			break
+		var ax: Vector2 = r[1]
+		var az: Vector2 = r[2]
+		var he: Vector2 = r[3]
+		var d := Vector2(q.x, q.z) - (r[0] as Vector2)
+		var lx := d.dot(ax)
+		var lz := d.dot(az)
+		var gx := he.x + BODY_R + 0.005 - absf(lx)
+		var gz := he.y + BODY_R + 0.005 - absf(lz)
+		var push := ax * signf(lx if lx != 0.0 else 1.0) * gx if gx < gz else az * signf(lz if lz != 0.0 else 1.0) * gz
+		q.x += push.x
+		q.z += push.y
+	q.y = town.height_at(q.x, q.z)
+	# standing inside something already (a doorstep, a start point) is never a trap: you may walk out
+	if not town.solid_at(q, BODY_R - 0.01).is_empty() and town.solid_at(p, BODY_R - 0.01).is_empty():
+		return p
+	if town.in_river(q) and not town.in_river(p):
+		return p
+	if q.y - town.height_at(p.x, p.z) > MAX_RISE * maxf(step.length() / STEP, 0.2):
+		return p
+	return q
+
+func _process(delta: float) -> void:
+	if body != null and is_instance_valid(body):
+		_place_camera(delta)
+
+func _place_camera(delta: float) -> void:
+	var head := body.get_global_transform_interpolated().origin + Vector3(0.0, EYE, 0.0)
+	var back := _back(pitch)
+	var clear := _clear_length(head, back, dist)
+	# in at once when something is in the way, out again gently
+	_shown_d = clear if clear < _shown_d else lerpf(_shown_d, clear, minf(delta * 6.0, 1.0))
+	# back to a wall: rise just over your own head and keep looking the same way, not into your hood
+	var raise := maxf(0.0, TIGHT_D - _shown_d) * 0.55
+	cam.global_position = head + back * _shown_d + Vector3(0.0, raise, 0.0)
+	cam.look_at(cam.global_position - back, Vector3.UP)
+	if body._mdl != null:
+		body._mdl.visible = _shown_d > NEAR_D
+
+func _back(p: float) -> Vector3:
+	return Vector3(sin(yaw) * cos(p), -sin(p), cos(yaw) * cos(p))
+
+## how far back the camera can go before a house, wall, tower, big prop or the ground is in the way
+func _clear_length(head: Vector3, back: Vector3, want: float) -> float:
+	var rects: Array = _solids._house_rects()
+	var near: Array = []
+	for r in rects:
+		if Vector2(head.x, head.z).distance_to(r[0]) < want + float(r[5]) + 1.0:
+			near.append(r)
+	var d := 0.2
+	while d <= want:
+		var p := head + back * d
+		if p.y < town.height_at(p.x, p.z) + 0.25:
+			return maxf(0.2, d - 0.2)
+		for r in near:
+			var o := Vector2(p.x, p.z) - (r[0] as Vector2)
+			var he: Vector2 = r[3]
+			if p.y < float(r[4]) and absf(o.dot(r[1])) < he.x + 0.05 and absf(o.dot(r[2])) < he.y + 0.05:
+				return maxf(0.2, d - 0.15)
+		d += 0.2
+	return want

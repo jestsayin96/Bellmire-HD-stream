@@ -55,6 +55,7 @@ func _adv(f: String) -> String:
         return ""
     return f if f.begins_with("res://") else Gear.ADV + f
 
+var driven := false         # playable mode: a person moves this body, none of the hero's own thinking runs
 var npc := false            # a town adventurer, not a viewer's hero
 var fallen := false         # this body died; a re-rolled hero gets a new one
 
@@ -119,6 +120,8 @@ func _ready() -> void:
 
 ## walk somewhere along the streets; call `then` on arrival
 func go(dest: Vector3, why: String, then: Callable = Callable()) -> void:
+    if driven:
+        return
     errand = why
     stay = false
     if inside:                  # sent out from indoors: step out, or the walk is made unseen
@@ -137,6 +140,8 @@ var _idle_t := 0.0             # seconds until next idle stroll
 var _idle_home := Vector3.ZERO # the spot they were first placed (wander centre)
 
 func _physics_process(delta: float) -> void:
+    if driven:
+        return
     # SV-205-I / SV-207-H: force-RTB during a bits_summon raid.
     # SV-205-I set every hero's muster destination to centroid - 10 m (same
     # coord for all heroes) and only refreshed when errand != "muster", so

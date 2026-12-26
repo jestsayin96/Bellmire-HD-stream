@@ -3828,7 +3828,9 @@ func _road_strip(pts_in: Array[Vector3], w: float, dirt := false, reg := true) -
             # between the 2 m samples
             var hh := height_at(v.x, v.z)
             var slope := absf(height_at(v.x + 1.0, v.z) - hh) + absf(height_at(v.x, v.z + 1.0) - hh)
-            v.y = hh + 0.08 + slope * 0.35
+            # round five: dirt lies UNDER cobble (road quads 0.07, cobble strips 0.08), or every track
+            # that met a street was painted across it
+            v.y = hh + (0.045 + slope * 0.2 if dirt else 0.08 + slope * 0.35)
             verts.append(v)
             norms.append(Vector3.UP)
     for i in range(pts.size() - 1):

@@ -3027,6 +3027,38 @@ func fence_solid(q: Vector3, yaw: float) -> void:
     if OS.get_environment("JESTS_FENCE_OPEN") == "":
         add_solid(q, yaw, Vector2(1.03, 0.12))
 
+const BODY_HIGH := 2.0          # what is above this is walked under
+var _low_boxes := {}            # scene + height -> the outline below it
+
+## the outline of everything in n below `top` (n's own space)
+func _low_box(n: Node3D, top: float) -> AABB:
+    var key := "%s|%.2f" % [n.scene_file_path, top]
+    if n.scene_file_path != "" and _low_boxes.has(key):
+        return _low_boxes[key]
+    var box := AABB()
+    var first := true
+    var inv := n.global_transform.affine_inverse()
+    for c in [n] + n.find_children("*", "MeshInstance3D", true, false):
+        if not (c is MeshInstance3D) or (c as MeshInstance3D).mesh == null:
+            continue
+        var xf: Transform3D = inv * (c as MeshInstance3D).global_transform
+        for v: Vector3 in (c as MeshInstance3D).mesh.get_faces():
+            var q := xf * v
+            if q.y <= top:
+                box = AABB(q, Vector3.ZERO) if first else box.expand(q)
+                first = false
+    if n.scene_file_path != "":
+        _low_boxes[key] = box
+    return box
+
+## placement rule (26 Dec): no crate or barrel on a doorstep
+const LOOSE := ["Crate", "Barrel", "Bucket", "FarmCrate"]
+func _in_the_way(file: String, c: Vector2) -> bool:
+    for w: String in LOOSE:
+        if file.begins_with(w):
+            return _door_near(Vector3(c.x, 0.0, c.y), 1.1) != Vector3.INF
+    return false
+
 func _solid_of(n: Node3D) -> void:
     var box := AABB()
     var first := true
@@ -3048,11 +3080,21 @@ func _solid_of(n: Node3D) -> void:
     # flat-thing rule had let the smaller bushes go unregistered
     if (box.size.y * sc < 0.35 or maxf(he.x, he.y) < 0.2) and not n.scene_file_path.get_file().begins_with("Bush"):
         return                  # rugs, mugs and flat things are walked over
+    # 26 Dec: solid is what stands at body height. The whole outline made walls of tree canopies and eaves.
+    var low := _low_box(n, box.position.y + BODY_HIGH / maxf(sc, 0.01))
+    if low.size != Vector3.ZERO:
+        var trunk := minf(0.3 / maxf(sc, 0.01), minf(box.size.x, box.size.z))
+        var w := Vector3(maxf(low.size.x, trunk), low.size.y, maxf(low.size.z, trunk))
+        box = AABB(low.get_center() - w * 0.5, w)
+        he = Vector2(box.size.x, box.size.z) * 0.5 * sc
     var yaw := n.rotation.y
     var ax := Vector2(cos(yaw), -sin(yaw))
     var az := Vector2(sin(yaw), cos(yaw))
     var cen := box.get_center() * sc
     var c2 := Vector2(n.position.x, n.position.z) + ax * cen.x + az * cen.z
+    if _in_the_way(n.scene_file_path.get_file(), c2):
+        n.visible = false
+        return
     _solid_rects.append([c2, ax, az, he + Vector2(0.1, 0.1)])
     _sgrid_f = -100000          # D91: a new footprint is seen at once, not up to 600 frames late
     var fnm := n.scene_file_path.get_file().get_basename()

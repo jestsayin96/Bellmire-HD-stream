@@ -3814,8 +3814,8 @@ func _fx_host() -> Node:
 
 ## an arrow on the string; combat.shot flies it to the mark
 func _arrow(b: Node3D, tgt: Node3D) -> Node3D:
-	var from := b.global_position + Vector3(0, 1.3, 0) + b.global_transform.basis.z * 0.5
 	var to := tgt.global_position + Vector3(0, 0.9, 0)
+	var from := Spells.hand_of(b, to)
 	var a := MeshInstance3D.new()
 	var cm := CylinderMesh.new()
 	cm.top_radius = 0.012
@@ -3866,7 +3866,11 @@ func _impact(b: Node3D, tgt: Node3D, crit: bool, heavy: bool) -> void:
 ## what a heavy move does besides the first blow
 func _move_extras(m: Dictionary, b: Node3D, tgt: Monster, move: Dictionary, dmg: float, foes: Array) -> void:
 	if move.has("fx") and is_instance_valid(tgt):
-		Spells.fx(_fx_host(), String(move["fx"]), tgt.global_position + Vector3(0, 0.9, 0), 0.8)
+		var at := tgt.global_position + Vector3(0, 0.9, 0)
+		if String(move["fx"]) == "moonbeam" and is_instance_valid(b):      # out of the caster's hand, to the mark
+			Spells.fx(_fx_host(), "moonbeam", Spells.hand_of(b, at), 0.8, 0.8, at)
+		else:
+			Spells.fx(_fx_host(), String(move["fx"]), at, 0.8)
 	if move.has("slow") and is_instance_valid(tgt):
 		tgt.set_meta("slow_t", _t + float(move["slow"]))
 	if move.has("all"):

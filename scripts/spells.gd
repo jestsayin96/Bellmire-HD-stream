@@ -113,14 +113,23 @@ static func hand_of(caster: Node3D, aim: Vector3) -> Vector3:
     var feet := caster.global_position
     var to := Vector3(aim.x - feet.x, 0, aim.z - feet.z)
     var fw := to.normalized() if to.length() > 0.05 else caster.global_transform.basis.z.normalized()
-    return feet + Vector3(0, clampf(body_height(caster) * 0.5, 0.9, 3.0), 0) + fw * 0.45
+    var sk: Array = caster.find_children("*", "Skeleton3D", true, false)
+    if not sk.is_empty() and (sk[0] as Skeleton3D).is_inside_tree():
+        var s := sk[0] as Skeleton3D
+        for bone in ["handslot.r", "hand.r", "hand_r"]:
+            var i := s.find_bone(bone)
+            if i >= 0:
+                var p: Vector3 = s.global_transform * s.get_bone_global_pose(i).origin
+                # a hand a long way from its body is a broken pose: use the chest
+                if Vector2(p.x - feet.x, p.z - feet.z).length() < 2.0 and p.y > feet.y + 0.3 and p.y < feet.y + 4.0:
+                    return p + fw * 0.15
+                break
+    return feet + Vector3(0, clampf(body_height(caster) * 0.6, 0.9, 3.0), 0) + fw * 0.45
 
 ## seconds from the cast until the spell lands on `target` (thrown spells fly,
 ## smite drops after its light gathers, the rest are instant)
 static func flight(kind: String, caster: Node3D, target) -> float:
-    if kind == "smite":
-        return 0.3
-    if ON_BODY.has(kind):
+    if ON_BODY.has(kind) and kind != "smite":
         return 0.0
     var aim := aim_at(caster, target)
     return maxf(hand_of(caster, aim).distance_to(aim) / SPEED, 0.15)
@@ -159,7 +168,7 @@ static func cast(kind: String, caster: Node3D, target, in_scar := false, more: A
             _chain(root, hand, hops, col)
         "fire": _fire(root, hand, aim, ground, col)
         "frost": _frost(root, hand, aim, ground, col)
-        "smite": _smite(root, ground, col)
+        "smite": _smite(root, hand, aim, ground, col)
         "renew": _renew(root, target, col)
     if in_scar:
         _crackle(root, hand)
@@ -307,13 +316,25 @@ static func fx(root: Node, nm: String, at: Vector3, sc := 1.0, hold := 0.0, face
     # Mr E 16 Dec: it used to be moved AFTER add_child. The effect plays from _ready, so its instant
     # layers burst at the world origin - the white hex flash over the town - and hits showed nothing.
     _place(n, root, at, sc)
+    # a beam points at its `target`, which defaults to a point by the world origin: left unset it drew a
+    # beam across the whole sky. From `at` to `face` when there is one, else a short shaft down onto `at`.
+    if "target" in n:
+        if face is Vector3 and not (face as Vector3).is_equal_approx(at):
+            n.set("target", face)
+        else:
+            n.set("target", at)
+            _place(n, root, at + Vector3(0, 3.5, 0), sc)
     root.add_child(n)
     if face is Vector3 and not (face as Vector3).is_equal_approx(at):
         var d: Vector3 = (face as Vector3) - at
-        if absf(d.normalized().dot(Vector3.UP)) < 0.99:
+        if not ("target" in n) and absf(d.normalized().dot(Vector3.UP)) < 0.99:
             n.look_at(face, Vector3.UP)
         if n.has_method("play"):
             n.call("play")
+    # a looping effect with no time given would stay (and hum) for ever
+    if hold <= 0.0 and _loops(n):
+        hold = LOOP_HOLD
+    _watch(n, nm, maxf(MAX_LIFE, hold + 4.0))
     if hold > 0.0 and n.has_method("stop"):
         var tw := n.create_tween()
         tw.tween_interval(hold)
@@ -321,6 +342,42 @@ static func fx(root: Node, nm: String, at: Vector3, sc := 1.0, hold := 0.0, face
             if is_instance_valid(n):
                 n.call("stop"))
     return n
+
+## ---- the safety sweep: an effect still alive past its longest life is freed (sight and sound) and logged
+const LOOP_HOLD := 1.5
+const MAX_LIFE := 10.0
+static var _alive: Array = []        # [WeakRef, born ms, max seconds, name]
+static var _sweeper: Timer
+
+static func _loops(n: Node) -> bool:
+    for c in n.get_children():
+        if (c is GPUParticles3D or c is CPUParticles3D) and not c.one_shot:
+            return true
+    return false
+
+static func _watch(n: Node, nm: String, life: float) -> void:
+    _alive.append([weakref(n), Time.get_ticks_msec(), life, nm])
+    if _sweeper == null or not is_instance_valid(_sweeper):
+        _sweeper = Timer.new()
+        _sweeper.wait_time = 1.0
+        _sweeper.autostart = true
+        _sweeper.timeout.connect(Spells.sweep)
+        n.get_tree().root.add_child.call_deferred(_sweeper)
+
+static func sweep() -> int:
+    var now := Time.get_ticks_msec()
+    var removed := 0
+    for i in range(_alive.size() - 1, -1, -1):
+        var e: Array = _alive[i]
+        var n: Node = (e[0] as WeakRef).get_ref()
+        if n == null:
+            _alive.remove_at(i)
+        elif now - int(e[1]) > float(e[2]) * 1000.0:
+            print("[FX] swept %s after %.1f s at %s" % [e[3], (now - int(e[1])) / 1000.0, (n as Node3D).global_position if n.is_inside_tree() else Vector3.ZERO])
+            n.queue_free()
+            _alive.remove_at(i)
+            removed += 1
+    return removed
 
 static func _flash(root: Node, p: Vector3, col: Color, t: float, energy := 3.0, rng := 4.0) -> void:
     var l := OmniLight3D.new()
@@ -408,7 +465,7 @@ static func _bolt(root: Node, from: Vector3, to: Vector3, col: Color) -> void:
     var orb := _orb(root, from, col, 0.22, "lance")
     var landed := func() -> void:
         _burst(root, to, col)
-        fx(root, "lightning_strike", to - Vector3(0, 0.9, 0), 0.7)
+        fx(root, "energy_hit", to, 0.7)
     _fly(orb, from, to, landed, true)
 
 static func _burst(root: Node, p: Vector3, col: Color, k := 1.0) -> void:
@@ -608,33 +665,13 @@ static func _frost(root: Node, from: Vector3, to: Vector3, ground: Vector3, col:
         _free_after(snow, 2.2)
         _ground_ring(root, ground, col, 1.6, 2.5, 0.7))
 
-## a shaft of light drops on the mark from above and is gone
-static func _smite(root: Node, p: Vector3, col: Color) -> void:
-    var beam := MeshInstance3D.new()
-    var cm := CylinderMesh.new()
-    cm.top_radius = 0.10
-    cm.bottom_radius = 0.34
-    cm.height = 7.0
-    cm.cap_top = false
-    cm.cap_bottom = false
-    beam.mesh = cm
-    # audit A8: five of these read as solid beige pipes; a thin additive shaft reads as light
-    var m := _mat(col, 2.5, 0.35)
-    m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-    beam.material_override = m
-    beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    root.add_child(beam)
-    beam.global_position = p + Vector3(0, 3.5, 0)
-    beam.scale = Vector3(0.15, 1, 0.15)
-    var tw := beam.create_tween()
-    tw.tween_property(beam, "scale", Vector3(1, 1, 1), 0.3).set_ease(Tween.EASE_OUT)
-    tw.tween_callback(func() -> void:
-        _burst(root, p + Vector3(0, 0.6, 0), col, 1.1)
-        _ground_ring(root, p, col, 1.8, 0.8, 0.7))
-    tw.tween_property(m, "albedo_color:a", 0.0, 0.45)
-    _free_after(beam, 0.85)
-    _flash(root, p + Vector3(0, 2.0, 0), col, 0.8, 5.0, 6.0)
-    fx(root, "moonbeam", p, 0.8, 1.2)
+## holy light thrown from the caster's hand: a golden lance, a short beam behind it, a burst on the mark
+static func _smite(root: Node, from: Vector3, to: Vector3, ground: Vector3, col: Color) -> void:
+    var orb := _orb(root, from, col, 0.2, "lance")
+    fx(root, "moonbeam", from, 0.6, 0.5, to)
+    _fly(orb, from, to, func() -> void:
+        _burst(root, to, col, 1.1)
+        _ground_ring(root, ground, col, 1.8, 0.8, 0.7), true)
 
 ## RENEW: a mending that keeps working - motes cling to the one it was laid on
 ## for a few seconds (they follow a body), a slow green ring at their feet

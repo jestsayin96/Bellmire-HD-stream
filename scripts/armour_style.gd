@@ -132,7 +132,8 @@ static func trim(body: Node3D, sk: Skeleton3D, tier: int, robe: bool, metal: Mat
 	gem.rings = 3
 	_bit(g, gem, accent, Vector3.ZERO, Vector3.ZERO, Vector3(1, 1, 0.5))
 	var helm := sk.get_node_or_null("eq_helm")
-	if helm != null and helm.visible and not robe:
+	# round five: the monk's straw cone is worn as eq_helm too - no plume grows out of a hat
+	if helm != null and helm.visible and not robe and not (UniversalBody.HEROES.get(body.get_meta("class", ""), {}) as Dictionary).has("straw"):
 		var head := sk.get_bone_global_rest(sk.find_bone("Head")).origin
 		var c: Node3D = UniversalBody._on_bone(sk, "eq_ov_plume", "Head", head + Vector3(0, 0.27, -0.01))
 		for k in 9:

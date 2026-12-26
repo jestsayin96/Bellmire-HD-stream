@@ -26,6 +26,7 @@ var _buttons: VBoxContainer
 var _marker: Label3D
 var _work_at := Vector3.ZERO
 var _work_for := ""
+var _paid := ""
 
 func setup(a: Node) -> void:
 	arena = a
@@ -252,7 +253,8 @@ func _work(delta: float) -> void:
 	var job := String(h.get("errand", ""))
 	if job == "":
 		if _work_for != "":
-			arena.say("Job done. The pay is in your purse.")
+			arena.say(_paid if _paid != "" else "Job done. The pay is in your purse.")
+			_paid = ""
 		_work_for = ""
 		_marker.visible = false
 		return
@@ -281,4 +283,9 @@ func _work(delta: float) -> void:
 	_prompt.text = "Working... %d s" % ceili(maxf(left, 0.0))
 	if left <= 0.0:
 		h["errand_at"] = Time.get_unix_time_from_system() - town.errand.DURATION
+		var pay := int(h.get("errand_pay", 0))
+		var before := int(h.get("gold", 0))
 		town.errand._check_complete(h, uid)
+		# the town takes gear upkeep on pay day, so the purse can end up lower than it was: say so
+		var upkeep := before + pay - int(h.get("gold", 0))
+		_paid = "Job done: %d gold%s." % [pay, (", less %d for gear upkeep" % upkeep) if upkeep > 0 else ""]

@@ -19,6 +19,7 @@ const RESPAWN := 20.0
 const UTILITY := [
 	{"id": "second_wind", "name": "Second Wind", "cooldown": 30.0, "kind": "self_heal", "power": 0.3},
 	{"id": "sprint", "name": "Sprint", "cooldown": 25.0, "kind": "sprint", "seconds": 8.0},
+	{"id": "potion", "name": "Potion", "cooldown": 20.0, "kind": "potion", "power": 0.5},
 ]
 const floor_no := 1
 const ATK_PER_FLOOR := 0.5
@@ -33,6 +34,7 @@ var foes: Array = []           # Monster nodes
 var target: Monster = null
 var attacking := false
 var hud: CanvasLayer
+var services: Node             # E: talk, shops, bank, inn, jobs
 var _ring: MeshInstance3D
 var _rng := RandomNumberGenerator.new()
 var _dead_t := 0.0
@@ -66,6 +68,9 @@ func setup(p: Node3D) -> void:
 	hud = load("res://scripts/player/hud.gd").new()
 	add_child(hud)
 	hud.setup(self)
+	services = load("res://scripts/player/services.gd").new()
+	add_child(services)
+	services.setup(self)
 
 # ---------------------------------------------------------------- creatures
 
@@ -216,6 +221,18 @@ func _wake() -> void:
 	player.frozen = false
 	player.go_to_square()
 
+## a kill pays what a first-floor kill pays in the dungeon
+func _reward() -> void:
+	var r: Roster = town.roster
+	var h: Dictionary = me["h"]
+	var level := int(h.get("level", 1))
+	var gold := Roster.kill_gold(1)
+	var xp := int(h.get("xp", 0))
+	r.award(me["uid"], gold, r.kill_xp(me["uid"], 1), 1, 0)
+	_float_text(me, "+%d gold  +%d xp" % [gold, int(h.get("xp", 0)) - xp], Color(1.0, 0.85, 0.35), 62, 2.8)
+	if int(h.get("level", 1)) > level:
+		say("You are level %d!" % int(h["level"]))
+
 # ---------------------------------------------------------------- targeting
 
 func set_target(m: Monster) -> void:
@@ -316,10 +333,15 @@ func use_slot(i: int) -> void:
 		say("Not ready yet.")
 		return
 	var kind := String(a["kind"])
-	if kind == "self_heal":
+	if kind == "self_heal" or kind == "potion":
 		if float(me["hp"]) >= float(me["max"]):
 			say("You are at full health.")
 			return
+		if kind == "potion":
+			if int(me["h"].get("potions", 0)) <= 0:
+				say("You have no potions. The apothecary sells them.")
+				return
+			me["h"]["potions"] = int(me["h"]["potions"]) - 1
 		var got := _mend(me, float(me["max"]) * float(a["power"]))
 		_float_text(me, "+%d" % int(got), Color(0.45, 1.0, 0.55), 70, 2.4)
 		Spells.fx(town, "heal", player.body.global_position, 0.8)
@@ -399,10 +421,15 @@ func _physics_process(delta: float) -> void:
 		if st[k] <= 0.0:
 			st.erase(k)
 	sprint_t = maxf(0.0, sprint_t - delta)
+	var top: float = town.roster.max_hp(me["h"])     # a level or new armour
+	if not is_equal_approx(top, float(me["max"])):
+		me["hp"] = maxf(0.0, float(me["hp"]) + maxf(0.0, top - float(me["max"])))
+		me["max"] = top
 	var fighting := false
 	for m in foes.duplicate():
 		if not alive(m):
 			foes.erase(m)
+			_reward()
 			var spot: Array = (m as Monster).get_meta("spot")
 			get_tree().create_timer(RESPAWN).timeout.connect(_spawn.bind(String(spot[0]), spot[1]))
 			continue

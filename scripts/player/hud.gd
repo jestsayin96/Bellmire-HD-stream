@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Playable mode: your frame, the target's frame, the hotbar and the short red messages.
 
-const KEYS := ["1", "2", "3", "4"]
+const KEYS := ["1", "2", "3", "4", "5"]
 
 var arena: Node
 var _mine: Array              # [name label, bar, hp label]
@@ -32,7 +32,7 @@ func setup(a: Node) -> void:
 	bar.add_theme_constant_override("separation", 8)
 	root.add_child(bar)
 	bar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	bar.offset_left = -228
+	bar.offset_left = -286
 	bar.offset_top = -124
 	var list: Array = arena.slots()
 	for i in range(list.size()):
@@ -130,6 +130,8 @@ func _process(delta: float) -> void:
 		(s[2] as ColorRect).position = Vector2.ZERO
 		(s[2] as ColorRect).size = Vector2(holder.size.x, holder.size.y * frac)
 		(s[3] as Label).text = "%d" % ceili(left) if left > 0.0 else ""
+		if String(a["id"]) == "potion":
+			(s[1] as Label).text = "5\nPotion\nx%d" % int(h.get("potions", 0))
 		(s[0] as Control).modulate = Color(0.45, 0.45, 0.45) if arena.locked(a) else Color.WHITE
 
 func _fill(f: Array, nm: String, hp: float, mx: float) -> void:

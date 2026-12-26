@@ -5,7 +5,7 @@ extends Node3D
 ##   drag either mouse button   look round       wheel   zoom
 ##   right button turns your character with the camera; both buttons run forward
 ##   H   hide / show the key help
-##   Tab or left click: target    right click a creature: attack    1-4: hotbar    Esc: clear target
+##   Tab or left click: target    right click a creature: attack    1-5: hotbar    E: talk / use    Esc: clear target
 
 const RUN := 5.6
 const WALK := 2.2
@@ -56,7 +56,7 @@ func setup(t: Node3D) -> void:
 	layer.layer = 40
 	add_child(layer)
 	_help = Label.new()
-	_help.text = "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-4: abilities\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
+	_help.text = "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-5: abilities  ·  E: talk, shop, bank, jobs\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
 	_help.position = Vector2(16, 12)
 	_help.add_theme_font_size_override("font_size", 18)
 	_help.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -101,6 +101,7 @@ func _take_hero() -> void:
 		town._raise(uid)
 	body = town.heroes[uid]
 	body.driven = true
+	town.played_uid = body.user_id
 	town.people.erase(body)   # the crowd never shoves the player or thins them out with distance
 	go_to_square()
 	for c in body.get_children():
@@ -162,10 +163,20 @@ func _unhandled_input(ev: InputEvent) -> void:
 					arena.tab_target()
 			KEY_ESCAPE:
 				if arena != null:
-					arena.set_target(null)
-			KEY_1, KEY_2, KEY_3, KEY_4:
+					if arena.services.open != "":
+						arena.services.close()
+					else:
+						arena.set_target(null)
+			KEY_E:
+				if arena != null and not frozen:
+					arena.services.interact()
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
 				if arena != null:
-					arena.use_slot(ev.physical_keycode - KEY_1)
+					var n: int = ev.physical_keycode - KEY_1
+					if arena.services.open != "":
+						arena.services.choose(n)      # a shop or board is up: the numbers pick from it
+					else:
+						arena.use_slot(n)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:

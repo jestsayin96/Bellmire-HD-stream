@@ -10063,6 +10063,7 @@ func _raise(uid: String) -> void:
 ## because wants_shop is emitted before buy_*); it is closed when the hero reaches the yard.
 ## A refused purchase still walks the hero over, but it is not an order and is not listed.
 var shop_orders := {}
+var played_uid := ""      # playable mode: this hero is driven by a person, so the town's own automation leaves them be
 
 func _on_shop(uid: String, kind: String) -> void:
     if not heroes.has(uid):
@@ -10540,6 +10541,8 @@ func _road_watch(delta: float) -> void:
             _solo_held.erase(uid)
             _solo_enter(uid)
     for uid in chat.away.keys():
+        if uid == played_uid:
+            continue                    # a person is driving: never walked or lifted for them
         var st := String(chat.away[uid])
         var solo: bool = st == SOLO_AWAY
         if st == "waiting at the mouth of the scar":

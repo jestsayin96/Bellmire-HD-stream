@@ -311,13 +311,21 @@ func fresh(user_id: String, display: String, cls := "", species := "") -> Dictio
 # The six rolls are then ASSIGNED rather than dealt out blind: the best roll
 # goes to the class's primary ability, exactly as a player would place it. A
 # sage with STR 18 and WIS 8 is a wasted character sheet.
+## Mr E, 20 Dec: a LITTLE harder to roll above 15 - a 16+ is thrown again this often (the second throw stands)
+static var high_reroll := 0.25
+
 func roll_stats(cls := "") -> Dictionary:
     var rolls := []
     for i in range(STATS.size()):
         var d := [rng.randi_range(1, 6), rng.randi_range(1, 6),
                   rng.randi_range(1, 6), rng.randi_range(1, 6)]
         d.sort()
-        rolls.append(int(d[1] + d[2] + d[3]))
+        var total := int(d[1] + d[2] + d[3])
+        if total > 15 and rng.randf() < high_reroll:
+            d = [rng.randi_range(1, 6), rng.randi_range(1, 6), rng.randi_range(1, 6), rng.randi_range(1, 6)]
+            d.sort()
+            total = int(d[1] + d[2] + d[3])
+        rolls.append(total)
     rolls.sort()
     rolls.reverse()                       # best first
     var order := STATS.duplicate()

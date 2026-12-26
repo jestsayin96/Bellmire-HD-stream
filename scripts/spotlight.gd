@@ -884,6 +884,8 @@ func _amb_pick(l: String) -> void:
 ## so each lane runs at a third of the game rate and the cost is about two views;
 ## they see the town's sky, fog and daylight but no SSAO (re-copied 2x a second).
 var _env_t := 9.0
+static var period := {"bits": 3, "subs": 2, "points": 3}     # a lane draws every nth frame
+var drawn := {}                  # lane -> frames drawn (measurements)
 var _lane_env: Environment
 var _frame := 0
 
@@ -893,7 +895,11 @@ func _cheap(real: float) -> void:
 	for l in LANES:
 		var p: Dictionary = _panes[l]
 		if (p["box"] as Control).visible:
-			(p["vp"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE if (_frame + i) % 3 == 0 else SubViewport.UPDATE_DISABLED
+			# round five: a pane with no good shot keeps its last picture; the subscriber pane draws more often
+			var turn := (_frame + i) % int(period.get(l, 3)) == 0
+			(p["vp"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE if turn and not bool(p.get("hold", false)) else SubViewport.UPDATE_DISABLED
+			if turn and not bool(p.get("hold", false)):
+				drawn[l] = int(drawn.get(l, 0)) + 1
 			i += 1
 	_env_t += real
 	if _env_t < 0.5:
@@ -1587,7 +1593,13 @@ func _snap(k: String) -> void:
 	if t:
 		var at := RtsCamera.seen(t) + Vector3(0, 1.0, 0)
 		_panes[k]["aim"] = at
-		cam.global_position = _clear(_panes[k], at, at + _offset_lane(k, t), 999.0)
+		var to := _clear(_panes[k], at, at + _offset_lane(k, t), 999.0)
+		if k in LANES:
+			_panes[k]["see_of"] = null
+			to = _good_spot(k, t, at, to, 0.0)
+			if to == Vector3.INF:
+				return
+		cam.global_position = to
 		cam.look_at(at, Vector3.UP)
 	else:
 		# L32a: no subject at all (the first frames of an empty town): the market wide,
@@ -1595,6 +1607,107 @@ func _snap(k: String) -> void:
 		var mp: Vector3 = town.get("_market_pos") if town and town.get("_market_pos") != null else Vector3.ZERO
 		cam.global_position = mp + Vector3(0, 70, 85)
 		cam.look_at(mp, Vector3.UP)
+
+## round five: why this camera position would not show the subject; "" = it does
+func _view_bad(p: Dictionary, t: Node3D, at: Vector3, pos: Vector3) -> String:
+	if not t.is_visible_in_tree():
+		return "subject hidden"
+	var dv := _delve_of(t)
+	if dv != null:
+		if dv.dun == null or not is_instance_valid(dv.dun) or not (dv.dun.info as Dictionary).has("cells"):
+			return "floor building"
+		var cells: Dictionary = dv.dun.info["cells"]
+		for i in range(1, 11):                     # the sight line, wherever it is lower than the walls
+			var q := at.lerp(pos, i / 10.0)
+			if q.y - dv.dun.global_position.y < 4.0 and not cells.has(dv._cell_of(q)):
+				return "dungeon wall"
+		return ""
+	var w := town.get_world_3d()
+	if w != null and w.direct_space_state != null:
+		var ray := PhysicsRayQueryParameters3D.create(at, pos)
+		ray.collide_with_areas = false
+		var hit := w.direct_space_state.intersect_ray(ray)
+		var n: Node = hit.get("collider") as Node if not hit.is_empty() else null
+		while n != null and n != t:
+			n = n.get_parent()
+		if not hit.is_empty() and n == null:
+			return "blocked"
+	var eye := _eye()
+	if eye != null:
+		var sz: Vector2 = (p["box"] as Control).size
+		eye._clear_near(at, (pos - at).length())
+		if not eye.frame_clear(at, pos, (p["cam"] as Camera3D).fov, sz.x / maxf(1.0, sz.y)):
+			return "wall or roof"
+	return ""
+
+func _delve_of(t: Node) -> Delve:
+	var n := t.get_parent()
+	while n != null:
+		if n is Delve:
+			return n as Delve
+		n = n.get_parent()
+	return null
+
+## [turn about the subject in degrees, distance factor, height factor], tried in this order
+const ANGLES := [[0, 1.0, 1.0], [45, 1.0, 1.0], [-45, 1.0, 1.0], [90, 1.0, 1.0], [-90, 1.0, 1.0], [180, 1.0, 1.0],
+	[0, 0.55, 0.9], [120, 0.55, 0.9], [-120, 0.55, 0.9], [0, 0.25, 0.9]]
+const HOLD_MAX := 3.0
+var bad_cuts := {}               # reason -> count (logged as [CUT])
+var cuts := 0
+
+## where the camera goes: the wanted spot, or the first other angle that sees the subject. Vector3.INF =
+## nothing does yet: the pane keeps its last good picture, for HOLD_MAX seconds at most
+func _good_spot(l: String, t: Node3D, at: Vector3, want: Vector3, real: float) -> Vector3:
+	var p: Dictionary = _panes[l]
+	p["see_t"] = float(p.get("see_t", 0.0)) - real
+	var fresh: bool = p.get("see_of") != t
+	var turn: Array = p.get("turn", ANGLES[0])
+	var spot := at + (want - at).rotated(Vector3.UP, deg_to_rad(float(turn[0]))) * Vector3(turn[1], turn[2], turn[1])
+	if not fresh and float(p["see_t"]) > 0.0:
+		if bool(p.get("hold", false)):
+			return Vector3.INF
+		return _overview(t, at) if bool(p.get("lost", false)) else spot
+	p["see_t"] = 0.2
+	p["see_of"] = t
+	# an angle that still sees the subject is kept (6 s at least before going back to the usual one); one
+	# that has just lost it gets one more look, so a passing post does not swing the camera about
+	p["age"] = float(p.get("age", 0.0)) + 0.2
+	if _view_bad(p, t, at, spot) == "" and (fresh or turn == ANGLES[0] or float(p["age"]) < 6.0):
+		p["hold"] = false
+		p["lost"] = false
+		p["misses"] = 0
+		return spot
+	p["misses"] = int(p.get("misses", 0)) + 1
+	if not fresh and int(p["misses"]) < 3 and not bool(p.get("lost", false)):
+		return spot
+	for a in ANGLES:                  # the usual angle first
+		var s: Vector3 = at + (want - at).rotated(Vector3.UP, deg_to_rad(float(a[0]))) * Vector3(a[1], a[2], a[1])
+		if _view_bad(p, t, at, s) == "":
+			if a != turn or bool(p.get("hold", false)) or bool(p.get("lost", false)):
+				p["cut"] = true
+				cuts += 1
+				p["age"] = 0.0
+			p["turn"] = a
+			p["hold"] = false
+			p["lost"] = false
+			p["held"] = 0.0
+			p["misses"] = 0
+			return s
+	p["held"] = float(p.get("held", 0.0)) + 0.2
+	if not bool(p.get("hold", false)) and not bool(p.get("lost", false)):
+		var reason := _view_bad(p, t, at, want)
+		bad_cuts[reason] = int(bad_cuts.get(reason, 0)) + 1
+		print("[CUT] bad pane=%s reason=%s subject=%s at=%s" % [l, reason, t.name, at.snappedf(0.1)])
+	p["hold"] = float(p["held"]) < HOLD_MAX
+	if bool(p["hold"]):
+		return Vector3.INF
+	if not bool(p.get("lost", false)):
+		p["cut"] = true
+	p["lost"] = true                 # held long enough: the building from outside, or close overhead below
+	return _overview(t, at)
+
+func _overview(t: Node3D, at: Vector3) -> Vector3:
+	return at + (Vector3(0, 6.0, 2.0) if _delve_of(t) != null else Vector3(0, 22.0, 18.0))
 
 ## L20: the pane's camera position after the eye's clearance rule (searched every 0.25 s per pane)
 func _clear(p: Dictionary, at: Vector3, want: Vector3, real: float) -> Vector3:
@@ -1759,7 +1872,9 @@ func _follow(real: float) -> void:
 			p["aim"] = aim
 			at = aim
 			# L20: the eye's clearance rule, not a copy - tilt up over a roof in the pane's lower frame
-			var want := _clear(p, at, at + _offset_lane(l, t), real)
+			var want := _good_spot(l, t, at, _clear(p, at, at + _offset_lane(l, t), real), real)
+			if want == Vector3.INF:
+				continue                  # hold the last good picture
 			if cam.global_position.distance_to(want) > 40.0 or bool(p.get("cut", false)):
 				p["cut"] = false          # L22: a new side of the group is a cut, not a swoop through the heroes
 				cam.global_position = want          # the hero went below (or came up): cut, don't fly

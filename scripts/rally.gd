@@ -163,6 +163,8 @@ var _slam_n := 0
 var _enraged := false
 
 func _process(delta: float) -> void:
+	if active and boss_node != null and is_instance_valid(boss_node) and boss_hp_max > 0:
+		HealthBar3D.boss(boss_node, boss_name, float(boss_hp), float(boss_hp_max))
 	if not active:
 		_spawn_timer -= delta
 		if _spawn_timer <= 0.0:

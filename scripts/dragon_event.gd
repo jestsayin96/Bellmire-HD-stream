@@ -180,6 +180,7 @@ func _fight(delta: float) -> void:
 		b.rotation.y = atan2(to.x, to.z)
 		if b._anim != null and (not b._anim.is_playing() or String(b._anim.current_animation).contains("Idle")):
 			Rig.play(b._anim, "1H_Melee_Attack_Chop")
+	HealthBar3D.boss(dragon, dragon_name, hp, hp_max)
 	# 90 hp a head: a fight of about a minute and a half
 	for b: Townsfolk in near:
 		var d := 0.55 * _rng.randf_range(0.6, 1.5)

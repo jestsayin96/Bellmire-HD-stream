@@ -39,6 +39,30 @@ static func on(owner_node: Node3D, height: float, hostile := false) -> HealthBar
     hb.position = Vector3(0, hb.base_h + hb.lift, 0)
     return hb
 
+## a boss: a wide bar with the name over it, up the whole fight, the same size whatever the body's scale
+static func boss(owner_node: Node3D, nm: String, hp: float, mx: float) -> void:
+    var sc := maxf(owner_node.scale.y, 0.01)
+    var hb := HealthBar3D.on(owner_node, (Spells.body_height(owner_node) + 0.5) / sc, true)
+    hb.scale = Vector3.ONE / sc
+    if not hb.has_meta("boss"):
+        hb.set_meta("boss", true)
+        (hb.mesh as QuadMesh).size = Vector2(2.4, 0.28)
+        var l := Label3D.new()
+        l.name = "title"
+        l.text = nm
+        l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+        l.font_size = 56
+        l.pixel_size = 0.0075
+        l.outline_size = 14
+        l.modulate = Color(1.0, 0.82, 0.45)
+        l.no_depth_test = true
+        l.position = Vector3(0, 0.42, 0)
+        for c in owner_node.find_children("*", "Label3D", true, false):
+            if (c as Label3D).text.contains(nm):        # it wears its name already
+                l.visible = false
+        hb.add_child(l)
+    hb.set_hp(hp, mx, true)
+
 func _exit_tree() -> void:
     _all.erase(self)
 

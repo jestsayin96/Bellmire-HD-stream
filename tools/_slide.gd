@@ -13,7 +13,7 @@ func run(h):
 	t.add_child(cam)
 	cam.current = true
 	var tree: SceneTree = h.get_tree()
-	for v: float in [1.1, 1.8, 2.5, 3.9, 5.85, 7.0, 8.4]:
+	for v: float in [2.1, 4.4, 4.8]:
 		var start := Vector3(-30, 0, 10)
 		b.global_position = start
 		b.rotation.y = PI / 2.0

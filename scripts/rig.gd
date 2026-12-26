@@ -166,6 +166,7 @@ static var gait_swaps := 0
 const GAIT_MPS := {"Walking_A": 0.80, "Walking_B": 0.78, "Walking_C": 0.53,
     "Running_A": 3.3, "Running_B": 2.1}
 const WALK_MAX := 2.1           # fastest the walk is played before it turns to a jog
+const JOG_FROM := 3.4            # real m/s: under this it is a walk whatever the body's size
 const STAND_V := 0.18           # under this (m/s, per model scale) the feet stop
 const GAIT_BLEND := 0.3
 
@@ -198,10 +199,10 @@ static func drive(ap: AnimationPlayer, v: float, k: float, delta: float) -> void
     elif g == "Walking_A":
         if vn < STAND_V:
             want = "stand"
-        elif vn > GAIT_MPS["Walking_A"] * WALK_MAX + 0.1:
+        elif vn > GAIT_MPS["Walking_A"] * WALK_MAX + 0.1 and v >= JOG_FROM:
             want = "Running_B"
     elif g == "Running_B":
-        if vn < GAIT_MPS["Walking_A"] * WALK_MAX - 0.12:
+        if vn < GAIT_MPS["Walking_A"] * WALK_MAX - 0.12 or v < JOG_FROM - 0.4:
             want = "Walking_A"
         elif vn > _sprint_at(ap):
             want = "Running_A"

@@ -772,7 +772,10 @@ func _bars(foes: Array) -> void:
 			if _flat((m2["body"] as Node3D).global_position, mo.global_position) < 10.0:
 				near2 = true
 				break
-		HealthBar3D.on(mo, mo._height() + 0.25, true).set_hp(mo.hp, mo.max_hp, near2)
+		if mo.def.get("boss", false):
+			HealthBar3D.boss(mo, String(mo.def.get("name", "The lord")), mo.hp, mo.max_hp)
+		else:
+			HealthBar3D.on(mo, mo._height() + 0.25, true).set_hp(mo.hp, mo.max_hp, near2)
 
 ## the dark is shown, not just rolled: the floor's own lights sink to embers
 func _apply_light() -> void:
@@ -1300,6 +1303,8 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> bool:
 	var d := Vector3(to.x - n.global_position.x, 0, to.z - n.global_position.z)
 	if d.length() < 0.05:
 		return true
+	if n is Townsfolk:
+		spd = Townsfolk.gait_speed(spd)
 	var p := n.global_position + d.normalized() * minf(spd * delta, d.length())
 	# D91: the shared Crowd's shove and yield - the same maths the town walks by
 	var md := d.normalized()
@@ -1557,26 +1562,39 @@ func _party_centre(alive: Array) -> Vector3:
 
 ## L47: a target that makes sense instead of whatever is nearest. Finish the one that is nearly
 ## down, shut up the one that casts or spits from range, and otherwise take the near one.
-func _pick_target(b: Node3D, foes: Array) -> Monster:
+func _pick_target(b: Node3D, foes: Array, held = null) -> Monster:
 	var best: Monster = null
 	var best_s := -1.0e9
 	for f in foes:
 		if not is_instance_valid(f):
 			continue
 		var mon := f as Monster
-		var d := _flat((mon as Node3D).global_position, b.global_position)
-		# distance is a WEIGHT, not the whole score - at 1.0/m it swamped everything and the
-		# pick was just "nearest" again with extra steps
-		var s := -d * 0.35
-		var frac := mon.hp / maxf(1.0, mon.max_hp)
-		s += (1.0 - frac) * 20.0                        # the nearer it is to down, the better
+		if mon.state == Monster.S.DEAD or mon._entering():       # nothing to hit: a swing at it was a swing at air
+			continue
+		var s := -_flat(mon.global_position, b.global_position)          # in metres: nearest first
+		s += (1.0 - mon.hp / maxf(1.0, mon.max_hp)) * 2.5               # finish a wounded one
 		var ways: Dictionary = mon.def.get("ways", {})
 		if ways.has("cast") or ways.has("spit") or ways.has("shoot"):
-			s += 14.0                                   # the one hurting us from range
+			s += 2.0                                                    # the one hurting us from range
+		if not _clear_line(b.global_position, mon.global_position):
+			s -= 25.0                                                   # not through walls
+		if mon == held:
+			s += 2.0                                                    # no flipping between two at the same range
 		if s > best_s:
 			best_s = s
 			best = mon
 	return best
+
+## floor under the whole way from a to b
+func _clear_line(a: Vector3, b: Vector3) -> bool:
+	if dun == null or not is_instance_valid(dun):
+		return true
+	var cells: Dictionary = dun.info["cells"]
+	var n := int(_flat(a, b) / (float(dun.info["grid"]) * 0.45))
+	for i in range(1, n):
+		if not cells.has(_cell_of(a.lerp(b, float(i) / float(n)))):
+			return false
+	return true
 
 ## L47: one hero's own call, taken before they swing. Returns true when the decision has used
 ## their action this tick (so the attack path below is skipped).
@@ -2155,7 +2173,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				continue
 		# L47: a target chosen on sense, not just proximity (finish the nearly-dead, shut up
 		# the ranged one). The switch is announced the first time a hero changes their mind.
-		var tgt: Monster = _pick_target(b, foes)
+		var tgt: Monster = _pick_target(b, foes, m.get("tgt_was") if is_instance_valid(m.get("tgt_was")) else null)
 		if tgt == null:
 			continue
 		if m.get("tgt_was") != tgt and is_instance_valid(tgt):
@@ -2202,6 +2220,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		if _order_holds(m):
 			Delve.order_held_frames += 1          # S38: NOT a set piece - see order_held_frames
 			continue                                  # S36: not your name - you hold
+		if not b.facing(tgt.global_position):
+			continue                                  # still turning round to it
 		if combat.try_ability(m, tgt, foes, alive, delta):
 			continue
 		m["swing"] = float(m["swing"]) - delta * _pace(m)
@@ -2250,9 +2270,11 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 		else:
 			_trail(b, cls)
 		var strike := func() -> void:
-			if state != "fight" or not is_instance_valid(tgt) or not is_instance_valid(b):
+			if state != "fight" or not is_instance_valid(tgt) or not is_instance_valid(b) or tgt.state == Monster.S.DEAD:
 				return
-			if lands:
+			# a blade only cuts what is still in reach of it
+			var hit := lands and (ranged or _flat(tgt.global_position, b.global_position) <= reach + 1.5)
+			if hit:
 				var guard: float = combat.guard_mult(tgt, b.global_position)
 				var dmg := _hero_damage(h, roll == 20) + (4.0 if has_st(m, "giant") else 0.0)
 				dmg *= _ward(tgt) * _ability_mult(ability, tgt) * float(move.get("mult", 1.0)) * guard

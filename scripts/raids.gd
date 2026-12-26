@@ -953,6 +953,8 @@ func _step(n: Node3D, to: Vector3, spd: float, delta: float) -> void:
 		if not (n as Townsfolk)._route.is_empty():
 			(n as Townsfolk)._route = []
 		(n as Townsfolk)._pace = []
+	if n is Townsfolk:
+		spd = Townsfolk.gait_speed(spd)
 	var p := n.global_position + d.normalized() * minf(spd * delta, d.length())
 	n.global_position = town.call("keep_walkable", p)
 	n.rotation.y = atan2(d.x, d.z)
@@ -1426,7 +1428,24 @@ func _targets(defs: Array) -> void:
 					bd = dist
 					best = r
 			st["target"] = best
+		elif _flat((st["target"]["node"] as Node3D).global_position, (d as Node3D).global_position) > 3.5:
+			# chasing a far one while another is at its back: turn on the one in reach
+			var close := 2.6
+			for r in raiders:
+				var cd := _flat((r["node"] as Node3D).global_position, (d as Node3D).global_position)
+				if cd < close:
+					close = cd
+					st["target"] = r
 	for r in raiders:
+		if r["target"] != null and is_instance_valid(r["target"]) and is_instance_valid(r.get("node")) \
+				and _flat((r["target"] as Node3D).global_position, (r["node"] as Node3D).global_position) > 3.5:
+			var close2 := 2.6
+			for d in defs:
+				if _fighters.has(d) and not bool(_fighters[d].get("ko", false)):
+					var cd2 := _flat((d as Node3D).global_position, (r["node"] as Node3D).global_position)
+					if cd2 < close2:
+						close2 = cd2
+						r["target"] = d
 		if r["target"] == null:
 			var best2 = null
 			# SV-204-2: during bits_summon the Host spawns 25-strong at the west
@@ -1566,8 +1585,12 @@ func _engage(me: Node3D, st: Dictionary, tg, delta: float, defending: bool) -> v
 			_charge_lands(me, st, tg, tn)
 			return
 	var to := tn.global_position - me.global_position
-	me.rotation.y = atan2(to.x, to.z)
-	if float(st["swing"]) > 0.0:
+	var faced := true
+	if me is Townsfolk:
+		faced = (me as Townsfolk).facing(tn.global_position)
+	else:
+		me.rotation.y = atan2(to.x, to.z)
+	if float(st["swing"]) > 0.0 or not faced:
 		return
 	st["swing"] = 1.1
 	_anim(me, "attack")

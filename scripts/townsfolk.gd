@@ -69,7 +69,14 @@ func _step_v() -> float:
 	var v := speed * pace * _flee_k
 	if stroll < 1.0 and _flee_k <= 1.0 and v < STROLL_BELOW:
 		v *= stroll
-	return v
+	return gait_speed(v)
+
+## round five: a walk or a run, nothing between. Between them the jog clip played at about 0.6 speed and
+## read as slow motion; a run is now about twice a walk.
+const WALK_V := 2.5
+const RUN_V := 4.8
+static func gait_speed(v: float) -> float:
+	return maxf(v, RUN_V) if v >= 3.0 else minf(v, WALK_V)
 ## On stream the names that matter are the viewers' heroes (HeroBody turns its
 ## own back on). Townsfolk names are off unless this is set.
 static var show_names := false
@@ -342,6 +349,13 @@ func _ease_turn(delta: float, jump: bool) -> void:
 
 var _face := 0.0
 var _face_ok := false
+
+## turns toward `at`; true once the body on screen is within `tol` of facing it (attack then, not before)
+func facing(at: Vector3, tol := 0.7) -> bool:
+	var want := atan2(at.x - global_position.x, at.z - global_position.z)
+	var shown := _yaw_shown if Rig.smooth and _yaw_shown != INF else rotation.y
+	rotation.y = want
+	return absf(angle_difference(shown, want)) <= tol
 
 ## S136: override the UACP "Skin" surface (the single switch is UACP_SKIN above).
 ## SV-176 e4: also tint the UACP "Face" surface. The uacp pack ships Face at

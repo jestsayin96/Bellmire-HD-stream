@@ -281,6 +281,13 @@ func _fest_c() -> Vector3:
     var fp = town.get("festival_at")
     return fp if fp is Vector3 else Vector3.ZERO
 
+## a hero with somewhere to be runs; one idling about the town walks
+func _step_v() -> float:
+    var v := speed * pace * _flee_k
+    if _flee_k <= 1.0 and errand == "" and (_route.is_empty() or global_position.distance_to(_route.back()) < 18.0):
+        return minf(v, WALK_V)
+    return maxf(v, RUN_V)
+
 func _idle_wander() -> void:
     _idle_t = randf_range(8.0, 18.0)
     # idle wander is a TOWN behaviour (town.keep_walkable / route); a delving

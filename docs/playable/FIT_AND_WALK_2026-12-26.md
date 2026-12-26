@@ -68,11 +68,11 @@ Not started. Nothing was changed and no controller was tested.
 
 - Nothing here was played by hand with keyboard and mouse.
 - Heroes in the live fight views were not rechecked; they use the same body code.
-- Gates and fences: the earlier walk test found no way through (546 fence tries); not re-run after the solid-box change.
+- Gates and fences: the walk test was re-run after the solid-box change (547 fence tries, none walked through; 38 houses, none entered).
 
 ## Commits and push
 
-Unpushed commits on `laptop`: 20. Nothing was pushed.
+Unpushed commits on `laptop`: 21. Nothing was pushed.
 
 Safety checks: added files are play mode scripts, `PLAY.bat`, test tools and our own renders and JSON.
 No risky filenames, no token or password words in added lines, nothing from `assets/local_only` tracked.

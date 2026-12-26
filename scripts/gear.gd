@@ -169,12 +169,42 @@ static func equip(model_root: Node, path: String, bone := "handslot.r", slot := 
         att.add_child(g)
     if held_file.begins_with("spellbook"):
         _leather_bound(m)
+    if path.begins_with(CUS):
+        _colour_bare(m)
     if glow > 0.0:
         ignite(m, glow)
     return m
 
 ## The pack's spellbooks are bright pink: the same painting in greys, bound in dark leather.
 static var _grey_tex := {}
+
+## Some of the hand-made models came out of Blender plain white (26 Dec): steel for the wide parts, wood for
+## the thin long ones, a red stone for the gems.
+static var _bare_mats := {}
+static func _colour_bare(n: Node) -> void:
+    var all: Array = n.find_children("*", "MeshInstance3D", true, false)
+    if n is MeshInstance3D:
+        all.append(n)
+    for mi: MeshInstance3D in all:
+        for i in range(mi.mesh.get_surface_count()):
+            var src := mi.get_active_material(i) as BaseMaterial3D
+            if src == null or src.albedo_texture != null or not src.albedo_color.is_equal_approx(Color.WHITE):
+                continue
+            var v: PackedVector3Array = mi.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+            var box := AABB(v[0], Vector3.ZERO)
+            for p in v:
+                box = box.expand(p)
+            var s := box.size
+            var long := maxf(s.x, maxf(s.y, s.z))
+            var thick := s.x + s.y + s.z - long - minf(s.x, minf(s.y, s.z))
+            var kind := "gem" if String(src.resource_name).begins_with("Gem") else ("wood" if thick < long * 0.16 and not String(src.resource_name).begins_with("Metal") else "steel")
+            if not _bare_mats.has(kind):
+                var d := StandardMaterial3D.new()
+                d.albedo_color = {"gem": Color(0.62, 0.05, 0.10), "wood": Color(0.32, 0.20, 0.11), "steel": Color(0.55, 0.58, 0.63)}[kind]
+                d.metallic = {"gem": 0.3, "wood": 0.0, "steel": 0.75}[kind]
+                d.roughness = {"gem": 0.15, "wood": 0.8, "steel": 0.38}[kind]
+                _bare_mats[kind] = d
+            mi.set_surface_override_material(i, _bare_mats[kind])
 static func _leather_bound(n: Node) -> void:
     for mi: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
         for i in range(mi.mesh.get_surface_count()):

@@ -1831,6 +1831,8 @@ func _apply_roof_tier() -> void:
 ## models every Door_* mesh sits 0.5 m off its DoorFrame_* (the door's origin is its hinge edge). Slide each door
 ## sideways, along its own axis, until its centre is the frame's centre. Needs the model inside the tree.
 var _doors_moved := 0
+var _doors_widened := 0
+const DOOR_WIDEN := 1.14
 var _align_calls := 0
 func _on_node_added_doors(nd: Node) -> void:
     if nd.scene_file_path.begins_with("res://assets/buildings/") and nd.scene_file_path.ends_with(".glb") and not nd.has_meta("doors_aligned"):
@@ -1862,6 +1864,7 @@ func _align_doors(root_n: Node) -> void:
         var dbox := _mesh_box(dn)
         if dbox.size == Vector3.ZERO:
             continue
+        var framed := false
         for f in all:
             if not (f is Node3D) or not String(f.name).begins_with("DoorFrame"):
                 continue
@@ -1870,6 +1873,7 @@ func _align_doors(root_n: Node) -> void:
             var fbox := _mesh_box(f as Node3D)
             if fbox.size == Vector3.ZERO:
                 continue
+            framed = true
             var delta := fbox.get_center() - dbox.get_center()
             delta.y = 0.0
             var ax := dn.global_transform.basis.x.normalized()
@@ -1878,6 +1882,36 @@ func _align_doors(root_n: Node) -> void:
                 dn.global_position += ax * dx
                 _doors_moved += 1
             break
+        # round five: the upgraded tiers' doorways have no frame piece, and the 1.12 m leaf left a slit
+        # down each side of the opening. Widen those leaves to close it, about their own centre.
+        if not framed and String(dn.name).length() > 5 and String(dn.name)[5].is_valid_int():
+            var mid := _mesh_box(dn).get_center()
+            dn.scale.x *= DOOR_WIDEN
+            var off := mid - _mesh_box(dn).get_center()
+            off.y = 0.0
+            dn.global_position += off
+            _doors_widened += 1
+
+## [DOORS] every framed door in the standing town against its frame; anything off is named in the log
+func door_check() -> int:
+    var seen := 0
+    var off := 0
+    for d in find_children("Door_*", "Node3D", true, false):
+        var sib: Node = d.get_parent()
+        for f in (sib.get_children() if sib else []):
+            if f is Node3D and String(f.name).begins_with("DoorFrame") and (f as Node3D).global_position.distance_to((d as Node3D).global_position) < 0.6:
+                var a := _mesh_box(d as Node3D)
+                var b := _mesh_box(f as Node3D)
+                var gap := Vector2(a.get_center().x - b.get_center().x, a.get_center().z - b.get_center().z).length()
+                if a.size != Vector3.ZERO and b.size != Vector3.ZERO and gap < 1.0:
+                    seen += 1
+                    if gap > 0.12:
+                        off += 1
+                        if off <= 8:
+                            push_warning("[DOORS] off its frame by %.2f m at %s (%s)" % [gap, (d as Node3D).global_position.snappedf(0.1), sib.name])
+                break
+    print("[DOORS] checked=%d off_frame=%d moved=%d widened=%d" % [seen, off, _doors_moved, _doors_widened])
+    return off
 
 func _mesh_box(n: Node3D) -> AABB:
     var box := AABB()
@@ -2977,6 +3011,14 @@ func _rebake_nav() -> void:
         _bake_nav()
         _roads = null
 
+## round five: every fence panel stops feet (the drawn-only rings were walked straight through).
+## A panel is 2.06 m along its local X; the gate is the gap the builder leaves.
+var fence_panels: Array = []      # [centre, yaw] (measurements)
+func fence_solid(q: Vector3, yaw: float) -> void:
+    fence_panels.append([q, yaw])
+    if OS.get_environment("JESTS_FENCE_OPEN") == "":
+        add_solid(q, yaw, Vector2(1.03, 0.12))
+
 func _solid_of(n: Node3D) -> void:
     var box := AABB()
     var first := true
@@ -3057,8 +3099,12 @@ func _weld_town() -> void:
         moving.append(sp[0])
     var t0 := Time.get_ticks_msec()
     var before: int = MeshMerge.stats["roots"]
-    for n: Node in find_children("*", "Node3D", true, false):
-        if n.scene_file_path.begins_with("res://assets/buildings/"):
+    var builds: Array = find_children("*", "Node3D", true, false).filter(func(x): return x.scene_file_path.begins_with("res://assets/buildings/"))
+    for n: Node in builds:
+        _align_doors(n)        # before welding: a welded door can no longer be moved
+    door_check()
+    for n: Node in builds:
+        if is_instance_valid(n):
             MeshMerge.weld(n as Node3D, moving)
     if int(MeshMerge.stats["roots"]) != before:
         print("[WELD] ", MeshMerge.stats, " ms=", Time.get_ticks_msec() - t0)
@@ -5086,6 +5132,7 @@ func _build_range(wood: Material) -> void:
             for sgn in [-1.0, 1.0]:
                 var fp := line + f * (2.0 + float(k) * 2.06) + side * (7.5 * float(sgn))
                 _rng_fx.append(Transform3D(_rng_b, Vector3(fp.x, height_at(fp.x, fp.z), fp.z)))
+                fence_solid(fp, PI * 0.5 if rail_alongx else 0.0)
         var _rng_mm := MultiMesh.new()
         _rng_mm.transform_format = MultiMesh.TRANSFORM_3D
         _rng_mm.mesh = _rng_fence_mesh
@@ -6145,6 +6192,7 @@ func _build_fields() -> void:
                         b = Basis(Vector3.UP, PI * 0.5)
                     b = Basis(Vector3.UP, atan2(dirv.x, dirv.z) - PI * 0.5)
                     fx.append(Transform3D(b, Vector3(q.x, height_at(q.x, q.z), q.z)))
+                    fence_solid(q, b.get_euler().y)
             var fmm := MultiMesh.new()
             fmm.transform_format = MultiMesh.TRANSFORM_3D
             fmm.mesh = fence_mesh
@@ -6319,6 +6367,7 @@ func _pen(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gate_dir: 
             var q := p0 + dirv * (2.0 * (float(k) + 0.5))
             var _pen_b := Basis(Vector3.UP, atan2(dirv.x, dirv.z) - PI * 0.5)
             _pen_fx.append(Transform3D(_pen_b, Vector3(q.x, height_at(q.x, q.z), q.z)))
+            fence_solid(q, atan2(dirv.x, dirv.z) - PI * 0.5)
     if _pen_fence_mesh and not _pen_fx.is_empty():
         var _pen_mm := MultiMesh.new()
         _pen_mm.transform_format = MultiMesh.TRANSFORM_3D

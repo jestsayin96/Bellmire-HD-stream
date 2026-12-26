@@ -894,6 +894,7 @@ func _fence_ring(c: Vector3, fw: Vector3, sd: Vector3, hw: float, hd: float, gat
                 continue
             var q := p0 + dirv * (2.0 * (float(k) + 0.5))
             town._spawn_raw(MKPROPS, "Prop_WoodenFence_Single", Vector3(q.x, float(town.height_at(q.x, q.z)), q.z), atan2(dirv.x, dirv.z) - PI * 0.5, 1.0)
+            town.fence_solid(q, atan2(dirv.x, dirv.z) - PI * 0.5)
             made["fences"] = int(made.get("fences", 0)) + 1
 
 ## a straw figure on a cross of poles, over a tended field

@@ -40,8 +40,7 @@ const AIM_TOP := 2.4             # never aim higher than this over the caster's 
 const CHAIN_HOP := 0.12          # s between the chain's leaps
 ## S1: what each spell sounds like at the caster's hands (the RPG library). Every
 ## cast gathers with a soft mana_charge under it; a scar misfire adds a curse.
-const SOUND := {"bolt": "lightning", "chain": "lightning", "fire": "fireball", "frost": "ice_shard",
-                "heal": "heal", "renew": "heal", "mend": "buff", "ward": "shield", "smite": "summon"}
+const SOUND := {"heal": "heal", "renew": "heal", "smite": "holy"}   # the rest sound through their effect (fx/)
 ## D30: the human word for each spell, in the game's voice, FLOATED over the
 ## caster in town so a viewer can tell a Bolt from a Frost from a Smite. This is
 ## the town mirror of L52, which named the dungeon's casts; the town had none.
@@ -151,7 +150,8 @@ static func cast(kind: String, caster: Node3D, target, in_scar := false, more: A
     cast_counts[actual] = int(cast_counts.get(actual, 0)) + 1
     _flash(root, hand, col, 0.4)
     Sfx.at("mana_charge", hand, -8.0)
-    Sfx.at(String(SOUND.get(actual, "mana_charge")), hand, -2.0)
+    if SOUND.has(actual):
+        Sfx.at(String(SOUND[actual]), hand, -2.0)
     if in_scar:
         Sfx.at("curse", hand, -4.0)
     if actual == "bolt" or actual == "chain":
@@ -311,6 +311,11 @@ static func fx(root: Node, nm: String, at: Vector3, sc := 1.0, hold := 0.0, face
     if n == null:
         return null
     _fx_log(nm, at, sc)
+    # round five: effect sounds played on Master at any distance; now on the effects bus and local
+    for a in n.find_children("*", "AudioStreamPlayer3D", true, false):
+        (a as AudioStreamPlayer3D).bus = &"Sfx"
+        (a as AudioStreamPlayer3D).volume_db += 4.0
+        (a as AudioStreamPlayer3D).max_distance = 75.0
     if face is Vector3 and not (face as Vector3).is_equal_approx(at):
         n.set("play_on_ready", false)
     # Mr E 16 Dec: it used to be moved AFTER add_child. The effect plays from _ready, so its instant

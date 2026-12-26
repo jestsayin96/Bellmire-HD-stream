@@ -4561,7 +4561,7 @@ const TRAPS := {
 	"PitTrap":       {"noun": "rotten boards", "what": "the floor drops away!", "dice": [2, 6], "sfx": "hit", "name": "a pit"},
 	"PoisonDart":    {"noun": "a loose flagstone", "what": "green darts!", "dice": [1, 4], "sfx": "arrow_shot", "name": "a poison-dart trap"},
 	"Portcullis":    {"noun": "a portcullis", "what": "the portcullis crashes down!", "dice": [2, 8], "sfx": "hit", "name": "a portcullis"},
-	"PoisonVent":    {"noun": "a floor vent", "what": "a cloud of poison!", "dice": [1, 6], "sfx": "fireball", "name": "a poison vent"},
+	"PoisonVent":    {"noun": "a floor vent", "what": "a cloud of poison!", "dice": [1, 6], "sfx": "poison", "name": "a poison vent"},
 	"CollapseFloor": {"noun": "a cracked slab", "what": "the floor gives way!", "dice": [3, 6], "sfx": "hit", "name": "a collapsing floor"},
 	"SwarmTrap":     {"noun": "a grated floor", "what": "the bars drop open - something is coming up through them!", "dice": [1, 1], "sfx": "spider_skitter", "name": "a swarm grate"},
 }
@@ -5837,7 +5837,7 @@ func _blow_snd(m: Dictionary, tgt: Monster, landed: bool, crit: bool) -> void:
 		var to := tgt.global_position + Vector3(0, tgt._height() * 0.6, 0)
 		get_tree().create_timer(0.22).timeout.connect(func() -> void: Sfx.at("arrow_shot", at))
 		if landed:
-			get_tree().create_timer(0.45).timeout.connect(func() -> void: Sfx.at("hit_impact", to))
+			get_tree().create_timer(0.45).timeout.connect(func() -> void: Sfx.at("arrow_hit", to))
 			sounds["arrow_shot"] = int(sounds.get("arrow_shot", 0)) + 1
 	elif landed:
 		var hard := String(tgt.def.get("family", "")) in ["undead", "the fallen"] or bool(tgt.def.get("boss", false))

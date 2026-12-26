@@ -992,6 +992,7 @@ func _make_pane(k: String) -> Dictionary:
 	cam.far = 1500.0 if k in ["director", "wide"] else 150.0
 	vp.add_child(cam)
 	cam.current = true
+	cam.add_to_group("ear_cams")
 	var frame := Panel.new()
 	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1078,6 +1079,8 @@ func _relayout(force := false) -> void:
 		var on := rects.has(k)
 		box.visible = on
 		(p["vp"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
+		# round five: every pane that is up hears its own surroundings (only the director's eye did)
+		(p["vp"] as SubViewport).audio_listener_enable_3d = on and k != "director"
 		if on:
 			var r: Rect2 = rects[k]
 			box.anchor_left = r.position.x
@@ -1121,6 +1124,7 @@ func suspend(on: bool) -> void:
 			var pp: Dictionary = _panes[k]
 			(pp["box"] as Control).visible = false
 			(pp["vp"] as SubViewport).render_target_update_mode = SubViewport.UPDATE_DISABLED
+			(pp["vp"] as SubViewport).audio_listener_enable_3d = false
 		if root_vp:
 			root_vp.disable_3d = false      # the eye's own camera carries the full-screen view
 		mode = "off"

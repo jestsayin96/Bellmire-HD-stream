@@ -228,7 +228,7 @@ func wanted() -> String:
 	if lord != null or (raiding and (raids.raiders as Array).any(func(r): return String(r.get("kind", "")) == "jestiny")):
 		return "boss"
 	if raiding or (below and String(dv.get("state")) == "fight"):
-		_hold["fight"] = 6.0                 # a skirmish's gaps do not flap the music
+		_hold["fight"] = 12.0                # a skirmish's gaps do not flap the music
 	if float(_hold.get("fight", 0.0)) > 0.0 and _piece != "victory":
 		return "fight"
 	if _piece != "":
@@ -300,7 +300,8 @@ func _process(delta: float) -> void:
 			_want = w
 			_want_t = 0.0
 		var urgent := w in ["dragon", "boss", "fight"] or w.begins_with("piece:")
-		if w != state and (state == "" or urgent or _want_t >= 2.0):
+		# round five: not while a crossfade runs - the player it would reuse is still audible
+		if w != state and (state == "" or _fade <= 0.0) and (state == "" or urgent or _want_t >= 2.0):
 			_switch(w)
 		_watch_weather()
 		_watch_season()

@@ -139,6 +139,39 @@ const SETS := {
     "quest_complete": ["rpg/quest_complete_0.ogg", "rpg/quest_complete_1.ogg"],
     "unlock": ["rpg/unlock_0.ogg", "rpg/unlock_1.ogg"],
 }
+## round five: Mr E's packs of 15 Dec. These replace the older library for the same events; the older files
+## play only where a new one is missing (FX Pro lives in assets/local_only, which is not in git).
+const NEW := {
+    "mana_charge": ["res://assets/local_only/fxpro_sfx/charge_up.wav"],
+    "heal": ["res://assets/local_only/fxpro_sfx/magic_heal.wav"],
+    "buff": ["res://assets/local_only/fxpro_sfx/buff_up.wav"],
+    "shield": ["res://assets/local_only/fxpro_sfx/shield_bubble.wav"],
+    "debuff": ["res://assets/local_only/fxpro_sfx/debuff_down.wav"],
+    "curse": ["res://assets/audio/squig/shadow_rift_01.wav", "res://assets/audio/squig/shadow_rift_02.wav", "res://assets/audio/squig/shadow_rift_03.wav", "res://assets/audio/squig/shadow_rift_04.wav", "res://assets/audio/squig/shadow_rift_05.wav"],
+    "shadow": ["res://assets/audio/squig/shadow_impact_01.wav", "res://assets/audio/squig/shadow_impact_02.wav", "res://assets/audio/squig/shadow_impact_03.wav", "res://assets/audio/squig/shadow_impact_04.wav", "res://assets/audio/squig/shadow_impact_05.wav"],
+    "poison": ["res://assets/audio/squig/toxic_cloud_01.wav", "res://assets/audio/squig/toxic_cloud_02.wav", "res://assets/audio/squig/toxic_cloud_03.wav", "res://assets/audio/squig/toxic_cloud_04.wav", "res://assets/audio/squig/toxic_cloud_05.wav"],
+    "poison_cast": ["res://assets/audio/squig/poison_cast_01.wav", "res://assets/audio/squig/poison_cast_02.wav", "res://assets/audio/squig/poison_cast_03.wav", "res://assets/audio/squig/poison_cast_04.wav", "res://assets/audio/squig/poison_cast_05.wav"],
+    "holy": ["res://assets/audio/squig/holy_aura_start_01.wav", "res://assets/audio/squig/holy_aura_start_02.wav"],
+    "holy_lance": ["res://assets/audio/squig/light_lance_start_01.wav", "res://assets/audio/squig/light_lance_start_02.wav"],
+    "summon": ["res://assets/local_only/fxpro_sfx/portal_open.wav"],
+    "teleport": ["res://assets/local_only/fxpro_sfx/teleport.wav"],
+    "lightning": ["res://assets/local_only/fxpro_sfx/electric_zap.wav"],
+    "fireball": ["res://assets/local_only/fxpro_sfx/fire_spell_hit.wav"],
+    "ice_shard": ["res://assets/local_only/fxpro_sfx/ice_shards.wav"],
+    "spell": ["res://assets/local_only/fxpro_sfx/sparkle.wav", "res://assets/local_only/fxpro_sfx/plasma_hit.wav"],
+    "hit": ["res://assets/local_only/fxpro_sfx/punch_shock.wav", "res://assets/local_only/fxpro_sfx/impact_hit.wav"],
+    "hit_impact": ["res://assets/local_only/fxpro_sfx/impact_hit.wav", "res://assets/local_only/fxpro_sfx/punch_shock.wav"],
+    "swing": ["res://assets/local_only/fxpro_sfx/slash_arc.wav"],
+    "sword_swing": ["res://assets/local_only/fxpro_sfx/slash_arc.wav"],
+    "sword_clash": ["res://fx/parry_flash/sfx/parry_flash_01.wav", "res://fx/parry_flash/sfx/parry_flash_02.wav", "res://fx/parry_flash/sfx/parry_flash_03.wav", "res://fx/parry_flash/sfx/parry_flash_04.wav", "res://fx/parry_flash/sfx/parry_flash_05.wav"],
+    "block": ["res://fx/shield_block/sfx/shield_block_01.wav", "res://fx/shield_block/sfx/shield_block_02.wav", "res://fx/shield_block/sfx/shield_block_03.wav", "res://fx/shield_block/sfx/shield_block_04.wav", "res://fx/shield_block/sfx/shield_block_05.wav"],
+    "shield_bash": ["res://fx/shield_block/sfx/shield_block_01.wav", "res://fx/shield_block/sfx/shield_block_02.wav", "res://fx/shield_block/sfx/shield_block_03.wav", "res://fx/shield_block/sfx/shield_block_04.wav", "res://fx/shield_block/sfx/shield_block_05.wav"],
+    "arrow_hit": ["res://assets/local_only/fxpro_sfx/arrow_hit.wav"],
+    "coin": ["res://assets/local_only/fxpro_sfx/coin_pickup.wav"],
+    "coins_stack": ["res://assets/local_only/fxpro_sfx/coin_pickup.wav"],
+    "item_pickup": ["res://assets/local_only/fxpro_sfx/gem_pickup.wav"],
+    "level_up": ["res://assets/local_only/fxpro_sfx/powerup.wav"],
+}
 ## D22b/D38: generated with music-studio v3.5.2 - day playful_pizzicato x playful (bed), night
 ## ambient_calm x lowkey (bed), raid epic_cinematic x hype (music), delve lofi_chill x lowkey (bed)
 ## SV-168 launch-night rotation: Mr E was hearing the same loop every real minute
@@ -198,7 +231,7 @@ const LOW_FAR := 60.0          # D22a: low-priority sounds farther than this fro
 ## priority of a kind when the pool is full: higher keeps its voice. Unlisted = 2.
 const PRIO := {"horn": 5, "death": 5, "bell": 5, "roar": 4, "level_up": 4,
     "twitch_sub": 5, "twitch_cheer": 4, "twitch_follow": 4, "twitch_welcome": 4, "twitch_redeem": 4, "dice_roll": 3,
-    "hit": 3, "hit_impact": 3, "sword_clash": 3, "fireball": 3, "lightning": 3, "dragon_fire_breath": 3,
+    "hit": 3, "arrow_hit": 3, "hit_impact": 3, "sword_clash": 3, "fireball": 3, "lightning": 3, "dragon_fire_breath": 3,
     "dragon_roar": 3, "orc_roar": 3, "troll_roar": 3}
 const FADE := 3.0
 const SILENT := -60.0
@@ -308,7 +341,7 @@ func setup(t: Node3D) -> void:
         add_child(p)
         _pool.append(p)
         _prio_of.append(0)
-    for i in range(6):
+    for i in range(12):
         var q := AudioStreamPlayer.new()
         q.bus = "Sfx"
         add_child(q)
@@ -356,15 +389,18 @@ func _load(rel: String, loop := false) -> AudioStream:
     if _streams.has(rel):
         return _streams[rel]
     var s: AudioStream = null
-    if ResourceLoader.exists(DIR + rel):
-        s = load(DIR + rel) as AudioStream
+    var path := rel if rel.begins_with("res://") else DIR + rel
+    if ResourceLoader.exists(path):
+        s = load(path) as AudioStream
     if s is AudioStreamOggVorbis:
         (s as AudioStreamOggVorbis).loop = loop
     _streams[rel] = s
     return s
 
 func _pick(kind: String) -> AudioStream:
-    var lst: Array = SETS.get(kind, [])
+    var lst: Array = NEW.get(kind, [])
+    if lst.is_empty() or not ResourceLoader.exists(String(lst[0])):
+        lst = SETS.get(kind, [])
     if lst.is_empty():
         missing[kind] = int(missing.get(kind, 0)) + 1
         return null
@@ -397,6 +433,15 @@ func _ear() -> Vector3:
     var cam: Camera3D = vp.get_camera_3d() if vp else null
     return cam.global_position if cam else Vector3.ZERO
 
+## how far a sound is from the nearest listening camera: the director's eye or any pane that is up
+func _ear_dist(pos: Vector3) -> float:
+    var best := pos.distance_to(_ear())
+    for c in (town.get_tree().get_nodes_in_group("ear_cams") if town else []):
+        var cam := c as Camera3D
+        if cam and cam.get_viewport().audio_listener_enable_3d:
+            best = minf(best, pos.distance_to(cam.global_position))
+    return best
+
 ## a voice for a new sound: the first free one after _next; else the busy voice
 ## with the lowest priority (farthest from the ear breaks a tie), if it ranks
 ## below the newcomer; else -1 (the newcomer is the least of them and is dropped)
@@ -407,13 +452,12 @@ func _voice_for(prio: int) -> int:
         if not (_pool[i] as AudioStreamPlayer3D).playing:
             _next = (i + 1) % n
             return i
-    var ear := _ear()
     var best := -1
     var best_p := prio
     var best_d := -1.0
     for i in range(n):
         var pr := int(_prio_of[i])
-        var d := (_pool[i] as AudioStreamPlayer3D).global_position.distance_to(ear)
+        var d := _ear_dist((_pool[i] as AudioStreamPlayer3D).global_position)
         if pr < best_p or (pr == best_p and best >= 0 and d > best_d):
             best = i
             best_p = pr
@@ -433,7 +477,7 @@ func _play3d(kind: String, pos: Vector3, db: float) -> void:
             _burst_n = 0
         # a footfall or a bark past LOW_FAR is all but inaudible (-13 dB under a 9 m unit
         # size): it never takes a voice, so the burst budget goes to the near ones
-        if pos.distance_to(_ear()) > LOW_FAR:
+        if _ear_dist(pos) > LOW_FAR:
             far_skips += 1
             return
         if _burst_n >= BURST_MAX or _busy() >= LOW_BUSY:
@@ -454,7 +498,8 @@ func _play3d(kind: String, pos: Vector3, db: float) -> void:
     _prio_of[vi] = prio
     p.stop()
     p.stream = s
-    p.volume_db = db
+    # action seen only in a side pane sits a little under the director's own
+    p.volume_db = db - (3.0 if pos.distance_to(_ear()) > LOW_FAR else 0.0)
     p.pitch_scale = randf_range(0.92, 1.08)
     p.global_position = pos
     p.play()
@@ -472,7 +517,19 @@ func _play2d(kind: String, db: float) -> void:
             q = f
             break
     if q == null:
-        q = _flat[0]
+        # all busy: take the one that matters least and is furthest through; drop the newcomer if it matters less
+        var best := -1.0
+        for f in _flat:
+            var a := f as AudioStreamPlayer
+            var pr := int(a.get_meta("prio", 2))
+            var score := float(5 - pr) * 100.0 + a.get_playback_position()
+            if pr <= int(PRIO.get(kind, 2)) and score > best:
+                best = score
+                q = a
+        if q == null:
+            _drop(kind)
+            return
+    q.set_meta("prio", int(PRIO.get(kind, 2)))
     q.stream = s
     q.volume_db = db
     q.pitch_scale = 1.0 if kind in ["death", "horn"] else randf_range(0.95, 1.05)

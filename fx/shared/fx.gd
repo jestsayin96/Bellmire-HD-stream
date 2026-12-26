@@ -58,6 +58,7 @@ func play() -> void:
 				child.volume_db = child.get_meta(&"db")
 				child.remove_meta(&"db")
 			child.play()
+			longest = maxf(longest, _length(child.stream))   # round five: never freed in the middle of its sound
 	if auto_free and not loops:
 		_after(longest + 1.5, queue_free)
 
@@ -81,6 +82,7 @@ func stop() -> void:
 			_tweens.append(out)
 		elif child is AudioStreamPlayer3D and child.name == &"Stop":
 			child.play()
+			longest = maxf(longest, _length(child.stream))
 		elif child is AudioStreamPlayer3D and child.name == &"Loop":
 			child.set_meta(&"db", child.volume_db)  # play() turns it back up
 			var fade := create_tween()
@@ -89,6 +91,15 @@ func stop() -> void:
 			_tweens.append(fade)
 	if auto_free:
 		_after(longest + 1.5, queue_free)
+
+
+static func _length(s: AudioStream) -> float:
+	if s is AudioStreamRandomizer:
+		var best := 0.0
+		for i in s.streams_count:
+			best = maxf(best, _length(s.get_stream(i)))
+		return best
+	return s.get_length() if s else 0.0
 
 
 func _light(light: Light3D) -> void:

@@ -78,7 +78,7 @@ func _cases() -> Array:
 	for tier in range(0, Gear.ARMOUR_LOOK.size()):
 		for cls: String in UniversalBody.HEROES:
 			list.append({"name": "armour/t%d/%s" % [tier, cls], "class": cls, "hero": {"armour": tier},
-					"only": "Breast,Fauld,Cuisse,Greave,Rerebrace,helm"})
+					"only": "Breast,Fauld,Cuisse,Greave,Rerebrace,helm,eq_ov_skirt"})
 	for kind: String in Gear.KINDS:
 		if bool(Gear.KINDS[kind].get("bare", false)):
 			continue
@@ -363,7 +363,7 @@ func _pose_numbers(body: Node3D, sk: Skeleton3D, c: Dictionary) -> Dictionary:
 			_weapon_numbers(sk, gv, gi, tag, ["sword", "axe", "dagger", "mace", "hammer", "blade"].any(func(w): return wf.contains(w)), res)
 			continue
 		var near := INF
-		var covered := tag in ["helm", "plate", "Breast", "Cuisse", "Greave", "Rerebrace", "Robe", "hat", "eq_hat", "eq_cboot_l", "eq_cboot_r", "eq_glove_l", "eq_glove_r"]
+		var covered := tag in ["helm", "plate", "Breast", "Cuisse", "Greave", "Rerebrace", "Robe", "eq_ov_skirt", "hat", "eq_hat", "eq_cboot_l", "eq_cboot_r", "eq_glove_l", "eq_glove_r"]
 		var grown := box.grow(0.02)
 		for bp: Dictionary in skin:
 			var bv: PackedVector3Array = bp["v"]

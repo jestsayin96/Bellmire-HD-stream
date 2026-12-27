@@ -9,7 +9,7 @@ static var _cache := {}
 
 ## ---- skinned cloth -------------------------------------------------------
 ## rings from the waist down to `hem` (metres above the ground), split up the front from `slit` of the way
-static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Color, trim: Color, pleat := 0.07) -> MeshInstance3D:
+static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Color, trim: Color, pleat := 0.07, bands := 2, give := 0.0) -> MeshInstance3D:
 	var names := ["pelvis", "thigh_l", "thigh_r", "calf_l", "calf_r"]
 	var rest: Array = []
 	var skin := Skin.new()
@@ -21,16 +21,16 @@ static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Co
 	var knee: float = rest[3].origin.y
 	var top := hips.y + 0.10
 	var segs := 32
-	var rows := 12
-	var key := "skirt %.3f %.3f %.2f %.2f %.3f %.2f %s %s" % [top, hem, flare, slit, knee, pleat, col.to_html(), trim.to_html()]
+	var rows := 24
+	var key := "skirt %.3f %.3f %.2f %.2f %.3f %.2f %s %s %d" % [top, hem, flare, slit, knee, pleat, col.to_html(), trim.to_html(), bands] + " %.3f" % give
 	if not _cache.has(key):
 		var mesh := ArrayMesh.new()
 		# two surfaces: the cloth, and the band along the hem
 		for part in 2:
 			var st := SurfaceTool.new()
 			st.begin(Mesh.PRIMITIVE_TRIANGLES)
-			var first := 0 if part == 0 else rows - 1
-			var last := rows - 1 if part == 0 else rows
+			var first := 0 if part == 0 else rows - bands
+			var last := rows - bands if part == 0 else rows
 			var pts := {}
 			for r in range(first, last + 1):
 				var t := float(r) / rows
@@ -42,11 +42,13 @@ static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Co
 					if t > slit:
 						gap = (t - slit) / (1.0 - slit) * 0.11 * (1.0 if c < segs / 2 else -1.0) * pow(absf(cos(a * 0.5)), 6.0)
 					var wob := 1.0 + pleat * sin(a * 11.0) * t
-					var rx := lerpf(0.192, flare, pow(t, 0.7)) * wob
-					var rz := lerpf(0.170, flare * 0.86, pow(t, 0.7)) * wob
+					var rx := lerpf(0.212, flare, pow(t, 0.7)) * wob
+					var rz := lerpf(0.192, flare * 0.89, pow(t, 0.7)) * wob
 					var nip := maxf(0.0, 1.0 - t * 5.0)        # taken in at the waist, no shelf under the belt
-					rx -= 0.020 * nip
-					rz -= 0.016 * nip
+					rx -= 0.038 * nip
+					rz -= 0.034 * nip
+					rx += give
+					rz += give
 					var p := Vector3(sin(a + gap) * rx, y, hips.z + 0.01 + cos(a + gap) * rz)
 					pts[Vector2i(c, r)] = p
 			for r in range(first, last):
@@ -78,6 +80,29 @@ static func skirt(sk: Skeleton3D, hem: float, flare: float, slit: float, col: Co
 	mi.skeleton = NodePath("..")
 	mi.custom_aabb = AABB(Vector3(-0.8, -0.1, -0.8), Vector3(1.6, 1.6, 1.6))
 	return mi
+
+## a standing collar round the back and sides of the neck, open at the front
+static func collar(at: Node3D, height: float, cloth: Material, edge: Material) -> void:
+	for part in 2:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var y0 := 0.0 if part == 0 else height - 0.016
+		var y1 := height - 0.016 if part == 0 else height
+		for i in 20:
+			var p: Array = []
+			for k in [i, i + 1]:
+				var a := lerpf(0.75, TAU - 0.75, k / 20.0)      # 0 is the front
+				var back := 0.55 + 0.45 * (1.0 - cos(a)) * 0.5      # taller behind the head
+				for y: float in [y0, y1]:
+					var r := 0.092 + y * 0.42
+					p.append(Vector3(sin(a) * r, y * back, cos(a) * r - 0.012))
+			for j in [0, 1, 3, 0, 3, 2]:
+				st.add_vertex(p[j])
+		st.generate_normals()
+		var mi := MeshInstance3D.new()
+		mi.mesh = st.commit()
+		mi.material_override = cloth if part == 0 else edge
+		at.add_child(mi)
 
 static func _fabric(col: Color, metal: bool) -> StandardMaterial3D:
 	var k := "fab %s %s" % [col.to_html(), metal]

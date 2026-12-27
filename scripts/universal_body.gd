@@ -221,6 +221,8 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
         if piece == "Breast":
             _stiffen(mi)        # a cuirass does not bend with the shoulders (fit audit: it stretched 3.5 times)
         mi.set_meta("part", piece)
+        if piece == "Rerebrace" and female:
+            mi.mesh = _swollen(mi.mesh, 0.013)      # the sleeve came through it in a swing
         mi.visible = mat != null
         if mat == null:
             mat = metal if FULL.has(piece) else _paint(cloth)
@@ -228,7 +230,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
             mi.set_surface_override_material(s, mat)
     part.free()
     if d.has("robe"):
-        var skirt := ArmourKit.skirt(sk, 0.07, 0.40, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55))
+        var skirt := ArmourKit.skirt(sk, 0.07, 0.40, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55), 0.07, 2, 0.012 if female else 0.004)
         skirt.name = "Skirt"
         skirt.set_meta("part", "Robe")
     body.set_meta("female", female)
@@ -343,6 +345,7 @@ static func dress(body: Node3D, h: Dictionary) -> void:
     if piece != "" and tier > 0:
         look = Gear.armour_piece_look(piece, tier)
     _wear_tier(body, sk, d, look, tier, piece, meshes, parts, headwear)
+    _robe_tier(body, sk, d, tier if not look.is_empty() else 0, meshes, parts, Color.html(String((Roster.items().get("dyes", {}) as Dictionary).get(String(cos["dye"]), "ffffff"))) if cos.has("dye") else Color(0, 0, 0, 0))
     # ---- cloak and dye: the cape is the cloth everyone can see
     var cloth := Color(0, 0, 0, 0)
     if acc.has("cloak") and not Gear.acc_ctx(String(acc["cloak"])).is_empty():
@@ -456,11 +459,6 @@ static func _wear_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictio
         elif not robed and cut != "robe" and mn.contains("Body") and not mn.contains("Belts") and tier == 2:
             _cover(mi, mail, mi.visible)
     # shoulders: overlapping lames, more of them and bigger with each tier
-    if robed and tier >= 2:
-        var mc := _paint((d["robe"] as Color).darkened(0.22), 0.9)
-        mc.cull_mode = BaseMaterial3D.CULL_DISABLED
-        var m := ArmourKit.mantle(sk, mc, trim, 0.05 if tier < 4 else 0.10)
-        m.name = "eq_ov_mantle"
     if tier >= 2 and not robed:
         var cloth_shoulder := not plate and tier < 3
         var size := 0.86 + 0.09 * (tier - 2)
@@ -481,11 +479,6 @@ static func _wear_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictio
     if tier >= 4 and not robed:
         var tab := ArmourKit.skirt(sk, 0.56 if tier == 4 else 0.48, 0.23, 0.15, (d.get("cape", d["cloth"]) as Color).darkened(0.15), trim.albedo_color, 0.04)
         tab.name = "eq_ov_tabard"
-    if robed and parts.has("Robe") and tier >= 1:
-        var col := (d["robe"] as Color).darkened(0.28 if tier < 4 else 0.38)
-        var fresh := ArmourKit.skirt(sk, 0.07, 0.31 if tier < 3 else 0.33, 0.6, col, trim.albedo_color)
-        fresh.name = "eq_ov_skirt"
-        (parts["Robe"] as MeshInstance3D).visible = false
     # a calling that wears the closed helm earns it: an open one to tier two, the great helm, then horns
     var base_helm := sk.get_node_or_null("eq_helm") as Node3D
     if base_helm != null and d.get("helm", "") == HELM:
@@ -516,6 +509,93 @@ static func _wear_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictio
                 if mn.contains("Beard") or (mn.contains("Hair") and not mn.contains("brow")):
                     mi.visible = false
 
+## ---- robes by tier (27 Dec): each step changes the outline as well as the colour.
+## [cloth shade (+ lighter, - darker), hem bands, skirt flare, shoulder cape drop (-1 none), collar, shoulder guards]
+const ROBE_STEPS := [[], [-0.26, 1, 0.38, -1.0, 0.0, 0.0], [-0.10, 2, 0.40, 0.0, 0.0, 0.0], [-0.34, 2, 0.41, 0.06, 0.08, 0.0],
+        [0.06, 3, 0.43, 0.10, 0.11, 0.9], [-0.62, 4, 0.47, 0.17, 0.18, 1.2]]
+
+static func _robe_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, tier: int, meshes: Array, parts: Dictionary, dye: Color) -> void:
+    var wizard := sk.get_node_or_null("eq_wizard")
+    if wizard:                                   # the hat's own colours back first
+        for mi: MeshInstance3D in wizard.find_children("*", "MeshInstance3D", true, false):
+            if mi.has_meta("own"):
+                mi.material_override = mi.get_meta("own")
+    if not d.has("robe") or not parts.has("Robe") or tier < 1:
+        return
+    var step: Array = ROBE_STEPS[clampi(tier, 1, 5)]
+    var base: Color = d["robe"]
+    var shade: float = step[0]
+    var col := base.lightened(shade) if shade > 0.0 else base.darkened(-shade)
+    if dye.a > 0.0:
+        col = dye.darkened(maxf(0.0, -shade) * 0.5)
+    var accent: Color = (d.get("ring", d.get("cape", d["cloth"])) as Color).lightened(0.35)
+    var trim_col: Color = [Color.BLACK, Color(0.46, 0.29, 0.13), Color(0.60, 0.63, 0.70), Color(0.92, 0.94, 0.98), Color(0.93, 0.72, 0.24), accent][clampi(tier, 1, 5)]
+    var trim := _paint(trim_col, 0.45)
+    if tier >= 3:
+        trim.metallic = 0.6 if tier < 5 else 0.2
+    if tier >= 5:
+        trim.emission_enabled = true
+        trim.emission = trim_col
+        trim.emission_energy_multiplier = 0.22
+    var cloth := _paint(col, 0.88)
+    var fresh := ArmourKit.skirt(sk, 0.07, float(step[2]), 0.6, col, trim_col, 0.07, int(step[1]), 0.012 if bool(body.get_meta("female", false)) else 0.004)
+    fresh.name = "eq_ov_skirt"
+    (parts["Robe"] as MeshInstance3D).visible = false
+    for mi: MeshInstance3D in meshes:            # the tunic follows the skirt
+        var mn := String(mi.name)
+        if mn.contains("Ranger") and (mn.contains("Body") or mn.contains("Arms")) and not mn.contains("Belts"):
+            for s in mi.mesh.get_surface_count():
+                var src := mi.get_active_material(s) as BaseMaterial3D
+                if src:
+                    var m := src.duplicate() as BaseMaterial3D
+                    m.albedo_color = col
+                    mi.set_surface_override_material(s, m)
+    var drop: float = step[3]
+    if drop >= 0.0:
+        var own: Color = d.get("mantle", col.darkened(0.3) if tier < 5 else col.lightened(0.12))
+        var mc := _paint(own if dye.a <= 0.0 else col.darkened(0.3), 0.9)
+        var mantle := ArmourKit.mantle(sk, mc, trim, drop)
+        mantle.name = "eq_ov_mantle"
+        if parts.has("Mantle"):
+            (parts["Mantle"] as MeshInstance3D).visible = false
+        var cloak := sk.get_node_or_null("Cloak/drive")
+        if cloak and not cloak.has_meta("behind"):
+            cloak.set_meta("behind", true)
+            cloak.deep += Vector3(0.075, 0.06, 0.0)
+    var high: float = step[4]
+    var neck := sk.get_bone_global_rest(sk.find_bone("neck_01")).origin
+    if high > 0.0:
+        ArmourKit.collar(_on_bone(sk, "eq_ov_collar", "neck_01", neck + Vector3(0, -0.01, 0.0)), high, cloth, trim)
+    var guard: float = step[5]
+    if guard > 0.0:
+        for side: String in ["l", "r"]:
+            var origin := sk.get_bone_global_rest(sk.find_bone("upperarm_" + side)).origin
+            var out := signf(origin.x)
+            var at := _on_bone(sk, "eq_ov_shoulder_" + side, "upperarm_" + side, origin + Vector3(out * 0.045, 0.06, 0.0))
+            ArmourKit.pauldron(at, out, guard, 1 if tier < 5 else 3, trim if tier < 5 else cloth, trim)
+            if tier >= 5:
+                for k in 3:
+                    var spike := MeshInstance3D.new()
+                    var cm := CylinderMesh.new()
+                    cm.top_radius = 0.0
+                    cm.bottom_radius = 0.028
+                    cm.height = 0.17 - 0.03 * k
+                    cm.radial_segments = 6
+                    spike.mesh = cm
+                    spike.material_override = trim
+                    spike.position = Vector3(out * (0.035 + 0.04 * k), 0.12 - 0.035 * k, 0.0)
+                    spike.rotation.z = -out * (0.25 + 0.28 * k)
+                    at.add_child(spike)
+    if wizard and tier >= 2:
+        for mi: MeshInstance3D in wizard.find_children("*", "MeshInstance3D", true, false):
+            var old := mi.material_override as BaseMaterial3D
+            if old and old.metallic < 0.5:
+                mi.set_meta("own", old)
+                mi.material_override = cloth
+            elif old:
+                mi.set_meta("own", old)
+                mi.material_override = trim
+
 ## Mr E 16 Dec: plate left black under-cloth showing from the ribs to the knees' thighs, and a robe's skirt
 ## started in mid-air. Armoured callings wear a tasset round the hips; robed ones are belted over the join.
 static func _waist(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictionary, tier: int, parts: Dictionary,
@@ -530,6 +610,9 @@ static func _waist(body: Node3D, sk: Skeleton3D, d: Dictionary, look: Dictionary
     var half := 0.04 if robed else 0.13
     var col := Color(0.20, 0.13, 0.08)
     var metal := 0.0
+    if robed and tier >= 3:
+        col = [Color(0.92, 0.94, 0.98), Color(0.93, 0.72, 0.24), (d.get("ring", d.get("cape", d["cloth"])) as Color).lightened(0.35)][clampi(tier, 3, 5) - 3]
+        metal = 0.4
     if not robed and tier >= 2 and not look.is_empty():
         col = (STEEL_TIERS[clampi(tier, 0, 5)] as Color).darkened(0.15)
         metal = 0.7
@@ -713,8 +796,9 @@ static func _tucked(sk: Skeleton3D, mi: MeshInstance3D, whole: Mesh, plates: Arr
                     hit = axis.distance_to(q)
                     like = tri[3]
             # under the plate or a little past it; far past it is something else (the other leg, a sleeve)
-            if hit > 0.0 and r > hit - 0.012 and r - hit < 0.14:
-                var k := maxf(0.2, (hit - (0.025 if String(mi.name).contains("Boots") else 0.012)) / r)
+            var deep := 0.034 if sk.get_bone_name(b).begins_with("upperarm") else 0.012    # sleeves swelled through the rerebrace in a swing
+            if hit > 0.0 and r > hit - deep and r - hit < 0.14:
+                var k := maxf(0.2, (hit - (0.025 if String(mi.name).contains("Boots") else deep)) / r)
                 var bind_back: Basis = (_rest_frame(sk, mi.skin, arr, i)).basis.inverse()
                 verts[i] += bind_back * ((axis - p) * (1.0 - k))
                 for j in per:
@@ -730,6 +814,26 @@ static func _tucked(sk: Skeleton3D, mi: MeshInstance3D, whole: Mesh, plates: Arr
         out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, flags)
         out.surface_set_material(s, whole.surface_get_material(s))
     return out
+
+## a copy of a mesh with every vertex moved out along its normal
+static var _swell_cache := {}
+static func _swollen(src: Mesh, by: float) -> Mesh:
+    if not (src is ArrayMesh):
+        return src
+    if not _swell_cache.has(src):
+        var out := ArrayMesh.new()
+        var whole := src as ArrayMesh
+        for s in whole.get_surface_count():
+            var arr := whole.surface_get_arrays(s)
+            var v: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+            var nrm: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+            for i in v.size():
+                v[i] += nrm[i] * by
+            arr[Mesh.ARRAY_VERTEX] = v
+            out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr, [], {}, whole.surface_get_format(s) & Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS)
+            out.surface_set_material(s, whole.surface_get_material(s))
+        _swell_cache[src] = out
+    return _swell_cache[src]
 
 ## every weight a plate has on an arm or a shoulder goes to the upper spine instead: the piece rides the chest
 static var _stiff_cache := {}
@@ -1121,7 +1225,7 @@ static func wear_small(body: Node3D, h: Dictionary) -> void:
     if cos.has("banner"):
         var y := sk.get_bone_global_rest(sk.find_bone("spine_03")).origin.y
         # the pole lies on the back, outside the cape, from the belt to well over the head
-        var z := surface_z(body, y - 0.2, false) - 0.085
+        var z := surface_z(body, y - 0.2, false) - 0.062
         var at := _on_bone(sk, "eq_banner", "spine_03", Vector3(0.05, y, z))
         var pole := CylinderMesh.new()
         pole.top_radius = 0.012

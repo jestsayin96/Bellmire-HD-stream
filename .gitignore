@@ -62,3 +62,13 @@ assets/audio/music/*.wav.import
 assets/animation/mixamo_baked/
 mixamo_in/
 *.fbx.bak
+
+# local scratch (27 Dec)
+/_shots*/
+/_w/
+/claude/
+/.claude/
+/debug/
+/map_live.json
+/runtime_*
+/assets/quat_monsters*.zip

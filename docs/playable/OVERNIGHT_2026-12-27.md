@@ -73,11 +73,26 @@ Added to `.gitignore`: `_shots*/`, `_w/`, `claude/`, `.claude/`, `debug/`, `map_
 Proposed only: `renders/` (6499 untracked beside 2199 tracked files, so a blanket rule would hide new evidence).
 Left alone: the untracked files under `assets/`, `fx/`, `tools/`, `scripts/` and `docs/`, including `.uid` files.
 
+## 6. Performance (measured; nothing fixed)
+
+One view, 4 minutes each (not 5: the first 5 minute runs were cut off by their own time limit and gave nothing).
+**OBS was not running**, so these are without it. 0 script errors.
+
+| | average fps | 1% low | worst frame | memory | video memory | draw calls |
+|---|---|---|---|---|---|---|
+| town | 86.3 | 36.0 | 319 ms | 1147 MB | 5906 MB | about 3000 |
+| fights | 98.1 | 39.2 | 182 ms | 1160 MB | 5911 MB | about 2400 |
+
+- The weak point is the 1% low and the single long frames, not the average.
+- No fix applied: I did not profile down to a cause, and there was no time to prove a change before shutdown.
+- No earlier measurement by this same test exists, so I cannot say whether tonight's changes moved it.
+
 ## Finish
 
 - Exe: exported to `builds/BellmireHD_test27/` (your old build untouched). It started in play mode on practice
   data and ran 80 s with 0 script errors. It was not played by hand.
-- Performance: see section 6.
-- Push checks (27 Dec, before the last commits): no risky file names, no token or password words in the diff.
+- Commits: all on `laptop`, none pushed (count: `git log --oneline origin/laptop..laptop`, 9 with this report).
+  Your earlier 3 commits are already on `origin/laptop`.
+- Push checks (27 Dec, on every unpushed commit; pack files: none added): no risky file names, no token or password words in the diff.
   **Verdict: safe to push.** Nothing was pushed.
 - Unproven: no real controller, no human play of the new abilities, dungeon balance with more abilities.

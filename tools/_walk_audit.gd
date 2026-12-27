@@ -114,6 +114,8 @@ func run(h):
 	var was_at := {}
 	var inside := {}
 	var stuck := {}
+	var still := {}
+	var long := {}
 	for tick in 45:
 		await h.wait(2.0)
 		var folk: Array = t.get_tree().get_nodes_in_group("viewer_heroes")
@@ -128,10 +130,16 @@ func run(h):
 			var r = b.get("_route")
 			if r is Array and not (r as Array).is_empty() and was_at.has(id) and was_at[id].distance_to(p) < 0.15:
 				stuck[id] = Vector2(p.x, p.z).snapped(Vector2(0.1, 0.1))
+				still[id] = int(still.get(id, 0)) + 1
+				if still[id] >= 3:
+					long[id] = stuck[id]
+			else:
+				still[id] = 0
 			was_at[id] = p
 	print("[WALK] people watched=", was_at.size(), " stood_inside_solid=", inside.size(), " stuck=", stuck.size())
 	for k in inside:
 		print("[WALK] inside at ", inside[k])
+	print("[WALK] stuck six seconds or more=", long.size(), " at ", long.values())
 	for k in stuck:
 		print("[WALK] stuck at ", stuck[k])
 	t.get_tree().quit()

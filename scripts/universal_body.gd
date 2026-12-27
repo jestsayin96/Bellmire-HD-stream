@@ -230,7 +230,7 @@ static func hero(cls: String, female: bool, seed_i := 0) -> Node3D:
             mi.set_surface_override_material(s, mat)
     part.free()
     if d.has("robe"):
-        var skirt := ArmourKit.skirt(sk, 0.07, 0.40, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55), 0.07, 2, 0.012 if female else 0.004)
+        var skirt := ArmourKit.skirt(sk, 0.07, 0.40, 0.6, (d["robe"] as Color).darkened(0.28), (d["robe"] as Color).darkened(0.55), 0.07, 2, 0.012 if female else 0.009)
         skirt.name = "Skirt"
         skirt.set_meta("part", "Robe")
     body.set_meta("female", female)
@@ -538,7 +538,7 @@ static func _robe_tier(body: Node3D, sk: Skeleton3D, d: Dictionary, tier: int, m
         trim.emission = trim_col
         trim.emission_energy_multiplier = 0.22
     var cloth := _paint(col, 0.88)
-    var fresh := ArmourKit.skirt(sk, 0.07, float(step[2]), 0.6, col, trim_col, 0.07, int(step[1]), 0.012 if bool(body.get_meta("female", false)) else 0.004)
+    var fresh := ArmourKit.skirt(sk, 0.07, float(step[2]), 0.6, col, trim_col, 0.07, int(step[1]), 0.012 if bool(body.get_meta("female", false)) else 0.009)
     fresh.name = "eq_ov_skirt"
     (parts["Robe"] as MeshInstance3D).visible = false
     for mi: MeshInstance3D in meshes:            # the tunic follows the skirt

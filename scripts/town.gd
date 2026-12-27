@@ -1056,6 +1056,7 @@ func _ready() -> void:
     _pick_shops()
     _pick_towers()
     _build()
+    _clear_ways()
     _close_crevices()                                 # D91d: before the navmesh sees the props
     _show_market_tier(1)                              # S186: carve the founding stage BEFORE the one bake
     if OS.get_environment("JESTS_NO_NAV") != "1":     # test hook: old street routing
@@ -3059,6 +3060,44 @@ func _in_the_way(file: String, c: Vector2) -> bool:
             return _door_near(Vector3(c.x, 0.0, c.y), 1.1) != Vector3.INF
     return false
 
+var _solid_nodes: Array = []     # [node, its footprint], so what stands on a road can be taken away
+const WAY_CLEAR := ["Pine", "Bush", "CommonTree", "TwistedTree", "DeadTree", "Tree", "Rock", "Crate", "Barrel"]
+
+## 27 Dec: pines, bushes and boxes planted before the lanes were laid stood in the middle of them
+func _clear_ways() -> void:
+    var gone := 0
+    for e: Array in _solid_nodes.duplicate():
+        var n: Node3D = e[0]
+        var r: Array = e[1]
+        var file: String = n.scene_file_path.get_file()
+        if not WAY_CLEAR.any(func(w: String) -> bool: return file.begins_with(w)):
+            continue
+        if _road_under(r, 0.9):
+            n.visible = false
+            _solid_rects.erase(r)
+            _solid_nodes.erase(e)
+            gone += 1
+    _sgrid_f = -100000
+    _sgrid_key = ""
+    print("[WAYS] cleared %d things off the roads" % gone)
+
+## does a road's middle pass within `by` of this footprint
+func _road_under(r: Array, by: float) -> bool:
+    var c: Vector2 = r[0]
+    var he: Vector2 = r[3]
+    var reach := he.length() + by
+    for sg: Array in _road_segs:
+        var a := Vector2(sg[0].x, sg[0].z)
+        var b := Vector2(sg[1].x, sg[1].z)
+        if c.distance_to(Geometry2D.get_closest_point_to_segment(c, a, b)) > reach:
+            continue
+        var steps := maxi(1, ceili(a.distance_to(b) / 0.4))
+        for i in steps + 1:
+            var d: Vector2 = a.lerp(b, float(i) / steps) - c
+            if Vector2(maxf(absf(d.dot(r[1])) - he.x, 0.0), maxf(absf(d.dot(r[2])) - he.y, 0.0)).length() < by:
+                return true
+    return false
+
 func _solid_of(n: Node3D) -> void:
     var box := AABB()
     var first := true
@@ -3096,6 +3135,7 @@ func _solid_of(n: Node3D) -> void:
         n.visible = false
         return
     _solid_rects.append([c2, ax, az, he + Vector2(0.1, 0.1)])
+    _solid_nodes.append([n, _solid_rects.back()])
     _sgrid_f = -100000          # D91: a new footprint is seen at once, not up to 600 frames late
     var fnm := n.scene_file_path.get_file().get_basename()
     for gp in CREVICE_GOODS:
@@ -3168,7 +3208,8 @@ func _tier_footprints() -> void:
     _tier_rects = []
     for m in [_inn_mesh, _hall_mesh, _barracks_mesh, _granary_mesh, _chapel_mesh, _sawmill_mesh, _workshop_mesh]:
         if m != null and is_instance_valid(m) and (m as Node3D).is_visible_in_tree():
-            _tier_rects.append_array(_geom_rects(m))
+            _tier_rects.append_array(_geom_rects(m).filter(func(r: Array) -> bool:
+                return _door_near(Vector3(r[0].x, 0.0, r[0].y), 1.2) == Vector3.INF))     # the step in front of a door stays open
     _solid_rects.append_array(_tier_rects)
     _sgrid_key = ""
     _sgrid_f = -100000
@@ -3233,6 +3274,9 @@ func _close_crevices() -> void:
             var d := gmax * 0.5 + 0.03
             var fc: Vector2 = c + dv * (float(side[1]) + d - 0.03)
             var fhe := Vector2(d, he.y + 0.3) if int(side[4]) == 0 else Vector2(he.x + 0.3, d)
+            # 27 Dec: never a filler where people walk up to a door or along a road
+            if _door_near(Vector3(fc.x, 0.0, fc.y), 2.6) != Vector3.INF or _road_under([fc, ax, az, fhe], 0.6):
+                continue
             fill.append([fc, ax, az, fhe])
     for f in fill:
         _solid_rects.append(f)
@@ -4000,6 +4044,11 @@ func _build_wall() -> void:
             for rp in road_pts:
                 if Vector2(rp.x - p.x, rp.z - p.z).length() < 9.0:
                     k = 1
+                    break
+        if k == 0:
+            for sg: Array in _road_segs:
+                if Vector2(p.x, p.z).distance_to(Geometry2D.get_closest_point_to_segment(Vector2(p.x, p.z), Vector2(sg[0].x, sg[0].z), Vector2(sg[1].x, sg[1].z))) < 1.6:
+                    k = 2
                     break
         pts.append(p)
         kind.append(k)
@@ -8897,6 +8946,8 @@ func _dress_shops() -> void:
                 _yard("Barrel", y, side, f, -2.8, 1.2)
             "tavern":
                 for tz in [-1.6, 1.4]:
+                    if _door_near(y + side * -0.6 + f * float(tz), 2.4) != Vector3.INF:
+                        continue           # 27 Dec: a table here made the tavern door tight
                     var tt := _yard("Table_Large", y, side, f, -0.6, float(tz))
                     _on_top("Mug", tt, -0.4, 0.0)
                     _on_top("Mug", tt, 0.4, 0.1, 1.0)

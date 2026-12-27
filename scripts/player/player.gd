@@ -16,6 +16,16 @@ const EYE := 1.6
 const NEAR_D := 0.15
 const TIGHT_D := 1.6
 const FAR_D := 14.0
+# controller (Xbox names). LT held turns X into slot 5.
+const DEAD := 0.22            # stick movement below this is ignored
+const PAD_SLOTS := {JOY_BUTTON_X: 0, JOY_BUTTON_Y: 1, JOY_BUTTON_B: 2, JOY_BUTTON_RIGHT_SHOULDER: 3}
+const HELP_KEYS := "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-5: abilities  ·  E: talk, shop, bank, jobs\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
+const HELP_PAD := "Left stick move (tilt a little to walk)  ·  right stick look  ·  D-pad up/down zoom  ·  Start hide this\nLB target  ·  RT attack  ·  X Y B RB: abilities 1-4  ·  LT+X: slot 5  ·  A: talk, shop, bank, jobs\nIn a menu: D-pad choose, A pick, B leave  ·  View: clear target\nPractice copy: nothing here is saved and Twitch is off"
+
+var pad := false              # the last thing touched was a controller: prompts show its buttons
+var _pad_id := 0
+var _lt := false
+var _rt := false
 
 var town: Node3D
 var body: HeroBody
@@ -58,7 +68,7 @@ func setup(t: Node3D) -> void:
 	layer.layer = 40
 	add_child(layer)
 	_help = Label.new()
-	_help.text = "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-5: abilities  ·  E: talk, shop, bank, jobs\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
+	_help.text = HELP_KEYS
 	_help.position = Vector2(16, 12)
 	_help.add_theme_font_size_override("font_size", 18)
 	_help.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -137,8 +147,70 @@ func _exit_tree() -> void:
 		_solids.free()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+func _use_pad(on: bool) -> void:
+	if pad == on:
+		return
+	pad = on
+	_help.text = HELP_PAD if on else HELP_KEYS
+
+## which device was used last (a resting stick that drifts does not count)
+func _input(ev: InputEvent) -> void:
+	if ev is InputEventJoypadButton or (ev is InputEventJoypadMotion and absf(ev.axis_value) > 0.5):
+		_pad_id = ev.device
+		_use_pad(true)
+	elif ev is InputEventKey or ev is InputEventMouseButton or (ev is InputEventMouseMotion and ev.screen_relative.length() > 2.0):
+		_use_pad(false)
+
+func _pad_button(b: int) -> void:
+	var menu: bool = arena != null and arena.services.open != ""
+	if b == JOY_BUTTON_START:
+		_help.visible = not _help.visible
+	elif b == JOY_BUTTON_DPAD_UP or b == JOY_BUTTON_DPAD_DOWN:
+		var up := b == JOY_BUTTON_DPAD_UP
+		if menu:
+			arena.services.move_pick(-1 if up else 1)
+		else:
+			dist = clampf(dist + (-0.8 if up else 0.8), NEAR_D * 2.0, FAR_D)
+	elif arena == null:
+		return
+	elif menu:
+		if b == JOY_BUTTON_A:
+			arena.services.take_pick()
+		elif b == JOY_BUTTON_B:
+			arena.services.close()
+	elif b == JOY_BUTTON_BACK:
+		arena.set_target(null)
+	elif b == JOY_BUTTON_LEFT_SHOULDER:
+		arena.tab_target()
+	elif b == JOY_BUTTON_A:
+		if not frozen:
+			arena.services.interact()
+	elif PAD_SLOTS.has(b):
+		arena.use_slot(4 if _lt and b == JOY_BUTTON_X else int(PAD_SLOTS[b]))
+
+func _stick(ax: int, ay: int) -> Vector2:
+	var v := Vector2(Input.get_joy_axis(_pad_id, ax), Input.get_joy_axis(_pad_id, ay))
+	var m := v.length()
+	if m < DEAD:
+		return Vector2.ZERO
+	return v / m * minf((m - DEAD) / (1.0 - DEAD), 1.0)      # no jump at the edge of the deadzone
+
 func _unhandled_input(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton:
+	if ev is InputEventJoypadButton:
+		if ev.pressed:
+			_pad_button(ev.button_index)
+	elif ev is InputEventJoypadMotion:
+		if ev.axis == JOY_AXIS_TRIGGER_LEFT:
+			_lt = ev.axis_value > 0.5
+		elif ev.axis == JOY_AXIS_TRIGGER_RIGHT:
+			var down: bool = ev.axis_value > 0.5
+			if down and not _rt and arena != null and arena.services.open == "":
+				if arena.target == null:
+					arena.tab_target()
+				if arena.target != null:
+					arena.start_attack()
+			_rt = down
+	elif ev is InputEventMouseButton:
 		match ev.button_index:
 			MOUSE_BUTTON_LEFT:
 				_lmb = ev.pressed
@@ -183,6 +255,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_lt = false
+		_rt = false
 		_lmb = false
 		_rmb = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -199,6 +273,9 @@ func _wish() -> Vector2:
 		v.x -= 1.0
 	if Input.is_physical_key_pressed(KEY_D):
 		v.x += 1.0
+	if v == Vector2.ZERO:
+		var s := _stick(JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
+		v = Vector2(s.x, -s.y)
 	return v
 
 func _physics_process(delta: float) -> void:
@@ -214,12 +291,13 @@ func _physics_process(delta: float) -> void:
 		Rig.play(ap, "Running_A" if _moving else Rig.idle_of(ap))
 	if not _moving:
 		return
+	var tilt := minf(w.length(), 1.0)
 	w = w.normalized()
 	var fwd := Vector3(-sin(yaw), 0.0, -cos(yaw))
 	var right := Vector3(-fwd.z, 0.0, fwd.x)
 	var dir := fwd * w.y + right * w.x
 	body.rotation.y = atan2(dir.x, dir.z)      # no strafe or backpedal clips yet: face the way you go
-	var pace := WALK if Input.is_physical_key_pressed(KEY_SHIFT) else RUN
+	var pace := WALK if Input.is_physical_key_pressed(KEY_SHIFT) or tilt < 0.6 else RUN
 	if arena != null and arena.sprint_t > 0.0:
 		pace *= 1.5
 	var left := pace * minf(delta, 0.05)
@@ -287,6 +365,9 @@ func move_from(p: Vector3, step: Vector3) -> Vector3:
 
 func _process(delta: float) -> void:
 	if body != null and is_instance_valid(body):
+		var look := _stick(JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y)
+		yaw -= look.x * 2.8 * delta
+		pitch = clampf(pitch - look.y * 1.9 * delta, deg_to_rad(-70.0), deg_to_rad(35.0))
 		_place_camera(delta)
 
 func _place_camera(delta: float) -> void:

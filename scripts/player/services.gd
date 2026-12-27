@@ -28,6 +28,8 @@ var _marker: Label3D
 var _work_at := Vector3.ZERO
 var _work_for := ""
 var _paid := ""
+var _sel := 0                   # the row a controller is on
+var _shown_pad := false
 
 func setup(a: Node) -> void:
 	arena = a
@@ -160,6 +162,7 @@ func interact() -> void:
 
 func close() -> void:
 	open = ""
+	_sel = 0
 	_who = null
 	_panel.visible = false
 
@@ -237,6 +240,8 @@ func _show(title: String, text: String) -> void:
 	for i in range(_options.size()):
 		_button("%d   %s" % [i + 1, _options[i][0]], choose.bind(i))
 	_button("E   Leave", close)
+	_sel = clampi(_sel, 0, _options.size())
+	_mark()
 	_panel.visible = true
 	_panel.reset_size()
 
@@ -248,6 +253,34 @@ func _button(text: String, then: Callable) -> void:
 	b.add_theme_font_size_override("font_size", 17)
 	b.pressed.connect(then)
 	_buttons.add_child(b)
+
+## rows read "1 ..." for keys; on a controller the chosen row wears the arrow
+func _mark() -> void:
+	_shown_pad = player.pad
+	var rows := _buttons.get_children()
+	for i in range(rows.size()):
+		var leave := i == _options.size()
+		var label := "Leave" if leave else String(_options[i][0])
+		var b := rows[i] as Button
+		if player.pad:
+			b.text = ("▶  " if i == _sel else "     ") + label + ("   (B)" if leave else "")
+			b.modulate = Color(1.0, 0.9, 0.45) if i == _sel else Color.WHITE
+		else:
+			b.text = "%s   %s" % ["E" if leave else str(i + 1), label]
+			b.modulate = Color.WHITE
+
+func move_pick(by: int) -> void:
+	if open != "":
+		_sel = wrapi(_sel + by, 0, _options.size() + 1)
+		_mark()
+
+func take_pick() -> void:
+	if open == "":
+		return
+	if _sel >= _options.size():
+		close()
+	else:
+		choose(_sel)
 
 func choose(i: int) -> void:
 	if open == "" or i < 0 or i >= _options.size():
@@ -265,12 +298,15 @@ func _process(delta: float) -> void:
 		close()
 	var n := near() if open == "" else []
 	_prompt.text = ""
+	if open != "" and player.pad != _shown_pad:
+		_mark()
+	var k := "A" if player.pad else "E"
 	if not n.is_empty():
 		match String(n[0]):
-			"talk": _prompt.text = "E   Talk to %s" % n[2].person_name
-			"door": _prompt.text = "E   Go into the inn"
-			"exit": _prompt.text = "E   Step outside"
-			_: _prompt.text = "E   Use %s" % TITLES.get(n[0], n[0])
+			"talk": _prompt.text = "%s   Talk to %s" % [k, n[2].person_name]
+			"door": _prompt.text = "%s   Go into the inn" % k
+			"exit": _prompt.text = "%s   Step outside" % k
+			_: _prompt.text = "%s   Use %s" % [k, TITLES.get(n[0], n[0])]
 	_work(delta)
 
 func _work(delta: float) -> void:

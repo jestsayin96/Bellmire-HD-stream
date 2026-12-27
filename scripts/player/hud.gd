@@ -2,6 +2,7 @@ extends CanvasLayer
 ## Playable mode: your frame, the target's frame, the hotbar and the short red messages.
 
 const KEYS := ["1", "2", "3", "4", "5"]
+const PAD_KEYS := ["X", "Y", "B", "RB", "LT+X"]
 
 var arena: Node
 var _mine: Array              # [name label, bar, hp label]
@@ -120,6 +121,7 @@ func _process(delta: float) -> void:
 	if t != null:
 		_fill(_foe, String(t.def.get("name", "?")).capitalize() + ("   (attacking)" if arena.attacking else ""), t.hp, t.max_hp)
 	var list: Array = arena.slots()
+	var keys: Array = PAD_KEYS if arena.player.pad else KEYS
 	for i in range(_slots.size()):
 		var a: Dictionary = list[i]
 		var s: Array = _slots[i]
@@ -130,8 +132,9 @@ func _process(delta: float) -> void:
 		(s[2] as ColorRect).position = Vector2.ZERO
 		(s[2] as ColorRect).size = Vector2(holder.size.x, holder.size.y * frac)
 		(s[3] as Label).text = "%d" % ceili(left) if left > 0.0 else ""
+		(s[1] as Label).text = "%s\n%s" % [keys[i], String(a["name"]).replace(" ", "\n")]
 		if String(a["id"]) == "potion":
-			(s[1] as Label).text = "5\nPotion\nx%d" % int(h.get("potions", 0))
+			(s[1] as Label).text = "%s\nPotion\nx%d" % [keys[i], int(h.get("potions", 0))]
 		(s[0] as Control).modulate = Color(0.45, 0.45, 0.45) if arena.locked(a) else Color.WHITE
 
 func _fill(f: Array, nm: String, hp: float, mx: float) -> void:

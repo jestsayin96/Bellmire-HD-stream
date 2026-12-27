@@ -64,13 +64,42 @@ func _physics_process(_dt: float) -> bool:
 				if int(_d.combat.used.get(a["id"], 0)) > 0:
 					fired += 1
 				var kind := String(a["kind"])
-				var did: bool = (mon.hp < hp0) if kind in ["strike", "area", "volley"] else (m["hp"] > me0 if kind in ["heal", "healall"] else (float(m["ward_t"]) > 0.0 if kind == "ward" else (m["st"] as Dictionary).has("haste")))
+				var did: bool = (mon.hp < hp0) if kind in ["strike", "area", "volley", "leap", "retreat", "drain"] else (m["hp"] > me0 if kind in ["heal", "healall"] else (float(m["ward_t"]) > 0.0 if kind == "ward" else (m["st"] as Dictionary).has("haste")))
 				if String(a["status"]) in ["stun", "slow", "burn", "bleed", "poison"]:
 					did = did and (mon.get_meta("cst", {}) as Dictionary).has(a["status"])
 				if did:
 					effect += 1
 				else:
 					_bad.append("no effect: " + a["id"])
+		# and the AI's own chooser gets to every one of them
+		var picked := 0
+		for c in data["classes"]:
+			m["h"]["class"] = c
+			m["h"]["level"] = 30
+			m.erase("cd")
+			var want: Array = data["classes"][c]["actives"]
+			var seen := {}
+			for i in 40:
+				var mon = _d.dun.monsters[0]
+				mon.hp = 100000.0
+				mon.global_position = m["body"].global_position + Vector3(1.5, 0, 0)
+				m["hp"] = float(m["max"]) * 0.4
+				if m.has("cd"):
+					for k in m["cd"]:
+						if seen.has(k):
+							m["cd"][k] = 99.0
+						else:
+							m["cd"][k] = 0.0
+				m["gcd"] = 0.0
+				var before: Dictionary = _d.combat.used.duplicate()
+				_d.combat.try_ability(m, mon, [mon], [m], 0.0)
+				for a in want:
+					if int(_d.combat.used.get(a["id"], 0)) > int(before.get(a["id"], 0)):
+						seen[a["id"]] = true
+			picked += seen.size()
+			if seen.size() != want.size():
+				_bad.append("chooser skips on %s: %d of %d" % [c, seen.size(), want.size()])
+		print("P7_PICKED %d of %d" % [picked, total])
 		print("P7_RESULT actives=%d fired=%d with_effect=%d problems=%s" % [total, fired, effect, str(_bad)])
 		return true
 	return _f > 3000

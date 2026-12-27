@@ -47,7 +47,8 @@ func _init(delve: Node) -> void:
 
 static func actives_of(h: Dictionary) -> Array:
 	var row: Dictionary = (data().get("classes", {}) as Dictionary).get(String(h.get("class", "")), {})
-	return (row.get("actives", []) as Array).filter(func(a): return int(h.get("level", 1)) >= int(a["level"]))
+	var no: Array = data().get("vetoed", [])
+	return (row.get("actives", []) as Array).filter(func(a): return int(h.get("level", 1)) >= int(a["level"]) and not no.has(a["id"]))
 
 func _live(m) -> bool:
 	return m != null and is_instance_valid(m) and m.state != Monster.S.DEAD
@@ -79,6 +80,36 @@ func try_ability(m: Dictionary, tgt: Monster, foes: Array, alive: Array, delta: 
 func use(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array) -> void:
 	_run(a, m, tgt, foes, alive)
 
+const LEAP_REACH := 11.0
+
+## where a hero ends up after a leap (at the foe) or a retreat (away from it); their own spot if nowhere will do
+func _hop(b: Node3D, tgt: Monster, toward: bool) -> void:
+	var dir := tgt.global_position - b.global_position
+	dir.y = 0.0
+	b.rotation.y = atan2(dir.x, dir.z)
+	var to := b.global_position
+	if toward:
+		var want := tgt.global_position - dir.normalized() * (1.1 + tgt._height() * 0.15)
+		if d._standable(want) and d._standable(b.global_position.lerp(want, 0.5)):
+			to = want
+	else:
+		for far: float in [4.5, 3.0, 1.8]:
+			var want := b.global_position - dir.normalized() * far
+			if d._standable(want) and d._standable(b.global_position.lerp(want, 0.5)):
+				to = want
+				break
+	to.y = b.global_position.y
+	b.create_tween().tween_property(b, "global_position", to, 0.22).set_ease(Tween.EASE_OUT)
+
+## the casting hand, for what leaves it
+func _hand(b: Node3D) -> Vector3:
+	for sk: Skeleton3D in b.find_children("*", "Skeleton3D", true, false):
+		for n: String in ["hand_r", "handslot.r", "hand.r"]:
+			var i := sk.find_bone(n)
+			if i >= 0:
+				return sk.global_transform * sk.get_bone_global_pose(i).origin
+	return b.global_position + Vector3(0, 1.2, 0)
+
 func _useful(a: Dictionary, m: Dictionary, tgt: Monster, alive: Array) -> bool:
 	var kind := String(a["kind"])
 	if kind in ["heal", "healall"]:
@@ -89,7 +120,12 @@ func _useful(a: Dictionary, m: Dictionary, tgt: Monster, alive: Array) -> bool:
 	if not _live(tgt):
 		return false
 	var reach := 10.0 if String(m["h"]["class"]) in RANGED else 3.0
-	return (m["body"] as Node3D).global_position.distance_to(tgt.global_position) <= reach + tgt._height() * 0.2
+	var gap := (m["body"] as Node3D).global_position.distance_to(tgt.global_position) - tgt._height() * 0.2
+	if kind == "leap":
+		return gap <= LEAP_REACH
+	if kind == "retreat":
+		return gap <= 3.5
+	return gap <= reach
 
 func _run(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array) -> void:
 	var b: HeroBody = m["body"]
@@ -103,6 +139,9 @@ func _run(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array)
 	Sfx.at(String(a["sound"]), b.global_position, 0.0)
 	var root: Node = d.town
 	var fx := String(a["effect"])
+	Spells.fx(root, fx, _hand(b), 0.3)
+	if kind == "leap" and _live(tgt):
+		_hop(b, tgt, true)
 	var power := float(a["power"])
 	var secs := float(a["seconds"])
 	var status := String(a["status"])
@@ -141,6 +180,10 @@ func _run(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array)
 					if not _live(v):
 						break
 					var dmg: float = d._hero_damage(h, false) * power
+					if kind == "drain":
+						var back: float = d._mend(m, dmg * 0.5)
+						if back > 0.0:
+							d._float_text(m, "+%d" % int(back), Color(0.45, 1.0, 0.55), 60, 2.6)
 					Spells.fx(root, fx, v.global_position + Vector3(randf_range(-0.3, 0.3), v._height() * 0.55, 0), 0.8)
 					add_threat(v, m, dmg)
 					if status != "" and i == 0:
@@ -148,6 +191,8 @@ func _run(a: Dictionary, m: Dictionary, tgt: Monster, foes: Array, alive: Array)
 					d._strike(m, v, dmg * guard_mult(v, b.global_position), false)
 				if _live(v) and status == "stun":
 					knock(v, b.global_position, 0.6)
+			if kind == "retreat" and _live(tgt):
+				_hop(b, tgt, false)
 
 # ---------------------------------------------------------------- states on creatures
 

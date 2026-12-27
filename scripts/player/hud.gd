@@ -1,8 +1,8 @@
 extends CanvasLayer
 ## Playable mode: your frame, the target's frame, the hotbar and the short red messages.
 
-const KEYS := ["1", "2", "3", "4", "5"]
-const PAD_KEYS := ["X", "Y", "B", "RB", "LT+X"]
+const KEYS := ["1", "2", "3", "4", "5", "6", "7"]
+const PAD_KEYS := ["X", "Y", "B", "RB", "LT+X", "LT+Y", "LT+B"]
 
 var arena: Node
 var _mine: Array              # [name label, bar, hp label]

@@ -19,8 +19,8 @@ const FAR_D := 14.0
 # controller (Xbox names). LT held turns X into slot 5.
 const DEAD := 0.22            # stick movement below this is ignored
 const PAD_SLOTS := {JOY_BUTTON_X: 0, JOY_BUTTON_Y: 1, JOY_BUTTON_B: 2, JOY_BUTTON_RIGHT_SHOULDER: 3}
-const HELP_KEYS := "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-5: abilities  ·  E: talk, shop, bank, jobs\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
-const HELP_PAD := "Left stick move (tilt a little to walk)  ·  right stick look  ·  D-pad up/down zoom  ·  Start hide this\nLB target  ·  RT attack  ·  X Y B RB: abilities 1-4  ·  LT+X: slot 5  ·  A: talk, shop, bank, jobs\nIn a menu: D-pad choose, A pick, B leave  ·  View: clear target\nPractice copy: nothing here is saved and Twitch is off"
+const HELP_KEYS := "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-7: abilities  ·  E: talk, shop, bank, jobs\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
+const HELP_PAD := "Left stick move (tilt a little to walk)  ·  right stick look  ·  D-pad up/down zoom  ·  Start hide this\nLB target  ·  RT attack  ·  X Y B RB: abilities 1-4  ·  LT+X Y B: slots 5-7  ·  A: talk, shop, bank, jobs\nIn a menu: D-pad choose, A pick, B leave  ·  View: clear target\nPractice copy: nothing here is saved and Twitch is off"
 
 var pad := false              # the last thing touched was a controller: prompts show its buttons
 var _pad_id := 0
@@ -100,7 +100,7 @@ func _take_hero() -> void:
 	var want := OS.get_environment("JESTS_PLAY_NAME")
 	if want == "":
 		want = "JestSayin96"
-	var uid := ""
+	uid = ""
 	for k in roster.heroes:
 		if String((roster.heroes[k] as Dictionary).get("name", "")).to_lower() == want.to_lower():
 			uid = String(k)
@@ -119,6 +119,27 @@ func _take_hero() -> void:
 	for c in body.get_children():
 		if c is Label3D or c.name == "SelectRing":
 			c.visible = false
+
+## the town rebuilds a hero's body when their calling changes: take up the new one where the old stood
+func _retake() -> bool:
+	if town == null or uid == "":
+		return false
+	var fresh = town.heroes.get(uid)
+	if fresh == null or not is_instance_valid(fresh):
+		return false
+	body = fresh
+	body.driven = true
+	town.people.erase(body)
+	for c in body.get_children():
+		if c is Label3D or c.name == "SelectRing":
+			c.visible = false
+	if _last != Vector3.INF:
+		body.global_position = _last
+		body.reset_physics_interpolation()
+	return true
+
+var _last := Vector3.INF
+var uid := ""
 
 func go_to_square() -> void:
 	leave()
@@ -186,7 +207,7 @@ func _pad_button(b: int) -> void:
 		if not frozen:
 			arena.services.interact()
 	elif PAD_SLOTS.has(b):
-		arena.use_slot(4 if _lt and b == JOY_BUTTON_X else int(PAD_SLOTS[b]))
+		arena.use_slot(int(PAD_SLOTS[b]) + (4 if _lt and b != JOY_BUTTON_RIGHT_SHOULDER else 0))
 
 func _stick(ax: int, ay: int) -> Vector2:
 	var v := Vector2(Input.get_joy_axis(_pad_id, ax), Input.get_joy_axis(_pad_id, ay))
@@ -245,7 +266,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			KEY_E:
 				if arena != null and not frozen:
 					arena.services.interact()
-			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7:
 				if arena != null:
 					var n: int = ev.physical_keycode - KEY_1
 					if arena.services.open != "":
@@ -279,7 +300,12 @@ func _wish() -> Vector2:
 	return v
 
 func _physics_process(delta: float) -> void:
-	if body == null or not is_instance_valid(body) or frozen:
+	if body != null and is_instance_valid(body):
+		_last = body.global_position
+	elif not _retake():
+		_moving = false
+		return
+	if frozen:
 		_moving = false
 		return
 	var w := _wish()

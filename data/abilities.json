@@ -112,6 +112,40 @@
      "effect": "parry_flash",
      "sound": "ui",
      "text": "Wards the whole party against harm for 7 s."
+    },
+    {
+     "id": "heroic_charge",
+     "name": "Heroic Charge",
+     "level": 2,
+     "cooldown": 16,
+     "kind": "leap",
+     "power": 1.0,
+     "status": "stun",
+     "seconds": 1.0,
+     "radius": 0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "rush a foe and stagger it",
+     "role": "opener",
+     "icon": "HC",
+     "new": true
+    },
+    {
+     "id": "shield_sweep",
+     "name": "Shield Sweep",
+     "level": 7,
+     "cooldown": 14,
+     "kind": "area",
+     "power": 0.7,
+     "status": "slow",
+     "seconds": 3,
+     "radius": 3.0,
+     "effect": "shield_block",
+     "sound": "hit",
+     "text": "sweep the shield through everything close",
+     "role": "area",
+     "icon": "SS",
+     "new": true
     }
    ],
    "paths": [
@@ -171,6 +205,40 @@
      "effect": "shield_block",
      "sound": "ui",
      "text": "Wards the whole party against harm for 7 s."
+    },
+    {
+     "id": "oaken_charge",
+     "name": "Oaken Charge",
+     "level": 2,
+     "cooldown": 15,
+     "kind": "leap",
+     "power": 0.9,
+     "status": "slow",
+     "seconds": 3,
+     "radius": 0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "close in and hamper a foe",
+     "role": "opener",
+     "icon": "OC",
+     "new": true
+    },
+    {
+     "id": "earthshaker",
+     "name": "Earthshaker",
+     "level": 7,
+     "cooldown": 18,
+     "kind": "area",
+     "power": 0.6,
+     "status": "stun",
+     "seconds": 1.2,
+     "radius": 3.2,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "stamp the ground and stun those near",
+     "role": "area",
+     "icon": "E",
+     "new": true
     }
    ],
    "paths": [
@@ -230,6 +298,40 @@
      "effect": "parry_flash",
      "sound": "ui",
      "text": "Wards the whole party against harm for 6 s."
+    },
+    {
+     "id": "judgement",
+     "name": "Judgement",
+     "level": 2,
+     "cooldown": 10,
+     "kind": "strike",
+     "power": 1.3,
+     "status": "burn",
+     "seconds": 3,
+     "radius": 0,
+     "effect": "moonbeam",
+     "sound": "fireball",
+     "text": "a blow of holy fire",
+     "role": "opener",
+     "icon": "J",
+     "new": true
+    },
+    {
+     "id": "lay_on_hands",
+     "name": "Lay on Hands",
+     "level": 7,
+     "cooldown": 24,
+     "kind": "heal",
+     "power": 0.3,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "heal",
+     "sound": "ui",
+     "text": "mend whoever is hurt worst",
+     "role": "utility",
+     "icon": "LO",
+     "new": true
     }
    ],
    "paths": [
@@ -289,6 +391,40 @@
      "effect": "implosion",
      "sound": "ui",
      "text": "The whole party strikes faster for 6 s."
+    },
+    {
+     "id": "reckless_swing",
+     "name": "Reckless Swing",
+     "level": 2,
+     "cooldown": 13,
+     "kind": "strike",
+     "power": 1.6,
+     "status": "bleed",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "one enormous blow",
+     "role": "opener",
+     "icon": "RS",
+     "new": true
+    },
+    {
+     "id": "war_stomp",
+     "name": "War Stomp",
+     "level": 7,
+     "cooldown": 18,
+     "kind": "area",
+     "power": 0.6,
+     "status": "stun",
+     "seconds": 1.2,
+     "radius": 3.0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "stun everything underfoot",
+     "role": "defensive",
+     "icon": "WS",
+     "new": true
     }
    ],
    "paths": [
@@ -348,6 +484,40 @@
      "effect": "parry_flash",
      "sound": "hit",
      "text": "One blow for 80% damage; stuns for 2.2 s."
+    },
+    {
+     "id": "shadowstep",
+     "name": "Shadowstep",
+     "level": 2,
+     "cooldown": 14,
+     "kind": "leap",
+     "power": 1.1,
+     "status": "bleed",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "ui",
+     "text": "appear at a foe and cut",
+     "role": "mobility",
+     "icon": "S",
+     "new": true
+    },
+    {
+     "id": "fan_of_knives",
+     "name": "Fan of Knives",
+     "level": 7,
+     "cooldown": 14,
+     "kind": "area",
+     "power": 0.7,
+     "status": "poison",
+     "seconds": 4,
+     "radius": 3.5,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "poisoned knives all round",
+     "role": "area",
+     "icon": "FO",
+     "new": true
     }
    ],
    "paths": [
@@ -407,6 +577,40 @@
      "effect": "energy_hit",
      "sound": "swing",
      "text": "The whole party strikes faster for 6 s."
+    },
+    {
+     "id": "riposte_step",
+     "name": "Riposte Step",
+     "level": 2,
+     "cooldown": 13,
+     "kind": "retreat",
+     "power": 0.9,
+     "status": "slow",
+     "seconds": 3,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "strike and spring back",
+     "role": "defensive",
+     "icon": "RS",
+     "new": true
+    },
+    {
+     "id": "blade_dance",
+     "name": "Blade Dance",
+     "level": 7,
+     "cooldown": 14,
+     "kind": "area",
+     "power": 0.8,
+     "status": "bleed",
+     "seconds": 4,
+     "radius": 3.0,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "a turning cut through the crowd",
+     "role": "area",
+     "icon": "BD",
+     "new": true
     }
    ],
    "paths": [
@@ -466,6 +670,40 @@
      "effect": "ground_slam",
      "sound": "arrow_shot",
      "text": "80% damage to every foe within 3.5 m."
+    },
+    {
+     "id": "disengage",
+     "name": "Disengage",
+     "level": 2,
+     "cooldown": 14,
+     "kind": "retreat",
+     "power": 0.8,
+     "status": "slow",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "shoot and leap clear",
+     "role": "mobility",
+     "icon": "D",
+     "new": true
+    },
+    {
+     "id": "piercing_shot",
+     "name": "Piercing Shot",
+     "level": 7,
+     "cooldown": 11,
+     "kind": "strike",
+     "power": 1.5,
+     "status": "bleed",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "a heavy arrow that bleeds",
+     "role": "opener",
+     "icon": "PS",
+     "new": true
     }
    ],
    "paths": [
@@ -530,6 +768,40 @@
      "effect": "energy_hit",
      "sound": "fireball",
      "text": "Three bolts of 60% damage each."
+    },
+    {
+     "id": "blink",
+     "name": "Blink",
+     "level": 2,
+     "cooldown": 15,
+     "kind": "retreat",
+     "power": 0.6,
+     "status": "slow",
+     "seconds": 3,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "burst of frost, then away",
+     "role": "mobility",
+     "icon": "B",
+     "new": true
+    },
+    {
+     "id": "fireball",
+     "name": "Fireball",
+     "level": 7,
+     "cooldown": 13,
+     "kind": "area",
+     "power": 1.0,
+     "status": "burn",
+     "seconds": 4,
+     "radius": 3.0,
+     "effect": "fireball",
+     "sound": "fireball",
+     "text": "a ball of flame that sets them alight",
+     "role": "area",
+     "icon": "F",
+     "new": true
     }
    ],
    "paths": [
@@ -594,6 +866,40 @@
      "effect": "moonbeam",
      "sound": "ui",
      "text": "Mends everyone for 18% of their life."
+    },
+    {
+     "id": "still_mind",
+     "name": "Still Mind",
+     "level": 2,
+     "cooldown": 22,
+     "kind": "ward",
+     "power": 0,
+     "status": "ward",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "ui",
+     "text": "calm that turns blows aside",
+     "role": "defensive",
+     "icon": "SM",
+     "new": true
+    },
+    {
+     "id": "thought_lance",
+     "name": "Thought Lance",
+     "level": 7,
+     "cooldown": 11,
+     "kind": "volley",
+     "power": 0.5,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "three darts of pure thought",
+     "role": "opener",
+     "icon": "TL",
+     "new": true
     }
    ],
    "paths": [
@@ -658,6 +964,40 @@
      "effect": "parry_flash",
      "sound": "ui",
      "text": "Wards the whole party against harm for 7 s."
+    },
+    {
+     "id": "holy_smite",
+     "name": "Holy Smite",
+     "level": 2,
+     "cooldown": 11,
+     "kind": "strike",
+     "power": 1.3,
+     "status": "stun",
+     "seconds": 1.2,
+     "radius": 0,
+     "effect": "moonbeam",
+     "sound": "fireball",
+     "text": "light that staggers",
+     "role": "opener",
+     "icon": "HS",
+     "new": true
+    },
+    {
+     "id": "prayer_of_healing",
+     "name": "Prayer of Healing",
+     "level": 7,
+     "cooldown": 22,
+     "kind": "healall",
+     "power": 0.18,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "heal",
+     "sound": "ui",
+     "text": "mend the whole party",
+     "role": "utility",
+     "icon": "PO",
+     "new": true
     }
    ],
    "paths": [
@@ -722,6 +1062,40 @@
      "effect": "implosion",
      "sound": "fireball",
      "text": "50% damage to every foe within 3.5 m; slows for 5 s."
+    },
+    {
+     "id": "soul_siphon",
+     "name": "Soul Siphon",
+     "level": 2,
+     "cooldown": 12,
+     "kind": "drain",
+     "power": 1.0,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "harm a foe and drink it back",
+     "role": "utility",
+     "icon": "SS",
+     "new": true
+    },
+    {
+     "id": "grave_step",
+     "name": "Grave Step",
+     "level": 7,
+     "cooldown": 15,
+     "kind": "retreat",
+     "power": 0.7,
+     "status": "slow",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "ui",
+     "text": "slip back and leave a chill",
+     "role": "mobility",
+     "icon": "GS",
+     "new": true
     }
    ],
    "paths": [
@@ -786,6 +1160,40 @@
      "effect": "moonbeam",
      "sound": "ui",
      "text": "Mends the most hurt for 30% of their life."
+    },
+    {
+     "id": "thornlash",
+     "name": "Thornlash",
+     "level": 2,
+     "cooldown": 9,
+     "kind": "strike",
+     "power": 1.2,
+     "status": "bleed",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "a whip of thorns",
+     "role": "opener",
+     "icon": "T",
+     "new": true
+    },
+    {
+     "id": "wildstride",
+     "name": "Wildstride",
+     "level": 7,
+     "cooldown": 21,
+     "kind": "haste",
+     "power": 0,
+     "status": "haste",
+     "seconds": 6,
+     "radius": 0,
+     "effect": "heal",
+     "sound": "ui",
+     "text": "the party moves like the wild",
+     "role": "utility",
+     "icon": "W",
+     "new": true
     }
    ],
    "paths": [
@@ -850,6 +1258,40 @@
      "effect": "critical_hit",
      "sound": "fireball",
      "text": "90% damage to every foe within 3.0 m; sets burning for 4 s."
+    },
+    {
+     "id": "drain_life",
+     "name": "Drain Life",
+     "level": 2,
+     "cooldown": 12,
+     "kind": "drain",
+     "power": 1.0,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "implosion",
+     "sound": "fireball",
+     "text": "steal life from a foe",
+     "role": "utility",
+     "icon": "DL",
+     "new": true
+    },
+    {
+     "id": "hellstep",
+     "name": "Hellstep",
+     "level": 7,
+     "cooldown": 15,
+     "kind": "retreat",
+     "power": 0.8,
+     "status": "burn",
+     "seconds": 4,
+     "radius": 0,
+     "effect": "fireball",
+     "sound": "fireball",
+     "text": "leave fire where you stood",
+     "role": "mobility",
+     "icon": "H",
+     "new": true
     }
    ],
    "paths": [
@@ -909,6 +1351,40 @@
      "effect": "moonbeam",
      "sound": "ui",
      "text": "Mends the most hurt for 30% of their life."
+    },
+    {
+     "id": "flying_kick",
+     "name": "Flying Kick",
+     "level": 2,
+     "cooldown": 13,
+     "kind": "leap",
+     "power": 1.2,
+     "status": "stun",
+     "seconds": 1.0,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "hit",
+     "text": "cross the ground feet first",
+     "role": "mobility",
+     "icon": "FK",
+     "new": true
+    },
+    {
+     "id": "sweeping_kick",
+     "name": "Sweeping Kick",
+     "level": 7,
+     "cooldown": 12,
+     "kind": "area",
+     "power": 0.7,
+     "status": "slow",
+     "seconds": 3,
+     "radius": 3.0,
+     "effect": "ground_slam",
+     "sound": "hit",
+     "text": "sweep the legs out",
+     "role": "area",
+     "icon": "SK",
+     "new": true
     }
    ],
    "paths": [
@@ -968,6 +1444,40 @@
      "effect": "parry_flash",
      "sound": "ui",
      "text": "The whole party strikes faster for 6 s."
+    },
+    {
+     "id": "sharp_note",
+     "name": "Sharp Note",
+     "level": 2,
+     "cooldown": 10,
+     "kind": "strike",
+     "power": 1.2,
+     "status": "stun",
+     "seconds": 1.0,
+     "radius": 0,
+     "effect": "parry_flash",
+     "sound": "ui",
+     "text": "a note that rings skulls",
+     "role": "opener",
+     "icon": "SN",
+     "new": true
+    },
+    {
+     "id": "soothing_verse",
+     "name": "Soothing Verse",
+     "level": 7,
+     "cooldown": 20,
+     "kind": "healall",
+     "power": 0.15,
+     "status": "",
+     "seconds": 0,
+     "radius": 0,
+     "effect": "heal",
+     "sound": "ui",
+     "text": "a verse that knits wounds",
+     "role": "utility",
+     "icon": "SV",
+     "new": true
     }
    ],
    "paths": [
@@ -991,5 +1501,7 @@
     }
    ]
   }
- }
+ },
+ "_veto": "Put the id of any new ability (27 Dec, \"new\": true) here to remove it from the game.",
+ "vetoed": []
 }

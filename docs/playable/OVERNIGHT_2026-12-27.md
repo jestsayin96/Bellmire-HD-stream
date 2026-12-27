@@ -32,3 +32,16 @@ A shutdown is scheduled for 3:00 a.m. (set earlier at Mr E's request). Work stop
   townsfolk spots, so that is Mr E's call.
 - Not fixed: one farm footpath runs into the town wall at (-132, -92).
 - The old "stuck" count (8) counted any 2-second pause, so it is not comparable with the new one.
+
+## 3. Abilities (done; balance not tuned)
+
+- 2 new abilities for each of the 15 classes. Table and veto instructions: `NEW_ABILITIES_2026-12-27.md`.
+  To veto one, add its id to `"vetoed"` in `data/abilities.json`.
+- Cooldowns only. Stat rolls unchanged. Effect leaves from the casting hand. Icons are two-letter placeholders
+  in the data; the hotbar shows names.
+- Hotbar: 1-7 on keys; X, Y, B, RB, LT+X, LT+Y, LT+B on a controller.
+- Test: AI heroes fired 60 of 60 with their effect, and the AI's own chooser reached 60 of 60. Play mode
+  used 60 of 60 with 0 script errors.
+- Fixed on the way: in play mode, a change of calling rebuilt the body and the game kept the old one.
+- Unproven: AI heroes now have up to four abilities, so dungeon damage output is higher than before. Not tuned.
+- The hub Skills tab reads its own copy: it shows the new ones only after a hub deploy.

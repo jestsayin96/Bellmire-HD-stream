@@ -121,6 +121,9 @@ func _flat(a: Vector3, b: Vector3) -> float:
 	return Vector2(a.x - b.x, a.z - b.z).length()
 
 func _think(m: Monster, delta: float) -> void:
+	if not is_instance_valid(player.body):
+		return
+	me["body"] = player.body
 	var b: Node3D = player.body
 	var mood := String(m.get_meta("mood", "idle"))
 	var to_me := _flat(m.global_position, b.global_position)
@@ -311,10 +314,11 @@ func start_attack() -> void:
 	if alive(target):
 		attacking = true
 
-## the hotbar: 0 and 1 are the class's own, 2 and 3 the utilities
+## the hotbar: the class's own first (up to four), then the utilities
 func slots() -> Array:
 	var row: Dictionary = (Combat.data().get("classes", {}) as Dictionary).get(String(me["h"]["class"]), {})
-	var out: Array = (row.get("actives", []) as Array).slice(0, 2)
+	var no: Array = Combat.data().get("vetoed", [])
+	var out: Array = (row.get("actives", []) as Array).filter(func(a): return not no.has(a["id"])).slice(0, 4)
 	out.append_array(UTILITY)
 	return out
 
@@ -353,6 +357,10 @@ func use_slot(i: int) -> void:
 			if not alive(target):
 				tab_target()
 			var no := why_not()
+			if String(a["kind"]) == "leap" and alive(target):     # a leap starts from further off
+				var gap: Vector3 = target.global_position - player.body.global_position
+				gap.y = 0.0
+				no = "" if gap.length() <= combat.LEAP_REACH else "Out of range."
 			if no != "":
 				say(no)
 				return
@@ -376,7 +384,7 @@ func _auto(delta: float) -> void:
 	var roll := _rng.randi_range(1, 20)
 	var hit := roll == 20 or roll + int(town.roster.attack_bonus(h)) >= int(tgt.def.get("ac", 12))
 	var land := func() -> void:
-		if not alive(tgt):
+		if not alive(tgt) or not is_instance_valid(b):
 			return
 		if not hit:
 			tgt.show_result("miss")

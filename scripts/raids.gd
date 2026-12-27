@@ -1574,6 +1574,7 @@ func _engage(me: Node3D, st: Dictionary, tg, delta: float, defending: bool) -> v
 		st["charging"] = true
 		st["charge_at"] = me.global_position
 	if dist > 2.2:
+		st.erase("wind")
 		var sp := _speed(st) * 1.15
 		if rider and bool(st.get("charging", false)):
 			sp *= CHARGE_SPEED
@@ -1591,10 +1592,26 @@ func _engage(me: Node3D, st: Dictionary, tg, delta: float, defending: bool) -> v
 		faced = (me as Townsfolk).facing(tn.global_position)
 	else:
 		me.rotation.y = atan2(to.x, to.z)
-	if float(st["swing"]) > 0.0 or not faced:
+	# 27 Dec: as in the dungeon, a blow is seen coming, and nothing is struck through a wall
+	if not st.has("wind"):
+		if float(st["swing"]) > 0.0 or not faced:
+			return
+		if not _in_sight(me.global_position, tn.global_position):
+			st["blind"] = float(st.get("blind", 0.0)) + delta
+			if float(st["blind"]) < 3.0:          # never a stand-off for good
+				_step(me, tn.global_position, _speed(st), delta)
+				_anim(me, "run")
+				return
+		st["blind"] = 0.0
+		st["swing"] = 1.1
+		st["wind"] = WIND_UP
+		_anim(me, "attack")
 		return
-	st["swing"] = 1.1
-	_anim(me, "attack")
+	st["wind"] = float(st["wind"]) - delta
+	if float(st["wind"]) > 0.0:
+		return
+	st.erase("wind")
+	winds += 1
 	var ts: Dictionary = tg if defending else _fighters[tg]
 	var dmg := _strike(st, int(ts["ac"]))
 	var crit := last_nat == 20
@@ -1645,6 +1662,18 @@ func _engage(me: Node3D, st: Dictionary, tg, delta: float, defending: bool) -> v
 			_defender_falls(tn, ts, killer)
 	else:
 		_reel(tn)
+
+const WIND_UP := 0.35
+var winds := 0             # blows that landed after their wind-up (tests read this)
+
+## nothing solid between the two of them
+func _in_sight(a: Vector3, b: Vector3) -> bool:
+	if town == null or not town.has_method("solid_at"):
+		return true
+	for t: float in [0.3, 0.5, 0.7]:
+		if not (town.call("solid_at", a.lerp(b, t), -0.05) as Array).is_empty():
+			return false
+	return true
 
 ## SV-191-Q: record one viewer's blow on Jestiny. Latches the first-hit uid on
 ## the first non-zero hit of the raid, and the killing-blow uid on the fatal

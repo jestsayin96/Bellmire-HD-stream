@@ -179,6 +179,7 @@ func _process(delta: float) -> void:
 	# ── auto-strike for every participant ──
 	for uid in participants:
 		var p: Dictionary = participants[uid]
+		_hold_face(uid)
 		p["cd"] = p.get("cd", 0.0) - delta
 		if p["cd"] <= 0.0:
 			if _strike(uid, p):
@@ -404,6 +405,18 @@ func _hide_boss(felled: bool) -> void:
 			boss_node.queue_free()
 	boss_node = null
 
+## standing on the sand between blows, a fighter keeps their eyes on the beast
+func _hold_face(uid: String) -> void:
+	var b = _body(uid)
+	var a := _arena_info()
+	if b == null or a.is_empty() or not is_instance_valid(boss_node) or not b.has_method("facing"):
+		return
+	var ac: Vector3 = a["pos"]
+	var r = b.get("_route")
+	if Vector2(b.global_position.x - ac.x, b.global_position.z - ac.z).length() > float(a["r"]) - 1.0 or (r is Array and not (r as Array).is_empty()):
+		return
+	b.facing(boss_node.global_position)
+
 func _strike(uid: String, p: Dictionary) -> bool:
 	if boss_hp <= 0:
 		return false
@@ -419,8 +432,15 @@ func _strike(uid: String, p: Dictionary) -> bool:
 		if d > float(a["r"]) - 1.0:
 			return false
 		if is_instance_valid(boss_node):
-			var to: Vector3 = boss_node.global_position - b.global_position
-			b.rotation.y = atan2(to.x, to.z)
+			# 27 Dec: turn round first; no blows with a back to the beast
+			if b.has_method("facing"):
+				if not b.facing(boss_node.global_position) and int(p.get("turning", 0)) < 90:
+					p["turning"] = int(p.get("turning", 0)) + 1
+					return false
+				p["turning"] = 0
+			else:
+				var to: Vector3 = boss_node.global_position - b.global_position
+				b.rotation.y = atan2(to.x, to.z)
 		var _cls := String(hero.get("class", ""))
 		p["n"] = int(p.get("n", 0)) + 1
 		Rig.play(b._anim, Swings.clip(_cls, int(p["n"])))

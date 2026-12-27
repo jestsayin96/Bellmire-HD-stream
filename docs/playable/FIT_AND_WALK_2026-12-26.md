@@ -90,7 +90,8 @@ on the last input used and back again on a key or mouse. Keyboard and mouse are 
 
 ## Commits and push
 
-Unpushed commits on `laptop`: 2. Nothing was pushed.
+The fit and walk commits were already pushed at 5:07 p.m. on 26 Dec (not by me). Unpushed now: 3 commits, the
+controller work and this report. I have pushed nothing.
 
 Safety checks: added files are play mode scripts, `PLAY.bat`, test tools and our own renders and JSON.
 No risky filenames, no token or password words in added lines, nothing from `assets/local_only` tracked.

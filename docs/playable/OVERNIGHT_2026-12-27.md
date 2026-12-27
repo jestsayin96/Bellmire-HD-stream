@@ -91,7 +91,7 @@ One view, 4 minutes each (not 5: the first 5 minute runs were cut off by their o
 
 - Exe: exported to `builds/BellmireHD_test27/` (your old build untouched). It started in play mode on practice
   data and ran 80 s with 0 script errors. It was not played by hand.
-- Commits: all on `laptop`, none pushed (count: `git log --oneline origin/laptop..laptop`, 9 with this report).
+- Commits: all on `laptop`, none pushed (count: `git log --oneline origin/laptop..laptop`, 9 including this correction).
   Your earlier 3 commits are already on `origin/laptop`.
 - Push checks (27 Dec, on every unpushed commit; pack files: none added): no risky file names, no token or password words in the diff.
   **Verdict: safe to push.** Nothing was pushed.

@@ -12,7 +12,11 @@ A shutdown is scheduled for 3:00 a.m. (set earlier at Mr E's request). Work stop
 - Mage at every tier: poking points 51 before the skirt changes, 4 after (1.5 to 1.7 cm).
 - Still "failing" by the test's own limit: robe cloth stretches in the crouched block pose (4 to 5 times).
   One helm (woman paladin, tier 3) reads 4.4 cm from the head in the walk.
-- Tier pictures: `docs/fit_round_27dec/`.
+- Pictures: `docs/fit_round_27dec/` (54 motion sheets: all 15 classes, both bodies, tier 3; robed classes also 1 and 5).
+  I checked the front views of all of them; I did not inspect every motion frame.
+- Numbers. Last round, full test: 394 cases, 22 failing, 90 poking points. Tonight, armour cases only (180, now
+  including the tier robes): 61 failing, 18 poking points, before the last male-boot tweak. The 61 are mostly the
+  robe stretch limit. The full 394-case test was not re-run, so there is no like-for-like final figure.
 
 ## 2. Walking (partly)
 
@@ -45,3 +49,35 @@ A shutdown is scheduled for 3:00 a.m. (set earlier at Mr E's request). Work stop
 - Fixed on the way: in play mode, a change of calling rebuilt the body and the game kept the old one.
 - Unproven: AI heroes now have up to four abilities, so dungeon damage output is higher than before. Not tuned.
 - The hub Skills tab reads its own copy: it shows the new ones only after a hub deploy.
+
+## 4. Combat leftovers (done)
+
+- Town raids: a blow now has a 0.35 s wind-up and needs a clear line (after 3 s blocked it swings anyway, so no
+  stand-off). A test raid landed 38 wound-up blows with 0 script errors.
+- Rally: heroes turn to the beast before striking and keep facing it. Turned away: 1, 0, 0, 0 in the last checks
+  (2 or 3 of 4 before the second fix).
+- Floor 25 (test party, 4 runs): 3 cleared, 1 fled, nobody dead. Round five had 2 of 5.
+- Floor 50 (level 30): 2 runs finished, both fled, nobody dead; the run hit the 10 minute limit. Round five had 0 of 5.
+  Small samples; nothing retuned.
+- `Parameter "material" is null`: 2 lines, only in headless test runs (the engine's dummy renderer), printed while
+  the town loads. None in windowed runs. Not traced to a particular object and not changed.
+
+## 5. Dungeon as a one-person party (not done)
+
+Not started: it could not be built and tested safely before the 3 a.m. shutdown. No switch, no partial code.
+
+## 7. Ignore rules (done)
+
+Added to `.gitignore`: `_shots*/`, `_w/`, `claude/`, `.claude/`, `debug/`, `map_live.json`, `runtime_*`,
+`assets/quat_monsters*.zip`. None of these held a tracked file.
+Proposed only: `renders/` (6499 untracked beside 2199 tracked files, so a blanket rule would hide new evidence).
+Left alone: the untracked files under `assets/`, `fx/`, `tools/`, `scripts/` and `docs/`, including `.uid` files.
+
+## Finish
+
+- Exe: exported to `builds/BellmireHD_test27/` (your old build untouched). It started in play mode on practice
+  data and ran 80 s with 0 script errors. It was not played by hand.
+- Performance: see section 6.
+- Push checks (27 Dec, before the last commits): no risky file names, no token or password words in the diff.
+  **Verdict: safe to push.** Nothing was pushed.
+- Unproven: no real controller, no human play of the new abilities, dungeon balance with more abilities.

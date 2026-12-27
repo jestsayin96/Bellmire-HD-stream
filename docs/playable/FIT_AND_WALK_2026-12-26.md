@@ -1,6 +1,6 @@
 # Armour fit, walkability, controller (26 Dec)
 
-Stopped early at Mr E's request. A is largely done, B is part done, C is **not started**.
+A is largely done, B is part done, C is built and tested with made-up controller events (27 Dec).
 
 No playtest job was running or had left a commit or file when this began, so nothing was waited on.
 
@@ -62,7 +62,25 @@ Still there:
 
 ## C. Controller support
 
-Not started. Nothing was changed and no controller was tested.
+Built. Godot saw **no real controller** during testing, so everything was tested with made-up gamepad
+events (`tools/_play_pad_test.gd`, all checks pass). It has not been held in a hand.
+
+| Control | Does |
+|---|---|
+| Left stick | move; a small tilt walks |
+| Right stick | camera |
+| D-pad up / down | zoom (in a menu: choose a row) |
+| LB | next target |
+| RT | attack (picks a target if there is none) |
+| X, Y, B, RB | abilities 1 to 4 |
+| LT + X | ability 5 (potion) |
+| A | talk, shop, inn, bank, jobs; in a menu: pick |
+| B | leave a menu |
+| View | clear target |
+| Start | show or hide the help |
+
+Deadzone 0.22 on both sticks. Prompts, hotbar labels, help text and menu rows switch to controller names
+on the last input used and back again on a key or mouse. Keyboard and mouse are unchanged.
 
 ## Unproven
 
@@ -72,7 +90,7 @@ Not started. Nothing was changed and no controller was tested.
 
 ## Commits and push
 
-Unpushed commits on `laptop`: 21. Nothing was pushed.
+Unpushed commits on `laptop`: 2. Nothing was pushed.
 
 Safety checks: added files are play mode scripts, `PLAY.bat`, test tools and our own renders and JSON.
 No risky filenames, no token or password words in added lines, nothing from `assets/local_only` tracked.

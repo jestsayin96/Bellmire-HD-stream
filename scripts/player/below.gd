@@ -5,7 +5,7 @@ extends Node3D
 ## the camera (it stands in for an interior room), and what E does down there. Nothing is saved.
 
 ## the switch: JESTS_PLAY_DUNGEON=1 or 0 overrides it
-const ON := false
+const ON := true
 const LANE := 3              # its own place underground, clear of the watched parties'
 const REACH := 2.6
 

@@ -35,6 +35,7 @@ var target: Monster = null
 var attacking := false
 var hud: CanvasLayer
 var services: Node             # E: talk, shops, bank, inn, jobs
+var below: Node                # the dungeon, when you are in it
 var _ring: MeshInstance3D
 var _rng := RandomNumberGenerator.new()
 var _dead_t := 0.0
@@ -71,6 +72,9 @@ func setup(p: Node3D) -> void:
 	services = load("res://scripts/player/services.gd").new()
 	add_child(services)
 	services.setup(self)
+	below = load("res://scripts/player/below.gd").new()
+	add_child(below)
+	below.setup(self)
 
 # ---------------------------------------------------------------- creatures
 
@@ -88,7 +92,10 @@ func _spawn(kind: String, at: Vector2) -> void:
 	# training numbers, scaled to the hero: about six blows to fell one, and each of its blows takes a twentieth
 	m.set_meta("atk", float(me["max"]) * 0.05 * float(def.get("atk", 1.0)))
 	m.set_meta("spot", [kind, at])
-	foes.append(m)
+	if below != null and below.active():
+		below._top_foes.append(m)
+	else:
+		foes.append(m)
 
 ## the nearest point to p with room to fight: nothing solid within 6 m, dry ground
 func _open(p: Vector3) -> Vector3:
@@ -381,10 +388,15 @@ func _auto(delta: float) -> void:
 	var cls := String(h["class"])
 	Rig.play(b._anim, "2H_Ranged_Shoot" if cls == "ranger" else ("Spellcast_Shoot" if ranged() else "1H_Melee_Attack_Chop"))
 	_queue_idle()
+	var deep: Delve = below.delve if below != null and below.active() else null
 	var roll := _rng.randi_range(1, 20)
 	var hit := roll == 20 or roll + int(town.roster.attack_bonus(h)) >= int(tgt.def.get("ac", 12))
 	var land := func() -> void:
 		if not alive(tgt) or not is_instance_valid(b):
+			return
+		if deep != null:
+			if is_instance_valid(deep):
+				deep.player_blow(me if not me.is_empty() else {}, tgt)
 			return
 		if not hit:
 			tgt.show_result("miss")
@@ -414,6 +426,9 @@ func _queue_idle() -> void:
 
 func _physics_process(delta: float) -> void:
 	if me.is_empty():
+		return
+	if below != null and below.active():
+		_below_tick(delta)
 		return
 	if _dead_t > 0.0:
 		_dead_t -= delta
@@ -457,6 +472,22 @@ func _physics_process(delta: float) -> void:
 	if _dead_t <= 0.0:
 		_auto(delta)
 	combat.tick(delta, [me], foes.filter(alive))
+
+## in the dungeon the delve runs the creatures and the states; only the player's own clocks are kept here
+func _below_tick(delta: float) -> void:
+	for id in me.get("cd", {}):
+		me["cd"][id] = maxf(0.0, float(me["cd"][id]) - delta)
+	me["gcd"] = maxf(0.0, float(me.get("gcd", 0.0)) - delta)
+	sprint_t = maxf(0.0, sprint_t - delta)
+	if not alive(target):
+		target = null
+		attacking = false
+	_ring.visible = target != null
+	if target != null:
+		_ring.global_position = target.global_position + Vector3(0, 0.08, 0)
+		_ring.scale = Vector3.ONE * clampf(target._height() * 0.5, 0.5, 2.0)
+	if below.ready_below() and float(me["hp"]) > 0.0:
+		_auto(delta)
 
 ## damage numbers and state words are sized for the stream camera: less than half that up close
 func _process(_delta: float) -> void:

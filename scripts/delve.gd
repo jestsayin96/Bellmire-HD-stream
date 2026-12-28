@@ -9,6 +9,12 @@ extends Node3D
 ## biome it was remade as) and never a floor count.
 
 signal ended(survivors: Array)
+signal knocked_out            # driven only: the player's hero is down, and is not killed
+
+var driven := false           # playable mode: one hero, moved and fought by a person (scripts/player/below.gd)
+var player_say: Callable      # its HUD line
+var _looted := -1
+const WAKE_R := 11.0          # a creature wakes to a lone delver it can see this close
 
 const DELVE_Y := -400.0
 const REACH := 1.9
@@ -116,6 +122,8 @@ func _names() -> String:
 	return ", ".join(n) if n.size() < 3 else "%s and %d others" % [n[0], n.size() - 1]
 
 func _say(line: String) -> void:
+	if driven and player_say.is_valid():
+		player_say.call(line)
 	if town:
 		(town.get("feed") as Array).append(line)
 	print("FEED ", line)
@@ -1665,6 +1673,9 @@ func _fight(delta: float) -> void:
 		_say("The scar keeps them all. No one comes home from floor %d." % floor_no)
 		_finish()
 		return
+	if driven:
+		_driven_fight(delta, alive, foes)
+		return
 	if foes.is_empty() and not (dun.lord and dun.lord._entering()):
 		# D83: a creature that came up mid-search or on the walk to the stairs has been dealt
 		# with - back to what it interrupted. The floor was already paid for and the breather
@@ -1687,6 +1698,47 @@ func _fight(delta: float) -> void:
 
 	# venom keeps working after the bite (spider, snake, adder, wasp)
 	_fight_body(delta, alive, foes)
+
+## one hero in a person's hands: the floor pays out when it is cleared, and nothing walks them anywhere
+func _driven_fight(delta: float, alive: Array, foes: Array) -> void:
+	if not foes.is_empty():
+		_fight_body(delta, alive, foes)
+	else:
+		combat.tick(delta, alive, foes)
+		if _looted != floor_no and not (dun.lord and dun.lord._entering()):
+			_looted = floor_no
+			_loot(alive)
+	# with nothing after them, a breather
+	if not foes.any(func(f): return f.has_meta("awake")):
+		for m in alive:
+			if float(m["hp"]) > 0.0:
+				m["hp"] = minf(float(m["max"]), float(m["hp"]) + float(m["max"]) * 0.04 * delta)
+
+## the player's own auto-attack, by the delve's rules
+func player_blow(m: Dictionary, tgt: Monster) -> void:
+	var b: HeroBody = m["body"]
+	if not is_instance_valid(tgt) or not is_instance_valid(b) or tgt.state == Monster.S.DEAD:
+		return
+	var h: Dictionary = m["h"]
+	var roll := _d20(_hero_adv(m))
+	var ac := 10 + floor_no / MON_AC_EVERY + (3 if tgt.def.get("boss", false) else 0) + int((tgt.def.get("ways", {}) as Dictionary).get("guard", 0))
+	if not (roll == 20 or (roll != 1 and roll + roster.attack_bonus(h) >= ac)):
+		tgt.show_result("miss")
+		return
+	var ability: Array = Roster.abilities_of(h)
+	var guard: float = combat.guard_mult(tgt, b.global_position)
+	var dmg := _hero_damage(h, roll == 20)
+	dmg *= _ward(tgt) * _ability_mult(ability, tgt) * guard
+	var foes := _foes()
+	_ability_hit(ability, m, tgt, dmg, foes)
+	var was_dead := tgt.state == Monster.S.DEAD
+	tgt.hurt(dmg, roll == 20, "resist" if _ward(tgt) < 1.0 or guard < 1.0 else "")
+	combat.on_hit(m, tgt, dmg, roll == 20)
+	_impact(b, tgt, roll == 20, false)
+	if not was_dead and tgt.state == Monster.S.DEAD:
+		_kills += 1
+		_on_kill(tgt, m)
+		roster.award(String(m["uid"]), Roster.kill_gold(floor_no), roster.kill_xp(String(m["uid"]), floor_no), 1, floor_no)
 
 ## ---- L29a: a lord changing phase, in the Chronicle. The mechanics themselves were already
 ## canon (Bestiary.LORD_WAYS gives all eight a real one); what was missing was any sense that a
@@ -2116,7 +2168,7 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 			m["ward_t"] = float(m["ward_t"]) - delta
 	# L47: before anyone swings, does the PARTY still want this fight? A lost one is broken off
 	# as a party and they run for the way up - they no longer die standing in place.
-	if not bool(_fleeing_party) and _losing(alive, foes):
+	if not driven and not bool(_fleeing_party) and _losing(alive, foes):
 		_fleeing_party = true
 		combat.settle_downed()
 		decisions += 1
@@ -2130,6 +2182,8 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 	for m in alive:
 		var b: HeroBody = m["body"]
 		var h: Dictionary = m["h"]
+		if driven:
+			continue                                  # a person moves, aims and casts
 		# C3: a caster in the middle of a spell finishes it (or has it broken) before anything else
 		if m.has("cast") and _cast_tick(m, delta):
 			continue
@@ -2321,6 +2375,11 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 				near = m
 		if near == null:
 			continue
+		if driven and not mon.has_meta("awake"):
+			# one person is not rushed by the whole floor at once: a room wakes as it is walked into
+			if mon.hp >= mon.max_hp and not (nd < WAKE_R and _clear_line(mon.global_position, (near["body"] as Node3D).global_position)):
+				continue
+			mon.set_meta("awake", true)
 		var ways: Dictionary = mon.def.get("ways", {})
 		var nearest := nd
 		# a grudge goes for the weakest delver standing, not the nearest
@@ -3256,6 +3315,12 @@ func _hero_hit(m: Dictionary) -> void:
 func _fell(m: Dictionary) -> void:
 	var b: HeroBody = m["body"]
 	Rig.play(b._anim, Rig.death_clip(b, _nearest_foe_pos(b)))
+	if driven:
+		# the person's own hero is carried out, never struck off the roll
+		b.fallen = true
+		state = "home"
+		knocked_out.emit()
+		return
 	_vox(m, "death", 3.0)             # S2
 	b.fallen = true
 	var line := roster.kill(String(m["uid"]), "the dark below", floor_no, 0)
@@ -5315,7 +5380,7 @@ func _float_text(m: Dictionary, text: String, col: Color, size := 84, lift := 2.
 	var lb := Label3D.new()
 	lb.text = text
 	lb.font_size = size
-	lb.pixel_size = 0.006 if HudDock.split(town) else 0.01      # L21: smaller in a close side-by-side pane
+	lb.pixel_size = 0.0016 if driven else (0.006 if HudDock.split(town) else 0.01)      # L21: smaller in a close side-by-side pane
 	lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	lb.no_depth_test = true
 	lb.outline_size = 22

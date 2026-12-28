@@ -112,6 +112,11 @@ func _flat(a: Vector3, b: Vector3) -> float:
 func near() -> Array:
 	var me: Vector3 = player.body.global_position
 	var best: Array = []
+	if arena.below != null:
+		if arena.below.active():
+			return arena.below.near()
+		if arena.below.enabled() and town._scar_info.has("mouth") and _flat(me, town._scar_info["mouth"]) < 6.0:
+			return ["scar", town._scar_info["mouth"], null]
 	if player.room != null:       # indoors: only the way out and the bar
 		if _flat(me, player.room.door_spot()) < 1.8:
 			return ["exit", player.room.door_spot(), null]
@@ -140,8 +145,14 @@ func interact() -> void:
 	if open != "":
 		close()
 		return
+	if arena.below != null and arena.below.active():
+		arena.below.interact()
+		return
 	var n := near()
 	if n.is_empty():
+		return
+	if n[0] == "scar":
+		arena.below.go_down()
 		return
 	if n[0] == "door":
 		# out again to a spot clear of the wall
@@ -301,8 +312,13 @@ func _process(delta: float) -> void:
 	if open != "" and player.pad != _shown_pad:
 		_mark()
 	var k := "A" if player.pad else "E"
+	if arena.below != null and arena.below.active():
+		if not n.is_empty():
+			_prompt.text = "%s   %s" % [k, arena.below.prompt(n)]
+		return
 	if not n.is_empty():
 		match String(n[0]):
+			"scar": _prompt.text = "%s   Go down into the scar" % k
 			"talk": _prompt.text = "%s   Talk to %s" % [k, n[2].person_name]
 			"door": _prompt.text = "%s   Go into the inn" % k
 			"exit": _prompt.text = "%s   Step outside" % k

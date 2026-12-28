@@ -25,11 +25,18 @@ var _top_foes: Array = []
 var _top_body: HeroBody
 var _top_combat: RefCounted
 var _seen_floor := -1
+var _goal: Label             # top right: the floor, what is left, and which way
 
 func setup(a: Node) -> void:
 	arena = a
 	player = a.player
 	town = a.town
+	_goal = arena.hud._label(arena.hud, 22, Color(1.0, 0.92, 0.6))
+	_goal.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_goal.offset_left = -520
+	_goal.offset_right = -20
+	_goal.offset_top = 14
+	_goal.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
 func active() -> bool:
 	return delve != null
@@ -82,6 +89,7 @@ func go_down(start_floor := 1) -> void:
 	arena.say("You go down into the scar.")
 
 func _physics_process(_delta: float) -> void:
+	_goal.text = goal_text()
 	if delve == null:
 		return
 	if not ready_below():
@@ -112,6 +120,41 @@ func _arrived() -> void:
 	player.frozen = false
 	arena.set_target(null)
 	arena.say("Floor %d. Clear it, open what you find, then take the stairs." % delve.floor_no)
+
+## which way a place is from where the camera looks
+func _way(to: Vector3) -> String:
+	var d: Vector3 = to - player.body.global_position
+	var a := wrapf(atan2(-d.x, -d.z) - player.yaw, -PI, PI)
+	var dir := "ahead"
+	if absf(a) > 2.36:
+		dir = "behind you"
+	elif a > 0.78:
+		dir = "to your left"
+	elif a < -0.78:
+		dir = "to your right"
+	return "%d m %s" % [int(Vector2(d.x, d.z).length()), dir]
+
+func _nearest(list: Array) -> Vector3:
+	var me: Vector3 = player.body.global_position
+	var best := Vector3.ZERO
+	var bd := INF
+	for p: Vector3 in list:
+		if _flat(me, p) < bd:
+			bd = _flat(me, p)
+			best = p
+	return best
+
+func goal_text() -> String:
+	if not ready_below():
+		return "" if delve == null else "Going down..."
+	var head := "Floor %d" % delve.floor_no
+	var foes: Array = delve._foes()
+	if not foes.is_empty():
+		return "%s\n%d foe%s left, nearest %s" % [head, foes.size(), "" if foes.size() == 1 else "s", _way(_nearest(foes.map(func(f): return f.global_position)))]
+	var chests: Array = delve._unsearched()
+	if not chests.is_empty():
+		return "%s cleared\n%d to loot, nearest %s\nstairs %s" % [head, chests.size(), _way(_nearest(chests.map(func(c): return c["node"].global_position))), _way(delve.dun.info["exit"] + AT)]
+	return "%s cleared\nstairs down %s\nway out %s" % [head, _way(delve.dun.info["exit"] + AT), _way(delve.dun.info["entry"] + AT)]
 
 # ---------------------------------------------------------------- the floor as a room (player.gd asks these)
 

@@ -87,6 +87,7 @@ func run(h):
 		if not shot.has(floor_no) and Time.get_ticks_msec() - floor_t > 6000:
 			shot[floor_no] = true
 			await _shot("floor%d" % floor_no)
+			print("[BELOW] goal line: ", a.below.goal_text().replace("\n", " | "))
 		if pl.frozen or pl.body.fallen:
 			pl.test_move = Vector2.ZERO
 			continue

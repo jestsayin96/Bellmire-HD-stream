@@ -6327,6 +6327,25 @@ func _nearest_road_point(p: Vector3) -> Vector3:
             best = q
     return best
 
+## a farm track that would run into the town wall ends short of it instead
+func _stop_at_wall(from: Vector3, to: Vector3) -> Array[Vector3]:
+    var flat := Vector2(to.x - from.x, to.z - from.z)
+    var steps := maxi(1, int(flat.length()))
+    var end := from
+    for i in range(1, steps + 1):
+        var q := from.lerp(to, float(i) / float(steps))
+        var hit := false
+        for piece: Array in _wall_solid:
+            var w: Vector3 = piece[0]
+            if Vector2(w.x - q.x, w.z - q.z).length_squared() < 16.0:
+                hit = true
+                break
+        if hit:
+            break
+        end = q
+    var out: Array[Vector3] = [from, from.lerp(end, 0.5), end]
+    return out
+
 func _build_farms() -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = 616
@@ -6384,7 +6403,7 @@ func _build_farms() -> void:
             var _wag_c2 := _spawn_raw(MKPROPS, "Prop_Wagon", Vector3(cart.x, height_at(cart.x, cart.z), cart.z), rng.randf() * TAU, 0.75, true)
             _attach_wagon_cargo(_wag_c2, "supply")
             var door := house_pos + to_road * (_depth_of("d") * 0.5 + 1.4)
-            _road_strip([door, door.lerp(road, 0.5), road], 3.0, true)
+            _road_strip(_stop_at_wall(door, road), 3.0, true)
             _objs.append([hp, 14.0])
             farms.append(hp)
             _farm_frames.append([hp, fw, sd, float(sgn), to_road])

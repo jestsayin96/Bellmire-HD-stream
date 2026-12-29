@@ -7,6 +7,9 @@ extends Node3D
 ##   H   hide / show the key help
 ##   Tab or left click: target    right click a creature: attack    1-5: hotbar    E: talk / use    Esc: clear target
 
+const Store := preload("res://scripts/player/store.gd")
+const Menu := preload("res://scripts/player/menu.gd")
+
 const RUN := 5.6
 const WALK := 2.2
 const BODY_R := 0.3           # clearance from walls and fences
@@ -18,9 +21,9 @@ const TIGHT_D := 1.6
 const FAR_D := 14.0
 # controller (Xbox names). LT held turns X into slot 5.
 const DEAD := 0.22            # stick movement below this is ignored
-const PAD_SLOTS := {JOY_BUTTON_X: 0, JOY_BUTTON_Y: 1, JOY_BUTTON_B: 2, JOY_BUTTON_RIGHT_SHOULDER: 3}
-const HELP_KEYS := "WASD move  ·  Shift walk  ·  drag mouse to look  ·  wheel zoom  ·  H hide this\nTab or click: target  ·  right click: attack  ·  1-7: abilities  ·  E: talk, shop, bank, jobs\nMonsters wait south of town, past the gate\nPractice copy: nothing here is saved and Twitch is off"
-const HELP_PAD := "Left stick move (tilt a little to walk)  ·  right stick look  ·  D-pad up/down zoom  ·  Start hide this\nLB target  ·  RT attack  ·  X Y B RB: abilities 1-4  ·  LT+X Y B: slots 5-7  ·  A: talk, shop, bank, jobs\nIn a menu: D-pad choose, A pick, B leave  ·  View: clear target\nPractice copy: nothing here is saved and Twitch is off"
+var menu: CanvasLayer
+var no_save := false           # set by "start again": what is in hand must not be written back
+var _save_t := 60.0
 
 var pad := false              # the last thing touched was a controller: prompts show its buttons
 var _pad_id := 0
@@ -49,6 +52,8 @@ var _dragged := 0.0
 
 func setup(t: Node3D) -> void:
 	town = t
+	Store.load_settings()
+	Store.apply_volume.call_deferred()
 	var level := int(OS.get_environment("JESTS_PLAY_LEVEL")) if OS.get_environment("JESTS_PLAY_LEVEL") != "" else 12
 	town.economy.renown = maxi(int(town.economy.renown), 4000)
 	town.economy.town_level = level
@@ -58,7 +63,7 @@ func setup(t: Node3D) -> void:
 	_solids = RtsCamera.new()
 	_solids.town = town
 	cam = Camera3D.new()
-	cam.fov = 70.0
+	cam.fov = float(Store.opt["fov"])
 	cam.near = 0.08
 	cam.far = 2000.0
 	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
@@ -68,7 +73,7 @@ func setup(t: Node3D) -> void:
 	layer.layer = 40
 	add_child(layer)
 	_help = Label.new()
-	_help.text = HELP_KEYS
+	_help.text = _help_text()
 	_help.position = Vector2(16, 12)
 	_help.add_theme_font_size_override("font_size", 18)
 	_help.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -79,6 +84,9 @@ func setup(t: Node3D) -> void:
 	arena = load("res://scripts/player/arena.gd").new()
 	add_child(arena)
 	arena.setup(self)
+	menu = Menu.new()
+	add_child(menu)
+	menu.setup(self)
 	print("[PLAY] driving ", body.person_name, " level ", town.economy.town_level, " at ", body.global_position)
 
 ## the stream camera wants huge name plates and rings; at eye level they fill the screen
@@ -109,8 +117,11 @@ func _take_hero() -> void:
 		uid = "play"
 		town.chat_line(uid, want, "!enlist knight")
 		print("[PLAY] no hero called ", want, " in this save: using a practice knight")
+	_load_play()
 	if not town.heroes.has(uid):
 		town._raise(uid)
+	else:
+		(town.heroes[uid] as HeroBody).refresh()
 	body = town.heroes[uid]
 	body.driven = true
 	town.played_uid = body.user_id
@@ -119,6 +130,32 @@ func _take_hero() -> void:
 	for c in body.get_children():
 		if c is Label3D or c.name == "SelectRing":
 			c.visible = false
+
+## your own hero as you left them last time, over the copy of the stream one
+func _load_play() -> void:
+	var d := Store.read_save()
+	var kept: Dictionary = d.get("hero", {})
+	if String(d.get("uid", "")) == uid and not kept.is_empty() and town.roster.heroes.has(uid):
+		(town.roster.heroes[uid] as Dictionary).merge(kept, true)
+		print("[PLAY] loaded your play save: level ", int(kept.get("level", 1)), ", gold ", int(kept.get("gold", 0)))
+
+func save_play() -> void:
+	if no_save or uid == "" or town == null or arena == null:
+		return
+	var h: Dictionary = (town.roster.get_hero(uid) as Dictionary).duplicate(true)
+	if h.is_empty() or not bool(h.get("alive", true)):
+		return
+	for k in ["errand", "errand_kind", "rally_secs"]:
+		h.erase(k)
+	Store.write_save({"uid": uid, "hero": h, "guide": arena.guide.state(), "at": Time.get_unix_time_from_system()})
+
+func _help_text() -> String:
+	if bool(Store.opt["clean"]):
+		return ""
+	var k := "%s %s %s %s" % [Store.key_name("fwd"), Store.key_name("left"), Store.key_name("back"), Store.key_name("right")]
+	if pad:
+		return "Left stick walk  ·  right stick look  ·  %s target  ·  RT attack  ·  %s talk / use  ·  Start menu" % [Store.prompt("target", true), Store.prompt("use", true)]
+	return "%s walk  ·  drag to look  ·  %s target  ·  right click attack  ·  %s talk / use  ·  Esc menu  ·  H hide this" % [k, Store.key_name("target"), Store.key_name("use")]
 
 ## the town rebuilds a hero's body when their calling changes: take up the new one where the old stood
 func _retake() -> bool:
@@ -164,6 +201,7 @@ func _click(button: int, down: bool, at: Vector2) -> void:
 				arena.start_attack()
 
 func _exit_tree() -> void:
+	save_play()
 	if _solids != null:
 		_solids.free()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -172,7 +210,7 @@ func _use_pad(on: bool) -> void:
 	if pad == on:
 		return
 	pad = on
-	_help.text = HELP_PAD if on else HELP_KEYS
+	_help.text = _help_text()
 
 ## which device was used last (a resting stick that drifts does not count)
 func _input(ev: InputEvent) -> void:
@@ -183,31 +221,33 @@ func _input(ev: InputEvent) -> void:
 		_use_pad(false)
 
 func _pad_button(b: int) -> void:
-	var menu: bool = arena != null and arena.services.open != ""
+	var shop: bool = arena != null and arena.services.open != ""
 	if b == JOY_BUTTON_START:
-		_help.visible = not _help.visible
+		menu.show_menu()
 	elif b == JOY_BUTTON_DPAD_UP or b == JOY_BUTTON_DPAD_DOWN:
 		var up := b == JOY_BUTTON_DPAD_UP
-		if menu:
+		if shop:
 			arena.services.move_pick(-1 if up else 1)
 		else:
 			dist = clampf(dist + (-0.8 if up else 0.8), NEAR_D * 2.0, FAR_D)
 	elif arena == null:
 		return
-	elif menu:
+	elif shop:
 		if b == JOY_BUTTON_A:
 			arena.services.take_pick()
 		elif b == JOY_BUTTON_B:
 			arena.services.close()
 	elif b == JOY_BUTTON_BACK:
 		arena.set_target(null)
-	elif b == JOY_BUTTON_LEFT_SHOULDER:
+	elif b == int(Store.pad["target"]):
 		arena.tab_target()
-	elif b == JOY_BUTTON_A:
+	elif b == int(Store.pad["use"]):
 		if not frozen:
 			arena.services.interact()
-	elif PAD_SLOTS.has(b):
-		arena.use_slot(int(PAD_SLOTS[b]) + (4 if _lt and b != JOY_BUTTON_RIGHT_SHOULDER else 0))
+	else:
+		for i in range(4):
+			if b == int(Store.pad["slot%d" % (i + 1)]):
+				arena.use_slot(i + (4 if _lt and i < 3 else 0))
 
 func _stick(ax: int, ay: int) -> Vector2:
 	var v := Vector2(Input.get_joy_axis(_pad_id, ax), Input.get_joy_axis(_pad_id, ay))
@@ -248,31 +288,37 @@ func _unhandled_input(ev: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _lmb or _rmb else Input.MOUSE_MODE_VISIBLE
 	elif ev is InputEventMouseMotion and (_lmb or _rmb):
 		_dragged += ev.screen_relative.length()
-		yaw -= ev.screen_relative.x * 0.004
-		pitch = clampf(pitch - ev.screen_relative.y * 0.004, deg_to_rad(-70.0), deg_to_rad(35.0))
+		var speed := 0.004 * float(Store.opt["mouse"])
+		yaw -= ev.screen_relative.x * speed
+		pitch = clampf(pitch - ev.screen_relative.y * speed * (-1.0 if bool(Store.opt["invert_y"]) else 1.0), deg_to_rad(-70.0), deg_to_rad(35.0))
 	elif ev is InputEventKey and ev.pressed and not ev.echo:
-		match ev.physical_keycode:
-			KEY_H:
-				_help.visible = not _help.visible
-			KEY_TAB:
-				if arena != null:
-					arena.tab_target()
-			KEY_ESCAPE:
-				if arena != null:
-					if arena.services.open != "":
-						arena.services.close()
-					else:
-						arena.set_target(null)
-			KEY_E:
-				if arena != null and not frozen:
-					arena.services.interact()
-			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7:
-				if arena != null:
-					var n: int = ev.physical_keycode - KEY_1
-					if arena.services.open != "":
-						arena.services.choose(n)      # a shop or board is up: the numbers pick from it
-					else:
-						arena.use_slot(n)
+		_key(ev.physical_keycode)
+
+func _key(code: int) -> void:
+	if code == KEY_H:
+		_help.visible = not _help.visible
+		return
+	if arena == null:
+		return
+	if code == KEY_ESCAPE:
+		if arena.services.open != "":
+			arena.services.close()
+		elif arena.target != null:
+			arena.set_target(null)
+		else:
+			menu.show_menu()
+	elif code == int(Store.keys["target"]):
+		arena.tab_target()
+	elif code == int(Store.keys["use"]):
+		if not frozen:
+			arena.services.interact()
+	else:
+		for i in range(7):
+			if code == int(Store.keys["slot%d" % (i + 1)]):
+				if arena.services.open != "":
+					arena.services.choose(i)      # a shop or board is up: the numbers pick from it
+				else:
+					arena.use_slot(i)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
@@ -286,13 +332,13 @@ func _wish() -> Vector2:
 	if test_move != Vector2.ZERO:
 		return test_move
 	var v := Vector2.ZERO
-	if Input.is_physical_key_pressed(KEY_W) or (_lmb and _rmb):
+	if Input.is_physical_key_pressed(Store.keys["fwd"]) or (_lmb and _rmb):
 		v.y += 1.0
-	if Input.is_physical_key_pressed(KEY_S):
+	if Input.is_physical_key_pressed(Store.keys["back"]):
 		v.y -= 1.0
-	if Input.is_physical_key_pressed(KEY_A):
+	if Input.is_physical_key_pressed(Store.keys["left"]):
 		v.x -= 1.0
-	if Input.is_physical_key_pressed(KEY_D):
+	if Input.is_physical_key_pressed(Store.keys["right"]):
 		v.x += 1.0
 	if v == Vector2.ZERO:
 		var s := _stick(JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y)
@@ -300,6 +346,10 @@ func _wish() -> Vector2:
 	return v
 
 func _physics_process(delta: float) -> void:
+	_save_t -= delta
+	if _save_t <= 0.0:
+		_save_t = 60.0
+		save_play()
 	if body != null and is_instance_valid(body):
 		_last = body.global_position
 	elif not _retake():
@@ -323,7 +373,7 @@ func _physics_process(delta: float) -> void:
 	var right := Vector3(-fwd.z, 0.0, fwd.x)
 	var dir := fwd * w.y + right * w.x
 	body.rotation.y = atan2(dir.x, dir.z)      # no strafe or backpedal clips yet: face the way you go
-	var pace := WALK if Input.is_physical_key_pressed(KEY_SHIFT) or tilt < 0.6 else RUN
+	var pace := WALK if Input.is_physical_key_pressed(Store.keys["walk"]) or tilt < 0.6 else RUN
 	if arena != null and arena.sprint_t > 0.0:
 		pace *= 1.5
 	var left := pace * minf(delta, 0.05)
@@ -392,8 +442,9 @@ func move_from(p: Vector3, step: Vector3) -> Vector3:
 func _process(delta: float) -> void:
 	if body != null and is_instance_valid(body):
 		var look := _stick(JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y)
-		yaw -= look.x * 2.8 * delta
-		pitch = clampf(pitch - look.y * 1.9 * delta, deg_to_rad(-70.0), deg_to_rad(35.0))
+		var sens := float(Store.opt["stick"])
+		yaw -= look.x * 2.8 * sens * delta
+		pitch = clampf(pitch - look.y * 1.9 * sens * delta * (-1.0 if bool(Store.opt["invert_y"]) else 1.0), deg_to_rad(-70.0), deg_to_rad(35.0))
 		_place_camera(delta)
 
 func _place_camera(delta: float) -> void:

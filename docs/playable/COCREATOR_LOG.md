@@ -7,3 +7,6 @@ What was added, why, how to switch it off, and what is unproven. Newest at the b
 | The dungeon as a one-person party (E at the scar mouth) | the game is now played, not watched | `JESTS_PLAY_DUNGEON=0` | a lord floor, traps on a lone hero, a real controller |
 | Objective line below ground: floor, foes or loot left, which way | nothing told you where to go | goes with the dungeon switch | reading it at 1440p on stream |
 | Farm tracks end short of the town wall | one ran into the wall | revert the commit | walk audit not re-run yet |
+| A: guided start and standing bounties (tracker top right, marker in the world, distance and way) | a new player had no idea what to do | Settings, or `guide=false` in play_settings.cfg | a real person has not played it; a test player got its first kill at 38 s |
+| A: pause and settings menu (Esc or Start): volumes, look speed, invert, field of view, clean view, keyboard and controller rebinding | there was none | do not press Esc | rebinding tried by test input only, no physical controller |
+| F: play save (`user://play_save.json` in the play folder): your hero and quest progress, saved every 60 s, on quests and on quit | progress was lost on every restart | delete the file, or Settings > Start again from your stream hero | how it merges into the live roster at a reset is Mr E's call: nothing merges today |

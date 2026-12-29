@@ -36,6 +36,7 @@ var attacking := false
 var hud: CanvasLayer
 var services: Node             # E: talk, shops, bank, inn, jobs
 var below: Node                # the dungeon, when you are in it
+var guide: CanvasLayer         # the guided start and the standing quest
 var _ring: MeshInstance3D
 var _rng := RandomNumberGenerator.new()
 var _dead_t := 0.0
@@ -75,6 +76,9 @@ func setup(p: Node3D) -> void:
 	below = load("res://scripts/player/below.gd").new()
 	add_child(below)
 	below.setup(self)
+	guide = load("res://scripts/player/guide.gd").new()
+	add_child(guide)
+	guide.setup(self)
 
 # ---------------------------------------------------------------- creatures
 

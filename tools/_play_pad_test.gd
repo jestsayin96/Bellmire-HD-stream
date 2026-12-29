@@ -64,9 +64,10 @@ func run(host):
 	await _btn(JOY_BUTTON_DPAD_DOWN)
 	_ok("d-pad zooms", pl.dist > d0)
 	await _btn(JOY_BUTTON_START)
-	_ok("start hides help", not pl._help.visible)
-	await _btn(JOY_BUTTON_START)
-	_ok("controller prompts on", pl.pad and pl._help.text == pl.HELP_PAD)
+	_ok("start opens the menu", pl.menu.open and t.get_tree().paused)
+	pl.menu.close()
+	await h.wait(0.2)
+	_ok("controller prompts on", pl.pad and pl._help.text == pl._help_text())
 	_ok("hotbar shows buttons", (a.hud._slots[0][1] as Label).text.begins_with("X"), (a.hud._slots[0][1] as Label).text.replace("\n", " "))
 	# fighting: beside the creatures, facing them
 	var foe = null
@@ -98,9 +99,9 @@ func run(host):
 	a.me["gcd"] = 0.0
 	a.me["cd"].erase("potion")
 	await _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
-	await _btn(JOY_BUTTON_X)
+	await _btn(JOY_BUTTON_B)
 	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
-	_ok("LT+X drinks (slot 5)", int(a.me["h"]["potions"]) == 1, a.me["h"]["potions"])
+	_ok("LT+B drinks (slot 7)", int(a.me["h"]["potions"]) == 1, a.me["h"]["potions"])
 	await _btn(JOY_BUTTON_BACK)
 	_ok("view clears target", a.target == null)
 	# a menu: the bank

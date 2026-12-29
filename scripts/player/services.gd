@@ -311,7 +311,7 @@ func _process(delta: float) -> void:
 	_prompt.text = ""
 	if open != "" and player.pad != _shown_pad:
 		_mark()
-	var k := "A" if player.pad else "E"
+	var k: String = preload("res://scripts/player/store.gd").prompt("use", player.pad)
 	if arena.below != null and arena.below.active():
 		if not n.is_empty():
 			_prompt.text = "%s   %s" % [k, arena.below.prompt(n)]

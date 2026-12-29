@@ -1,8 +1,7 @@
 extends CanvasLayer
 ## Playable mode: your frame, the target's frame, the hotbar and the short red messages.
 
-const KEYS := ["1", "2", "3", "4", "5", "6", "7"]
-const PAD_KEYS := ["X", "Y", "B", "RB", "LT+X", "LT+Y", "LT+B"]
+const Store := preload("res://scripts/player/store.gd")
 
 var arena: Node
 var _mine: Array              # [name label, bar, hp label]
@@ -96,7 +95,7 @@ func _slot(bar: Control, i: int, a: Dictionary) -> Array:
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(holder)
 	var nm := _label(holder, 15, Color(1.0, 0.9, 0.65))
-	nm.text = "%s\n%s" % [KEYS[i], String(a["name"]).replace(" ", "\n")]
+	nm.text = "%s\n%s" % [Store.prompt("slot%d" % (i + 1), false), String(a["name"]).replace(" ", "\n")]
 	nm.set_anchors_preset(Control.PRESET_FULL_RECT)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	holder.add_child(shade)
@@ -121,7 +120,7 @@ func _process(delta: float) -> void:
 	if t != null:
 		_fill(_foe, String(t.def.get("name", "?")).capitalize() + ("   (attacking)" if arena.attacking else ""), t.hp, t.max_hp)
 	var list: Array = arena.slots()
-	var keys: Array = PAD_KEYS if arena.player.pad else KEYS
+	var keys: Array = range(1, 8).map(func(i): return Store.prompt("slot%d" % i, arena.player.pad))
 	for i in range(_slots.size()):
 		var a: Dictionary = list[i]
 		var s: Array = _slots[i]

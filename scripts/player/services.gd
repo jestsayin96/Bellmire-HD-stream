@@ -39,8 +39,8 @@ func setup(a: Node) -> void:
 	for sh in town.shops:
 		places.append([String(sh[0]), _ground((sh[1] as Vector3) + (sh[2] as Vector3) * 2.2)])
 	for plot in town.plots:
-		if String(plot.get("shop", "")) == "tavern" and plot.has("door"):
-			places.append(["door", _ground(plot["door"])])
+		if TITLES.has(String(plot.get("shop", ""))) and plot.has("door"):
+			places.append(["door", _ground(plot["door"]), String(plot["shop"])])
 	var market: Vector3 = town._market_pos
 	_post("bank", _ground(town._post_clear(market + Vector3(-9.0, 0.0, 5.0), 0.8)), "BANK")
 	_post("jobs", _ground(town._post_clear(market + Vector3(10.0, 0.0, 5.0), 0.8)), "JOB BOARD")
@@ -121,14 +121,14 @@ func near() -> Array:
 		if _flat(me, player.room.door_spot()) < 1.8:
 			return ["exit", player.room.door_spot(), null]
 		if _flat(me, player.room.bar_spot()) < 2.6:
-			return ["tavern", player.room.bar_spot(), null]
+			return [player.room.kind, player.room.bar_spot(), null]
 		return []
 	var bd := REACH
 	for p in places:
 		var d := _flat(me, p[1])
 		if d < bd and (p[0] != "door" or d < DOOR_REACH):
 			bd = d
-			best = [p[0], p[1], null]
+			best = [p[0], p[1], null, p[2] if p.size() > 2 else ""]
 	if not best.is_empty() and best[0] == "door":
 		return best                # a door beats whoever is loitering by it
 	var td := minf(TALK, bd)
@@ -156,7 +156,7 @@ func interact() -> void:
 		return
 	if n[0] == "door":
 		# out again to a spot clear of the wall
-		player.enter(_ground(town._post_clear(n[1], 0.4)))
+		player.enter(_ground(town._post_clear(n[1], 0.4)), String(n[3]))
 		return
 	if n[0] == "exit":
 		player.leave()
@@ -320,7 +320,7 @@ func _process(delta: float) -> void:
 		match String(n[0]):
 			"scar": _prompt.text = "%s   Go down into the scar" % k
 			"talk": _prompt.text = "%s   Talk to %s" % [k, n[2].person_name]
-			"door": _prompt.text = "%s   Go into the inn" % k
+			"door": _prompt.text = "%s   Go into %s" % [k, TITLES[n[3]]]
 			"exit": _prompt.text = "%s   Step outside" % k
 			_: _prompt.text = "%s   Use %s" % [k, TITLES.get(n[0], n[0])]
 	_work(delta)

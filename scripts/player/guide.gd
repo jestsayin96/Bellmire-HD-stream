@@ -120,6 +120,8 @@ func _goal() -> Vector3:
 	var below: Node = arena.below
 	if below != null and below.active():
 		return Vector3.INF          # the dungeon has its own line
+	if player.room != null:
+		return Vector3.INF          # indoors, "which way" means nothing
 	return _by_the_gate(_target_of(String(_row()[0])))
 
 ## the wall stands between: by the nearest gate first

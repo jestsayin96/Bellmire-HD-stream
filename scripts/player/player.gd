@@ -393,11 +393,12 @@ func _physics_process(delta: float) -> void:
 		body.global_position = move_from(body.global_position, dir * s)
 
 ## through a door: the room is built as you go in and freed as you leave
-func enter(step_at: Vector3) -> void:
+func enter(step_at: Vector3, kind := "tavern") -> void:
 	if room != null:
 		return
 	_door_out = step_at
 	room = load("res://scripts/player/interiors.gd").new()
+	room.kind = kind
 	room.setup(self)
 	cam.environment = room.environment()
 	_warp(room.entry(), PI)

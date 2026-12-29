@@ -1,11 +1,12 @@
 extends Node3D
-## Playable mode: the tavern's common room. It stands far off under the map and is built only while you are
-## in it. It has its own walls and floor (the town's solids and terrain do not reach in here), its own
+## Playable mode: the inside of a building: the tavern's common room, or a shop (apothecary, store, smithy,
+## armourer). It stands far off under the map and is built only while you are in it. It has its own walls and floor (the town's solids and terrain do not reach in here), its own
 ## light, and its own camera environment, so the sun and sky stay outside. The furniture packs under
 ## assets/local_only are used when present; without them the room is barer but still works.
 
 const AT := Vector3(600.0, -100.0, 600.0)
-const HALF := Vector2(8.0, 6.0)          # the room is 16 m by 12 m
+var HALF := Vector2(8.0, 6.0)            # the tavern is 16 m by 12 m; a shop is smaller
+var kind := "tavern"                      # set before setup
 const HEIGHT := 4.2
 const LAYER := 2                          # the sun is told to leave this layer alone
 const S := 1.4                            # furniture scale, to match the heroes
@@ -24,10 +25,15 @@ func setup(p: Node3D) -> void:
 	town = p.town
 	position = AT
 	town.add_child(self)
+	if kind != "tavern":
+		HALF = Vector2(6.0, 4.5)
 	_shell()
-	_furnish()
-	_people()
-	_light()
+	if kind == "tavern":
+		_furnish()
+		_people()
+		_light()
+	else:
+		_shop()
 	for n in find_children("*", "VisualInstance3D", true, false):
 		(n as VisualInstance3D).layers = LAYER
 	for l in town.find_children("*", "DirectionalLight3D", true, false):
@@ -44,6 +50,8 @@ func door_spot() -> Vector3:
 	return AT + Vector3(0.0, 0.0, HALF.y - 0.6)
 
 func bar_spot() -> Vector3:
+	if kind != "tavern":
+		return AT + Vector3(0.0, 0.0, -HALF.y + 2.9)
 	return AT + Vector3(-1.5, 0.0, -2.6)
 
 func _blocked(q: Vector2, r: float) -> bool:
@@ -151,6 +159,8 @@ func _shell() -> void:
 		_box(Vector3(0.09, 1.3, 0.1), Vector3(wx, 2.1, HALF.y - 0.07), dark)
 		_box(Vector3(1.55, 0.09, 0.1), Vector3(wx, 2.1, HALF.y - 0.07), dark)
 		_box(Vector3(1.6, 0.14, 0.2), Vector3(wx, 1.45, HALF.y - 0.1), dark)
+	if kind in ["store", "armorer"]:
+		return
 	# the fireplace in the left wall
 	var fx := -HALF.x + 0.45
 	for side in [-1.0, 1.0]:
@@ -292,6 +302,75 @@ func _furnish() -> void:
 	for cx in [-3.5, 3.0]:
 		_put(PROP + "Chandelier.gltf", cx, 0.3, 0.0, HEIGHT - 0.2, false, 1.0)
 
+# ---------------------------------------------------------------- the shops
+
+## models down one wall: [name, gap to the wall, how high]
+func _along(side: float, list: Array, solid := true) -> void:
+	for i in list.size():
+		var z := -HALF.y + 1.6 + float(i) * ((HALF.y * 2.0 - 3.2) / maxf(1.0, float(list.size() - 1)))
+		_prop(String(list[i][0]), side * (HALF.x - float(list[i][1])), z, -side * PI * 0.5, float(list[i][2]), solid)
+
+func _shop() -> void:
+	var dark := _mat("MI_WoodTrim", Color(0.36, 0.23, 0.14), 0.8)
+	var top := _mat("MI_WoodTrim", Color(0.60, 0.42, 0.26), 0.8)
+	var cz := -HALF.y + 1.9
+	# the counter, and the keeper's side of it
+	_box(Vector3(4.6, 1.05, 0.75), Vector3(0, 0.52, cz), dark, true)
+	_box(Vector3(4.9, 0.1, 1.0), Vector3(0, 1.1, cz + 0.05), top)
+	rects.append([Vector2(0.0, -HALF.y + 0.75), Vector2(2.5, 0.8)])
+	for sx in [-3.6, -1.8, 0.0, 1.8, 3.6]:
+		for sy in [1.5, 2.35]:
+			_prop("Shelf_Small_Bottles" if kind == "apothecary" else "Shelf_Simple", sx, -HALF.y + 0.14, 0.0, sy)
+	var keeper := "Mage"
+	match kind:
+		"apothecary":
+			for i in 5:
+				_prop(["Potion_1", "Potion_2", "Potion_4", "SmallBottles_1", "BookStand"][i], -1.8 + 0.9 * i, cz, 0.0, 1.16)
+			_prop("Cauldron", -HALF.x + 1.9, -0.4, 0.0, 0.0, true)
+			_along(1.0, [["Bookcase_2", 0.35, 0.0], ["Workbench_Drawers", 0.6, 0.0], ["Barrel_Holder", 0.7, 0.0]])
+			_prop("Table_Large", -3.4, 1.6, PI * 0.5, 0.0, true)
+			_prop("Scroll_1", -3.4, 1.2, 0.4, 1.0)
+			_prop("CandleStick_Triple", -3.4, 2.0, 0.0, 1.0)
+		"store":
+			keeper = "Rogue"
+			for i in 4:
+				_prop(["Pouch_Large", "Coin_Pile", "Lantern_Wall", "Bag"][i], -1.6 + 1.1 * i, cz, 0.0, 1.16)
+			_along(-1.0, [["Barrel", 0.7, 0.0], ["Crate_Wooden", 0.7, 0.0], ["Barrel_Apples", 0.7, 0.0], ["Crate_Metal", 0.7, 0.0]])
+			_along(1.0, [["FarmCrate_Apple", 0.7, 0.0], ["FarmCrate_Carrot", 0.7, 0.0], ["Bookcase_2", 0.35, 0.0], ["Barrel", 0.7, 0.0]])
+			_prop("Table_Large", -2.9, 0.9, PI * 0.5, 0.0, true)
+			_prop("Rope_1", -2.9, 0.5, 0.0, 1.0)
+			_prop("Bucket_Wooden_1", -2.9, 1.3, 0.0, 1.0)
+		"blacksmith":
+			keeper = "Barbarian"
+			_prop("Anvil_Log", -2.8, 0.6, 0.6, 0.0, true)
+			_prop("Workbench", 2.4, 0.9, -PI * 0.5, 0.0, true)
+			_prop("Whetstone", -2.6, 2.4, 0.0, 0.0, true)
+			_prop("Bucket_Metal", -3.6, 1.4, 0.0, 0.0, true)
+			_prop("Sword_Bronze", -0.9, cz, PI * 0.5, 1.16)
+			_prop("Axe_Bronze", 0.9, cz, PI * 0.5, 1.16)
+			_along(1.0, [["WeaponStand", 0.7, 0.0], ["Peg_Rack", 0.12, 1.4], ["Barrel", 0.7, 0.0], ["WeaponStand", 0.7, 0.0]])
+		"armorer":
+			keeper = "Knight"
+			for z in [-0.4, 1.6]:
+				_tav("Knight_Armor_Stand", -HALF.x + 1.0, z, PI * 0.5, 0.0, true)
+			_tav("Weapon_Display_Rack", HALF.x - 0.7, -0.4, -PI * 0.5, 0.0, true)
+			_prop("Dummy", HALF.x - 1.2, 1.8, -PI * 0.5, 0.0, true)
+			for side in [-1.0, 1.0]:
+				_tav("Wall_Shield_Trophy", side * (HALF.x - 0.14), -2.0, -side * PI * 0.5, 2.3)
+			_prop("Shield_Wooden", -1.1, cz, 0.0, 1.16)
+			_prop("Chain_Coil", 1.1, cz, 0.0, 1.16)
+	_tav("Woven_Tavern_Rug", 0.0, 1.0, 0.0, 0.01)
+	_put(PROP + "Chandelier.gltf", 0.0, 0.3, 0.0, HEIGHT - 0.2, false, 1.0)
+	_person(keeper + ".glb", "keeper", 0.0, -HALF.y + 0.85, 0.0, ["Idle"])
+	_base_env()
+	if kind == "blacksmith":
+		_lamp(Vector3(-HALF.x + 1.2, 1.0, 0.0), Color(1.0, 0.45, 0.12), 3.4, 8.0)
+	elif kind == "apothecary":
+		_lamp(Vector3(-HALF.x + 1.2, 1.0, 0.0), Color(1.0, 0.55, 0.2), 2.2, 7.0)
+	_lamp(Vector3(0.0, 2.9, 0.3), Color(1.0, 0.80, 0.52), 1.9, 9.0)
+	_lamp(Vector3(0.0, 2.5, -HALF.y + 1.6), Color(1.0, 0.72, 0.44), 1.3, 6.0)
+	_lamp(Vector3(0.0, 2.4, HALF.y - 1.2), Color(1.0, 0.82, 0.58), 0.8, 5.0, false)
+
 # ---------------------------------------------------------------- folk
 
 func _person(model: String, role: String, x: float, z: float, yaw: float, clips: Array, tint := Color(1, 1, 1)) -> void:
@@ -338,6 +417,10 @@ func _lamp(at: Vector3, col: Color, energy: float, reach: float, flicker := true
 		_flames.append([l, energy, randf() * TAU])
 
 func _light() -> void:
+	_base_env()
+	_lamps()
+
+func _base_env() -> void:
 	_env = Environment.new()
 	_env.background_mode = Environment.BG_COLOR
 	_env.background_color = Color(0.04, 0.025, 0.02)
@@ -347,6 +430,8 @@ func _light() -> void:
 	_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	_env.glow_enabled = true
 	_env.glow_intensity = 0.5
+
+func _lamps() -> void:
 	_lamp(Vector3(-6.6, 1.0, 0.0), Color(1.0, 0.52, 0.18), 3.2, 9.0)          # the fire
 	_lamp(Vector3(-3.5, 2.9, 0.3), Color(1.0, 0.76, 0.46), 1.5, 8.0)          # chandeliers
 	_lamp(Vector3(3.0, 2.9, 0.3), Color(1.0, 0.76, 0.46), 1.5, 8.0)

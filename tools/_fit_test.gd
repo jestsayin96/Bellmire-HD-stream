@@ -24,7 +24,12 @@ func run(h) -> void:
 	await h.wait(4.0)
 	var stage := _studio()
 	var only := OS.get_environment("JESTS_FIT_ONLY")     # a case-name fragment, to iterate on one piece
+	var part := OS.get_environment("JESTS_FIT_PART")     # "0/2": that share of the cases, to stay under a time limit
+	var n := -1
 	for c: Dictionary in _cases():
+		n += 1
+		if part != "" and n % int(part.get_slice("/", 1)) != int(part.get_slice("/", 0)):
+			continue
 		if only != "" and not Array(only.split(",")).any(func(w): return String(c["name"]).contains(w)):
 			continue
 		for female in [false, true]:

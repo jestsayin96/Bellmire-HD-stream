@@ -157,10 +157,11 @@ func call_lord(key: String) -> void:
 	m.set_meta("atk", float(arena.me["max"]) * 0.045)
 	m.set_meta("camp", key)
 	m.scale = Vector3.ONE * 1.8
+	_set_health(m, m.max_hp * arena.stream.on_lord(m))
 	lord = m
 	lord_camp = key
 	_lord_left = 360.0
-	arena.feel.banner("%s HAS COME" % String(who[0]).to_upper(), "to the %s" % c["name"])
+	arena.feel.banner("%s HAS COME" % String(m.def["name"]).to_upper(), "to the %s" % c["name"])
 
 ## what a lord leaves: the next piece of gear the smith could make, worn at once
 func _spoils(_m: Monster) -> void:

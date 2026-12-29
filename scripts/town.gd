@@ -10107,7 +10107,14 @@ func _start_guild() -> void:
         return out
 
 ## the one entry point for chat - a fake feed in tests, Twitch IRC in play
+## playable mode's own chat words (scripts/player/stream.gd), asked first; off unless switched on
+var play_chat: Callable
+
 func chat_line(user_id: String, display: String, msg: String) -> String:
+    if play_chat.is_valid():
+        var mine: Variant = play_chat.call(user_id, display, msg)
+        if mine != null:
+            return String(mine)
     # D52: raise an existing hero's body BEFORE chat.handle, not after. Signals
     # fired inside handle (wants_delve / wants_fish / wants_shop) run their
     # listeners synchronously, and every one guards on heroes.has(uid). At

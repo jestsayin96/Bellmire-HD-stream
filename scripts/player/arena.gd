@@ -41,6 +41,7 @@ var guide: CanvasLayer         # the guided start and the standing quest
 var feel: CanvasLayer          # shake, hit pause and banners
 var coop: Node                 # a second player, when there is one
 var zones: Node                # the camps outside the walls and the field lord
+var stream: CanvasLayer        # chat joining in, off unless switched on
 var heavies := 0               # tests read these
 var heavies_dodged := 0
 var _ring: MeshInstance3D
@@ -90,6 +91,9 @@ func setup(p: Node3D) -> void:
 	zones = load("res://scripts/player/zones.gd").new()
 	add_child(zones)
 	zones.setup(self)
+	stream = load("res://scripts/player/stream.gd").new()
+	add_child(stream)
+	stream.setup(self)
 
 # ---------------------------------------------------------------- creatures
 

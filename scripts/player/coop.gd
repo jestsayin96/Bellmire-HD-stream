@@ -4,6 +4,7 @@ extends Node
 ## It listens on this PC only (127.0.0.1) unless JESTS_COOP_LAN=1. Nothing here opens a way in from the internet.
 ##   JESTS_COOP=host            JESTS_COOP=join  JESTS_COOP_CODE=<code from the host>
 
+const UI := preload("res://scripts/player/ui.gd")
 const Store := preload("res://scripts/player/store.gd")
 const PORT := 27515
 const RATE := 0.05          # s between state messages
@@ -171,6 +172,10 @@ func _welcome(id: int, hero: Dictionary) -> void:
 	b.stay = true
 	town.add_child(b)
 	b.global_position = player.body.global_position
+	var tag: Label3D = b._name_label()
+	if tag != null:
+		tag.font = UI.title_font()
+		tag.modulate = UI.class_col(String(h.get("class", "")))
 	b.compact.call_deferred(false)
 	others[id] = {"uid": uid, "body": b, "anim": "", "at": b.global_position, "yaw": 0.0, "hp": float(town.roster.max_hp(h)), "max": float(town.roster.max_hp(h))}
 	arena.say("%s joins you." % h["name"])

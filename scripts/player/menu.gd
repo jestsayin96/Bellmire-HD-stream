@@ -106,6 +106,13 @@ func _check(text: String, key: String) -> void:
 	c.toggled.connect(func(on: bool) -> void: Store.opt[key] = on)
 	_list.add_child(c)
 
+## a button that steps through a few values
+func _choice(text: String, key: String, values: Array) -> void:
+	var b := _button("%s:  %s" % [text, String(Store.opt[key]).capitalize()], func() -> void: pass)
+	b.pressed.connect(func() -> void:
+		Store.opt[key] = values[(values.find(Store.opt[key]) + 1) % values.size()]
+		b.text = "%s:  %s" % [text, String(Store.opt[key]).capitalize()])
+
 func _page(name: String) -> void:
 	page = name
 	_wait_action = ""
@@ -159,6 +166,7 @@ func _page(name: String) -> void:
 			_slider("Stick look speed", "stick", 0.2, 3.0, 0.1)
 			_slider("Field of view", "fov", 55.0, 100.0, 1.0)
 			_check("Look up and down reversed", "invert_y")
+			_choice("Interface effects", "ui_fx", ["full", "reduced", "off"])
 			_check("View shakes when you are hit", "shake")
 			_check("Critical hits pause for a beat", "hitstop")
 			_check("Field camps and field lords outside the walls", "camps")

@@ -3,6 +3,7 @@ extends CanvasLayer
 ## which way. It only watches what you do, it never does it for you. Progress is kept in the play save.
 
 const Store := preload("res://scripts/player/store.gd")
+const UI := preload("res://scripts/player/ui.gd")
 const SOUTH := Vector3(0, 0, 108)       # the training ground past the south gate
 
 ## id, what to do ({keys} are filled in), how much of it, gold, xp
@@ -40,7 +41,11 @@ var _what: Label
 var _where: Label
 var _flash: Label
 var _flash_t := 0.0
-var _marker: Label3D
+var _marker: Sprite3D
+var _arrow: Polygon2D
+var _arrow_box: Control
+var _tick: Label
+var _way := ""
 var _last_pos := Vector3.INF
 var _last_yaw := 0.0
 var _last_kills := -1
@@ -54,35 +59,52 @@ func setup(a: Node) -> void:
 	town = a.town
 	layer = 42
 	_box = PanelContainer.new()
-	_box.add_theme_stylebox_override("panel", arena.hud._box(Color(0.07, 0.06, 0.05, 0.82)))
+	_box.theme = UI.theme()
+	_box.add_theme_stylebox_override("panel", UI.box("parchment"))
 	_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_box)
 	_box.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_box.offset_left = -440
-	_box.offset_right = -16
-	_box.offset_top = 120
+	_box.offset_left = -400
+	_box.offset_right = -24
+	_box.offset_top = 290                # below the minimap
 	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
 	_box.add_child(v)
-	_title = arena.hud._label(v, 16, Color(0.75, 0.72, 0.62))
-	_what = arena.hud._label(v, 22, Color(1.0, 0.92, 0.6))
+	_title = UI.ink(v, "", 20, Color(0.45, 0.20, 0.08), true)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	v.add_child(row)
+	_tick = UI.ink(row, "◇", 26, Color(0.45, 0.30, 0.14))
+	_what = UI.ink(row, "", 21)
 	_what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_what.custom_minimum_size = Vector2(400, 0)
-	_where = arena.hud._label(v, 18, Color(0.85, 0.9, 1.0))
-	_flash = arena.hud._label(self, 38, Color(1.0, 0.85, 0.35))
+	_what.custom_minimum_size = Vector2(300, 0)
+	var way := HBoxContainer.new()
+	way.add_theme_constant_override("separation", 8)
+	v.add_child(way)
+	_arrow_box = Control.new()
+	_arrow_box.custom_minimum_size = Vector2(28, 26)
+	_arrow_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	way.add_child(_arrow_box)
+	_arrow = Polygon2D.new()
+	_arrow.polygon = PackedVector2Array([Vector2(0, -12), Vector2(9, 10), Vector2(0, 4), Vector2(-9, 10)])
+	_arrow.color = Color(0.55, 0.14, 0.06)
+	_arrow.position = Vector2(14, 13)
+	_arrow_box.add_child(_arrow)
+	_where = UI.ink(way, "", 18, Color(0.33, 0.20, 0.10))
+	_flash = UI.label(self, "", 40, UI.GOLD, true)
+	UI.shimmer(_flash)
 	_flash.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_flash.offset_left = -600
 	_flash.offset_right = 600
-	_flash.offset_top = 200
+	_flash.offset_top = 340
 	_flash.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_flash.modulate.a = 0.0
-	_marker = Label3D.new()
-	_marker.text = "▼"
-	_marker.font_size = 96
+	_marker = Sprite3D.new()
+	_marker.texture = _diamond()
 	_marker.pixel_size = 0.012
 	_marker.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_marker.no_depth_test = true
-	_marker.outline_size = 18
-	_marker.modulate = Color(1.0, 0.85, 0.3)
+	_marker.shaded = false
 	_marker.visible = false
 	town.add_child(_marker)
 	var g: Dictionary = Store.read_save().get("guide", {})
@@ -92,6 +114,25 @@ func setup(a: Node) -> void:
 	done_count = int(g.get("done", 0))
 	if not bool(Store.opt["guide"]):
 		step = maxi(step, STEPS.size())
+
+## the gold point that hangs over where to go
+static func _diamond() -> ImageTexture:
+	var img := Image.create(96, 128, false, Image.FORMAT_RGBA8)
+	for y in 128:
+		for x in 96:
+			var d := absf(x - 47.5) / 34.0 + absf(y - 63.5) / 56.0
+			var c := Color(0, 0, 0, 0)
+			if d < 0.72:
+				c = Color(1.0, 0.86, 0.36).lightened(clampf((47.5 - x) / 80.0 + (63.5 - y) / 200.0, 0.0, 0.5))
+				if x > 47:
+					c = c.darkened(0.22)
+				c.a = 1.0
+			elif d < 0.86:
+				c = Color(0.22, 0.12, 0.02, 1.0)
+			elif d < 1.3:
+				c = Color(1.0, 0.75, 0.25, (1.3 - d) * 0.7)
+			img.set_pixel(x, y, c)
+	return ImageTexture.create_from_image(img)
 
 func state() -> Dictionary:
 	return {"step": step, "quest": quest, "have": have, "done": done_count}
@@ -258,7 +299,16 @@ func _finish_row() -> void:
 	flash(line)
 	if int(h.get("level", 1)) > level:
 		flash("LEVEL %d!" % int(h["level"]))
-	Sfx.play("coin", -4.0)
+	UI.sfx(self, "quest", -5.0)
+	_tick.text = "✔"
+	if UI.fx() != "off":
+		_tick.pivot_offset = _tick.size * 0.5
+		var tw := _tick.create_tween()
+		_tick.scale = Vector2.ONE * 2.4
+		_tick.modulate = Color(0.4, 1.6, 0.4)
+		tw.tween_property(_tick, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(_tick, "modulate", Color.WHITE, 0.9)
+	_box.set_meta("done_t", 1.4)
 	player.save_play()
 
 func flash(text: String) -> void:
@@ -281,9 +331,20 @@ func _process(delta: float) -> void:
 	var count := ""
 	if not guiding():
 		count = "  %d / %d" % [int(have), int(r[2])]
-	_what.text = _words(String(r[1])) + count
+	var line := _words(String(r[1])) + count
+	var done_t := float(_box.get_meta("done_t", 0.0))
+	if done_t > 0.0:
+		_box.set_meta("done_t", done_t - delta)
+	else:
+		_tick.text = "◇"
+	if _what.text != line:
+		_what.text = line
+		if UI.fx() != "off":
+			_box.modulate = Color(1.3, 1.2, 1.0)
+			_box.create_tween().tween_property(_box, "modulate", Color.WHITE, 0.5)
 	var goal := _goal()
 	_where.visible = goal != Vector3.INF
+	_arrow_box.visible = goal != Vector3.INF
 	_marker.visible = false
 	if goal != Vector3.INF:
 		var d: Vector3 = goal - player.body.global_position
@@ -296,6 +357,11 @@ func _process(delta: float) -> void:
 		elif a < -0.78:
 			dir = "to your right"
 		var far := Vector2(d.x, d.z).length()
-		_where.text = "%d m %s" % [int(far), dir]
+		_arrow.rotation = -a
+		var way := "%d m %s" % [int(far), dir]
+		if way != _way:
+			_way = way
+			_where.text = way
 		_marker.visible = not clean and far > 6.0 and player.room == null
 		_marker.global_position = goal + Vector3(0, 4.0 + sin(Time.get_ticks_msec() * 0.004) * 0.3, 0)
+		_marker.scale = Vector3.ONE * clampf(far / 40.0, 0.6, 2.4)

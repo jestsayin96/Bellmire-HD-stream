@@ -5,6 +5,7 @@ class_name HealthBar3D
 ## below full health; hidden otherwise.
 
 static var _mat: ShaderMaterial
+static var fancy := false          # set by playable mode
 static var _all: Array = []      # every live bar, for staggering tight crowds
 const STACK_R := 0.9             # owners closer than this (flat) share a column
 const STACK_STEP := 0.21         # each bar above the next in a tight party
@@ -26,6 +27,7 @@ static func on(owner_node: Node3D, height: float, hostile := false) -> HealthBar
             _mat = ShaderMaterial.new()
             _mat.shader = load("res://assets/shaders/healthbar.gdshader")
             _mat.render_priority = 10
+        _mat.set_shader_parameter("fancy", 1.0 if fancy else 0.0)
         hb.material_override = _mat
         hb.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         owner_node.add_child(hb)

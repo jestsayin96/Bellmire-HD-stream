@@ -8,6 +8,7 @@ extends Node3D
 ##   Tab or left click: target    right click a creature: attack    1-5: hotbar    E: talk / use    Esc: clear target
 
 const Store := preload("res://scripts/player/store.gd")
+const UI := preload("res://scripts/player/ui.gd")
 const Menu := preload("res://scripts/player/menu.gd")
 
 const RUN := 5.6
@@ -74,13 +75,19 @@ func setup(t: Node3D) -> void:
 	cam.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	add_child(cam)
 	cam.make_current()
+	UI.fit(get_window())
+	get_window().size_changed.connect(func() -> void: UI.fit(get_window()))
 	var layer := CanvasLayer.new()
 	layer.layer = 40
 	add_child(layer)
 	_help = Label.new()
 	_help.text = _help_text()
-	_help.position = Vector2(16, 12)
-	_help.add_theme_font_size_override("font_size", 18)
+	_help.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_help.offset_left = 16
+	_help.offset_top = -30
+	_help.visible = false             # the guided start says it; H shows the whole line
+	_help.add_theme_font_override("font", UI.body_font())
+	_help.add_theme_font_size_override("font_size", 15)
 	_help.add_theme_color_override("font_outline_color", Color.BLACK)
 	_help.add_theme_constant_override("outline_size", 6)
 	layer.add_child(_help)

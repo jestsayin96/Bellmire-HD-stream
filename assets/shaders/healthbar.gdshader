@@ -4,6 +4,7 @@ render_mode unshaded, depth_test_disabled, cull_disabled, shadows_disabled;
 // so a single shared material serves every bar (per-bar values are instance uniforms).
 instance uniform float fill : hint_range(0.0, 1.0) = 1.0;
 instance uniform float hostile = 0.0;
+uniform float fancy = 0.0;          // playable mode: gold rim, gloss and quarter marks
 void vertex() {
     MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
     MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
@@ -24,6 +25,15 @@ void fragment() {
         ALBEDO = col;
     } else {
         ALBEDO = vec3(0.12, 0.10, 0.10);
+    }
+    if (fancy > 0.5) {
+        bool rim = uv.x < bx * 0.45 || uv.x > 1.0 - bx * 0.45 || uv.y < by * 0.45 || uv.y > 1.0 - by * 0.45;
+        if (border && !rim) {
+            ALBEDO = vec3(0.34, 0.23, 0.07);
+        } else if (!border) {
+            ALBEDO *= uv.y < 0.45 ? 1.25 : (uv.y > 0.66 ? 0.72 : 1.0);
+            if (abs(fract(inner_x * 4.0) - 0.5) > 0.485 && inner_x > 0.1 && inner_x < 0.9) ALBEDO *= 0.45;
+        }
     }
     ALPHA = 0.92;
 }

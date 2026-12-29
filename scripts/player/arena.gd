@@ -5,6 +5,7 @@ extends Node
 ## combat.gd makes on a Delve. Nothing here is saved; gold, XP and potions are not touched.
 
 const Combat := preload("res://scripts/combat.gd")
+const UI := preload("res://scripts/player/ui.gd")
 const Telegraph := preload("res://scripts/player/telegraph.gd")
 const SPOTS := [["minion", Vector2(9, 104)], ["slime", Vector2(-10, 106)], ["rat", Vector2(13, 118)], ["warrior", Vector2(-15, 120)]]
 const NOTICE := 9.0
@@ -50,6 +51,7 @@ var _dead_t := 0.0
 var sprint_t := 0.0
 
 func setup(p: Node3D) -> void:
+	HealthBar3D.fancy = true
 	player = p
 	town = p.town
 	dun = town
@@ -131,6 +133,8 @@ func _spawn(kind: String, at: Vector2) -> Monster:
 	m.roam = 2.0
 	m.position = p
 	town.add_child(m)
+	if below == null or not below.active():
+		m.set_meta("level", 1)
 	# training numbers, scaled to the hero: about six blows to fell one, and each of its blows takes a twentieth
 	m.set_meta("atk", float(me["max"]) * 0.05 * float(def.get("atk", 1.0)))
 	m.set_meta("spot", [kind, at])
@@ -589,9 +593,30 @@ func _process(_delta: float) -> void:
 			continue
 		for n in (o as Node).find_children("*", "Label3D", true, false):
 			var lb := n as Label3D
-			if lb.name != "name_tag" and not lb.has_meta("sized") and lb.visible:
+			if lb.name == "name_tag" and not lb.has_meta("sized") and o is Monster:
+				lb.set_meta("sized", true)
+				_dress(o, lb)
+			elif lb.name != "name_tag" and not lb.has_meta("sized") and lb.visible:
 				lb.set_meta("sized", true)
 				lb.pixel_size *= 0.4
+				lb.font = UI.title_font()
+				lb.outline_size = maxi(lb.outline_size, 14)
+
+## a creature's nameplate: its level, lettered, and a crest for a lord or a tough one
+func _dress(m: Monster, lb: Label3D) -> void:
+	lb.text = lb.text.capitalize()
+	if m.has_meta("level"):
+		lb.text = "%s  ·  %d" % [lb.text, int(m.get_meta("level"))]
+	lb.font = UI.title_font()
+	var boss := bool(m.def.get("boss", false))
+	if boss or bool(m.get_meta("elite", false)):
+		var s := Sprite3D.new()
+		s.texture = UI.crest(boss)
+		s.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		s.pixel_size = 0.010 if boss else 0.005
+		s.shaded = false
+		lb.add_child(s)
+		s.position = Vector3(0, 1.1 if boss else 0.36, 0)
 
 # ---------------------------------------------------------------- what combat.gd asks of its Delve
 
@@ -647,7 +672,11 @@ func _float_text(m: Dictionary, text: String, col: Color, size := 84, lift := 2.
 	lb.no_depth_test = true
 	lb.outline_size = 22
 	lb.modulate = col
+	lb.font = UI.title_font()
 	town.add_child(lb)
+	if UI.fx() == "full":
+		lb.scale = Vector3.ONE * 1.5
+		lb.create_tween().tween_property(lb, "scale", Vector3.ONE, 0.2).set_trans(Tween.TRANS_BACK)
 	var p := b.global_position + Vector3(0, lift, 0)
 	lb.global_position = p
 	var tw := lb.create_tween()

@@ -1368,6 +1368,7 @@ static func phase_for(frac: float) -> int:
 
 ## playable mode listens here for the feel of a hit (scripts/player/feel.gd)
 static var on_hurt: Callable
+static var number_font: Font          # playable mode's lettering for the numbers
 
 func hurt(amount: float, crit := false, kind := "") -> void:
     if state == S.DEAD:
@@ -1456,6 +1457,9 @@ func show_result(kind: String, amount := 0.0) -> void:
     lb.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     lb.no_depth_test = true
     lb.outline_size = 26 if kind == "crit" else 20
+    if number_font != null:
+        lb.font = number_font
+        lb.font_size = int(lb.font_size * 1.1)
     lb.outline_modulate = Color(0.06, 0.05, 0.04, 0.95)      # ink
     lb.modulate = look["col"]
     lb.top_level = true

@@ -77,6 +77,9 @@ func _fill(key: String) -> void:
 		if (live[key].has(i) and is_instance_valid(live[key][i])) or fallen.has("%s:%d" % [key, i]):
 			continue
 		var m: Monster = arena._spawn(String(kinds[i]), c["at"] + OFFSETS[i])
+		if m != null:
+			m.set_meta("level", int(c["level"]))
+			m.set_meta("elite", float(c.get("hard", 1.0)) > 1.0)
 		if m == null:
 			return
 		_toughen(m, float(c["hard"]), float(c["worth"]))
@@ -147,6 +150,8 @@ func call_lord(key: String) -> void:
 	var c: Dictionary = CAMPS[key]
 	var who: Array = LORDS[key]
 	var m: Monster = arena._spawn(String(who[1]), c["at"])
+	if m != null:
+		m.set_meta("level", int(c["level"]) + 2)
 	if m == null:
 		return
 	m.def["name"] = who[0]

@@ -3,6 +3,8 @@ extends CanvasLayer
 ## hits hold for a beat, and a level or a fallen lord gets a banner. Shake and hit pause are switches in Settings.
 
 const Store := preload("res://scripts/player/store.gd")
+const UI := preload("res://scripts/player/ui.gd")
+const Banner := preload("res://scripts/player/banner.gd")
 const PAUSE := 0.06         # s of real time a critical hit holds the world
 
 var arena: Node
@@ -14,6 +16,7 @@ var _last_hp := -1.0
 var _who := ""
 var _level := 0
 var _flash: ColorRect
+var _ribbon: Control
 var _banner: Label
 var _sub: Label
 var _banner_t := 0.0
@@ -30,22 +33,16 @@ func setup(a: Node) -> void:
 	_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_flash)
-	_banner = _line(64, Color(1.0, 0.84, 0.3), 260)
-	_sub = _line(28, Color(1.0, 0.95, 0.85), 340)
+	_ribbon = Banner.new()
+	add_child(_ribbon)
+	_banner = _ribbon.head
+	_sub = _ribbon.sub
+	Monster.number_font = UI.title_font()
 	Monster.on_hurt = _foe_hurt
-
-func _line(size: int, col: Color, top: float) -> Label:
-	var l: Label = arena.hud._label(self, size, col)
-	l.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	l.offset_left = -700
-	l.offset_right = 700
-	l.offset_top = top
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.modulate.a = 0.0
-	return l
 
 func _exit_tree() -> void:
 	Monster.on_hurt = Callable()
+	Monster.number_font = null
 	if _pausing:
 		Engine.time_scale = 1.0
 
@@ -57,10 +54,9 @@ func banner(head: String, sub := "") -> void:
 	_show(head, sub)
 
 func _show(head: String, sub: String) -> void:
-	_banner.text = head
-	_sub.text = sub
+	_ribbon.show_banner(head, sub, head.begins_with("LEVEL") or head.begins_with("RARE") or head.ends_with("FALLEN"))
 	_banner_t = 4.0
-	Sfx.play("coin", -2.0)
+	UI.sfx(self, "quest", -6.0)
 
 func _foe_hurt(m: Monster, amount: float, crit: bool) -> void:
 	if player.body == null or not is_instance_valid(player.body):
@@ -89,8 +85,6 @@ func _process(delta: float) -> void:
 	if _banner_t <= 0.5 and not _queue.is_empty():
 		var next: Array = _queue.pop_front()
 		_show(next[0], next[1])
-	_banner.modulate.a = clampf(_banner_t, 0.0, 1.0)
-	_sub.modulate.a = _banner.modulate.a
 	if arena == null or arena.me.is_empty():
 		return
 	var me: Dictionary = arena.me

@@ -188,6 +188,10 @@ func _page(name: String) -> void:
 			_button("Character and bags", func() -> void:
 				close()
 				player.sheet.show_sheet("character"))
+			_button("Map of the valley", func() -> void:
+				close()
+				if player.map != null:
+					player.map.toggle())
 			_button("Back to the square", func() -> void:
 				close()
 				if player.arena != null and not player.arena.below.active():

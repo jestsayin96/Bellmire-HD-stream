@@ -46,6 +46,7 @@ var _arrow: Polygon2D
 var _arrow_box: Control
 var _tick: Label
 var _way := ""
+var aim := Vector3.INF          # where the arrow points (the minimap reads it)
 var _last_pos := Vector3.INF
 var _last_yaw := 0.0
 var _last_kills := -1
@@ -343,6 +344,7 @@ func _process(delta: float) -> void:
 			_box.modulate = Color(1.3, 1.2, 1.0)
 			_box.create_tween().tween_property(_box, "modulate", Color.WHITE, 0.5)
 	var goal := _goal()
+	aim = goal
 	_where.visible = goal != Vector3.INF
 	_arrow_box.visible = goal != Vector3.INF
 	_marker.visible = false

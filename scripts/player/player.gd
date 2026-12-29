@@ -11,6 +11,7 @@ const Store := preload("res://scripts/player/store.gd")
 const UI := preload("res://scripts/player/ui.gd")
 const Menu := preload("res://scripts/player/menu.gd")
 const Sheet := preload("res://scripts/player/sheet.gd")
+const MapView := preload("res://scripts/player/map.gd")
 
 const RUN := 5.6
 const WALK := 2.2
@@ -25,6 +26,7 @@ const FAR_D := 14.0
 const DEAD := 0.22            # stick movement below this is ignored
 var menu: CanvasLayer
 var sheet: CanvasLayer
+var map: CanvasLayer
 var no_save := false           # set by "start again": what is in hand must not be written back
 var _save_t := 60.0
 var _shake := 0.0              # a jolt of the view, dying away
@@ -98,6 +100,7 @@ func setup(t: Node3D) -> void:
 	arena = load("res://scripts/player/arena.gd").new()
 	add_child(arena)
 	arena.setup(self)
+	_build_map()
 	menu = Menu.new()
 	add_child(menu)
 	menu.setup(self)
@@ -170,6 +173,13 @@ func save_play() -> void:
 	for k in ["errand", "errand_kind", "rally_secs"]:
 		h.erase(k)
 	Store.write_save({"uid": uid, "hero": h, "guide": arena.guide.state(), "at": Time.get_unix_time_from_system()})
+
+func _build_map() -> void:
+	if map != null or arena == null or arena.guide == null or arena.services == null:
+		return
+	map = MapView.new()
+	add_child(map)
+	map.setup(self)
 
 func _help_text() -> String:
 	if bool(Store.opt["clean"]):
@@ -254,6 +264,8 @@ func _pad_button(b: int) -> void:
 			dist = clampf(dist + (-0.8 if up else 0.8), NEAR_D * 2.0, FAR_D)
 	elif arena == null:
 		return
+	elif b == JOY_BUTTON_DPAD_LEFT and not shop and map != null:
+		map.toggle()
 	elif shop:
 		if b == JOY_BUTTON_A:
 			arena.services.take_pick()
@@ -324,6 +336,10 @@ func _key(code: int) -> void:
 		_help.visible = not _help.visible
 		return
 	if arena == null:
+		return
+	if code == KEY_M:
+		if map != null:
+			map.toggle()
 		return
 	if code == KEY_C or code == KEY_I or code == KEY_B:
 		if not frozen:

@@ -13,3 +13,4 @@ What was added, why, how to switch it off, and what is unproven. Newest at the b
 | C: every third enemy swing at you is a heavy blow: red ring, 1.1 s, double damage, step out of it (town and scar) | nothing could be dodged | revert the commit | numbers not tuned by a person |
 | C: view jolts and reddens when hit; critical hits pause 60 ms | blows had no weight | Settings: two switches | how it feels needs your hands |
 | G: banners for a level up and a fallen lord | moments worth a clip | Settings > Clean view does not hide these | a lord was not killed in a test; only the banner was shown |
+| B: two-player prototype (join by code), `docs/playable/COOP.md` | viewers will only play if they can join | do not press Host; nothing listens otherwise | one PC, test bots; never between two PCs |

@@ -39,6 +39,7 @@ var services: Node             # E: talk, shops, bank, inn, jobs
 var below: Node                # the dungeon, when you are in it
 var guide: CanvasLayer         # the guided start and the standing quest
 var feel: CanvasLayer          # shake, hit pause and banners
+var coop: Node                 # a second player, when there is one
 var heavies := 0               # tests read these
 var heavies_dodged := 0
 var _ring: MeshInstance3D
@@ -69,8 +70,7 @@ func setup(p: Node3D) -> void:
 	_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_ring.visible = false
 	town.add_child(_ring)
-	for s in SPOTS:
-		_spawn(String(s[0]), s[1])
+	spawn_all()
 	hud = load("res://scripts/player/hud.gd").new()
 	add_child(hud)
 	hud.setup(self)
@@ -89,7 +89,30 @@ func setup(p: Node3D) -> void:
 
 # ---------------------------------------------------------------- creatures
 
+func spawn_all() -> void:
+	for s in SPOTS:
+		_spawn(String(s[0]), s[1])
+
+## the host's creature, shown here: it never thinks or falls on its own
+func mirror(kind: String, at: Vector3, max_hp: float) -> Monster:
+	var def: Dictionary = Bestiary.make(kind)
+	def["boss_hp"] = max_hp
+	var m := Monster.new()
+	m.def = def
+	m.ground_fn = func(x: float, z: float) -> float: return town.height_at(x, z)
+	m.home = at
+	m.position = at
+	town.add_child(m)
+	m.set_process(false)
+	m.state = Monster.S.IDLE
+	m.set_meta("mirror", true)
+	m.set_meta("spot", [kind, Vector2(at.x, at.z)])
+	foes.append(m)
+	return m
+
 func _spawn(kind: String, at: Vector2) -> void:
+	if coop != null and coop.mode == "join":
+		return
 	var def: Dictionary = Bestiary.make(kind)
 	var m := Monster.new()
 	def["boss_hp"] = _average_blow() * 6.0 * float(def.get("hp", 1.0))   # Monster takes its health from this as it loads
@@ -145,6 +168,11 @@ func _think(m: Monster, delta: float) -> void:
 	var b: Node3D = player.body
 	var mood := String(m.get_meta("mood", "idle"))
 	var to_me := _flat(m.global_position, b.global_position)
+	# with a guest about, it goes for whoever is nearer
+	var guest: Dictionary = coop.nearer_guest(m, to_me) if coop != null else {}
+	if not guest.is_empty():
+		b = guest["body"]
+		to_me = _flat(m.global_position, b.global_position)
 	if _dead_t > 0.0:
 		mood = "home" if mood != "idle" else "idle"
 	elif mood == "idle" and (to_me < NOTICE or m.hp < m.max_hp):
@@ -188,7 +216,7 @@ func _think(m: Monster, delta: float) -> void:
 		m.set_meta("swing", FOE_SWING)
 		var n := int(m.get_meta("swings", 0)) + 1
 		m.set_meta("swings", n)
-		if n % 3 == 0:
+		if n % 3 == 0 and guest.is_empty():
 			heavies += 1
 			var spot: Vector3 = b.global_position
 			m.set_meta("wind", Telegraph.WIND)
@@ -200,6 +228,11 @@ func _think(m: Monster, delta: float) -> void:
 			get_tree().create_timer(Telegraph.WIND).timeout.connect(_heavy_blow.bind(m, spot))
 			return
 		m._play("attack")
+		if not guest.is_empty():
+			get_tree().create_timer(clampf(m.impact(), 0.15, 0.8)).timeout.connect(func() -> void:
+				if alive(m) and not combat.stunned(m) and is_instance_valid(b) and _flat(m.global_position, b.global_position) <= 2.6 + m._height() * 0.2:
+					coop.strike_guest(guest, float(m.get_meta("atk", 5.0))))
+			return
 		get_tree().create_timer(clampf(m.impact(), 0.15, 0.8)).timeout.connect(_foe_blow.bind(m))
 
 func _move_foe(m: Monster, to: Vector3, delta: float) -> void:
@@ -495,7 +528,8 @@ func _physics_process(delta: float) -> void:
 			var spot: Array = (m as Monster).get_meta("spot")
 			get_tree().create_timer(RESPAWN).timeout.connect(_spawn.bind(String(spot[0]), spot[1]))
 			continue
-		_think(m, delta)
+		if not m.has_meta("mirror"):
+			_think(m, delta)
 		fighting = fighting or String(m.get_meta("mood", "idle")) == "fight"
 		if m.hp < m.max_hp or m == target:
 			HealthBar3D.on(m, m._height() + 0.25, true).set_hp(m.hp, m.max_hp, true)

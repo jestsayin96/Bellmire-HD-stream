@@ -48,6 +48,9 @@ func ready_below() -> bool:
 func go_down(start_floor := 1) -> void:
 	if delve != null or arena._dead_t > 0.0:
 		return
+	if arena.coop != null and arena.coop.mode != "":
+		arena.say("The scar is not open to two yet.")
+		return
 	var uid: String = player.uid
 	var h: Dictionary = town.roster.get_hero(uid)
 	if h.is_empty():

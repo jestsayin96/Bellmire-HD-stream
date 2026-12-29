@@ -119,6 +119,7 @@ func _page(name: String) -> void:
 			_button("Settings", _page.bind("settings"))
 			_button("Keyboard", _page.bind("keys"))
 			_button("Controller", _page.bind("pad"))
+			_button("Play together (prototype)", _page.bind("coop"))
 			_button("Back to the square", func() -> void:
 				close()
 				if player.arena != null and not player.arena.below.active():
@@ -127,6 +128,27 @@ func _page(name: String) -> void:
 				player.save_play()
 				Store.save_settings()
 				get_tree().quit())
+		"coop":
+			var co: Node = player.arena.coop
+			_head.text = "Play together"
+			_note("A prototype: one other player, on this PC or your own network. The creatures south of town are\nshared. The scar is solo for now.")
+			_note("Now: %s" % co.status)
+			if co.mode == "":
+				_button("Host", func() -> void:
+					co.host()
+					_page("coop"))
+				var line := LineEdit.new()
+				line.placeholder_text = "Join code"
+				line.add_theme_font_size_override("font_size", 22)
+				_list.add_child(line)
+				_button("Join with the code", func() -> void:
+					co.join(line.text)
+					_page("coop"))
+			else:
+				_button("Stop playing together", func() -> void:
+					co.leave()
+					_page("coop"))
+			_button("Back", _page.bind("pause"))
 		"settings":
 			_head.text = "Settings"
 			_slider("Overall volume", "master", 0.0, 1.0, 0.05)

@@ -92,6 +92,11 @@ func setup(t: Node3D) -> void:
 	menu = Menu.new()
 	add_child(menu)
 	menu.setup(self)
+	var coop: Node = load("res://scripts/player/coop.gd").new()
+	coop.name = "Coop"
+	add_child(coop)
+	arena.coop = coop
+	coop.setup.call_deferred(self)
 	print("[PLAY] driving ", body.person_name, " level ", town.economy.town_level, " at ", body.global_position)
 
 ## the stream camera wants huge name plates and rings; at eye level they fill the screen

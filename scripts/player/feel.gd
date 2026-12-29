@@ -55,9 +55,11 @@ func banner(head: String, sub := "") -> void:
 	_banner_t = 4.0
 	Sfx.play("coin", -2.0)
 
-func _foe_hurt(m: Monster, _amount: float, crit: bool) -> void:
+func _foe_hurt(m: Monster, amount: float, crit: bool) -> void:
 	if player.body == null or not is_instance_valid(player.body):
 		return
+	if arena.coop != null:
+		arena.coop.on_hurt(m, amount, crit)
 	if m.global_position.distance_to(player.body.global_position) > 26.0:
 		return
 	if bool(m.def.get("boss", false)) and (arena.below == null or arena.below.active()):

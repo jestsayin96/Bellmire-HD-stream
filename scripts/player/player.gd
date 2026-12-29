@@ -10,6 +10,7 @@ extends Node3D
 const Store := preload("res://scripts/player/store.gd")
 const UI := preload("res://scripts/player/ui.gd")
 const Menu := preload("res://scripts/player/menu.gd")
+const Sheet := preload("res://scripts/player/sheet.gd")
 
 const RUN := 5.6
 const WALK := 2.2
@@ -23,6 +24,7 @@ const FAR_D := 14.0
 # controller (Xbox names). LT held turns X into slot 5.
 const DEAD := 0.22            # stick movement below this is ignored
 var menu: CanvasLayer
+var sheet: CanvasLayer
 var no_save := false           # set by "start again": what is in hand must not be written back
 var _save_t := 60.0
 var _shake := 0.0              # a jolt of the view, dying away
@@ -99,6 +101,9 @@ func setup(t: Node3D) -> void:
 	menu = Menu.new()
 	add_child(menu)
 	menu.setup(self)
+	sheet = Sheet.new()
+	add_child(sheet)
+	sheet.setup(self)
 	var coop: Node = load("res://scripts/player/coop.gd").new()
 	coop.name = "Coop"
 	add_child(coop)
@@ -255,7 +260,10 @@ func _pad_button(b: int) -> void:
 		elif b == JOY_BUTTON_B:
 			arena.services.close()
 	elif b == JOY_BUTTON_BACK:
-		arena.set_target(null)
+		if arena.target != null:
+			arena.set_target(null)
+		else:
+			sheet.show_sheet("character")
 	elif b == int(Store.pad["target"]):
 		arena.tab_target()
 	elif b == int(Store.pad["use"]):
@@ -316,6 +324,10 @@ func _key(code: int) -> void:
 		_help.visible = not _help.visible
 		return
 	if arena == null:
+		return
+	if code == KEY_C or code == KEY_I or code == KEY_B:
+		if not frozen:
+			sheet.show_sheet("character" if code == KEY_C else "bags")
 		return
 	if code == KEY_ESCAPE:
 		if arena.services.open != "":

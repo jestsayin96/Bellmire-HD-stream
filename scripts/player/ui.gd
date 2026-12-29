@@ -159,9 +159,9 @@ static func box(kind: String) -> StyleBoxTexture:
 	var warm := Color(0.55, 0.34, 0.14, 0.55)
 	match kind:
 		"panel":
-			s = _stylebox(_paint(256, 24, Color(LEATHER, 0.96), 8.0, GOLD_DIM, true, 0.22, warm), 24, 20.0)
+			s = _stylebox(_paint(256, 24, Color(LEATHER, 0.96), 8.0, GOLD_DIM, true, 0.11, warm), 24, 20.0)
 		"frame":        # the small HUD frames
-			s = _stylebox(_paint(160, 16, Color(LEATHER, 0.90), 5.0, GOLD_DIM, true, 0.22, warm), 16, 11.0)
+			s = _stylebox(_paint(160, 16, Color(LEATHER, 0.90), 5.0, GOLD_DIM, true, 0.13, warm), 16, 11.0)
 		"parchment":
 			s = _stylebox(_paint(256, 24, Color(PARCH, 0.97), 6.0, GOLD_DIM, true, 0.10, Color(0.55, 0.36, 0.16, 0.75)), 24, 18.0)
 		"tip":
@@ -171,11 +171,11 @@ static func box(kind: String) -> StyleBoxTexture:
 		"slot_lit":
 			s = _stylebox(_paint(64, 12, Color(0.14, 0.09, 0.05, 0.95), 5.0, Color(1.0, 0.9, 0.55), false, 0.2, Color(1.0, 0.75, 0.3, 0.8)), 12, 4.0)
 		"button":
-			s = _stylebox(_paint(64, 14, Color(0.24, 0.15, 0.09, 0.98), 4.0, GOLD_DIM, false, 0.3, Color(0, 0, 0, 0.5)), 14, 9.0)
+			s = _stylebox(_paint(64, 14, Color(0.24, 0.15, 0.09, 0.98), 4.0, GOLD_DIM, false, 0.15, Color(0, 0, 0, 0.5)), 14, 9.0)
 		"button_hover":
-			s = _stylebox(_paint(64, 14, Color(0.38, 0.23, 0.11, 0.99), 4.0, Color(1.0, 0.86, 0.5), false, 0.3, Color(1.0, 0.66, 0.24, 0.55)), 14, 9.0)
+			s = _stylebox(_paint(64, 14, Color(0.38, 0.23, 0.11, 0.99), 4.0, Color(1.0, 0.86, 0.5), false, 0.15, Color(1.0, 0.66, 0.24, 0.55)), 14, 9.0)
 		"button_down":
-			s = _stylebox(_paint(64, 14, Color(0.14, 0.09, 0.06, 0.99), 4.0, GOLD, false, 0.3, Color(0, 0, 0, 0.8)), 14, 9.0)
+			s = _stylebox(_paint(64, 14, Color(0.14, 0.09, 0.06, 0.99), 4.0, GOLD, false, 0.15, Color(0, 0, 0, 0.8)), 14, 9.0)
 		"bar":
 			s = _stylebox(_paint(48, 8, Color(0.05, 0.04, 0.03, 0.96), 3.0, Color(GOLD_DIM, 1.0), false, 0.1, Color(0, 0, 0, 0.8)), 8, 3.0)
 		_:

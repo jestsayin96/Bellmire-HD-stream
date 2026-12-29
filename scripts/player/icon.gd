@@ -31,6 +31,9 @@ const MAP := {
 	"second_wind": ["holy", "wind"], "sprint": ["frost", "boot"], "potion": ["blood", "flask"],
 	"weapon": ["steel", "sword"], "armour": ["steel", "chest"], "gold": ["holy", "coin"], "oil": ["fire", "flask"],
 	"goods": ["nature", "sack"], "room": ["holy", "bed"], "job": ["holy", "scroll"], "unknown": ["steel", "eye"],
+	"slot_ring": ["holy", "band"], "slot_amulet": ["arcane", "amulet"], "slot_cloak": ["shadow", "cloak"],
+	"slot_boots": ["nature", "boot"], "slot_gloves": ["steel", "palm"], "slot_hat": ["blood", "hat"],
+	"slot_banner": ["blood", "flag"], "slot_pet": ["nature", "paw"], "slot_title": ["holy", "scroll"], "slot_dye": ["arcane", "drop"],
 	"class_knight": ["steel", "shield"], "class_warden": ["nature", "tower"], "class_paladin": ["holy", "hammer"],
 	"class_barbarian": ["blood", "axe"], "class_rogue": ["shadow", "drop"], "class_duelist": ["steel", "crossed"],
 	"class_ranger": ["nature", "arrow"], "class_mage": ["frost", "flame"], "class_sage": ["arcane", "eye"],
@@ -310,6 +313,22 @@ func _glyph(g: String, shade: Color) -> void:
 			_poly([-0.7, 0.05, 0.8, 0.05, 0.8, 0.4, -0.7, 0.4])
 			_disc(-0.45, -0.15, 0.18, shade)
 			_line([0.76, 0.3, 0.76, 0.7], 0.13)
+		"band":
+			_arc(0.0, 0.18, 0.52, 0.0, TAU, 0.18)
+			_poly([-0.24, -0.45, 0.0, -0.85, 0.24, -0.45, 0.0, -0.25], shade)
+		"amulet":
+			_line([-0.6, -0.8, 0.0, 0.05, 0.6, -0.8], 0.08)
+			_disc(0.0, 0.35, 0.4, Color(1.0, 0.8, 0.3))
+			_poly([0.0, 0.12, 0.2, 0.35, 0.0, 0.6, -0.2, 0.35], shade)
+		"cloak":
+			_poly([-0.3, -0.7, 0.3, -0.7, 0.5, -0.3, 0.75, 0.8, 0.3, 0.62, 0.0, 0.82, -0.3, 0.62, -0.75, 0.8, -0.5, -0.3])
+			_line([0.0, -0.45, 0.0, 0.6], 0.07, shade)
+		"hat":
+			_poly([-0.5, 0.2, -0.3, -0.55, 0.15, -0.75, 0.4, -0.4, 0.5, 0.2])
+			_poly([-0.9, 0.2, 0.9, 0.2, 0.75, 0.48, -0.75, 0.48], shade)
+		"flag":
+			_line([-0.55, -0.85, -0.55, 0.85], 0.13)
+			_poly([-0.45, -0.75, 0.75, -0.6, 0.4, -0.25, 0.75, 0.15, -0.45, 0.05], shade)
 		"scroll":
 			_poly([-0.5, -0.65, 0.55, -0.65, 0.55, 0.65, -0.5, 0.65], Color(0.95, 0.88, 0.68))
 			for y in [-0.3, 0.0, 0.3]:

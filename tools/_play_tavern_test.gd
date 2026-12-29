@@ -19,6 +19,7 @@ func run(h):
 	var s = pl.arena.services
 	var fails := 0
 	var doors: Array = s.places.filter(func(p): return p[0] == "door")
+	doors.sort_custom(func(a_, b_): return String(a_[2]) == "tavern" and String(b_[2]) != "tavern")     # the tavern first
 	print("[INN] doors=", doors.size())
 	for i in range(doors.size()):
 		var d: Vector3 = doors[i][1]

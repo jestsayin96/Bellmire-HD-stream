@@ -68,7 +68,7 @@ func run(host):
 	pl.menu.close()
 	await h.wait(0.2)
 	_ok("controller prompts on", pl.pad and pl._help.text == pl._help_text())
-	_ok("hotbar shows buttons", (a.hud._slots[0][1] as Label).text.begins_with("X"), (a.hud._slots[0][1] as Label).text.replace("\n", " "))
+	_ok("hotbar shows buttons", String(a.hud._slots[0].key.text).begins_with("X"), String(a.hud._slots[0].key.text))
 	# fighting: beside the creatures, facing them
 	var foe = null
 	for n in t.get_children():
@@ -102,8 +102,16 @@ func run(host):
 	await _btn(JOY_BUTTON_B)
 	await _axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
 	_ok("LT+B drinks (slot 7)", int(a.me["h"]["potions"]) == 1, a.me["h"]["potions"])
+	a.tab_target()
+	_ok("a target is picked", a.target != null)
 	await _btn(JOY_BUTTON_BACK)
 	_ok("view clears target", a.target == null)
+	await _btn(JOY_BUTTON_BACK)
+	_ok("view again opens the character screen", pl.sheet.open)
+	await _btn(JOY_BUTTON_RIGHT_SHOULDER)
+	_ok("RB turns to the bags", pl.sheet.tab == "bags")
+	await _btn(JOY_BUTTON_B)
+	_ok("B shuts it", not pl.sheet.open and not t.get_tree().paused)
 	# a menu: the bank
 	var bank: Vector3
 	for p in s.places:
@@ -130,6 +138,6 @@ func run(host):
 	k.pressed = true
 	Input.parse_input_event(k)
 	await h.wait(0.3)
-	_ok("a key brings key prompts back", not pl.pad and (a.hud._slots[0][1] as Label).text.begins_with("1"))
+	_ok("a key brings key prompts back", not pl.pad and String(a.hud._slots[0].key.text).begins_with("1"))
 	print("[PAD] FAILS=", fails)
 	t.get_tree().quit()

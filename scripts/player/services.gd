@@ -3,6 +3,10 @@ extends Node
 ## bank and the job board. The work is done by the town's own roster, bank, inn and errand code, so prices
 ## and rules are the stream's. Play mode runs on a copy of the saves and writes nothing.
 
+const UI := preload("res://scripts/player/ui.gd")
+const Icon := preload("res://scripts/player/icon.gd")
+const FACE := {"blacksmith": "weapon", "armorer": "armour", "apothecary": "potion", "store": "goods", "tavern": "room",
+	"bank": "gold", "jobs": "job", "talk": "class_bard"}
 const REACH := 4.0
 const DOOR_REACH := 3.0
 const TALK := 2.8
@@ -30,6 +34,11 @@ var _work_for := ""
 var _paid := ""
 var _sel := 0                   # the row a controller is on
 var _shown_pad := false
+var _plate: PanelContainer      # behind the "press E" line
+var _face: Control
+var _purse: Label
+var _detail: Label
+var _type: Tween
 
 func setup(a: Node) -> void:
 	arena = a
@@ -60,6 +69,7 @@ func _sign(text: String, col: Color) -> Label3D:
 	l.outline_size = 18
 	l.modulate = col
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.font = UI.title_font()
 	town.add_child(l)
 	return l
 
@@ -80,27 +90,53 @@ func _build() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 42
 	add_child(layer)
-	_prompt = arena.hud._label(layer, 22, Color(1.0, 0.92, 0.6))
-	_prompt.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	_prompt.offset_left = -400
-	_prompt.offset_right = 400
-	_prompt.offset_top = -205
+	_plate = PanelContainer.new()
+	_plate.theme = UI.theme()
+	_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_plate.add_theme_stylebox_override("panel", UI.box("tip"))
+	layer.add_child(_plate)
+	_plate.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_plate.offset_top = -214
+	_plate.offset_bottom = -214
+	_plate.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_prompt = UI.label(_plate, "", 22, Color(1.0, 0.92, 0.6))
 	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_plate.visible = false
 	_panel = PanelContainer.new()
-	_panel.add_theme_stylebox_override("panel", arena.hud._box(Color(0.07, 0.06, 0.05, 0.93)))
+	_panel.theme = UI.theme()
 	layer.add_child(_panel)
-	_panel.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	_panel.offset_left = 24
-	_panel.offset_top = -150
+	_panel.add_child(UI.torchlight(0.11))
 	var v := VBoxContainer.new()
-	v.custom_minimum_size = Vector2(430, 0)
-	v.add_theme_constant_override("separation", 7)
+	v.custom_minimum_size = Vector2(450, 0)
+	v.add_theme_constant_override("separation", 9)
 	_panel.add_child(v)
-	_title = arena.hud._label(v, 22, Color(1.0, 0.86, 0.45))
-	_text = arena.hud._label(v, 17, Color(0.95, 0.92, 0.85))
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 12)
+	v.add_child(top)
+	_face = Icon.new("unknown", 64)
+	top.add_child(_face)
+	var names := VBoxContainer.new()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.alignment = BoxContainer.ALIGNMENT_CENTER
+	top.add_child(names)
+	_title = UI.label(names, "", 24, UI.GOLD, true)
+	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_title.custom_minimum_size = Vector2(370, 0)
+	UI.shimmer(_title)
+	_purse = UI.label(names, "", 17, UI.MUTED)
+	var rule := ColorRect.new()
+	rule.color = Color(UI.GOLD_DIM, 0.8)
+	rule.custom_minimum_size = Vector2(0, 2)
+	v.add_child(rule)
+	_text = UI.label(v, "", 20)
 	_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_text.custom_minimum_size = Vector2(450, 0)
 	_buttons = VBoxContainer.new()
+	_buttons.add_theme_constant_override("separation", 6)
 	v.add_child(_buttons)
+	_detail = UI.label(v, "", 17, UI.MUTED)
+	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_detail.custom_minimum_size = Vector2(450, 0)
 	_panel.visible = false
 
 # ---------------------------------------------------------------- what is in reach
@@ -175,6 +211,8 @@ func close() -> void:
 	open = ""
 	_sel = 0
 	_who = null
+	if _panel.visible:
+		UI.sfx(self, "close")
 	_panel.visible = false
 
 func _line(v: Townsfolk) -> String:
@@ -230,6 +268,36 @@ func options() -> Array:
 						func() -> String: return town.errand.accept(uid, String(j.get("id", "")))])
 	return out
 
+## what the choice under the cursor would give you, next to what you have
+func _about(label: String) -> String:
+	var h: Dictionary = arena.me["h"]
+	if label.begins_with("Better weapon"):
+		var w := int(h.get("weapon", 0))
+		var now: Dictionary = Roster.WEAPONS[w]
+		var then: Dictionary = Roster.WEAPONS[mini(w + 1, Roster.WEAPONS.size() - 1)]
+		return "▲ Damage %dd%d → %dd%d\n▲ Attack +%d → +%d" % [now["dice"][0], now["dice"][1], then["dice"][0], then["dice"][1], now["atk"], then["atk"]]
+	if label.begins_with("Better armour"):
+		var i := int(h.get("armour", 0))
+		var now: Dictionary = Roster.ARMOUR[i]
+		var then: Dictionary = Roster.ARMOUR[mini(i + 1, Roster.ARMOUR.size() - 1)]
+		return "▲ Health +%d → +%d\n▲ Armour +%d → +%d" % [now["hp"], then["hp"], now["ac"], then["ac"]]
+	if label.begins_with("A potion"):
+		return "Drink it in a fight for half your health back."
+	if label.begins_with("Lamp oil"):
+		return "Light for the floors below."
+	if label.begins_with("Rest"):
+		return "No charge."
+	if label.begins_with("Rent") or label.begins_with("A better room"):
+		return "A room of your own at the inn."
+	return ""
+
+static func _icon_for(label: String) -> String:
+	for pair: Array in [["Better weapon", "weapon"], ["Better armour", "armour"], ["A potion", "potion"], ["Lamp oil", "oil"],
+			["Rest", "second_wind"], ["Rent", "room"], ["A better room", "room"], ["Deposit", "gold"], ["Withdraw", "gold"], ["Tell me", "class_bard"], ["Leave", "disengage"]]:
+		if label.begins_with(pair[0]):
+			return pair[1]
+	return "job"
+
 func _status() -> String:
 	var h: Dictionary = arena.me["h"]
 	var s := "Purse: %d gold" % int(h.get("gold", 0))
@@ -242,28 +310,58 @@ func _status() -> String:
 	return s
 
 func _show(title: String, text: String) -> void:
+	var fresh := not _panel.visible
 	_title.text = title
-	_text.text = text if open == "talk" else "%s\n%s" % [text, _status()]
+	_text.text = text
+	_face.call("show_id", FACE.get(open, "unknown"))
+	_purse.text = "" if open == "talk" else _status()
 	_options = options()
 	for c in _buttons.get_children():
 		_buttons.remove_child(c)
 		c.queue_free()
 	for i in range(_options.size()):
-		_button("%d   %s" % [i + 1, _options[i][0]], choose.bind(i))
-	_button("E   Leave", close)
+		_button(String(_options[i][0]), choose.bind(i))
+	_button("Leave", close)
 	_sel = clampi(_sel, 0, _options.size())
+	_detail.text = ""
 	_mark()
 	_panel.visible = true
+	_place.call_deferred()
+	if fresh:
+		UI.open_anim(_panel)
+	# the words arrive as they are spoken
+	if _type != null:
+		_type.kill()
+	if UI.fx() == "off":
+		_text.visible_ratio = 1.0
+	else:
+		_text.visible_ratio = 0.0
+		_type = _text.create_tween()
+		_type.tween_property(_text, "visible_ratio", 1.0, clampf(text.length() / 70.0, 0.15, 1.6))
+
+## down the left side, under your own frame, once the words have wrapped
+func _place() -> void:
 	_panel.reset_size()
+	var tall := get_viewport().get_visible_rect().size.y
+	_panel.position = Vector2(28.0, clampf((tall - _panel.size.y) * 0.5, 170.0, maxf(170.0, tall - _panel.size.y - 24.0)))
 
 func _button(text: String, then: Callable) -> void:
-	var b := Button.new()
-	b.text = text
+	var b := UI.button(_buttons, "", then)
 	b.focus_mode = Control.FOCUS_NONE
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.add_theme_font_size_override("font_size", 17)
-	b.pressed.connect(then)
-	_buttons.add_child(b)
+	b.custom_minimum_size = Vector2(0, 44)
+	b.add_theme_font_size_override("font_size", 19)
+	var icon: Control = Icon.new(_icon_for(text), 30)
+	icon.position = Vector2(9, 7)
+	icon.size = Vector2(30, 30)
+	b.add_child(icon)
+	var about := _about(text)
+	b.mouse_entered.connect(func() -> void:
+		_detail.text = about
+		_place.call_deferred())
+	b.mouse_exited.connect(func() -> void:
+		_detail.text = ""
+		_place.call_deferred())
 
 ## rows read "1 ..." for keys; on a controller the chosen row wears the arrow
 func _mark() -> void:
@@ -274,11 +372,13 @@ func _mark() -> void:
 		var label := "Leave" if leave else String(_options[i][0])
 		var b := rows[i] as Button
 		if player.pad:
-			b.text = ("▶  " if i == _sel else "     ") + label + ("   (B)" if leave else "")
-			b.modulate = Color(1.0, 0.9, 0.45) if i == _sel else Color.WHITE
+			b.text = "              " + label + ("   (B)" if leave else "")
+			b.add_theme_stylebox_override("normal", UI.box("button_hover" if i == _sel else "button"))
+			if i == _sel:
+				_detail.text = _about(label)
 		else:
-			b.text = "%s   %s" % ["E" if leave else str(i + 1), label]
-			b.modulate = Color.WHITE
+			b.text = "              %s   %s" % ["E" if leave else str(i + 1), label]
+			b.add_theme_stylebox_override("normal", UI.box("button"))
 
 func move_pick(by: int) -> void:
 	if open != "":
@@ -296,7 +396,15 @@ func take_pick() -> void:
 func choose(i: int) -> void:
 	if open == "" or i < 0 or i >= _options.size():
 		return
+	var label := String(_options[i][0])
+	var gold := int(arena.me["h"].get("gold", 0))
 	var answer := String((_options[i][1] as Callable).call())
+	if int(arena.me["h"].get("gold", 0)) != gold:
+		UI.sfx(self, "coin")
+		if label.begins_with("Better"):
+			UI.sfx(self, "equip")
+	elif label.begins_with("Better") or label.begins_with("A potion") or label.begins_with("Lamp") or label.begins_with("Rent"):
+		UI.sfx(self, "error")
 	player.body.refresh()
 	_show(_title.text, answer)
 
@@ -308,6 +416,8 @@ func _process(delta: float) -> void:
 	if open != "" and _flat(player.body.global_position, _at) > REACH + 1.5:
 		close()
 	var n := near() if open == "" else []
+	_plate.visible = _prompt.text != "" and open == ""
+	_plate.reset_size()
 	_prompt.text = ""
 	if open != "" and player.pad != _shown_pad:
 		_mark()

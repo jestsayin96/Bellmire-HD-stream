@@ -6,6 +6,7 @@ extends CanvasLayer
 ##   !christen <name>    the next field lord is called this
 
 const Store := preload("res://scripts/player/store.gd")
+const UI := preload("res://scripts/player/ui.gd")
 const EACH := 60.0          # s before one viewer may toast again
 const ALL := 8.0            # s between toasts from anyone
 const SHOWN := 5
@@ -19,30 +20,43 @@ var christened_by := ""
 var heard := 0              # tests read this
 var _toasted := {}          # viewer -> time
 var _last_toast := -100.0
-var _lines: Array = []      # [text, seconds left]
-var _feed: Label
+var _lines: Array = []      # [text, seconds left, its plate]
+var _feed: VBoxContainer
 
 func setup(a: Node) -> void:
 	arena = a
 	player = a.player
 	town = a.town
 	layer = 41
-	_feed = arena.hud._label(self, 18, Color(0.85, 0.82, 0.95))
+	_feed = VBoxContainer.new()
+	_feed.theme = UI.theme()
+	_feed.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_feed.alignment = BoxContainer.ALIGNMENT_END
+	_feed.add_theme_constant_override("separation", 5)
+	add_child(_feed)
 	_feed.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_feed.offset_left = 16
+	_feed.offset_left = 24
 	_feed.offset_right = 520
-	_feed.offset_top = -330
+	_feed.offset_top = -420
 	_feed.offset_bottom = -170
-	_feed.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	town.play_chat = heard_line
 
 func _exit_tree() -> void:
 	town.play_chat = Callable()
 
 func note(text: String) -> void:
-	_lines.append([text, 9.0])
+	var plate := PanelContainer.new()
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_theme_stylebox_override("panel", UI.box("tip"))
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	UI.label(plate, text, 18, Color(0.90, 0.86, 1.0))
+	_feed.add_child(plate)
+	_lines.append([text, 9.0, plate])
 	while _lines.size() > SHOWN:
-		_lines.pop_front()
+		(_lines.pop_front()[2] as Control).queue_free()
+	if UI.fx() != "off":
+		plate.modulate.a = 0.0
+		plate.create_tween().tween_property(plate, "modulate:a", 1.0, 0.25)
 
 static func clean_name(words: String) -> String:
 	var out := ""
@@ -114,7 +128,13 @@ func on_lord(m: Monster) -> float:
 	return 1.0
 
 func _process(delta: float) -> void:
-	for l: Array in _lines:
+	var i := _lines.size() - 1
+	while i >= 0:
+		var l: Array = _lines[i]
 		l[1] -= delta
-	_lines = _lines.filter(func(l): return l[1] > 0.0)
-	_feed.text = "\n".join(_lines.map(func(l): return String(l[0])))
+		if l[1] <= 0.0:
+			(l[2] as Control).queue_free()
+			_lines.remove_at(i)
+		elif l[1] < 1.0:
+			(l[2] as Control).modulate.a = l[1]
+		i -= 1

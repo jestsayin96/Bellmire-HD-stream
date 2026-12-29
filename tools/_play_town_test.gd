@@ -76,7 +76,7 @@ func run(h):
 	a.me["hp"] = 10.0
 	me["potions"] = 2
 	a.me["gcd"] = 0.0
-	a.use_slot(4)
+	a.use_slot(6)          # the potion is the seventh slot
 	print("[TOWN] potion hp 10 -> ", snappedf(a.me["hp"], 1), " left=", me["potions"])
 	fails += int(float(a.me["hp"]) <= 10.0 or int(me["potions"]) != 1)
 	var g := int(me["gold"])

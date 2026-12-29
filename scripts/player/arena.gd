@@ -5,6 +5,7 @@ extends Node
 ## combat.gd makes on a Delve. Nothing here is saved; gold, XP and potions are not touched.
 
 const Combat := preload("res://scripts/combat.gd")
+const Telegraph := preload("res://scripts/player/telegraph.gd")
 const SPOTS := [["minion", Vector2(9, 104)], ["slime", Vector2(-10, 106)], ["rat", Vector2(13, 118)], ["warrior", Vector2(-15, 120)]]
 const NOTICE := 9.0
 const LEASH := 28.0
@@ -37,6 +38,9 @@ var hud: CanvasLayer
 var services: Node             # E: talk, shops, bank, inn, jobs
 var below: Node                # the dungeon, when you are in it
 var guide: CanvasLayer         # the guided start and the standing quest
+var feel: CanvasLayer          # shake, hit pause and banners
+var heavies := 0               # tests read these
+var heavies_dodged := 0
 var _ring: MeshInstance3D
 var _rng := RandomNumberGenerator.new()
 var _dead_t := 0.0
@@ -79,6 +83,9 @@ func setup(p: Node3D) -> void:
 	guide = load("res://scripts/player/guide.gd").new()
 	add_child(guide)
 	guide.setup(self)
+	feel = load("res://scripts/player/feel.gd").new()
+	add_child(feel)
+	feel.setup(self)
 
 # ---------------------------------------------------------------- creatures
 
@@ -168,6 +175,9 @@ func _think(m: Monster, delta: float) -> void:
 		else:
 			_move_foe(m, m.home, delta)
 		return
+	if float(m.get_meta("wind", 0.0)) > 0.0:
+		m.set_meta("wind", float(m.get_meta("wind")) - delta)
+		return                       # feet planted for the heavy blow
 	var reach := 1.5 + m._height() * 0.2
 	if to_me > reach:
 		if pace > 0.0 and not m.busy():
@@ -176,6 +186,19 @@ func _think(m: Monster, delta: float) -> void:
 	m.rotation.y = lerp_angle(m.rotation.y, atan2(b.global_position.x - m.global_position.x, b.global_position.z - m.global_position.z), minf(delta * 8.0, 1.0))
 	if swing <= 0.0 and pace > 0.0:
 		m.set_meta("swing", FOE_SWING)
+		var n := int(m.get_meta("swings", 0)) + 1
+		m.set_meta("swings", n)
+		if n % 3 == 0:
+			heavies += 1
+			var spot: Vector3 = b.global_position
+			m.set_meta("wind", Telegraph.WIND)
+			m.set_meta("swing", FOE_SWING + Telegraph.WIND)
+			Telegraph.at(town, spot)
+			get_tree().create_timer(Telegraph.WIND - 0.3).timeout.connect(func() -> void:
+				if alive(m) and not combat.stunned(m):
+					m._play("attack"))
+			get_tree().create_timer(Telegraph.WIND).timeout.connect(_heavy_blow.bind(m, spot))
+			return
 		m._play("attack")
 		get_tree().create_timer(clampf(m.impact(), 0.15, 0.8)).timeout.connect(_foe_blow.bind(m))
 
@@ -196,6 +219,27 @@ func _move_foe(m: Monster, to: Vector3, delta: float) -> void:
 				m.global_position += gap.normalized() * (0.9 - gap.length()) * 0.5
 	m._play("run")
 
+## the telegraphed one: no roll, double weight, and only if you are still standing in it
+func _heavy_blow(m, spot: Vector3) -> void:
+	if not alive(m) or _dead_t > 0.0 or combat.stunned(m) or (below != null and below.active()):
+		return
+	if _flat(player.body.global_position, spot) > Telegraph.R:
+		heavies_dodged += 1
+		_float_text(me, "dodged", Color(0.7, 0.9, 1.0), 60, 2.4)
+		return
+	_hurt_me(float(m.get_meta("atk", 5.0)) * 2.0)
+
+func _hurt_me(dmg: float) -> void:
+	if float(me.get("ward_t", 0.0)) > 0.0:
+		dmg *= 0.6
+	me["hp"] = float(me["hp"]) - dmg
+	_float_text(me, "-%d" % int(maxf(1.0, dmg)), Color(1.0, 0.3, 0.2), 70, 2.2)
+	Sfx.at("hit_impact", player.body.global_position)
+	if float(me["hp"]) <= 0.0:
+		_fall()
+	elif player.still():
+		Rig.play(player.body._anim, "Hit_A")
+
 func _foe_blow(m) -> void:
 	if not alive(m) or _dead_t > 0.0 or combat.stunned(m):
 		return
@@ -207,16 +251,7 @@ func _foe_blow(m) -> void:
 	if roll != 20 and roll + 4 < int(town.roster.armour_class(h)):
 		combat.defend(me, m, String(Roster.CLASSES[String(h["class"])].get("offhand", "")).begins_with("shield"))
 		return
-	var dmg: float = float(m.get_meta("atk", 5.0)) * _rng.randf_range(0.8, 1.2) * (2.0 if roll == 20 else 1.0)
-	if float(me.get("ward_t", 0.0)) > 0.0:
-		dmg *= 0.6
-	me["hp"] = float(me["hp"]) - dmg
-	_float_text(me, "-%d" % int(maxf(1.0, dmg)), Color(1.0, 0.3, 0.2), 70, 2.2)
-	Sfx.at("hit_impact", b.global_position)
-	if float(me["hp"]) <= 0.0:
-		_fall()
-	elif player.still():
-		Rig.play(player.body._anim, "Hit_A")
+	_hurt_me(float(m.get_meta("atk", 5.0)) * _rng.randf_range(0.8, 1.2) * (2.0 if roll == 20 else 1.0))
 
 func _fall() -> void:
 	me["hp"] = 0.0

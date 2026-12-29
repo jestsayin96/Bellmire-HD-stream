@@ -24,6 +24,11 @@ const DEAD := 0.22            # stick movement below this is ignored
 var menu: CanvasLayer
 var no_save := false           # set by "start again": what is in hand must not be written back
 var _save_t := 60.0
+var _shake := 0.0              # a jolt of the view, dying away
+
+func nudge(amount: float) -> void:
+	if bool(Store.opt["shake"]):
+		_shake = maxf(_shake, amount)
 
 var pad := false              # the last thing touched was a controller: prompts show its buttons
 var _pad_id := 0
@@ -457,6 +462,9 @@ func _place_camera(delta: float) -> void:
 	var raise := maxf(0.0, TIGHT_D - _shown_d) * 0.55
 	cam.global_position = head + back * _shown_d + Vector3(0.0, raise, 0.0)
 	cam.look_at(cam.global_position - back, Vector3.UP)
+	if _shake > 0.002:
+		cam.global_position += cam.global_basis.x * randf_range(-_shake, _shake) + cam.global_basis.y * randf_range(-_shake, _shake)
+		_shake *= pow(0.001, delta)
 	if body._mdl != null:
 		body._mdl.visible = _shown_d > NEAR_D
 

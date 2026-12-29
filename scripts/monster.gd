@@ -1366,10 +1366,15 @@ static func phase_for(frac: float) -> int:
         return 2
     return 1
 
+## playable mode listens here for the feel of a hit (scripts/player/feel.gd)
+static var on_hurt: Callable
+
 func hurt(amount: float, crit := false, kind := "") -> void:
     if state == S.DEAD:
         return
     hp -= amount
+    if on_hurt.is_valid():
+        on_hurt.call(self, amount, crit)
     # L29a: a lord that crosses a threshold changes phase, visibly
     if phase_count > 1 and hp > 0.0:
         var now := phase_for(hp / maxf(1.0, max_hp))

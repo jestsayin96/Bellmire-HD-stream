@@ -137,6 +137,8 @@ func _page(name: String) -> void:
 			_slider("Stick look speed", "stick", 0.2, 3.0, 0.1)
 			_slider("Field of view", "fov", 55.0, 100.0, 1.0)
 			_check("Look up and down reversed", "invert_y")
+			_check("View shakes when you are hit", "shake")
+			_check("Critical hits pause for a beat", "hitstop")
 			_check("Clean view for streaming (no hints)", "clean")
 			_button("Show the guided start again", func() -> void:
 				player.arena.guide.restart()

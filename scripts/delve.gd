@@ -2466,6 +2466,15 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 			continue
 		else:
 			# L26a: a melee blow lands at the swing's contact frame, not as the swing begins
+			if driven and _heavy_due(mon):
+				# every third swing at the player is shown on the ground first, and can be stepped out of
+				var spot: Vector3 = (near["body"] as Node3D).global_position
+				mon._hold_until = mon._t + Telegraph.WIND
+				mon._swing += Telegraph.WIND
+				heavies += 1
+				Telegraph.at(dun, spot)
+				_blows.append({"t": Telegraph.WIND, "mon": mon, "near": near, "fury": fury * 2.0, "spot": spot})
+				continue
 			mon._play("attack")
 			_blows.append({"t": mon.impact(), "mon": mon, "near": near, "fury": fury})
 			continue
@@ -2477,6 +2486,15 @@ func _fight_body(delta: float, alive: Array, foes: Array) -> void:
 const RUN_AT := 3.0            # chase speed (m/s) from which a creature runs instead of walks
 var _blows: Array = []
 var blows_landed := 0
+const Telegraph := preload("res://scripts/player/telegraph.gd")
+var heavies := 0
+var heavies_dodged := 0
+
+func _heavy_due(mon: Monster) -> bool:
+	var n := int(mon.get_meta("swings", 0)) + 1
+	mon.set_meta("swings", n)
+	return n % 3 == 0
+
 func _blows_tick(delta: float) -> void:
 	if _blows.is_empty():
 		return
@@ -2491,6 +2509,12 @@ func _blows_tick(delta: float) -> void:
 		if not is_instance_valid(mon) or (mon as Monster).state == Monster.S.DEAD or float(near["hp"]) <= 0.0 \
 				or not is_instance_valid(near["body"]):
 			continue
+		if b.has("spot"):
+			(mon as Monster)._play("attack")
+			if _flat((near["body"] as Node3D).global_position, b["spot"]) > Telegraph.R:
+				heavies_dodged += 1
+				_float_text(near, "dodged", Color(0.7, 0.9, 1.0), 60, 2.4)
+				continue
 		blows_landed += 1
 		_mon_blow(mon, near, float(b["fury"]), 0.0, (mon as Monster).def.get("ways", {}), _alive())
 	_blows = keep

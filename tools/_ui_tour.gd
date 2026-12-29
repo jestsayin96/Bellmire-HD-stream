@@ -27,7 +27,10 @@ func run(h):
 	pl.no_save = true
 	a = pl.arena
 	var have := func(prop: String) -> bool: return prop in pl
-	for size in [Vector2i(1920, 1080), Vector2i(2560, 1440)]:
+	var sizes := [Vector2i(1920, 1080), Vector2i(2560, 1440)]
+	if OS.get_environment("UI_720") != "":
+		sizes = [Vector2i(1280, 720)]
+	for size in sizes:
 		res = str(size.y)
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
@@ -35,7 +38,7 @@ func run(h):
 		DisplayServer.window_set_size(size)
 		await _wait(2.0)
 		print("[TOUR] window ", DisplayServer.window_get_size())
-		if have.call("title") and res == "1080":
+		if have.call("title"):
 			pl.title.show_title()
 			await _wait(2.5)
 			await _shot("title")

@@ -12,6 +12,7 @@ const UI := preload("res://scripts/player/ui.gd")
 const Menu := preload("res://scripts/player/menu.gd")
 const Sheet := preload("res://scripts/player/sheet.gd")
 const MapView := preload("res://scripts/player/map.gd")
+const Title := preload("res://scripts/player/title.gd")
 
 const RUN := 5.6
 const WALK := 2.2
@@ -27,6 +28,7 @@ const DEAD := 0.22            # stick movement below this is ignored
 var menu: CanvasLayer
 var sheet: CanvasLayer
 var map: CanvasLayer
+var title: CanvasLayer
 var no_save := false           # set by "start again": what is in hand must not be written back
 var _save_t := 60.0
 var _shake := 0.0              # a jolt of the view, dying away
@@ -113,6 +115,11 @@ func setup(t: Node3D) -> void:
 	arena.coop = coop
 	coop.setup.call_deferred(self)
 	print("[PLAY] driving ", body.person_name, " level ", town.economy.town_level, " at ", body.global_position)
+	title = Title.new()
+	add_child(title)
+	title.setup(self)
+	if Title.wanted:
+		title.show_title.call_deferred()
 
 ## the stream camera wants huge name plates and rings; at eye level they fill the screen
 func _quiet_world() -> void:
@@ -294,6 +301,8 @@ func _stick(ax: int, ay: int) -> Vector2:
 	return v / m * minf((m - DEAD) / (1.0 - DEAD), 1.0)      # no jump at the edge of the deadzone
 
 func _unhandled_input(ev: InputEvent) -> void:
+	if title != null and title.open:
+		return
 	if ev is InputEventJoypadButton:
 		if ev.pressed:
 			_pad_button(ev.button_index)
@@ -374,6 +383,8 @@ func _notification(what: int) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _wish() -> Vector2:
+	if title != null and title.open:
+		return Vector2.ZERO
 	if test_move != Vector2.ZERO:
 		return test_move
 	var v := Vector2.ZERO

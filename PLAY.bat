@@ -13,4 +13,4 @@ set JESTS_PLAY=1
 set JESTS_NO_TWITCH=1
 set JESTS_NO_PERSIST=1
 if "%GODOT%"=="" set "GODOT=D:\1game\Godot_v4.7.2-stable_win64.exe"
-"%GODOT%" --path "%REPO%" %*
+"%GODOT%" --path "%REPO%" res://Boot.tscn %*

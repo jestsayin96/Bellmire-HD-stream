@@ -19,6 +19,7 @@ var _sub: Label
 var _banner_t := 0.0
 var _boss: Monster
 var _pausing := false
+var _queue: Array = []      # banners waiting their turn
 
 func setup(a: Node) -> void:
 	arena = a
@@ -50,6 +51,12 @@ func _exit_tree() -> void:
 
 func banner(head: String, sub := "") -> void:
 	banners += 1
+	if _banner_t > 0.5:
+		_queue.append([head, sub])
+		return
+	_show(head, sub)
+
+func _show(head: String, sub: String) -> void:
 	_banner.text = head
 	_sub.text = sub
 	_banner_t = 4.0
@@ -62,7 +69,7 @@ func _foe_hurt(m: Monster, amount: float, crit: bool) -> void:
 		arena.coop.on_hurt(m, amount, crit)
 	if m.global_position.distance_to(player.body.global_position) > 26.0:
 		return
-	if bool(m.def.get("boss", false)) and (arena.below == null or arena.below.active()):
+	if bool(m.def.get("boss", false)):
 		_boss = m
 	if not crit:
 		return
@@ -79,6 +86,9 @@ func _process(delta: float) -> void:
 	var real := delta / maxf(Engine.time_scale, 0.001)
 	_flash.color.a = maxf(0.0, _flash.color.a - real * 0.8)
 	_banner_t -= real
+	if _banner_t <= 0.5 and not _queue.is_empty():
+		var next: Array = _queue.pop_front()
+		_show(next[0], next[1])
 	_banner.modulate.a = clampf(_banner_t, 0.0, 1.0)
 	_sub.modulate.a = _banner.modulate.a
 	if arena == null or arena.me.is_empty():

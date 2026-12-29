@@ -14,3 +14,6 @@ What was added, why, how to switch it off, and what is unproven. Newest at the b
 | C: view jolts and reddens when hit; critical hits pause 60 ms | blows had no weight | Settings: two switches | how it feels needs your hands |
 | G: banners for a level up and a fallen lord | moments worth a clip | Settings > Clean view does not hide these | a lord was not killed in a test; only the banner was shown |
 | B: two-player prototype (join by code), `docs/playable/COOP.md` | viewers will only play if they can join | do not press Host; nothing listens otherwise | one PC, test bots; never between two PCs |
+| D: West Fields (level 4+) and East Reach (level 8+) camps, tougher and better paid, only loaded when near | one training patch is not a loop | Settings > "Field camps and field lords" | level bands not tuned by a person |
+| D/G: a field lord every 8 minutes (first after 4, not during the guided start); heavy slam, banner, drops the next gear tier up to the smith's best | a reason to come back, visible new gear, a clip | same switch | test bot: 54 s fight, lowest health 47% at level 6 |
+| D: three more bounties (west, east, field lord); quest arrow now goes by the nearest town gate | quests per zone | same switch removes the camps; bounties remain | |

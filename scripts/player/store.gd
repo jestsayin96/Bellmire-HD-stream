@@ -15,7 +15,7 @@ const NAMES := {"fwd": "Walk forward", "back": "Walk back", "left": "Walk left",
 const DEF_KEYS := {"fwd": KEY_W, "back": KEY_S, "left": KEY_A, "right": KEY_D, "walk": KEY_SHIFT, "target": KEY_TAB, "use": KEY_E,
 	"slot1": KEY_1, "slot2": KEY_2, "slot3": KEY_3, "slot4": KEY_4, "slot5": KEY_5, "slot6": KEY_6, "slot7": KEY_7}
 const DEF_PAD := {"target": JOY_BUTTON_LEFT_SHOULDER, "use": JOY_BUTTON_A, "slot1": JOY_BUTTON_X, "slot2": JOY_BUTTON_Y, "slot3": JOY_BUTTON_B, "slot4": JOY_BUTTON_RIGHT_SHOULDER}
-const DEF_OPT := {"master": 1.0, "music": 0.8, "effects": 1.0, "ambience": 0.8, "mouse": 1.0, "stick": 1.0, "invert_y": false, "fov": 70.0, "guide": true, "clean": false, "shake": true, "hitstop": true}
+const DEF_OPT := {"master": 1.0, "music": 0.8, "effects": 1.0, "ambience": 0.8, "mouse": 1.0, "stick": 1.0, "invert_y": false, "fov": 70.0, "guide": true, "clean": false, "shake": true, "hitstop": true, "camps": true}
 const PAD_NAMES := {JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y", JOY_BUTTON_LEFT_SHOULDER: "LB",
 	JOY_BUTTON_RIGHT_SHOULDER: "RB", JOY_BUTTON_LEFT_STICK: "L3", JOY_BUTTON_RIGHT_STICK: "R3"}
 

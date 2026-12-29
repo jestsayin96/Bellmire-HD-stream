@@ -22,6 +22,9 @@ const QUESTS := [
 	["hunt", "Bounty: bring down creatures", 5.0, 40, 80],
 	["deep", "Bounty: clear floors of the scar", 2.0, 90, 140],
 	["chest", "Bounty: open chests in the scar", 3.0, 70, 90],
+	["west", "Bounty: cull the West Fields (level 4)", 4.0, 90, 160],
+	["east", "Bounty: cull the East Reach (level 8)", 4.0, 180, 300],
+	["lord", "Bounty: bring down a field lord", 1.0, 200, 300],
 ]
 
 var arena: Node
@@ -43,6 +46,7 @@ var _last_yaw := 0.0
 var _last_kills := -1
 var _floors_cleared := 0
 var _chests := 0
+var _zone_seen := {}           # camp kills already counted
 
 func setup(a: Node) -> void:
 	arena = a
@@ -116,7 +120,39 @@ func _goal() -> Vector3:
 	var below: Node = arena.below
 	if below != null and below.active():
 		return Vector3.INF          # the dungeon has its own line
-	match String(_row()[0]):
+	return _by_the_gate(_target_of(String(_row()[0])))
+
+## the wall stands between: by the nearest gate first
+func _by_the_gate(goal: Vector3) -> Vector3:
+	if goal == Vector3.INF:
+		return goal
+	var me: Vector3 = player.body.global_position
+	if _within(me) == _within(goal):
+		return goal
+	var e: Dictionary = town._auth.get("wall", {}) if town._auth_on else {}
+	var best := goal
+	var bd := INF
+	for g: Array in e.get("gates", []):
+		var at := Vector3(g[0], me.y, g[1])
+		var d := me.distance_to(at) + at.distance_to(goal)
+		if d < bd:
+			bd = d
+			best = at
+	return goal if best != goal and me.distance_to(best) < 5.0 else best
+
+func _within(p: Vector3) -> bool:
+	var e: Dictionary = town._auth.get("wall", {}) if town._auth_on else {}
+	if e.is_empty():
+		return false
+	var n := float(e.get("n", 4.0))
+	return pow(absf(p.x / float(e["ax"])), n) + pow(absf(p.z / float(e["az"])), n) < 1.0
+
+func _camp(key: String) -> Vector3:
+	var at: Vector2 = arena.zones.CAMPS[key]["at"]
+	return Vector3(at.x, town.height_at(at.x, at.y), at.y)
+
+func _target_of(id: String) -> Vector3:
+	match id:
 		"go_fight", "kill", "hunt":
 			var best := SOUTH
 			var bd := INF
@@ -134,11 +170,12 @@ func _goal() -> Vector3:
 				if p[0] == "jobs":
 					return p[1]
 		"scar", "floor", "deep", "chest":
-			# the wall stands between the town and the scar: by the north gate first
-			var gate: Vector3 = town._scar_info.get("gate", Vector3.INF)
-			if gate != Vector3.INF and player.body.global_position.z > gate.z + 3.0:
-				return gate
 			return town._scar_info.get("mouth", Vector3.INF)
+		"west", "east":
+			return _camp(id)
+		"lord":
+			if arena.zones.lord != null and is_instance_valid(arena.zones.lord):
+				return arena.zones.lord.global_position
 	return Vector3.INF
 
 func _count(delta: float) -> void:
@@ -160,6 +197,11 @@ func _count(delta: float) -> void:
 	else:
 		_floors_cleared = 0
 		_chests = 0
+	for z: String in arena.zones.kills:
+		var now := int(arena.zones.kills[z])
+		if z == id:
+			have += now - int(_zone_seen.get(z, now))
+		_zone_seen[z] = now
 	match id:
 		"move":
 			if _last_pos != Vector3.INF and not player.frozen:

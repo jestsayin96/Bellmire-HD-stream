@@ -40,6 +40,7 @@ var below: Node                # the dungeon, when you are in it
 var guide: CanvasLayer         # the guided start and the standing quest
 var feel: CanvasLayer          # shake, hit pause and banners
 var coop: Node                 # a second player, when there is one
+var zones: Node                # the camps outside the walls and the field lord
 var heavies := 0               # tests read these
 var heavies_dodged := 0
 var _ring: MeshInstance3D
@@ -86,6 +87,9 @@ func setup(p: Node3D) -> void:
 	feel = load("res://scripts/player/feel.gd").new()
 	add_child(feel)
 	feel.setup(self)
+	zones = load("res://scripts/player/zones.gd").new()
+	add_child(zones)
+	zones.setup(self)
 
 # ---------------------------------------------------------------- creatures
 
@@ -110,9 +114,9 @@ func mirror(kind: String, at: Vector3, max_hp: float) -> Monster:
 	foes.append(m)
 	return m
 
-func _spawn(kind: String, at: Vector2) -> void:
+func _spawn(kind: String, at: Vector2) -> Monster:
 	if coop != null and coop.mode == "join":
-		return
+		return null
 	var def: Dictionary = Bestiary.make(kind)
 	var m := Monster.new()
 	def["boss_hp"] = _average_blow() * 6.0 * float(def.get("hp", 1.0))   # Monster takes its health from this as it loads
@@ -130,6 +134,7 @@ func _spawn(kind: String, at: Vector2) -> void:
 		below._top_foes.append(m)
 	else:
 		foes.append(m)
+	return m
 
 ## the nearest point to p with room to fight: nothing solid within 6 m, dry ground
 func _open(p: Vector3) -> Vector3:
@@ -216,7 +221,7 @@ func _think(m: Monster, delta: float) -> void:
 		m.set_meta("swing", FOE_SWING)
 		var n := int(m.get_meta("swings", 0)) + 1
 		m.set_meta("swings", n)
-		if n % 3 == 0 and guest.is_empty():
+		if n % 3 == 0 and guest.is_empty() and not bool(m.def.get("boss", false)):   # a lord has its slam
 			heavies += 1
 			var spot: Vector3 = b.global_position
 			m.set_meta("wind", Telegraph.WIND)
@@ -262,6 +267,15 @@ func _heavy_blow(m, spot: Vector3) -> void:
 		return
 	_hurt_me(float(m.get_meta("atk", 5.0)) * 2.0)
 
+## the lord's slam is combat.gd's own: these are what it asks of us
+func _soak(_m: Dictionary, dmg: float) -> float:
+	return dmg * (0.6 if float(me.get("ward_t", 0.0)) > 0.0 else 1.0)
+
+func _hero_hit(_m: Dictionary) -> void:
+	Sfx.at("hit_impact", player.body.global_position)
+	if float(me["hp"]) <= 0.0 and _dead_t <= 0.0:
+		_fall()
+
 func _hurt_me(dmg: float) -> void:
 	if float(me.get("ward_t", 0.0)) > 0.0:
 		dmg *= 0.6
@@ -304,13 +318,13 @@ func _wake() -> void:
 	player.go_to_square()
 
 ## a kill pays what a first-floor kill pays in the dungeon
-func _reward() -> void:
+func _reward(worth := 1.0) -> void:
 	var r: Roster = town.roster
 	var h: Dictionary = me["h"]
 	var level := int(h.get("level", 1))
-	var gold := Roster.kill_gold(1)
+	var gold := int(Roster.kill_gold(1) * worth)
 	var xp := int(h.get("xp", 0))
-	r.award(me["uid"], gold, r.kill_xp(me["uid"], 1), 1, 0)
+	r.award(me["uid"], gold, int(r.kill_xp(me["uid"], 1) * worth), 1, 0)
 	_float_text(me, "+%d gold  +%d xp" % [gold, int(h.get("xp", 0)) - xp], Color(1.0, 0.85, 0.35), 62, 2.8)
 	if int(h.get("level", 1)) > level:
 		say("You are level %d!" % int(h["level"]))
@@ -524,9 +538,11 @@ func _physics_process(delta: float) -> void:
 	for m in foes.duplicate():
 		if not alive(m):
 			foes.erase(m)
-			_reward()
-			var spot: Array = (m as Monster).get_meta("spot")
-			get_tree().create_timer(RESPAWN).timeout.connect(_spawn.bind(String(spot[0]), spot[1]))
+			_reward(float(m.get_meta("worth", 1.0)))
+			zones.fell(m)
+			if not m.has_meta("camp"):
+				var spot: Array = (m as Monster).get_meta("spot")
+				get_tree().create_timer(RESPAWN).timeout.connect(_spawn.bind(String(spot[0]), spot[1]))
 			continue
 		if not m.has_meta("mirror"):
 			_think(m, delta)

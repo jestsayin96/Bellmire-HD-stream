@@ -161,6 +161,7 @@ func _page(name: String) -> void:
 			_check("Look up and down reversed", "invert_y")
 			_check("View shakes when you are hit", "shake")
 			_check("Critical hits pause for a beat", "hitstop")
+			_check("Field camps and field lords outside the walls", "camps")
 			_check("Clean view for streaming (no hints)", "clean")
 			_button("Show the guided start again", func() -> void:
 				player.arena.guide.restart()
